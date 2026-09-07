@@ -1,0 +1,18 @@
+{
+  "source_commit": "f9193ff1dab2aeccdc5ce435efd29e08152c66eb",
+  "runtime_artifacts_before": {
+    "a": "8ae02be6ed7b42bf5763239737ba205e8fcb9e99ab870feb0d276335f9e4ad1b",
+    "b": "8ae02be6ed7b42bf5763239737ba205e8fcb9e99ab870feb0d276335f9e4ad1b"
+  },
+  "command": [
+    "./run-python",
+    "-m",
+    "lab.image_training",
+    "evidence/training/images-recovered"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 14.274885665000511,
+  "output": "evidence/commands/1788810536272502638-recovered-native-image-policy.log.gz"
+}

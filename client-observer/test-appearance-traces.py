@@ -13,7 +13,8 @@ if label=='observer-off':
 else:baseline=None;packs=['baseline','training']
 for pack in packs:
     if label!='observer-off':
-        c=Client();_,frame=capture(c,pack=pack,output=root/f'appearance-{pack}');c.close();assert frame['ready']
+        c=Client();assert c.call('InitScenario',data={'seed':712367})['ok']
+        _,frame=capture(c,pack=pack,output=root/f'appearance-{pack}');c.close();assert frame['ready'],frame
     for mode in ['PLAY','SPRINT']:
         result=trial('a',mode,ENTRIES,ticks=96,mechanisms=True)
         normalized=normalize(result,actors=True)

@@ -1,0 +1,22 @@
+{
+  "source_commit": "f9193ff1dab2aeccdc5ce435efd29e08152c66eb",
+  "runtime_artifacts_before": {
+    "a": "8ae02be6ed7b42bf5763239737ba205e8fcb9e99ab870feb0d276335f9e4ad1b",
+    "b": "8ae02be6ed7b42bf5763239737ba205e8fcb9e99ab870feb0d276335f9e4ad1b"
+  },
+  "command": [
+    "env",
+    "RL_TEST_INSTANCE=b",
+    "./run-python",
+    "-m",
+    "pytest",
+    "-q",
+    "server/src/test/test_env_outcomes_live.py",
+    "server/src/test/test_dynamic_live.py"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 2.416832582999632,
+  "output": "evidence/commands/1788810161271606758-configured-task-success-and-dynamic-slots.log.gz"
+}

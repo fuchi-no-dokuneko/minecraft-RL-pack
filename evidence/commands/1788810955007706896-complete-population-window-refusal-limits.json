@@ -1,0 +1,21 @@
+{
+  "source_commit": "f9193ff1dab2aeccdc5ce435efd29e08152c66eb",
+  "runtime_artifacts_before": {
+    "a": "8ae02be6ed7b42bf5763239737ba205e8fcb9e99ab870feb0d276335f9e4ad1b",
+    "b": "8ae02be6ed7b42bf5763239737ba205e8fcb9e99ab870feb0d276335f9e4ad1b"
+  },
+  "command": [
+    "env",
+    "RL_TEST_INSTANCE=a",
+    "./run-python",
+    "-m",
+    "pytest",
+    "-q",
+    "server/src/test/test_lifecycle_limits_live.py"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 8.056330689999413,
+  "output": "evidence/commands/1788810955007706896-complete-population-window-refusal-limits.log.gz"
+}

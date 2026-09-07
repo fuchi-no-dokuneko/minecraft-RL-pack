@@ -1,0 +1,15 @@
+{
+  "source_commit": "f9193ff1dab2aeccdc5ce435efd29e08152c66eb",
+  "runtime_artifacts_before": {
+    "a": "8ae02be6ed7b42bf5763239737ba205e8fcb9e99ab870feb0d276335f9e4ad1b",
+    "b": "8ae02be6ed7b42bf5763239737ba205e8fcb9e99ab870feb0d276335f9e4ad1b"
+  },
+  "command": [
+    "./client-observer/launch.sh"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 1,
+  "seconds": 501.86325297999974,
+  "output": "evidence/commands/1788810271883321109-own-xwayland-native-observer.log.gz"
+}

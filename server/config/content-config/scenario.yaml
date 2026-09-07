@@ -63,6 +63,18 @@ spawn_regions:
 random_tick_speed: 3
 natural_spawning: false
 global_spawn_multiplier: 1
+training:
+  slots:
+  - {slot: advanced, actor_id: advanced, species: sentinel, variant: enhanced}
+  - {slot: human, actor_id: human, species: humanoid, variant: base}
+  - {slot: reserved, actor_id: null, species: humanoid, variant: base}
+  observation_fields: [x, y, z, health, ammo, durability, resources, mature]
+  actions: [wait, forward, backward, left, right, attack, shoot, summon]
+  task:
+    success: null
+    death: terminated
+    rpc_failure: truncated
+    time_limit: truncated
 templates:
   house:
     file: assets/templates/house.schem

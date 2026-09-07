@@ -36,9 +36,5 @@ def run_step(env,actions,before,info):
             if not lease['ok']:raise RuntimeError(lease)
             env.leases[slot]=lease['data']['lease'];env.sequences[slot]=0
             env.agents.append(slot);before.append(slot);info[slot]={'birth':True}
-    observations=env._obs()
-    terminated={a:env.mapping[a] not in alive for a in before}
-    truncated={a:env.cycles>=env.max_cycles and not terminated[a] for a in before}
-    rewards={a:-1. if terminated[a] else 0.01 for a in before}
-    env.agents=[a for a in before if not terminated[a] and not truncated[a]]
-    return observations,rewards,terminated,truncated,info
+    from .env_outcome import finish
+    return finish(env,before,info,alive)

@@ -32,9 +32,12 @@ public final class PendingUpdates {
             "trigger_tick",t.triggerTick(),"priority",t.priority().getIndex(),"order",t.subTickOrder());
     }
     public static void clear(Hub h){
+        clear(h.world());
+    }
+    public static void clear(net.minecraft.server.world.ServerWorld world){
         var box=new BlockBox(-8,-64,-8,23,-54,23);
-        h.world().getBlockTickScheduler().clearNextTicks(box);h.world().getFluidTickScheduler().clearNextTicks(box);
-        var a=(BlockEventsAccessor)h.world();a.rl$getSyncedEvents().removeIf(e->box.contains(e.pos()));
+        world.getBlockTickScheduler().clearNextTicks(box);world.getFluidTickScheduler().clearNextTicks(box);
+        var a=(BlockEventsAccessor)world;a.rl$getSyncedEvents().removeIf(e->box.contains(e.pos()));
         a.rl$getBlockEvents().removeIf(e->box.contains(e.pos()));
     }
 }

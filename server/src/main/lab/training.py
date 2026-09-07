@@ -32,6 +32,7 @@ def train(output):
       'seconds':time.perf_counter()-start,'device':'cpu','loaded':True}
     (output/'training.json').write_text(json.dumps(result,indent=2));env.close()
     print(json.dumps(result))
+    assert result['finite'] and grad>0 and change>0 and result['loaded'],result
 
 if __name__=='__main__':
     import sys

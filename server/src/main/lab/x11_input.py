@@ -1,12 +1,11 @@
 """Send bounded keyboard events only to this project's native Minecraft window."""
 import ctypes as C
 import os,time,psutil
+from .desktop import x11_environment
 
 def connect():
-    for p in psutil.process_iter(['name','cmdline']):
-        args=p.info['cmdline'] or []
-        if p.info['name']=='Xwayland' and '-auth' in args:
-            os.environ['DISPLAY']=args[1];os.environ['XAUTHORITY']=args[args.index('-auth')+1];break
+    env=x11_environment()
+    for key in ['DISPLAY','XAUTHORITY']:os.environ[key]=env[key]
     x=C.CDLL('libX11.so.6');t=C.CDLL('libXtst.so.6');ptr=C.c_void_p;ul=C.c_ulong
     x.XOpenDisplay.restype=ptr;x.XOpenDisplay.argtypes=[C.c_char_p]
     display=x.XOpenDisplay(None)

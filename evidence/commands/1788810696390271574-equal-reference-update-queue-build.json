@@ -1,0 +1,16 @@
+{
+  "source_commit": "f9193ff1dab2aeccdc5ce435efd29e08152c66eb",
+  "runtime_artifacts_before": {
+    "a": "8ae02be6ed7b42bf5763239737ba205e8fcb9e99ab870feb0d276335f9e4ad1b",
+    "b": "8ae02be6ed7b42bf5763239737ba205e8fcb9e99ab870feb0d276335f9e4ad1b"
+  },
+  "command": [
+    "./tools/build-mod.sh",
+    "build"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 74.6701457299996,
+  "output": "evidence/commands/1788810696390271574-equal-reference-update-queue-build.log.gz"
+}

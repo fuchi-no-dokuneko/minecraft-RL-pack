@@ -14,3 +14,11 @@ Apporch chosen: 固定靶測試使用抗擊退屬性；後代標記 birth 並記
 Assumption made to chose this approch: 合法射擊條件與身份來源需明確可重現。
 affect scope: 十發彈藥帳本、後代成熟保存、原版生存對照。
 ---
+---04:57---原生與紅石對照修正
+category: bug_discovery
+Current status: 原生鍵鼠、影片、圖像訓練、自然生成權重與紅石重放通過。
+Issues: 重啟後選到他人桌面；對照世界保留舊更新佇列；斷線測試混入內建動作。
+Apporch chosen: 桌面依帳號選取、對照清除同區更新，斷線檢查追蹤原請求並取得新租約。
+Assumption made to chose this approch: 比較需相同初始條件，內建動作有獨立來源。
+affect scope: 原生控制、五種電路對照與回合觀察證據。
+---

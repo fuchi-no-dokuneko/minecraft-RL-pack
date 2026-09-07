@@ -8,6 +8,7 @@ from lab.process_state import read_process,status
 
 records=[];b=Client('b');state=b.call('InitScenario',data={'seed':712367});assert state['ok']
 b.call('SetSpawnConfig',expected_tick=state['tick'],data={'scope':'global','frequency':0})
+state=b.call('Step',expected_tick=state['tick'],ticks=3);assert state['ok']
 actors=state['data']['actors'];tick=state['tick']
 def b_step(phase):
     global tick

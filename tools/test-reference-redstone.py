@@ -1,5 +1,5 @@
 """Compare normal vanilla world ticks against the controlled PLAY/SPRINT traces."""
-import gzip,json,time,hashlib
+import gzip,json,time,hashlib,os
 from pathlib import Path
 from lab.trajectory import trial,normalize
 
@@ -21,7 +21,7 @@ baseline=clean(reference);assert len(baseline)==49
 results=[]
 for repeat in range(3):
     for mode in ['PLAY','SPRINT']:
-        run=trial('b',mode,entries,ticks=48,reference=True);actual=clean(run)
+        run=trial(os.environ.get('RL_TEST_INSTANCE','b'),mode,entries,ticks=48,reference=True);actual=clean(run)
         path=root/f'independent-{mode}-{repeat}-{time.time_ns()}.json.gz'
         differences=[{'tick':i,'expected':e,'actual':a} for i,(e,a) in enumerate(zip(baseline,actual)) if e!=a]
         with gzip.open(path,'wt') as f:json.dump({'run':run,'differences':differences},f)
