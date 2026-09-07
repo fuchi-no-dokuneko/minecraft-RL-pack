@@ -1,0 +1,10 @@
+{
+  "baseline": {
+    "sha256": "faf4910816f4b30b8eb5b269909cf98f175ae4b847e981d2357e319c4fa32df7",
+    "bytes": 200
+  },
+  "training": {
+    "sha256": "336554984e8aec7537e507a940f39c85a9cfd8efe685b4107dc573485834dc6c",
+    "bytes": 1094
+  }
+}

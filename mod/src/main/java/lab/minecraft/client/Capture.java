@@ -3,11 +3,10 @@ package lab.minecraft.client;
 import lab.minecraft.Json;
 import com.google.gson.JsonObject;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.util.ScreenshotRecorder;
 import java.nio.file.*;
 
 public final class Capture {
-    private static long last=-1;
+    private static long last=-1,started;
     private static JsonObject pending;
     private static int frames=0;
     private static Path root;
@@ -18,26 +17,20 @@ public final class Capture {
         if(!Files.exists(request))return;
         try{
             var q=Json.parse(Files.readString(request));long id=q.get("frame_id").getAsLong();
-            if(id<=last||SyncState.current==null)return;
-            if(!q.get("episode_id").equals(SyncState.current.get("episode_id"))||
-               !q.get("server_tick").equals(SyncState.current.get("tick")))return;
-            if(!CameraRig.position(client,q))return;
-            pending=q;frames=0;
+            if(id<=last)return;
+            pending=q;frames=0;started=System.nanoTime();CameraRig.position(client,q);
         }catch(Exception e){lab.minecraft.RlMod.LOG.error("Capture request failed",e);}
     }
     public static void frame(MinecraftClient client){
-        if(pending==null||++frames<3)return;
+        if(pending==null)return;
         try{
-            long id=pending.get("frame_id").getAsLong();var result=pending.deepCopy();
-            result.addProperty("renderer","fabric_opengl");
-            result.addProperty("ready",false);
-            result.addProperty("code","CHUNK_ENTITY_BARRIER_REQUIRES_VALIDATION");
-            result.addProperty("captured_at_ns",System.currentTimeMillis()*1000000L);
-            try(var image=ScreenshotRecorder.takeScreenshot(client.getFramebuffer())){
-                image.writeTo(root.resolve("raw-"+id+".png"));
-                result.addProperty("width",image.getWidth());result.addProperty("height",image.getHeight());
-            }
-            Files.writeString(root.resolve("frame-"+id+".json"),result.toString());last=id;pending=null;
+            String code=RenderBarrier.check(client,pending);
+            if(code.equals("OK"))code=ResourceState.ensure(client,pending);
+            if(!CameraRig.position(client,pending))code="CAMERA_ACTOR_NOT_LOADED";
+            if(code.equals("OK")){if(++frames<5)return;}
+            else{frames=0;if(System.nanoTime()-started<15000000000L)return;}
+            FrameWriter.write(client,root,pending,code);
+            last=pending.get("frame_id").getAsLong();pending=null;
         }catch(Exception e){lab.minecraft.RlMod.LOG.error("Observer capture failed",e);pending=null;}
     }
 }

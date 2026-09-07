@@ -35,6 +35,8 @@ loom {
             runDir('../client-observer/.local-tool-app/runtime')
             vmArg '-Xmx1024m'
             vmArg "-Drl.capture=${rootDir}/../client-observer/.local-tool-app/capture"
+            vmArg "-Drl.native=${rootDir}/../client-observer/.local-tool-app/native/libcraftground-capture.so"
+            vmArg "-Drl.cameras=${rootDir}/../client-observer/cameras.json"
         }
     }
 }

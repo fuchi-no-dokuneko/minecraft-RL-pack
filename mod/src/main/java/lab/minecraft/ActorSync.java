@@ -15,7 +15,8 @@ public record ActorSync(String json) implements CustomPayload {
     public static void init(){PayloadTypeRegistry.playS2C().register(ID,CODEC);}
     public static void send(Hub h){
         var payload=new ActorSync(Json.GSON.toJson(java.util.Map.of("tick",h.tick(),
-            "episode_id",h.episode,"actors",h.actors().stream().map(ActorSnapshot::get).toList())));
+            "episode_id",h.episode,"probes",RenderProbes.get(h),
+            "actors",h.actors().stream().map(ActorSnapshot::get).toList())));
         for(var player:h.server.getPlayerManager().getPlayerList())
             if(ServerPlayNetworking.canSend(player,ID))ServerPlayNetworking.send(player,payload);
     }

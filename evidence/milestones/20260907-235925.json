@@ -1,0 +1,12 @@
+{
+  "elapsed_seconds": 3642.8646187782288,
+  "selected_files": [
+    "evidence/preflight/live-browser.png",
+    "evidence/training/structured/training.json",
+    "evidence/preflight/env-checkers.json",
+    "evidence/commands/1788792561205906572-native-route-tests.json",
+    "evidence/commands/1788792561205906572-native-route-tests.log.gz"
+  ],
+  "local_milestone": "/mnt/agnet/AI-agent-media/milestone/minecraft",
+  "uploaded": false
+}

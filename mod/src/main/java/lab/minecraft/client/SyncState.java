@@ -14,8 +14,13 @@ public final class SyncState {
                 for(var e:context.client().world.getEntities())if(e instanceof Actor a){
                     for(var entry:current.getAsJsonArray("actors")){
                         var data=entry.getAsJsonObject();
-                        if(data.get("uuid").getAsString().equals(a.getUuidAsString()))
+                        if(data.get("uuid").getAsString().equals(a.getUuidAsString())){
                             a.data=Json.GSON.fromJson(data,ActorData.class);
+                            a.setPosition(data.get("x").getAsDouble(),data.get("y").getAsDouble(),data.get("z").getAsDouble());
+                            a.prevX=a.lastRenderX=a.getX();a.prevY=a.lastRenderY=a.getY();a.prevZ=a.lastRenderZ=a.getZ();
+                            a.setYaw(data.get("yaw").getAsFloat());a.prevYaw=a.getYaw();
+                            a.setHeadYaw(a.getYaw());a.prevHeadYaw=a.getYaw();
+                        }
                     }
                 }
             }));

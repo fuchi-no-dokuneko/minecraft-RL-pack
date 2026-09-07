@@ -1,0 +1,11 @@
+CraftGround capture-only fork; GPL-3.0, see COPYING.txt.gz.
+Upstream: https://github.com/yhs0602/CraftGround
+Commit: 18eba01a87a8481bc4fbb54b42fee1428c0c3719
+rgb_capture.cpp is copied unchanged from shared-native/gl-capture.
+Local changes: minimal Linux GL declarations, bounded JNI adapter, mapped RGB
+transport, external Fabric server synchronization and custom Actor cameras.
+The upstream environment launcher, tick loop, native binaries, CUDA, libtorch,
+depth capture and IPC protocol are not included in this capture-only fork.
+The accompanying fork glue is provided under GPL-3.0.
+繁中：保留上游 RGB 擷取原碼；本地新增外部伺服器同步與共享映射傳輸。
+簡中：保留上游 RGB 采集源码；本地新增外部服务器同步与共享映射传输。
