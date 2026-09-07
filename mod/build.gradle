@@ -15,6 +15,7 @@ dependencies {
     mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    modCompileOnly files('.local-tool-app/worldedit.jar')
     rpcLib 'io.grpc:grpc-netty-shaded:1.68.1'
     rpcLib 'io.grpc:grpc-protobuf:1.68.1'
     rpcLib 'io.grpc:grpc-stub:1.68.1'
@@ -28,6 +29,15 @@ protobuf {
     generateProtoTasks { all()*.plugins { grpc {} } }
 }
 java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+loom {
+    runs {
+        client {
+            runDir('../client-observer/.local-tool-app/runtime')
+            vmArg '-Xmx1024m'
+            vmArg "-Drl.capture=${rootDir}/../client-observer/.local-tool-app/capture"
+        }
+    }
+}
 tasks.withType(JavaCompile).configureEach { options.release = 21 }
 jar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE

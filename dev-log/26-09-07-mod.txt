@@ -1,0 +1,24 @@
+---23:38---完成原生控制鏈
+category: devenv_change
+Current status: 已建置模組、啟動兩個伺服器，HTTPS 瀏覽器可讀取真實快照。
+Issues: Loom 原始碼重映射耗時；已使用官方 CI 開關修正。
+Apporch chosen: 必要遊戲類別重映射保留，略過 IDE 依賴來源重映射。
+Assumption made to chose this approch: 目前需求是建置及執行測試。
+affect scope: Gradle 建置流程；失敗日誌與執行緒證據已保留。
+---
+---23:38---初輪測試完成
+category: decision_make
+Current status: 真實伺服器的 tick 與控制權共八個測試通過。
+Issues: 僅部分驗收條件有證據；不宣稱整條路線通過。
+Apporch chosen: 保留每個測試的 gRPC 請求及回應，再擴充其餘驗收條件。
+Assumption made to chose this approch: 二十項規格要求逐條實測。
+affect scope: evidence/integration 與 text-coverage.txt。
+---
+---23:58---原生整合第二輪
+category: bug_discovery
+Current status: 16 項原生測試通過；技能拒絕與快照分頁快取已修正。
+Issues: MCP 線路錯誤封裝重測中；鏡頭首張畫面缺少場景。
+Apporch chosen: 保留失敗證據，修正前後分開驗證。
+Assumption made to chose this approch: 每條路線需可重現的執行結果。
+affect scope: Fabric、觀察端、MCP 與測試紀錄。
+---

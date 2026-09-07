@@ -3,7 +3,7 @@ from pathlib import Path
 import tarfile
 import json
 
-pairs=[('mod','worldedit'),('client-observer','craftground')]
+pairs=[('mod','worldedit')]
 for app,name in pairs:
     root=Path(app)/'.local-tool-app/review'
     target=root/name;target.mkdir(exist_ok=True)
@@ -12,7 +12,7 @@ for app,name in pairs:
         for member in tar.getmembers():
             p=Path(*Path(member.name).parts[1:])
             if not member.isfile() or '..' in p.parts or p.is_absolute():continue
-            if p.suffix.lower() in ('.jar','.so','.dll','.dylib','.exe','.zip'):
+            if p.suffix.lower() in ('.jar','.so','.dll','.dylib','.exe','.zip','.a','.o','.lib','.bin'):
                 excluded.append(str(p));continue
             out=target/p;out.parent.mkdir(parents=True,exist_ok=True)
             out.write_bytes(tar.extractfile(member).read());files+=1

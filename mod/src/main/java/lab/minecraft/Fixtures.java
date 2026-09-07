@@ -11,6 +11,8 @@ public final class Fixtures {
     public static Object call(Hub h,JsonObject q){
         if(!h.server.getTickManager().isFrozen())throw new IllegalArgumentException("NOT_FROZEN");
         switch(Json.str(q,"op","")){
+            case "schematic_export" -> {return WorldEditBridge.run(h,false);}
+            case "schematic_import" -> {return WorldEditBridge.run(h,true);}
             case "circuits" -> {Circuits.build(h);return Map.of("built",5);}
             case "actor" -> {
                 Actor a=h.actor(Json.str(q,"actor_id",""));

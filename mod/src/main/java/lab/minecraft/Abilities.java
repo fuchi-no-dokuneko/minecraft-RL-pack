@@ -3,9 +3,12 @@ package lab.minecraft;
 import lab.minecraft.rpc.Wire;
 
 public final class Abilities {
-    public static void use(Hub h,Actor a,Wire.ActorAction q){
+    public static void validate(Hub h,Actor a,Wire.ActorAction q){
         if(!a.data.abilities.contains(q.getAbility()))throw new IllegalArgumentException("UNKNOWN_ABILITY");
         if(h.tick()<a.data.ability_ready)throw new IllegalArgumentException("ABILITY_COOLDOWN");
+    }
+    public static void use(Hub h,Actor a,Wire.ActorAction q){
+        validate(h,a,q);
         switch(q.getAbility()){
             case "summon" -> Spawns.summon(h,a);
             case "resurrect" -> Revival.revive(h,a,q.getTargetId());

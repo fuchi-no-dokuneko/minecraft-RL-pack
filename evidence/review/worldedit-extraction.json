@@ -1,0 +1,9 @@
+{
+  "source_only": true,
+  "files": 1151,
+  "excluded_binaries": [
+    "gradle/wrapper/gradle-wrapper.jar"
+  ],
+  "upstream_code_executed": false,
+  "review_status": "pending"
+}

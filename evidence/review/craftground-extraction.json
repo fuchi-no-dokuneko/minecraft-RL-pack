@@ -1,0 +1,13 @@
+{
+  "commit": "18eba01a87a8481bc4fbb54b42fee1428c0c3719",
+  "source_files": 182,
+  "failed": [],
+  "excluded": [
+    "precompiled libtorch_cpu_minimal.a",
+    "Gradle wrapper JARs",
+    "figures",
+    "paper"
+  ],
+  "upstream_code_executed": false,
+  "review_status": "pending"
+}

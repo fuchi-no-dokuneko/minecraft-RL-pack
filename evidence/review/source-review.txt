@@ -1,0 +1,16 @@
+EN: WorldEdit 7.3.8 source commit 7d32b456e7c3237a70e19cca129e51b790c33b73.
+繁中：已取得 WorldEdit 7.3.8 指定提交來源；排除隨附 Gradle Wrapper JAR。
+EN: Reviewed Fabric build, entrypoint, configuration directory and process-launch patterns.
+繁中：檢視 Fabric 建置、入口、設定目錄與程序啟動模式。
+EN: Fabric entrypoint stores config below FabricLoader.getConfigDir()/worldedit.
+繁中：Fabric 入口將設定寫入實例的 config/worldedit。
+EN: CraftGround commit 18eba01a87a8481bc4fbb54b42fee1428c0c3719: 182 selected source files fetched.
+繁中：CraftGround 指定提交的 182 個選定原始檔已取得。
+EN: Excluded precompiled libtorch_cpu_minimal.a, wrapper JARs and large research media.
+繁中：已排除預編譯 libtorch_cpu_minimal.a、Wrapper JAR 與大型研究媒體。
+EN: FramebufferCapturer loads native-lib; build it from inspected source before execution.
+繁中：FramebufferCapturer 會載入 native-lib，執行前須由檢視過的來源建置。
+EN: Upstream environment uses shell=True and process cleanup. Our subprocess manager owns processes instead.
+繁中：上游環境使用 shell=True 與程序清理；接入時由專案程序管理器持有程序。
+EN: This is bounded static review, not a guarantee of absence of every defect.
+繁中：以上為限定範圍的靜態檢視，不宣稱排除所有缺陷。

@@ -12,6 +12,7 @@ public final class Actions {
         if(!java.util.Set.of("move","jump","aim","attack","shoot","ability","craft","equip","unequip","drop","dig","place").contains(q.getKind()))throw new IllegalArgumentException("UNSUPPORTED_ACTION");
         if(!Double.isFinite(q.getDx())||!Double.isFinite(q.getDz())||Math.abs(q.getDx())>1||Math.abs(q.getDz())>1)throw new IllegalArgumentException("INVALID_MOVEMENT");
         if(q.getKind().equals("attack")||q.getKind().equals("shoot"))Combat.validate(h,a,q);
+        if(q.getKind().equals("ability"))Abilities.validate(h,a,q);
         a.data.sequence=q.getSequence();
         h.actions.add(()->{
             if(!a.isAlive()||!a.data.lease.equals(q.getLease()))return;

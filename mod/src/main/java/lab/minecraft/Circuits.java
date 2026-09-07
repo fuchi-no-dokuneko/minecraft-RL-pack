@@ -1,7 +1,7 @@
 package lab.minecraft;
 
 import net.minecraft.block.*;
-import net.minecraft.block.enums.WallMountLocation;
+import net.minecraft.block.enums.BlockFace;
 import net.minecraft.util.math.*;
 
 public final class Circuits {
@@ -12,7 +12,7 @@ public final class Circuits {
                 Scene.put(h,x,-61,z,Blocks.STONE);Scene.put(h,x,-60,z,Blocks.AIR);
             }
             h.world().setBlockState(new BlockPos(-6,-60,z),Blocks.LEVER.getDefaultState()
-                .with(LeverBlock.FACE,WallMountLocation.FLOOR).with(LeverBlock.FACING,Direction.EAST),3);
+                .with(LeverBlock.FACE,BlockFace.FLOOR).with(LeverBlock.FACING,Direction.EAST),3);
             Scene.put(h,-5,-60,z,Blocks.REDSTONE_WIRE);
             BlockState component=switch(i){
                 case 1 -> Blocks.REPEATER.getDefaultState().with(RepeaterBlock.FACING,Direction.WEST).with(RepeaterBlock.DELAY,2);
