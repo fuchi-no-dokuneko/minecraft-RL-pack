@@ -1,0 +1,14 @@
+{
+  "pass": false,
+  "commands": [
+    {
+      "label": "ready",
+      "command": [
+        "tools/wait-observer.py"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "native_launcher_exit_code": 1,
+  "launcher_stop": "intentional SIGTERM after disconnect test"
+}

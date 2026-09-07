@@ -27,5 +27,25 @@
     "Persistent GameTest update queue altered initial observer wire; reference reset now clears same tick queue as scene reset",
     "Fresh strict build rejected 52 local Loom ZIP timestamps; all entry bytes equal; add mandatory canonical content lock for these exact derived artifacts",
     "Second fresh Java build matched JAR; npm offline cache lacked tarballs; prime exact lockfile tarballs via IPv4 and verify SRI integrity"
+  ],
+  "fresh_attempts": [
+    {
+      "directory": "fresh-build/locked-20260908",
+      "result": "FAIL",
+      "lock": "evidence/closure/attempt-1/versions.lock.json",
+      "reason": "derived Loom archive timestamps"
+    },
+    {
+      "directory": "fresh-build/locked-v2-20260908",
+      "result": "FAIL",
+      "lock": "evidence/closure/attempt-2/versions.lock.json",
+      "reason": "missing npm tarball cache"
+    },
+    {
+      "directory": "fresh-build/final-20260908",
+      "result": "PASS_AFTER_FIRST_CLIENT_WELCOME",
+      "source_commit": "ada913f93898c962940723d5442207bb33ac3cdd",
+      "result_file": "evidence/closure/fresh-result.json"
+    }
   ]
 }

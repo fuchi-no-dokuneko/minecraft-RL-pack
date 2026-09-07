@@ -1,7 +1,7 @@
 {
-  "source_commit": "38b35f86da9a048e981c8e44ae141908693d660f",
-  "sealed_at_unix": 1788811907.867761,
-  "state": "SEALED_FOR_FRESH_REBUILD",
+  "source_commit": "ada913f93898c962940723d5442207bb33ac3cdd",
+  "sealed_at_unix": 1788812155.8824806,
+  "state": "EVALUATION_COMPLETE_WITH_DOCUMENTED_CAPABILITY_FAILURES",
   "selected": {
     "minecraft": "1.21.1",
     "yarn": "1.21.1+build.3",
@@ -57,18 +57,18 @@
   "manifests": {
     "sources": {
       "path": "evidence/closure/sources.json.gz",
-      "sha256": "66dc35dce77d3a156697104c5554f9669af18ef777cfcf11193292a82b447708",
-      "bytes": 14865
+      "sha256": "21ff5685f4c6d0f0e16b93ea0859d7005288ae20067171bea2ecfe81b64e0303",
+      "bytes": 14925
     },
     "assets": {
       "path": "evidence/closure/assets.json.gz",
-      "sha256": "e697ba5decc08c08e454cbade7a74a1899ebdb62060bda6abcb40a4a7b901447",
+      "sha256": "f24f8b3867fb14971baf5bbc25776fef4bba1262b9bef6446f48b61e3f198800",
       "bytes": 2207
     },
     "installed-inputs": {
       "path": "evidence/closure/installed-inputs.json.gz",
-      "sha256": "1623c1f57e87c3b22ba34f7e4e5610fea1edff68bc41676b8f3bdf789b8d9608",
-      "bytes": 273680
+      "sha256": "bcf3ca7d2d03fb768165fcbe5f65cc6eb2b7f96a7c8d08ceb953c90d604282f4",
+      "bytes": 273875
     },
     "platform": {
       "path": "evidence/closure/platform.json.gz",
@@ -83,19 +83,37 @@
   },
   "candidates": {
     "path": "evidence/preflight/build-candidates.json",
-    "sha256": "7635554a9142057823289ecbbc4c305f5a507e1d376ee1d8a37c3b01caa00b79",
-    "bytes": 1399
+    "sha256": "0fbe43f10d9e2e38bc58be3647396c9e11a6028ea7b141874c956965adf7cce5",
+    "bytes": 2203
   },
   "reproduction": {
     "command": "./run-python tools/fresh-prepare.py fresh-build/locked",
     "platform": "new working directory on this Ubuntu installation",
     "cache_policy": "verified local toolchains and download caches may be reused",
-    "report": "evidence/closure/fresh-result.json"
+    "report": "evidence/closure/fresh-result.json",
+    "first_native_login": "Click Continue on the original accessibility welcome screen before wait-observer.py.",
+    "application_source_note": "Application and built artifacts are pinned to source_commit; supplemental evaluation scripts and reports are committed separately."
   },
   "authorization": {
     "eula_accepted": true,
     "sudo_calls": 0,
     "docker_calls": 0,
     "ipv4_only": true
+  },
+  "completed_at_unix": 1788815230.8360367,
+  "evaluation": {
+    "complete": true,
+    "full_functionality_passed": false,
+    "route_status_counts": {
+      "PASS": 19,
+      "FAIL": 1,
+      "BLOCKED": 0
+    },
+    "reports": "REPORT.md",
+    "acceptance_index": "evidence/closure/routes.json",
+    "fresh_result": "evidence/closure/fresh-result.json",
+    "final_evidence_index": "evidence/closure/final-evidence-index.json.gz",
+    "integrity_audit": "evidence/closure/audit.json",
+    "scope_note": "Route 15 retains full vanilla-player parity FAIL; specified MVP experiments passed."
   }
 }

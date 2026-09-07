@@ -1,0 +1,95 @@
+{
+  "pass": true,
+  "commands": [
+    {
+      "label": "ready",
+      "command": [
+        "tools/wait-observer.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "keys",
+      "command": [
+        "client-observer/test-native-input.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "probe",
+      "command": [
+        "client-observer/test-moving-probe.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "cameras",
+      "command": [
+        "client-observer/test-cameras.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "videos",
+      "command": [
+        "client-observer/test-videos.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "barriers",
+      "command": [
+        "client-observer/test-frame-errors.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "image-policy",
+      "command": [
+        "-m",
+        "lab.image_training",
+        "evidence/training/images-fresh"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "natural-sources",
+      "command": [
+        "client-observer/test-natural-spawns.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "natural-weights",
+      "command": [
+        "client-observer/test-natural-weights.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "appearance-on",
+      "command": [
+        "client-observer/test-appearance-traces.py",
+        "observer-on"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "disconnect",
+      "command": [
+        "client-observer/test-native-disconnect.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "appearance-off",
+      "command": [
+        "client-observer/test-appearance-traces.py",
+        "observer-off"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "native_launcher_exit_code": 1,
+  "launcher_stop": "intentional SIGTERM after disconnect test"
+}

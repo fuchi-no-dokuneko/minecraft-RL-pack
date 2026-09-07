@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "source_commit": "ada913f93898c962940723d5442207bb33ac3cdd",
+  "verified_references": [
+    "uv.lock",
+    "mod/gradle.lockfile",
+    "mod/gradle/verification-metadata.xml",
+    "mod/gradle/wrapper/gradle-wrapper.properties",
+    "mod/gradle/wrapper/gradle-wrapper.jar",
+    "mod/gradle/loom-content-lock.json.gz",
+    "client-browser/package-lock.json",
+    "evidence/closure/sources.json.gz",
+    "evidence/closure/assets.json.gz",
+    "evidence/closure/installed-inputs.json.gz",
+    "evidence/closure/platform.json.gz",
+    "mod/build/libs/minecraft-rl-0.1.0.jar",
+    "evidence/preflight/build-candidates.json"
+  ],
+  "lock_sha256": "4dc23c5cfde88111a777c5e01cc0259b4688bf5bb7043bb7bcc67927e39d4814"
+}

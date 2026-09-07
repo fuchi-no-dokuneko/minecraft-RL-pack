@@ -1,0 +1,24 @@
+---05:41---首次啟動畫面
+category: bug_discovery
+Current status: 新目錄客戶端停在無障礙歡迎画面；完成 Continue 後登入及重啟通過。
+Issues: 原生等待工具首次回傳 OBSERVER_LOGIN_TIMEOUT，失敗日誌保留。
+Apporch chosen: 保存畫面與原生輸入，於執行文件加入首次啟動步驟。
+Assumption made to chose this approch: 圖形歡迎流程是原版客戶端的首次操作條件。
+affect scope: 新目錄登入與原生觀察驗收；沒有修改模組或系統設定。
+---
+---06:04---結案驗證
+category: decision_make
+Current status: 二十項評估完成，19 PASS、1 FAIL、0 BLOCKED；完整原版人形能力差距保留。
+Issues: 初次原生登入逾時已以歡迎畫面操作及重測解決；沒有系統權限阻礙。
+Apporch chosen: 鎖定應用提交，另存補充驗收工具、逐項報告及新目錄證據。
+Assumption made to chose this approch: 指定 MVP 已實测通過，但不得宣稱原版能力完整覆蓋。
+affect scope: 四類重建產物、40 整合測試、7 GameTest、雙實例與圖像／模型操作。
+---
+---06:05---相同內容證據封存
+category: bug_discovery
+Current status: 相同位元組的生存對照重新產生後未出現在 Git 差異，封存漏檔已修正。
+Issues: 報告路徑完整性檢查先失敗，補入本輪重產證據後通過。
+Apporch chosen: 同時依 Git 新增／修改與本輪執行時間選取證據。
+Assumption made to chose this approch: 內容相同的重產檔仍須保留本轮來源路徑。
+affect scope: 結案證據 372 檔、逐項報告連結及完整性索引。
+---

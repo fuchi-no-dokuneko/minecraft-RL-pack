@@ -1,0 +1,28 @@
+[
+  {
+    "condition": "observer-off",
+    "pack": "baseline",
+    "mode": "PLAY",
+    "equal": true,
+    "file": "evidence/trajectories/observer-off-baseline-PLAY-1788813865642089653.json.gz",
+    "wall_seconds": 4.861815429998387,
+    "metrics": {
+      "cpu_percent": 22.213924315929262,
+      "rss_before": 1278939136,
+      "rss_after": 1279197184
+    }
+  },
+  {
+    "condition": "observer-off",
+    "pack": "baseline",
+    "mode": "SPRINT",
+    "equal": true,
+    "file": "evidence/trajectories/observer-off-baseline-SPRINT-1788813867032792602.json.gz",
+    "wall_seconds": 0.0778539950006234,
+    "metrics": {
+      "cpu_percent": 141.29011619651996,
+      "rss_before": 1279201280,
+      "rss_after": 1279209472
+    }
+  }
+]

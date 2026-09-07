@@ -1,0 +1,54 @@
+[
+  {
+    "condition": "observer-on",
+    "pack": "baseline",
+    "mode": "PLAY",
+    "equal": true,
+    "file": "evidence/trajectories/observer-on-baseline-PLAY-1788813844232216243.json.gz",
+    "wall_seconds": 4.86437316500087,
+    "metrics": {
+      "cpu_percent": 64.75654505012552,
+      "rss_before": 1283301376,
+      "rss_after": 1283493888
+    }
+  },
+  {
+    "condition": "observer-on",
+    "pack": "baseline",
+    "mode": "SPRINT",
+    "equal": true,
+    "file": "evidence/trajectories/observer-on-baseline-SPRINT-1788813846086284872.json.gz",
+    "wall_seconds": 0.1580530209994322,
+    "metrics": {
+      "cpu_percent": 480.85129609935944,
+      "rss_before": 1283502080,
+      "rss_after": 1283547136
+    }
+  },
+  {
+    "condition": "observer-on",
+    "pack": "training",
+    "mode": "PLAY",
+    "equal": true,
+    "file": "evidence/trajectories/observer-on-training-PLAY-1788813856187158412.json.gz",
+    "wall_seconds": 4.856607697000072,
+    "metrics": {
+      "cpu_percent": 30.8857559346733,
+      "rss_before": 1283567616,
+      "rss_after": 1278873600
+    }
+  },
+  {
+    "condition": "observer-on",
+    "pack": "training",
+    "mode": "SPRINT",
+    "equal": true,
+    "file": "evidence/trajectories/observer-on-training-SPRINT-1788813857657783420.json.gz",
+    "wall_seconds": 0.11750559899883228,
+    "metrics": {
+      "cpu_percent": 246.7967505130321,
+      "rss_before": 1278889984,
+      "rss_after": 1278930944
+    }
+  }
+]

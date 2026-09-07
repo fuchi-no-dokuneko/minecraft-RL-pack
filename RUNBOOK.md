@@ -35,6 +35,10 @@ Native observer: run `./client-observer/launch.sh`, then use another terminal:
 原生觀察端執行上述啟動腳本，再於另一終端操作：
 原生观察端执行上述启动脚本，再在另一终端操作：
 
+First launch: click Continue on the accessibility welcome screen before waiting.
+首次啟動先於無障礙歡迎畫面按 Continue，再等待登入。
+首次启动先在无障碍欢迎画面按 Continue，再等待登录。
+
 ```bash
 ./run-python tools/wait-observer.py
 ./run-python -m lab.observer --camera top --output evidence/render/manual

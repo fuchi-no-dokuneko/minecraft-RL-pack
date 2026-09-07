@@ -1,0 +1,116 @@
+{
+  "pass": true,
+  "method": "Original 640x480 PNG pixels; manually reviewed fixed ROIs",
+  "frames": [
+    {
+      "frame_id": 1788813770289158854,
+      "episode_id": "b8c904a2-32d7-4fa3-a176-9c36f043d145",
+      "server_tick": 194,
+      "actor_id": "human",
+      "camera_id": "follow",
+      "resource_pack": "baseline",
+      "resource_hash": "faf4910816f4b30b8eb5b269909cf98f175ae4b847e981d2357e319c4fa32df7",
+      "renderer": "fabric_opengl",
+      "ready": true,
+      "code": "OK",
+      "resource_loaded_at_ns": 1788813771485000000,
+      "captured_at_ns": 1788813773557000000,
+      "camera_position": "(0.0, -58.47000014781952, 6.0)",
+      "camera_pitch": 0.0,
+      "camera_yaw": 180.0,
+      "camera_entity": "entity.minecraft.armor_stand",
+      "craftground_capture_ns": 16052586,
+      "width": 640,
+      "height": 480,
+      "wall_seconds": 3.3066203529997438,
+      "tick_after_capture": 194,
+      "image": "evidence/render/cameras/follow-baseline/raw-1788813770289158854.png"
+    },
+    {
+      "frame_id": 1788813773608407835,
+      "episode_id": "b8c904a2-32d7-4fa3-a176-9c36f043d145",
+      "server_tick": 194,
+      "actor_id": "human",
+      "camera_id": "follow",
+      "resource_pack": "training",
+      "resource_hash": "336554984e8aec7537e507a940f39c85a9cfd8efe685b4107dc573485834dc6c",
+      "renderer": "fabric_opengl",
+      "ready": true,
+      "code": "OK",
+      "resource_loaded_at_ns": 1788813774687000000,
+      "captured_at_ns": 1788813776757000000,
+      "camera_position": "(0.0, -58.47000014781952, 6.0)",
+      "camera_pitch": 0.0,
+      "camera_yaw": 180.0,
+      "camera_entity": "entity.minecraft.armor_stand",
+      "craftground_capture_ns": 15703129,
+      "width": 640,
+      "height": 480,
+      "wall_seconds": 3.2091320430008636,
+      "tick_after_capture": 194,
+      "image": "evidence/render/cameras/follow-training/raw-1788813773608407835.png"
+    }
+  ],
+  "objects": {
+    "stone_road": {
+      "roi": [
+        160,
+        430,
+        460,
+        468
+      ],
+      "changed_fraction": 1.0,
+      "training_magenta_fraction": 1.0,
+      "baseline_mean_rgb": [
+        117.54385964912281,
+        117.54385964912281,
+        117.54385964912281
+      ],
+      "training_mean_rgb": [
+        174.11789473684212,
+        51.1178947368421,
+        131.11789473684212
+      ]
+    },
+    "held_gun": {
+      "roi": [
+        252,
+        302,
+        281,
+        308
+      ],
+      "changed_fraction": 1.0,
+      "training_magenta_fraction": 1.0,
+      "baseline_mean_rgb": [
+        69.65517241379311,
+        108.54597701149426,
+        112.95977011494253
+      ],
+      "training_mean_rgb": [
+        180.88505747126436,
+        52.97126436781609,
+        136.58045977011494
+      ]
+    },
+    "monster_head": {
+      "roi": [
+        302,
+        215,
+        332,
+        244
+      ],
+      "changed_fraction": 1.0,
+      "training_magenta_fraction": 1.0,
+      "baseline_mean_rgb": [
+        41.86206896551724,
+        104.29655172413793,
+        115.29655172413793
+      ],
+      "training_mean_rgb": [
+        134.86206896551724,
+        38.86206896551724,
+        101.29655172413793
+      ]
+    }
+  }
+}

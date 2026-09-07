@@ -1,0 +1,20 @@
+{
+  "frame_id": 1788813803226498418,
+  "episode_id": "2eded61e-308b-4943-a0ef-d454ab8b7aef",
+  "server_tick": 218,
+  "actor_id": "human",
+  "camera_id": "fixed",
+  "resource_pack": "missing",
+  "resource_hash": "missing",
+  "renderer": "fabric_opengl",
+  "ready": false,
+  "code": "UNKNOWN_RESOURCE_PACK",
+  "resource_loaded_at_ns": 1788813779197000000,
+  "captured_at_ns": 1788813818289000000,
+  "camera_position": "(24.0, -43.00000011920929, 25.0)",
+  "camera_pitch": 35.0,
+  "camera_yaw": 135.0,
+  "camera_entity": "entity.minecraft.armor_stand",
+  "wall_seconds": 15.133711746999325,
+  "tick_after_capture": 218
+}

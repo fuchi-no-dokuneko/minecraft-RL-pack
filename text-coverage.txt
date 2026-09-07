@@ -1,8 +1,14 @@
-preflight: actual Ubuntu, JDK, uv, Chrome CDP; no mocks.
-mod: real Fabric 1.21.1 build, two native servers, WorldEdit 7.3.8; no mocks.
-live integration: 16 pytest cases against instance A; no mocks; partial route coverage.
-RL: Gymnasium and PettingZoo official API checkers; actual server, no mocks.
-training: PyTorch CPU update, gradient, parameter change and model reload; actual observations.
-client-browser: real Chrome rendering actual gRPC region; input UAT pending.
-observer: actual Fabric login and diagnostic OpenGL capture; readiness unproven.
-MCP: model-driven stdio SDK on B; error framing retest in progress.
+preflight / 環境: actual Ubuntu/JDK/uv/Chrome/i915, project account; no mocks / 無模擬。
+build / 建置: new Git worktree and venv, strict Gradle plus remap content lock; four identical artifacts / 四類產物相同。
+Fabric / 模組: 40 live pytest cases and 7 GameTests, actual server state/RPC, no mocks / 真實伺服器。
+redstone / 紅石: independent same-version GameTest reference, six comparisons; no mocked circuits / 真實電路。
+scene / 場景: real WorldEdit schematic, cold world-copy resets, disk usage and malformed input / 實際世界副本。
+persistence / 保存: save/restart, consumed death, child maturity and actual chunk unload/reload / 真實 NBT。
+controls / 控制: headed Chrome human/monster UAT and native XTest input/disconnect; actual leases / 真實租約。
+RL / 強化學習: official Gymnasium/PettingZoo checks, configured dynamic agents; actual cold server reset / 真實冷重置。
+training / 訓練: CPU PyTorch structured/RGB updates and model reload; actual observations / 真實觀測。
+isolation / 多開: two real processes, ten episodes each, kill/suspend/timeout recovery; no mocks / 無模擬。
+observer / 觀察: real OpenGL frames, three videos decoded, i915 counters, invalid-frame refusals / 原生畫面。
+MCP / 模型: GPT-5.6-sol xhigh real stdio SDK operator and replay for human/monster / 真實模型操作。
+textures / 貼圖: original native PNG object-region comparison and world trace equality / 實測像素與狀態。
+scope / 範圍: full-player parity remains FAIL; no unimplemented capability is counted as covered / 缺口不列為覆蓋。

@@ -1,0 +1,166 @@
+{
+  "pass": false,
+  "steps": [
+    {
+      "label": "start-a",
+      "command": [
+        "./run-python",
+        "tools/restart-instance.py",
+        "a"
+      ],
+      "exit_code": 0,
+      "seconds": 25.6275634765625
+    },
+    {
+      "label": "start-b",
+      "command": [
+        "./run-python",
+        "tools/restart-instance.py",
+        "b"
+      ],
+      "exit_code": 0,
+      "seconds": 43.30126976966858
+    },
+    {
+      "label": "core",
+      "command": [
+        "./run-python",
+        "-m",
+        "pytest",
+        "-q",
+        "server/src/test"
+      ],
+      "exit_code": 0,
+      "seconds": 40.68954014778137
+    },
+    {
+      "label": "gametest",
+      "command": [
+        "./mod/run-gametest.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 32.40247321128845
+    },
+    {
+      "label": "redstone",
+      "command": [
+        "./run-python",
+        "tools/test-reference-redstone.py"
+      ],
+      "exit_code": 0,
+      "seconds": 14.30725908279419
+    },
+    {
+      "label": "mechanisms",
+      "command": [
+        "./run-python",
+        "tools/test-mechanisms.py"
+      ],
+      "exit_code": 0,
+      "seconds": 10.58127236366272
+    },
+    {
+      "label": "world-reset",
+      "command": [
+        "./run-python",
+        "tools/test-scene-loader.py"
+      ],
+      "exit_code": 0,
+      "seconds": 61.52827787399292
+    },
+    {
+      "label": "persistence",
+      "command": [
+        "./run-python",
+        "tools/test-persistence.py"
+      ],
+      "exit_code": 0,
+      "seconds": 28.53589367866516
+    },
+    {
+      "label": "consumed-child",
+      "command": [
+        "./run-python",
+        "tools/test-consumed-restart.py"
+      ],
+      "exit_code": 0,
+      "seconds": 31.425344467163086
+    },
+    {
+      "label": "chunk-reload",
+      "command": [
+        "./run-python",
+        "tools/test-chunk-persistence.py"
+      ],
+      "exit_code": 0,
+      "seconds": 23.78716540336609
+    },
+    {
+      "label": "isolation",
+      "command": [
+        "./run-python",
+        "tools/test-isolation.py"
+      ],
+      "exit_code": 0,
+      "seconds": 82.22796154022217
+    },
+    {
+      "label": "episodes-a",
+      "command": [
+        "./run-python",
+        "tools/test-episodes.py",
+        "a"
+      ],
+      "exit_code": 0,
+      "seconds": 446.18434166908264
+    },
+    {
+      "label": "episodes-b",
+      "command": [
+        "./run-python",
+        "tools/test-episodes.py",
+        "b"
+      ],
+      "exit_code": 0,
+      "seconds": 454.1636986732483
+    },
+    {
+      "label": "structured-policy",
+      "command": [
+        "./run-python",
+        "-m",
+        "lab.training",
+        "evidence/training/structured-fresh"
+      ],
+      "exit_code": 0,
+      "seconds": 34.31856822967529
+    },
+    {
+      "label": "browser",
+      "command": [
+        "./run-python",
+        "tools/run-browser-uat.py"
+      ],
+      "exit_code": 0,
+      "seconds": 45.50312304496765
+    },
+    {
+      "label": "native-suite",
+      "command": [
+        "./run-python",
+        "tools/native-suite.py"
+      ],
+      "exit_code": 1,
+      "seconds": 151.24921202659607
+    },
+    {
+      "label": "stop-all",
+      "command": [
+        "./run-python",
+        "tools/stop-all.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.2735011577606201
+    }
+  ]
+}

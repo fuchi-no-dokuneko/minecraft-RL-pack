@@ -1,6 +1,12 @@
-EN: All twenty routes require prototypes and observed acceptance results.
-繁中：二十項路線均須原型與實測驗收結果，目前建置中。
-EN: Browser input is automated UAT; it cannot prove a human performed it.
-繁中：瀏覽器自動化驗收不代表真人操作。
-EN: CraftGround and Fabric rendering need a Java client; inspect compatibility.
-繁中：CraftGround 與 Fabric 渲染需要 Java 客戶端，須驗證相容性。
+EN: Evaluation closed for all twenty routes; see REPORT.md and evidence/closure/routes.json.
+繁中：二十項評估已結案；逐項結論與驗收證據見上述報告及索引。
+FAIL: Complete vanilla-player parity: Actor inventory 9 slots vs 41 total, instant digging vs 150-tick stone reference.
+繁中 FAIL：完整原版能力仍缺背包對齊及挖掘進度；下一步以相同生存 GameTest 驗證逐 tick 挖掘。
+FAIL: Swimming input, mounts, sleeping, hunger, enchanting, portals, elytra and complete inventory UI are not implemented.
+繁中 FAIL：游泳輸入、坐騎、睡眠、飢餓、附魔、傳送門、鞘翅及完整背包介面尚未實作。
+EN: These are recorded capability gaps; specified MVP interactions passed. No system-permission blocker remains.
+繁中：上述能力缺口保留；指定 MVP 操作已通過，沒有未解決的系統權限阻礙。
+EN: Git publication is blocked by the absent remote destination; local commits are preserved. Next: set an explicitly authorized remote and attempt push once.
+繁中：Git 未設定遠端目的地，僅本機提交；下一步取得明確指定的遠端後再推送一次。
+EN: GUI evidence is automated native/browser input, not manual human UAT. One policy update does not establish learned task competence.
+繁中：GUI 證據為實際原生／瀏覽器輸入自動化，非真人操作；一次策略更新不證明已學會任務。

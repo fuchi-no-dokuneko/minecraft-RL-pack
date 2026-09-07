@@ -1,0 +1,18 @@
+{
+  "time": 1788813643.5573294,
+  "window": {
+    "pid": 47853,
+    "window": 8388615,
+    "transport": "XTest"
+  },
+  "size": [
+    640,
+    480
+  ],
+  "click": [
+    320,
+    447
+  ],
+  "screen": "Visually reviewed first-run accessibility welcome",
+  "button": "Continue"
+}

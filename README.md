@@ -10,6 +10,7 @@ are reported separately; full vanilla player parity is outside this MVP.
 原型与实测证据保存在本机；评估结案与功能通过分别列出。
 
 Commands / 指令 / 命令: [RUNBOOK](RUNBOOK.md).
+Results / 結果 / 结果: [REPORT](REPORT.md).
 
 System packages are an administrator task. The agent never runs sudo.
 系統套件由管理員處理；代理不執行 sudo。

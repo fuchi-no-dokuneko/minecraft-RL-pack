@@ -1,0 +1,34 @@
+{
+  "pass": true,
+  "application_source_commit": "ada913f93898c962940723d5442207bb33ac3cdd",
+  "evaluation_script_sha256": {
+    "client-browser/uat-monster.mjs": "77c6429f8e6acc289fd155ec9b06ea0d4085b14bddeb593aba72cff0fc639ff8",
+    "tools/test-control-cycle.py": "fdc576fb6171ab9a5b027b7b21555b2cfb9970beb50c0fc9a70fc7e40ae01ff7"
+  },
+  "records": [
+    {
+      "instance": "a",
+      "running": true,
+      "pid": 46110
+    },
+    {
+      "instance": "api",
+      "running": true,
+      "pid": 46111
+    },
+    {
+      "command": [
+        "node",
+        "/mnt/agnet/AI-agent/OPENAI/minecraft/client-browser/uat-monster.mjs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/mnt/agnet/AI-agent/OPENAI/minecraft/fresh-build/final-20260908/server/.local-tool-app/venv/bin/python",
+        "/mnt/agnet/AI-agent/OPENAI/minecraft/tools/test-control-cycle.py"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

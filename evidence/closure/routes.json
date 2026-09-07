@@ -1,0 +1,1207 @@
+{
+  "evaluation_complete": true,
+  "routes": [
+    {
+      "route": 1,
+      "status": "PASS",
+      "report": "reports/01.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Build, imports, A/B startup, headed Chrome and Fabric login passed.",
+          "evidence_paths": [
+            "evidence/closure/fresh-build-artifacts.json",
+            "evidence/closure/fresh-result.json",
+            "versions.lock.json",
+            "evidence/final/closure/first-launch-ui.json",
+            "evidence/final/commands",
+            "RUNBOOK.md"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Recorded commands use uid 1001; sudo=0, Docker=0; test ports exceed 1023.",
+          "evidence_paths": [
+            "evidence/closure/fresh-build-artifacts.json",
+            "evidence/closure/fresh-result.json",
+            "versions.lock.json",
+            "evidence/final/closure/first-launch-ui.json",
+            "evidence/final/commands",
+            "RUNBOOK.md"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "`labctl start|stop|status` and final process/port cleanup were exercised.",
+          "evidence_paths": [
+            "evidence/closure/fresh-build-artifacts.json",
+            "evidence/closure/fresh-result.json",
+            "versions.lock.json",
+            "evidence/final/closure/first-launch-ui.json",
+            "evidence/final/commands",
+            "RUNBOOK.md"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "New-directory build reused verified download/tool caches on this Ubuntu installation.",
+          "evidence_paths": [
+            "evidence/closure/fresh-build-artifacts.json",
+            "evidence/closure/fresh-result.json",
+            "versions.lock.json",
+            "evidence/final/closure/first-launch-ui.json",
+            "evidence/final/commands",
+            "RUNBOOK.md"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 2,
+      "status": "PASS",
+      "report": "reports/02.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Material fixture \u2192 craft \u2192 inventory move \u2192 equip/unequip \u2192 drop/pickup passed with IDs/counts.",
+          "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "server/src/test/test_item_ledger_live.py",
+            "evidence/final/integration",
+            "evidence/final/persistence",
+            "evidence/final/browser/1788813156389/result.json.gz",
+            "mod/doc/item-extension.md"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Ten shots consumed ten ammunition and ten durability; ten projectile hits were recorded. Empty/cooldown requests were rejected.",
+          "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "server/src/test/test_item_ledger_live.py",
+            "evidence/final/integration",
+            "evidence/final/persistence",
+            "evidence/final/browser/1788813156389/result.json.gz",
+            "mod/doc/item-extension.md"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Two turret shots hit only the enemy in range; distant enemy and friendly health were unchanged. Shot/hit ticks matched.",
+          "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "server/src/test/test_item_ledger_live.py",
+            "evidence/final/integration",
+            "evidence/final/persistence",
+            "evidence/final/browser/1788813156389/result.json.gz",
+            "mod/doc/item-extension.md"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Save/restart preserved Actor inventory, turret and full region hash.",
+          "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "server/src/test/test_item_ledger_live.py",
+            "evidence/final/integration",
+            "evidence/final/persistence",
+            "evidence/final/browser/1788813156389/result.json.gz",
+            "mod/doc/item-extension.md"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 3,
+      "status": "PASS",
+      "report": "reports/03.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "YAML coordinates, seed and template hash were loaded into the scene event ledger.",
+          "evidence_paths": [
+            "evidence/final/scenario/world-copy-template-reset-1788812499791947978.json.gz",
+            "evidence/final/integration/1788812381656500694-test_schematic_round_trip.json.gz",
+            "server/config/content-config/scenario.yaml",
+            "evidence/closure/assets.json.gz",
+            "mod/doc/scene-loader.md"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "WorldEdit export/import preserved selected blocks and chest inventory.",
+          "evidence_paths": [
+            "evidence/final/scenario/world-copy-template-reset-1788812499791947978.json.gz",
+            "evidence/final/integration/1788812381656500694-test_schematic_round_trip.json.gz",
+            "server/config/content-config/scenario.yaml",
+            "evidence/closure/assets.json.gz",
+            "mod/doc/scene-loader.md"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Modified block/Actor state was removed by cold world-copy reset; baseline blocks/Actors matched.",
+          "evidence_paths": [
+            "evidence/final/scenario/world-copy-template-reset-1788812499791947978.json.gz",
+            "evidence/final/integration/1788812381656500694-test_schematic_round_trip.json.gz",
+            "server/config/content-config/scenario.yaml",
+            "evidence/closure/assets.json.gz",
+            "mod/doc/scene-loader.md"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Restore/start time, paste time and disk bytes were recorded; a malformed schematic returned SCHEMATIC_ERROR without changing the baseline.",
+          "evidence_paths": [
+            "evidence/final/scenario/world-copy-template-reset-1788812499791947978.json.gz",
+            "evidence/final/integration/1788812381656500694-test_schematic_round_trip.json.gz",
+            "server/config/content-config/scenario.yaml",
+            "evidence/closure/assets.json.gz",
+            "mod/doc/scene-loader.md"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 4,
+      "status": "PASS",
+      "report": "reports/04.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Identical four-toggle inputs produced 49 matching frames per comparison.",
+          "evidence_paths": [
+            "evidence/final/trajectories/independent-result-1788812428800284869.json.gz",
+            "evidence/final/gametest/reference.json.gz",
+            "evidence/final/gametest/report.xml",
+            "mod/doc/independent-redstone.md",
+            "reports/failures.md"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "PLAY and SPRINT both matched the reference.",
+          "evidence_paths": [
+            "evidence/final/trajectories/independent-result-1788812428800284869.json.gz",
+            "evidence/final/gametest/reference.json.gz",
+            "evidence/final/gametest/report.xml",
+            "mod/doc/independent-redstone.md",
+            "reports/failures.md"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Three resets \u00d7 two modes passed all six comparisons.",
+          "evidence_paths": [
+            "evidence/final/trajectories/independent-result-1788812428800284869.json.gz",
+            "evidence/final/gametest/reference.json.gz",
+            "evidence/final/gametest/report.xml",
+            "mod/doc/independent-redstone.md",
+            "reports/failures.md"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Difference files retain tick, expected/actual circuit coordinates and update records; final difference count is zero.",
+          "evidence_paths": [
+            "evidence/final/trajectories/independent-result-1788812428800284869.json.gz",
+            "evidence/final/gametest/reference.json.gz",
+            "evidence/final/gametest/report.xml",
+            "mod/doc/independent-redstone.md",
+            "reports/failures.md"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 5,
+      "status": "PASS",
+      "report": "reports/05.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Exact Step counts and unchanged frozen Actor state passed.",
+          "evidence_paths": [
+            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
+            "evidence/closure/performance.json",
+            "server/src/test/test_tick_live.py",
+            "evidence/final/training/images-fresh/image-training.json.gz"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Movement, projectile, redstone, cooldown, summon, revival, breeding and growth were present in four equal 97-frame traces.",
+          "evidence_paths": [
+            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
+            "evidence/closure/performance.json",
+            "server/src/test/test_tick_live.py",
+            "evidence/final/training/images-fresh/image-training.json.gz"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "PLAY: 4.856 s for 96 ticks; SPRINT: 0.090\u20130.103 s, 934\u20131072 ticks/s, approximately 47\u201354\u00d7.",
+          "evidence_paths": [
+            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
+            "evidence/closure/performance.json",
+            "server/src/test/test_tick_live.py",
+            "evidence/final/training/images-fresh/image-training.json.gz"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Native image capture, CPU/RSS and i915 counters were measured separately; image/model waits did not advance ticks.",
+          "evidence_paths": [
+            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
+            "evidence/closure/performance.json",
+            "server/src/test/test_tick_live.py",
+            "evidence/final/training/images-fresh/image-training.json.gz"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 6,
+      "status": "PASS",
+      "report": "reports/06.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Native frames show both variants; snapshots include identity, equipment, faction and abilities.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812373045338895-test_variant_damage_and_config_reload.json.gz",
+            "evidence/final/persistence/chunk-reload-1788812584620351963.json.gz",
+            "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
+            "server/config/content-config/species.json"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Repeated damage 12 killed the 20-HP variant on hit 2 and the 40-HP variant on hit 4.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812373045338895-test_variant_damage_and_config_reload.json.gz",
+            "evidence/final/persistence/chunk-reload-1788812584620351963.json.gz",
+            "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
+            "server/config/content-config/species.json"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Save/restart and actual remote chunk unload/reload preserved both complete Actor snapshots.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812373045338895-test_variant_damage_and_config_reload.json.gz",
+            "evidence/final/persistence/chunk-reload-1788812584620351963.json.gz",
+            "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
+            "server/config/content-config/species.json"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Changing enhanced JSON health to 48 and resetting reloaded that value; source behavior stayed the same and config was restored.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812373045338895-test_variant_damage_and_config_reload.json.gz",
+            "evidence/final/persistence/chunk-reload-1788812584620351963.json.gz",
+            "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
+            "server/config/content-config/species.json"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 7,
+      "status": "PASS",
+      "report": "reports/07.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "The target revived at configured 50% health (10 HP), with abilities restored.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812369034631332-test_revival_identity_and_consumed_record.json.gz",
+            "evidence/final/integration/1788812349060825541-test_death_pickup_revival_does_not_duplicate.json.gz",
+            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "OUT_OF_RANGE, ABILITY_COOLDOWN, RECORD_CONSUMED and REVIVAL_LIMIT:1 were observed without extra spawns.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812369034631332-test_revival_identity_and_consumed_record.json.gz",
+            "evidence/final/integration/1788812349060825541-test_death_pickup_revival_does_not_duplicate.json.gz",
+            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Death \u2192 identified gear pickup \u2192 revival left exactly one live equipment copy.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812369034631332-test_revival_identity_and_consumed_record.json.gz",
+            "evidence/final/integration/1788812349060825541-test_death_pickup_revival_does_not_duplicate.json.gz",
+            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Consumed state survived restart; death/revival ticks and actor/entity identities are in the event ledger.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812369034631332-test_revival_identity_and_consumed_record.json.gz",
+            "evidence/final/integration/1788812349060825541-test_death_pickup_revival_does_not_duplicate.json.gz",
+            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 8,
+      "status": "PASS",
+      "report": "reports/08.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "A legal summon created two configured children.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812359832538130-test_summon_identity_and_expiry.json.gz",
+            "evidence/final/integration/1788812356741416868-test_population_and_summon_limits.json.gz",
+            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
+            "server/config/content-config/lifecycle.json"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Cooldown and SUMMON_CAP:4 refusals preserved Actor state.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812359832538130-test_summon_identity_and_expiry.json.gz",
+            "evidence/final/integration/1788812356741416868-test_population_and_summon_limits.json.gz",
+            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
+            "server/config/content-config/lifecycle.json"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Three SPRINT replays matched the PLAY trace, including summon positions and relative ticks.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812359832538130-test_summon_identity_and_expiry.json.gz",
+            "evidence/final/integration/1788812356741416868-test_population_and_summon_limits.json.gz",
+            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
+            "server/config/content-config/lifecycle.json"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "At lifetime expiry children disappeared; scenario reset restored the baseline.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812359832538130-test_summon_identity_and_expiry.json.gz",
+            "evidence/final/integration/1788812356741416868-test_population_and_summon_limits.json.gz",
+            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
+            "server/config/content-config/lifecycle.json"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 9,
+      "status": "PASS",
+      "report": "reports/09.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "A fixed 20-tick window produced west attempts 2\u21924 at multipliers 1\u21922, below population cap.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812363834579880-test_item_multiplier_and_outside_region.json.gz",
+            "evidence/final/integration/1788812371328136185-test_item_explicit_region_and_source_filter.json.gz",
+            "evidence/final/integration/1788812367948528243-test_overlapping_effects_expiry_and_reset.json.gz",
+            "evidence/final/integration/final-contracts.json.gz"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "East stayed at two attempts; explicit region/source filtering was verified.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812363834579880-test_item_multiplier_and_outside_region.json.gz",
+            "evidence/final/integration/1788812371328136185-test_item_explicit_region_and_source_filter.json.gz",
+            "evidence/final/integration/1788812367948528243-test_overlapping_effects_expiry_and_reset.json.gz",
+            "evidence/final/integration/final-contracts.json.gz"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Direct effective-multiplier queries observed 2\u21923\u21923\u21921 as overlapping effects expired.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812363834579880-test_item_multiplier_and_outside_region.json.gz",
+            "evidence/final/integration/1788812371328136185-test_item_explicit_region_and_source_filter.json.gz",
+            "evidence/final/integration/1788812367948528243-test_overlapping_effects_expiry_and_reset.json.gz",
+            "evidence/final/integration/final-contracts.json.gz"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Use/create/expiry events carry ticks; reset left zero effects.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812363834579880-test_item_multiplier_and_outside_region.json.gz",
+            "evidence/final/integration/1788812371328136185-test_item_explicit_region_and_source_filter.json.gz",
+            "evidence/final/integration/1788812367948528243-test_overlapping_effects_expiry_and_reset.json.gz",
+            "evidence/final/integration/final-contracts.json.gz"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 10,
+      "status": "PASS",
+      "report": "reports/10.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Set/GetSpawnConfig returned effective configuration/tick; scheduled counts and species followed it.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812371036756113-test_boxes_priority_weights_and_outside.json.gz",
+            "evidence/final/integration/1788812371083262063-test_invalid_configuration_is_atomic.json.gz",
+            "evidence/final/commands/1788813821138545290-fresh-native-natural-sources.log.gz",
+            "evidence/final/commands/1788813827531778787-fresh-native-natural-weights.log.gz"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "The overlapping east rule won; west kept its prior multiplier.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812371036756113-test_boxes_priority_weights_and_outside.json.gz",
+            "evidence/final/integration/1788812371083262063-test_invalid_configuration_is_atomic.json.gz",
+            "evidence/final/commands/1788813821138545290-fresh-native-natural-sources.log.gz",
+            "evidence/final/commands/1788813827531778787-fresh-native-natural-weights.log.gz"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Negative frequency, unknown species, out-of-bounds box and tick conflict were atomic refusals; repeated request_id returned the same result.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812371036756113-test_boxes_priority_weights_and_outside.json.gz",
+            "evidence/final/integration/1788812371083262063-test_invalid_configuration_is_atomic.json.gz",
+            "evidence/final/commands/1788813821138545290-fresh-native-natural-sources.log.gz",
+            "evidence/final/commands/1788813827531778787-fresh-native-natural-weights.log.gz"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Native natural-source experiment logged natural=83, skill=2, item=4 successes; a cap experiment recorded 6127 rejections with reasons.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812371036756113-test_boxes_priority_weights_and_outside.json.gz",
+            "evidence/final/integration/1788812371083262063-test_invalid_configuration_is_atomic.json.gz",
+            "evidence/final/commands/1788813821138545290-fresh-native-natural-sources.log.gz",
+            "evidence/final/commands/1788813827531778787-fresh-native-natural-weights.log.gz"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 11,
+      "status": "PASS",
+      "report": "reports/11.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "The model observed, moved, attacked and summoned with request IDs matching action events.",
+          "evidence_paths": [
+            "evidence/final/mcp/final-monster/report.md",
+            "evidence/final/mcp/final-monster/transcript.jsonl.gz",
+            "evidence/final/mcp/final-locked/report.md",
+            "server/src/main/lab/mcp_server.py"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Invalid lease, unknown actor, out-of-range and cooldown requests returned structured errors without queued mutations.",
+          "evidence_paths": [
+            "evidence/final/mcp/final-monster/report.md",
+            "evidence/final/mcp/final-monster/transcript.jsonl.gz",
+            "evidence/final/mcp/final-locked/report.md",
+            "server/src/main/lab/mcp_server.py"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "The service exposed exactly four schema-defined tools; no console/eval tool.",
+          "evidence_paths": [
+            "evidence/final/mcp/final-monster/report.md",
+            "evidence/final/mcp/final-monster/transcript.jsonl.gz",
+            "evidence/final/mcp/final-locked/report.md",
+            "server/src/main/lab/mcp_server.py"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Semantic tool arguments replayed after reset with equal normalized outcomes; the server stayed frozen during actual model wait.",
+          "evidence_paths": [
+            "evidence/final/mcp/final-monster/report.md",
+            "evidence/final/mcp/final-monster/transcript.jsonl.gz",
+            "evidence/final/mcp/final-locked/report.md",
+            "server/src/main/lab/mcp_server.py"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 12,
+      "status": "PASS",
+      "report": "reports/12.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Move/aim/melee/shoot/summon passed in headed Chrome; native keyboard input waited for legal Step.",
+          "evidence_paths": [
+            "evidence/final/browser/monster-1788813478940/result.json.gz",
+            "evidence/final/controls/four-owner-monster-1788813516934198772.json.gz",
+            "evidence/final/integration/1788812346083777571-test_competing_control.json.gz",
+            "evidence/final/closure/native-suite.json",
+            "evidence/final/controls"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "HUMAN\u2192RL\u2192MCP\u2192BUILTIN cycles invalidated old leases and executed zero old queued actions.",
+          "evidence_paths": [
+            "evidence/final/browser/monster-1788813478940/result.json.gz",
+            "evidence/final/controls/four-owner-monster-1788813516934198772.json.gz",
+            "evidence/final/integration/1788812346083777571-test_competing_control.json.gz",
+            "evidence/final/closure/native-suite.json",
+            "evidence/final/controls"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Concurrent acquisition produced exactly one owner and a conflict for the other requester.",
+          "evidence_paths": [
+            "evidence/final/browser/monster-1788813478940/result.json.gz",
+            "evidence/final/controls/four-owner-monster-1788813516934198772.json.gz",
+            "evidence/final/integration/1788812346083777571-test_competing_control.json.gz",
+            "evidence/final/closure/native-suite.json",
+            "evidence/final/controls"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "RPC and native disconnect tests cleared leases/queues and observed configured BUILTIN handoff events.",
+          "evidence_paths": [
+            "evidence/final/browser/monster-1788813478940/result.json.gz",
+            "evidence/final/controls/four-owner-monster-1788813516934198772.json.gz",
+            "evidence/final/integration/1788812346083777571-test_competing_control.json.gz",
+            "evidence/final/closure/native-suite.json",
+            "evidence/final/controls"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 13,
+      "status": "PASS",
+      "report": "reports/13.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Six camera/pack captures and 24 moving frames followed cameras.json; scenes were visually inspected.",
+          "evidence_paths": [
+            "evidence/final/render/cameras",
+            "evidence/final/render/videos/1788813777216853792",
+            "evidence/final/render/barrier/1788813787849765878/results.json.gz",
+            "evidence/closure/performance.json",
+            "evidence/final/trajectories"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Observer enabled/disabled and PLAY/SPRINT conditions had equal normalized world trajectories.",
+          "evidence_paths": [
+            "evidence/final/render/cameras",
+            "evidence/final/render/videos/1788813777216853792",
+            "evidence/final/render/barrier/1788813787849765878/results.json.gz",
+            "evidence/closure/performance.json",
+            "evidence/final/trajectories"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "The client barrier required loaded blocks/entities and matching tick; invalid observations were rejected.",
+          "evidence_paths": [
+            "evidence/final/render/cameras",
+            "evidence/final/render/videos/1788813777216853792",
+            "evidence/final/render/barrier/1788813787849765878/results.json.gz",
+            "evidence/closure/performance.json",
+            "evidence/final/trajectories"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "FFmpeg decoded all three videos; metadata records indices, ticks, render time and i915 GPU counters.",
+          "evidence_paths": [
+            "evidence/final/render/cameras",
+            "evidence/final/render/videos/1788813777216853792",
+            "evidence/final/render/barrier/1788813787849765878/results.json.gz",
+            "evidence/closure/performance.json",
+            "evidence/final/trajectories"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 14,
+      "status": "PASS",
+      "report": "reports/14.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Chests, Actors, turret, powered circuitry and persisted effects/deaths/pregnancies were observed.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812369676411132-test_schema_pagination_and_hash.json.gz",
+            "evidence/final/integration/1788812369806456664-test_unloaded_region_and_tick_conflict.json.gz",
+            "evidence/final/render/probe/1788813756337339430/result.json.gz",
+            "evidence/final/persistence/restart-1788812528652870983.json.gz",
+            "server/config/content-config/snapshot_schema.json"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Coordinate/Actor queries matched reference data; unknown fields and unloaded chunks returned explicit errors.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812369676411132-test_schema_pagination_and_hash.json.gz",
+            "evidence/final/integration/1788812369806456664-test_unloaded_region_and_tick_conflict.json.gz",
+            "evidence/final/render/probe/1788813756337339430/result.json.gz",
+            "evidence/final/persistence/restart-1788812528652870983.json.gz",
+            "server/config/content-config/snapshot_schema.json"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Eight pages reconstructed 8192 blocks with one snapshot_id and matching SHA; competing snapshot and tick-conflict cases passed.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812369676411132-test_schema_pagination_and_hash.json.gz",
+            "evidence/final/integration/1788812369806456664-test_unloaded_region_and_tick_conflict.json.gz",
+            "evidence/final/render/probe/1788813756337339430/result.json.gz",
+            "evidence/final/persistence/restart-1788812528652870983.json.gz",
+            "server/config/content-config/snapshot_schema.json"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Top-down probe frames matched snapshot tick and coordinates; declared adapter gaps were empty.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812369676411132-test_schema_pagination_and_hash.json.gz",
+            "evidence/final/integration/1788812369806456664-test_unloaded_region_and_tick_conflict.json.gz",
+            "evidence/final/render/probe/1788813756337339430/result.json.gz",
+            "evidence/final/persistence/restart-1788812528652870983.json.gz",
+            "server/config/content-config/snapshot_schema.json"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 15,
+      "status": "FAIL",
+      "report": "reports/15.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Browser move/jump/dig/place/inventory/craft/equip/melee/gun/skill passed; death was exercised against the survival reference.",
+          "evidence_paths": [
+            "server/config/content-config/capabilities.yaml",
+            "evidence/final/browser/1788813156389/result.json.gz",
+            "evidence/final/gametest/survival-reference.json.gz",
+            "evidence/final/closure/native-suite.json",
+            "report-scope.md"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Native input, movement and velocity stayed unchanged while frozen until Step.",
+          "evidence_paths": [
+            "server/config/content-config/capabilities.yaml",
+            "evidence/final/browser/1788813156389/result.json.gz",
+            "evidence/final/gametest/survival-reference.json.gz",
+            "evidence/final/closure/native-suite.json",
+            "report-scope.md"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Human Actor trajectories matched PLAY/SPRINT with observers present/absent.",
+          "evidence_paths": [
+            "server/config/content-config/capabilities.yaml",
+            "evidence/final/browser/1788813156389/result.json.gz",
+            "evidence/final/gametest/survival-reference.json.gz",
+            "evidence/final/closure/native-suite.json",
+            "report-scope.md"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Creative/console requests were rejected; capability gaps are explicitly FAIL.",
+          "evidence_paths": [
+            "server/config/content-config/capabilities.yaml",
+            "evidence/final/browser/1788813156389/result.json.gz",
+            "evidence/final/gametest/survival-reference.json.gz",
+            "evidence/final/closure/native-suite.json",
+            "report-scope.md"
+          ]
+        }
+      ],
+      "capability_failures": {
+        "swimming_input": {
+          "status": "FAIL",
+          "reason": "Not implemented in Actor adapter"
+        },
+        "boats_and_mounts": {
+          "status": "FAIL",
+          "reason": "Not implemented in Actor adapter"
+        },
+        "sleeping": {
+          "status": "FAIL",
+          "reason": "Not implemented in Actor adapter"
+        },
+        "hunger_and_exhaustion": {
+          "status": "FAIL",
+          "reason": "Not implemented in Actor adapter"
+        },
+        "enchanting": {
+          "status": "FAIL",
+          "reason": "Not implemented in Actor adapter"
+        },
+        "portals": {
+          "status": "FAIL",
+          "reason": "Not implemented in Actor adapter"
+        },
+        "elytra": {
+          "status": "FAIL",
+          "reason": "Not implemented in Actor adapter"
+        },
+        "complete_player_inventory_ui": {
+          "status": "FAIL",
+          "reason": "Not implemented in Actor adapter"
+        },
+        "survival_mining_progress": {
+          "status": "FAIL",
+          "reason": "Not implemented in Actor adapter"
+        }
+      }
+    },
+    {
+      "route": 16,
+      "status": "PASS",
+      "report": "reports/16.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Direct ledger checks verified new actor_id, parents, seed and the parents' shared abilities.",
+          "evidence_paths": [
+            "evidence/final/integration/final-contracts.json.gz",
+            "evidence/final/integration/1788812349641095472-test_breeding_resource_and_maturity_rejections.json.gz",
+            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz",
+            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
+            "server/config/content-config/lifecycle.json"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Insufficient resources, immature parents and population cap 20 rejected without resource/state changes.",
+          "evidence_paths": [
+            "evidence/final/integration/final-contracts.json.gz",
+            "evidence/final/integration/1788812349641095472-test_breeding_resource_and_maturity_rejections.json.gz",
+            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz",
+            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
+            "server/config/content-config/lifecycle.json"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Pregnancy, mature child, ancestry and abilities survived two restarts.",
+          "evidence_paths": [
+            "evidence/final/integration/final-contracts.json.gz",
+            "evidence/final/integration/1788812349641095472-test_breeding_resource_and_maturity_rejections.json.gz",
+            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz",
+            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
+            "server/config/content-config/lifecycle.json"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "PLAY/SPRINT replays matched birth/maturity ticks and capabilities; population stayed within cap.",
+          "evidence_paths": [
+            "evidence/final/integration/final-contracts.json.gz",
+            "evidence/final/integration/1788812349641095472-test_breeding_resource_and_maturity_rejections.json.gz",
+            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz",
+            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
+            "server/config/content-config/lifecycle.json"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 17,
+      "status": "PASS",
+      "report": "reports/17.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Both live roles used reset/step/observation with server identity/health cross-checks.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812348332616902-test_dynamic_slot_birth_death_and_exhaustion.json.gz",
+            "evidence/final/integration/1788812361634252713-test_role_capability_mask_and_server_refusal.json.gz",
+            "evidence/final/training/env-checkers-cold.json",
+            "server/config/content-config/scenario.yaml"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Removing humanoid summon capability changed its mask; the sentinel mask remained enabled and illegal submission was refused.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812348332616902-test_dynamic_slot_birth_death_and_exhaustion.json.gz",
+            "evidence/final/integration/1788812361634252713-test_role_capability_mask_and_server_refusal.json.gz",
+            "evidence/final/training/env-checkers-cold.json",
+            "server/config/content-config/scenario.yaml"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Birth filled reserved; death removed human; observation shapes and possible_agents stayed fixed.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812348332616902-test_dynamic_slot_birth_death_and_exhaustion.json.gz",
+            "evidence/final/integration/1788812361634252713-test_role_capability_mask_and_server_refusal.json.gz",
+            "evidence/final/training/env-checkers-cold.json",
+            "server/config/content-config/scenario.yaml"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Official Gymnasium and PettingZoo Parallel checks passed; exhausted birth slots returned TRAINING_SLOT_CAP:1 without mutation.",
+          "evidence_paths": [
+            "evidence/final/integration/1788812348332616902-test_dynamic_slot_birth_death_and_exhaustion.json.gz",
+            "evidence/final/integration/1788812361634252713-test_role_capability_mask_and_server_refusal.json.gz",
+            "evidence/final/training/env-checkers-cold.json",
+            "server/config/content-config/scenario.yaml"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 18,
+      "status": "PASS",
+      "report": "reports/18.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Independent worlds/PIDs/ports were exercised; B completed 805 checks during A reset/crash/timeout recovery.",
+          "evidence_paths": [
+            "evidence/final/episodes",
+            "evidence/final/training/structured-fresh/training.json",
+            "evidence/final/integration/1788812348474577207-test_task_success_and_time_limit.json.gz",
+            "evidence/closure/fresh-result.json"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "CPU PyTorch update: loss 0.0169644, gradient norm 0.00742281, parameter delta 0.515311; model reload passed.",
+          "evidence_paths": [
+            "evidence/final/episodes",
+            "evidence/final/training/structured-fresh/training.json",
+            "evidence/final/integration/1788812348474577207-test_task_success_and_time_limit.json.gz",
+            "evidence/closure/fresh-result.json"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "All ten replays per instance shared selected hash bfdbe0bd\u2026ae39b; normalized complete mechanism traces also matched.",
+          "evidence_paths": [
+            "evidence/final/episodes",
+            "evidence/final/training/structured-fresh/training.json",
+            "evidence/final/integration/1788812348474577207-test_task_success_and_time_limit.json.gz",
+            "evidence/closure/fresh-result.json"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Process kill and RPC timeout returned truncated reasons; success/death returned terminated; failed instances recovered.",
+          "evidence_paths": [
+            "evidence/final/episodes",
+            "evidence/final/training/structured-fresh/training.json",
+            "evidence/final/integration/1788812348474577207-test_task_success_and_time_limit.json.gz",
+            "evidence/closure/fresh-result.json"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 19,
+      "status": "PASS",
+      "report": "reports/19.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Human and enhanced-monster follow views produced uint8 RGB 128\u00d7128\u00d73 through native OpenGL and mapped frame files.",
+          "evidence_paths": [
+            "evidence/final/training/images-fresh/image-training.json.gz",
+            "evidence/final/render/probe/1788813756337339430/result.json.gz",
+            "evidence/final/render/barrier/1788813787849765878/results.json.gz",
+            "client-observer/src/main/craftground/NOTICE.txt",
+            "report-scope.md",
+            "RUNBOOK.md"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "One-tick probe movement/color matched snapshot/frame metadata; stale tick/frame and wrong episode were rejected.",
+          "evidence_paths": [
+            "evidence/final/training/images-fresh/image-training.json.gz",
+            "evidence/final/render/probe/1788813756337339430/result.json.gz",
+            "evidence/final/render/barrier/1788813787849765878/results.json.gz",
+            "client-observer/src/main/craftground/NOTICE.txt",
+            "report-scope.md",
+            "RUNBOOK.md"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Image policy update passed: loss 2.14052, gradient 0.909117, parameter delta 0.343973; model reload succeeded.",
+          "evidence_paths": [
+            "evidence/final/training/images-fresh/image-training.json.gz",
+            "evidence/final/render/probe/1788813756337339430/result.json.gz",
+            "evidence/final/render/barrier/1788813787849765878/results.json.gz",
+            "client-observer/src/main/craftground/NOTICE.txt",
+            "report-scope.md",
+            "RUNBOOK.md"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Model/render wait tick deltas were zero. CPU inference/update took 0.00532 s; policy GPU memory was 0; capture/i915 counters are retained.",
+          "evidence_paths": [
+            "evidence/final/training/images-fresh/image-training.json.gz",
+            "evidence/final/render/probe/1788813756337339430/result.json.gz",
+            "evidence/final/render/barrier/1788813787849765878/results.json.gz",
+            "client-observer/src/main/craftground/NOTICE.txt",
+            "report-scope.md",
+            "RUNBOOK.md"
+          ]
+        }
+      ]
+    },
+    {
+      "route": 20,
+      "status": "PASS",
+      "report": "reports/20.md",
+      "criteria": [
+        {
+          "number": 1,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Visually identified road/gun/monster-head regions at the same camera/tick each showed 100% expected magenta-change pixels.",
+          "evidence_paths": [
+            "evidence/final/render/object-rois.json",
+            "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
+            "evidence/final/render/cameras/follow-training/raw-1788813773608407835.png",
+            "evidence/final/trajectories",
+            "evidence/closure/assets.json.gz",
+            "evidence/closure/fresh-build-artifacts.json"
+          ]
+        },
+        {
+          "number": 2,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Both packs and PLAY/SPRINT produced equal normalized mechanism trajectories, including movement/projectiles, damage and ammunition.",
+          "evidence_paths": [
+            "evidence/final/render/object-rois.json",
+            "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
+            "evidence/final/render/cameras/follow-training/raw-1788813773608407835.png",
+            "evidence/final/trajectories",
+            "evidence/closure/assets.json.gz",
+            "evidence/closure/fresh-build-artifacts.json"
+          ]
+        },
+        {
+          "number": 3,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Missing pack returned an error; valid frame timestamps followed resource-load completion and matched episode pack hashes.",
+          "evidence_paths": [
+            "evidence/final/render/object-rois.json",
+            "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
+            "evidence/final/render/cameras/follow-training/raw-1788813773608407835.png",
+            "evidence/final/trajectories",
+            "evidence/closure/assets.json.gz",
+            "evidence/closure/fresh-build-artifacts.json"
+          ]
+        },
+        {
+          "number": 4,
+          "scope": "specified MVP check",
+          "status": "PASS",
+          "observation": "Both pack ZIPs rebuilt with identical hashes; texture/model/mapping sources are in the asset manifest.",
+          "evidence_paths": [
+            "evidence/final/render/object-rois.json",
+            "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
+            "evidence/final/render/cameras/follow-training/raw-1788813773608407835.png",
+            "evidence/final/trajectories",
+            "evidence/closure/assets.json.gz",
+            "evidence/closure/fresh-build-artifacts.json"
+          ]
+        }
+      ]
+    }
+  ],
+  "route_count": 20,
+  "criteria_count": 80,
+  "status_counts": {
+    "PASS": 19,
+    "FAIL": 1,
+    "BLOCKED": 0
+  },
+  "status_policy": "Route 15 conservatively retains FAIL for documented vanilla parity gaps; its specified MVP experiments passed."
+}

@@ -1,0 +1,16 @@
+{
+  "source_commit": "ada913f93898c962940723d5442207bb33ac3cdd",
+  "runtime_artifacts_before": {
+    "a": "eaef7cab517b2b13f44051622e79ef868b28f86937ae4bdaf6c64409aa9f9172",
+    "b": "eaef7cab517b2b13f44051622e79ef868b28f86937ae4bdaf6c64409aa9f9172"
+  },
+  "command": [
+    "./run-python",
+    "client-observer/test-natural-weights.py"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft/fresh-build/final-20260908",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 9.147852255999169,
+  "output": "evidence/commands/1788813827531778787-fresh-native-natural-weights.log.gz"
+}

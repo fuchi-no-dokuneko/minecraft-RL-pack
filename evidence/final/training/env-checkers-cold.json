@@ -1,0 +1,7 @@
+{
+  "gymnasium": true,
+  "pettingzoo_parallel": true,
+  "instance": "a",
+  "reset_mode": "cold",
+  "seconds": 358.1052125719998
+}

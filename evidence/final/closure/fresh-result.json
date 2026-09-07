@@ -1,0 +1,163 @@
+{
+  "evaluation_complete": true,
+  "execution_checks_passed": true,
+  "full_player_parity_passed": false,
+  "source_commit": "ada913f93898c962940723d5442207bb33ac3cdd",
+  "fresh_directory": "/mnt/agnet/AI-agent/OPENAI/minecraft/fresh-build/final-20260908",
+  "source_files_equal": 276,
+  "initial_full_run_passed": false,
+  "initial_failure": [
+    {
+      "label": "native-suite",
+      "command": [
+        "./run-python",
+        "tools/native-suite.py"
+      ],
+      "exit_code": 1,
+      "seconds": 151.24921202659607
+    }
+  ],
+  "native_retest": {
+    "pass": true,
+    "commands": [
+      {
+        "label": "ready",
+        "command": [
+          "tools/wait-observer.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "label": "keys",
+        "command": [
+          "client-observer/test-native-input.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "label": "probe",
+        "command": [
+          "client-observer/test-moving-probe.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "label": "cameras",
+        "command": [
+          "client-observer/test-cameras.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "label": "videos",
+        "command": [
+          "client-observer/test-videos.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "label": "barriers",
+        "command": [
+          "client-observer/test-frame-errors.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "label": "image-policy",
+        "command": [
+          "-m",
+          "lab.image_training",
+          "evidence/training/images-fresh"
+        ],
+        "exit_code": 0
+      },
+      {
+        "label": "natural-sources",
+        "command": [
+          "client-observer/test-natural-spawns.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "label": "natural-weights",
+        "command": [
+          "client-observer/test-natural-weights.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "label": "appearance-on",
+        "command": [
+          "client-observer/test-appearance-traces.py",
+          "observer-on"
+        ],
+        "exit_code": 0
+      },
+      {
+        "label": "disconnect",
+        "command": [
+          "client-observer/test-native-disconnect.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "label": "appearance-off",
+        "command": [
+          "client-observer/test-appearance-traces.py",
+          "observer-off"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "native_launcher_exit_code": 1,
+    "launcher_stop": "intentional SIGTERM after disconnect test"
+  },
+  "resolution": "Visually confirmed native first-launch welcome; clicked Continue; login and 12-command retry passed",
+  "official_env_checkers": {
+    "gymnasium": true,
+    "pettingzoo_parallel": true,
+    "instance": "a",
+    "reset_mode": "cold",
+    "seconds": 358.1052125719998
+  },
+  "final_monster_mcp": "PASS",
+  "stop_evidence": "evidence/process/stop-1788814982026059654.json",
+  "stopped": {
+    "instances": {
+      "api": {
+        "instance": "api",
+        "running": false,
+        "pid": null
+      },
+      "a": {
+        "instance": "a",
+        "running": false,
+        "pid": null
+      },
+      "b": {
+        "instance": "b",
+        "running": false,
+        "pid": null
+      }
+    },
+    "listening_ports": {
+      "18443": false,
+      "25575": false,
+      "19443": false,
+      "25576": false,
+      "19444": false
+    },
+    "remaining_managed_processes": 0,
+    "occupied_test_ports": 0
+  },
+  "evaluation_sources": {
+    "tools/test-env-checkers.py": "3e7a4877f5f19b58f5ae5ebf1bee5cff1a62c729e1d7f3ea71ccdc643918324b",
+    "tools/test-final-contracts.py": "a180cea8ec5ee916ec0e7ec5f62d8c7e7435bee682b71996543547e35bc0ed36",
+    "tools/test-texture-rois.py": "7c32b6aeb9abe6b7dd82dcf46c51c01dc21432b7562c4427b8fffe8d0ee0bfd5",
+    "tools/post-fresh-controls.py": "32e5fb5320b86c63d07d9f8f6fcb95acea6ac58bc5a5a36204847bfc9e950d8d",
+    "tools/test-control-cycle.py": "fdc576fb6171ab9a5b027b7b21555b2cfb9970beb50c0fc9a70fc7e40ae01ff7",
+    "tools/first-launch-continue.py": "f2d96a92356b33836990c85475f7d97dde3dd04ca66241f9789c882eb480040a",
+    "client-browser/uat-monster.mjs": "77c6429f8e6acc289fd155ec9b06ea0d4085b14bddeb593aba72cff0fc639ff8"
+  },
+  "completed_at": 1788815033.8928056
+}

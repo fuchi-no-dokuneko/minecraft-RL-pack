@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "archived_evidence_files": 372,
+  "authored_files_checked": 322,
+  "broken_report_links": [],
+  "route_counts": {
+    "PASS": 19,
+    "FAIL": 1,
+    "BLOCKED": 0
+  },
+  "known_interrupted_files_excluded": "evidence/recovery/audit-1788807977368098253.json.gz",
+  "generated_lock_and_installed_wrapper_size_exemptions": [
+    "mod/gradle.lockfile",
+    "mod/gradle/verification-metadata.xml",
+    "mod/gradlew",
+    "uv.lock",
+    "versions.lock.json"
+  ]
+}

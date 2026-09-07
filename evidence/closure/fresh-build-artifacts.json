@@ -1,0 +1,33 @@
+{
+  "pass": true,
+  "artifacts": [
+    {
+      "path": "mod/build/libs/minecraft-rl-0.1.0.jar",
+      "original_sha256": "eaef7cab517b2b13f44051622e79ef868b28f86937ae4bdaf6c64409aa9f9172",
+      "fresh_sha256": "eaef7cab517b2b13f44051622e79ef868b28f86937ae4bdaf6c64409aa9f9172",
+      "equal": true
+    },
+    {
+      "path": "client-observer/.local-tool-app/native/libcraftground-capture.so",
+      "original_sha256": "9d64ee832797499a60545d798efabcc50d79faa209bd05058a4b05409d53112b",
+      "fresh_sha256": "9d64ee832797499a60545d798efabcc50d79faa209bd05058a4b05409d53112b",
+      "equal": true
+    },
+    {
+      "path": "client-observer/.local-tool-app/runtime/resourcepacks/baseline.zip",
+      "original_sha256": "faf4910816f4b30b8eb5b269909cf98f175ae4b847e981d2357e319c4fa32df7",
+      "fresh_sha256": "faf4910816f4b30b8eb5b269909cf98f175ae4b847e981d2357e319c4fa32df7",
+      "equal": true
+    },
+    {
+      "path": "client-observer/.local-tool-app/runtime/resourcepacks/training.zip",
+      "original_sha256": "336554984e8aec7537e507a940f39c85a9cfd8efe685b4107dc573485834dc6c",
+      "fresh_sha256": "336554984e8aec7537e507a940f39c85a9cfd8efe685b4107dc573485834dc6c",
+      "equal": true
+    }
+  ],
+  "source_files": 276,
+  "source_differences": [],
+  "source_commit": "ada913f93898c962940723d5442207bb33ac3cdd",
+  "directory": "/mnt/agnet/AI-agent/OPENAI/minecraft/fresh-build/final-20260908"
+}
