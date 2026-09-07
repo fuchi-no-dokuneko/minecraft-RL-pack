@@ -1,0 +1,10 @@
+{
+  "loss": 0.020692462101578712,
+  "finite": true,
+  "gradient_norm": 0.009642823366448283,
+  "parameter_delta": 0.54972736351192,
+  "steps": 16,
+  "seconds": 0.7763311781454831,
+  "device": "cpu",
+  "loaded": true
+}

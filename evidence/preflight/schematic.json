@@ -1,0 +1,28 @@
+[
+  {
+    "ok": true,
+    "code": "OK",
+    "tick": 425,
+    "request_id": "ff2c33dd-e7ee-488e-ac65-30fdcc381268",
+    "data": {
+      "format": "Sponge v3",
+      "bytes": 423,
+      "restore": false,
+      "seconds": 0.075226106,
+      "file": "/mnt/agnet/AI-agent/OPENAI/minecraft/assets/templates/house.schem"
+    }
+  },
+  {
+    "ok": true,
+    "code": "OK",
+    "tick": 425,
+    "request_id": "7d7a0b6f-dd35-437e-9ed6-f0791a9c2c12",
+    "data": {
+      "format": "Sponge v3",
+      "bytes": 423,
+      "restore": true,
+      "seconds": 0.052922396,
+      "file": "/mnt/agnet/AI-agent/OPENAI/minecraft/assets/templates/house.schem"
+    }
+  }
+]

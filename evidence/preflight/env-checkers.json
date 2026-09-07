@@ -1,0 +1,8 @@
+{
+  "gymnasium": {
+    "ok": true
+  },
+  "pettingzoo": {
+    "ok": true
+  }
+}

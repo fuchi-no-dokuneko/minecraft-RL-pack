@@ -18,6 +18,8 @@ def prepare(name):
         raise FileNotFoundError('Build mod first')
     shutil.copy2(jars[-1], run/'mods/minecraft-rl.jar')
     shutil.copy2(ROOT/'mod/.local-tool-app/fabric-api.jar', run/'mods/fabric-api.jar')
+    worldedit=ROOT/'mod/.local-tool-app/worldedit.jar'
+    if worldedit.exists():shutil.copy2(worldedit,run/'mods/worldedit.jar')
     (run/'eula.txt').write_text('eula=true\n')
     values = {'server-ip':'0.0.0.0', 'server-port':PORTS['instance_'+name]['port'],
       'online-mode':'false', 'enforce-secure-profile':'false','white-list':'false',

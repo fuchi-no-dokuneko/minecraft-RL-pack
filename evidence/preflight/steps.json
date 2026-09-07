@@ -1,0 +1,26 @@
+[
+  {
+    "requested": 1,
+    "before": 0,
+    "after": 1,
+    "ok": true,
+    "code": "OK",
+    "seconds": 0.07769905705936253
+  },
+  {
+    "requested": 10,
+    "before": 1,
+    "after": 11,
+    "ok": true,
+    "code": "OK",
+    "seconds": 0.4726967578753829
+  },
+  {
+    "requested": 100,
+    "before": 11,
+    "after": 111,
+    "ok": true,
+    "code": "OK",
+    "seconds": 4.983383110025898
+  }
+]

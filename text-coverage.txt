@@ -1,4 +1,8 @@
-preflight: actual workstation discovery; no mocks; no behavioral acceptance yet.
-mod: not built yet; no mocks.
-server: not implemented yet; no mocks.
-client-browser: not implemented yet; no mocks.
+preflight: actual Ubuntu, JDK, uv, Chrome CDP; no mocks.
+mod: real Fabric 1.21.1 build, two native servers, WorldEdit 7.3.8; no mocks.
+live integration: 16 pytest cases against instance A; no mocks; partial route coverage.
+RL: Gymnasium and PettingZoo official API checkers; actual server, no mocks.
+training: PyTorch CPU update, gradient, parameter change and model reload; actual observations.
+client-browser: real Chrome rendering actual gRPC region; input UAT pending.
+observer: actual Fabric login and diagnostic OpenGL capture; readiness unproven.
+MCP: model-driven stdio SDK on B; error framing retest in progress.
