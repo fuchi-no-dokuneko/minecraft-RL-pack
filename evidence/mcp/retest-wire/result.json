@@ -1,0 +1,35 @@
+{
+  "route": 11,
+  "final_status": "PASS",
+  "model": {"id": "gpt-5.6-sol", "reasoning_effort": "xhigh"},
+  "transport": "Python MCP SDK stdio -> ./run-python -m lab.mcp_server",
+  "instance": "b",
+  "endpoint": "127.0.0.1:19444 TLS",
+  "seed": 712367,
+  "tools": ["observe_actor", "move_actor", "attack_target", "use_ability"],
+  "extra_tool_count": 0,
+  "wire_shape": {"direct_structuredContent": true, "double_wrapper": false},
+  "model_wait": {"wall_seconds": 17.888, "before_tick": 14, "after_tick": 14},
+  "valid_flow": {
+    "move": {"request_id": "ab0b9af7-c95b-494a-aa7c-e0ed9765db9f", "z_after": 3.5},
+    "attack": {"request_id": "c3049792-9a17-44e4-ac88-292776c70212", "target_health_after": 15},
+    "summon": {"request_id": "105080e5-480c-4674-a152-cf6f763ae4e3", "children": [[-1,-60,5.5],[0,-60,5.5]]},
+    "all_request_ids_in_action_ledger": true
+  },
+  "rejections": {
+    "unknown_actor": {"code": "UNKNOWN_ACTOR", "isError": true},
+    "wrong_lease": {"code": "INVALID_LEASE", "isError": true},
+    "out_of_range": {"code": "OUT_OF_RANGE", "isError": true},
+    "cooldown": {"code": "ABILITY_COOLDOWN", "isError": true, "request_id": "715f4081-faba-4720-8705-80829c03f1b5", "actor_state_exactly_equal": true, "sequence_before": 3, "sequence_after": 3, "queued_event_after_step": false}
+  },
+  "rejection_state_unchanged": true,
+  "replay": {
+    "normalized": ["episode_id", "lease", "expected_tick", "request_id", "uuid", "absolute cooldown/expiry ticks"],
+    "same_outcomes": {"human_z": 3.5, "monster_health": 15, "children": [[-1,-60,5.5],[0,-60,5.5]], "action_kinds": ["move","attack","ability"]}
+  },
+  "prior_transcript_sha256": [
+    "15a2d0775e9638ff27a6a73699a47c092c920d2b9e4619bc51986ce9d31d8dd4",
+    "b87bf07735c488f936818a7c08babd6bdb1a0d4a1468f8703cb72353a45877d6"
+  ],
+  "transcript_sha256": "50bb6f5ffcb56437f343ee82816c0d41dc89888e6cd3edd36b73ca9363ead3c3"
+}

@@ -1,11 +1,11 @@
-import json
-from mcp.server.fastmcp import FastMCP
+import os
+from .mcp_transport import ActorMCP
 from .rpc import Client
 
-mcp=FastMCP('Minecraft Actor Control')
+mcp=ActorMCP('Minecraft Actor Control')
 
 def invoke(method, **args):
-    client=Client()
+    client=Client(os.environ.get('RL_INSTANCE','a'))
     try:
         return client.call(method,**args)
     finally:

@@ -1,0 +1,35 @@
+{
+  "route": 11,
+  "status": "FAIL",
+  "model": {"id": "gpt-5.6-sol", "reasoning_effort": "xhigh"},
+  "transport": "Python MCP SDK stdio -> ./run-python -m lab.mcp_server",
+  "instance": "b",
+  "endpoint": "127.0.0.1:19444 TLS",
+  "seed": 712367,
+  "schemas": ["observe_actor", "move_actor", "attack_target", "use_ability"],
+  "extra_tool_count": 0,
+  "model_wait": {"wall_seconds": 34.137, "before_tick": 0, "after_tick": 0},
+  "setup": {"human_position": [0, -60, 3.75], "monster_position": [0, -60, 1]},
+  "primary": {
+    "episode": "2b7e69ed-e813-4e85-bd39-c2db4b1e0a3e",
+    "move": {"request_id": "5275a4bf-47f4-4dff-89b8-2f098a0c15f7", "event_tick": 0, "z_after": 3.5},
+    "attack": {"request_id": "c4810e86-f363-4306-97b2-96ed1a76c9b2", "event_tick": 1, "target_health_after": 15},
+    "summon": {"request_id": "8d0de4ca-4281-4447-91c4-2639b48c0b41", "event_tick": 2, "children": [[-1,-60,5.5],[0,-60,5.5]]}
+  },
+  "rejections": {
+    "unknown_actor": {"code": "UNKNOWN_ACTOR", "tick": 0},
+    "wrong_lease": {"code": "INVALID_LEASE", "tick": 0},
+    "out_of_range": {"code": "OUT_OF_RANGE", "tick": 0},
+    "cooldown": {"tool_code": "OK", "queued": true, "event": "action_rejected", "event_reason": "ABILITY_COOLDOWN", "request_id": "cabb2ab2-e720-4b30-b375-e5257d7ba832", "event_tick": 3, "sequence_after": 4}
+  },
+  "replay": {
+    "normalized": ["episode_id", "lease", "expected_tick", "request_id", "uuid", "absolute cooldown/expiry ticks"],
+    "same": {"move_z": 3.5, "target_health": 15, "children_relative_positions": [[-1,2],[0,2]], "action_event_kinds": ["move","attack","ability"]}
+  },
+  "bugs": [
+    "Cooldown is accepted/queued by MCP, rejected only during Step, and consumes sequence 4.",
+    "Backend rejection payloads have MCP isError=false.",
+    "InitScenario changes episode but does not reset absolute server tick."
+  ],
+  "transcript_sha256": "15a2d0775e9638ff27a6a73699a47c092c920d2b9e4619bc51986ce9d31d8dd4"
+}

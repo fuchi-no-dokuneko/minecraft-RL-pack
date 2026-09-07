@@ -1,0 +1,32 @@
+{
+  "route": 11,
+  "retest_status": "FAIL",
+  "model": {"id": "gpt-5.6-sol", "reasoning_effort": "xhigh"},
+  "transport": "Python MCP SDK stdio -> ./run-python -m lab.mcp_server",
+  "instance": "b",
+  "endpoint": "127.0.0.1:19444 TLS",
+  "seed": 712367,
+  "tools": ["observe_actor", "move_actor", "attack_target", "use_ability"],
+  "extra_tool_count": 0,
+  "model_wait": {"wall_seconds": 40.208, "before_tick": 7, "after_tick": 7},
+  "valid_flow": {
+    "move": {"request_id": "9138cdd0-63e5-4bb4-a555-b7287ac65bf4", "z_after": 3.5},
+    "attack": {"request_id": "da645604-6e89-4633-a7aa-a03960891e76", "target_health_after": 15},
+    "summon": {"request_id": "7dda7db4-4285-47fe-b40f-959d897a4f8a", "children": [[-1,-60,5.5],[0,-60,5.5]]},
+    "all_request_ids_in_action_ledger": true
+  },
+  "rejections": {
+    "unknown_actor": {"code": "UNKNOWN_ACTOR", "outer_isError": false, "inner_isError": true},
+    "wrong_lease": {"code": "INVALID_LEASE", "outer_isError": false, "inner_isError": true},
+    "out_of_range": {"code": "OUT_OF_RANGE", "outer_isError": false, "inner_isError": true},
+    "cooldown": {"code": "ABILITY_COOLDOWN", "request_id": "16db6600-a7ae-40a7-8949-1dd28530e666", "tick": 10, "outer_isError": false, "inner_isError": true, "actor_state_exactly_equal": true, "sequence_before": 3, "sequence_after": 3, "queued_event_after_step": false}
+  },
+  "replay": {
+    "normalized": ["episode_id", "lease", "expected_tick", "request_id", "uuid", "absolute cooldown/expiry ticks"],
+    "same_outcomes": {"human_z": 3.5, "monster_health": 15, "children": [[-1,-60,5.5],[0,-60,5.5]]}
+  },
+  "fixed": ["Ability cooldown is validated synchronously.", "Rejected cooldown does not consume sequence or queue an effect."],
+  "remaining_bug": "FastMCP double-wraps returned CallToolResult; the SDK-visible outer result.isError is false for every backend rejection.",
+  "original_transcript_sha256": "15a2d0775e9638ff27a6a73699a47c092c920d2b9e4619bc51986ce9d31d8dd4",
+  "transcript_sha256": "b87bf07735c488f936818a7c08babd6bdb1a0d4a1468f8703cb72353a45877d6"
+}
