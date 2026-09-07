@@ -38,3 +38,11 @@ Apporch chosen: 原件 SHA 驗證保留，指定產物於編譯前驗證完整�
 Assumption made to chose this approch: 已逐一比對全部 52 個 JAR，只有封裝中繼資料不同。
 affect scope: Gradle 驗證中繼資料、新目錄重建與結案版本鎖。
 ---
+---05:16---瀏覽器離線快取補齊
+category: bug_discovery
+Current status: 新目錄 Java 與 Python 建置通過，模組 JAR 完整雜湊相同。
+Issues: npm 安裝快取沒有保留鎖定 tarball，離線安裝失敗。
+Apporch chosen: 依 package-lock 以 IPv4 取得原件，驗證完整性後加入專案快取。
+Assumption made to chose this approch: 套件內容與版本已由鎖檔指定，無須改版。
+affect scope: 瀏覽器安裝脚本與新目錄重建。
+---

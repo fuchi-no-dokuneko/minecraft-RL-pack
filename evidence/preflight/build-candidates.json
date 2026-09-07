@@ -25,6 +25,7 @@
     "Controlled NoAI prevented vanilla jump physics; gated goals now retain LivingEntity physics",
     "Reboot selected another account Xwayland; resolver now selects own account sockets",
     "Persistent GameTest update queue altered initial observer wire; reference reset now clears same tick queue as scene reset",
-    "Fresh strict build rejected 52 local Loom ZIP timestamps; all entry bytes equal; add mandatory canonical content lock for these exact derived artifacts"
+    "Fresh strict build rejected 52 local Loom ZIP timestamps; all entry bytes equal; add mandatory canonical content lock for these exact derived artifacts",
+    "Second fresh Java build matched JAR; npm offline cache lacked tarballs; prime exact lockfile tarballs via IPv4 and verify SRI integrity"
   ]
 }

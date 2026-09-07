@@ -1,0 +1,16 @@
+{
+  "source_commit": "38b35f86da9a048e981c8e44ae141908693d660f",
+  "runtime_artifacts_before": {
+    "a": "ff61f11c969f1c25c71d0d804b34f9ece97e891dbb04b61136157a737d3c874e",
+    "b": "eaef7cab517b2b13f44051622e79ef868b28f86937ae4bdaf6c64409aa9f9172"
+  },
+  "command": [
+    "./client-browser/install-local.sh",
+    "--offline"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft/fresh-build/locked-v2-20260908",
+  "uid": 1001,
+  "exit_code": 1,
+  "seconds": 0.5357234809998772,
+  "output": "evidence/commands/1788811954684902942-fresh-build-3.log.gz"
+}

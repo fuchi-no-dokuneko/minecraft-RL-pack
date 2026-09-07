@@ -1,6 +1,6 @@
 {
-  "source_commit": "3464a7ef0dd74f6dfb8f9dd11b0e6d9fdfbf5a40",
-  "sealed_at_unix": 1788811609.0696428,
+  "source_commit": "38b35f86da9a048e981c8e44ae141908693d660f",
+  "sealed_at_unix": 1788811907.867761,
   "state": "SEALED_FOR_FRESH_REBUILD",
   "selected": {
     "minecraft": "1.21.1",
@@ -30,8 +30,8 @@
     },
     {
       "path": "mod/gradle/verification-metadata.xml",
-      "sha256": "5b3825ff629bdb759c63de40b785ebc7520428e2a66947f88aec22045b78ac34",
-      "bytes": 144380
+      "sha256": "4766e370ee783e239fc587afb5fa361dcd6bb224a4e9cdd5b838ecf11cf76bc3",
+      "bytes": 161481
     },
     {
       "path": "mod/gradle/wrapper/gradle-wrapper.properties",
@@ -44,6 +44,11 @@
       "bytes": 43583
     },
     {
+      "path": "mod/gradle/loom-content-lock.json.gz",
+      "sha256": "48fd3c3d10b127a79f3e858e41e9c446cc7d540462d72e64bca26a5c06a6088e",
+      "bytes": 3501
+    },
+    {
       "path": "client-browser/package-lock.json",
       "sha256": "e9a81eb4ea55151cfbf20f90c3a3754155605036cf7f2fe5cd95836049df4c13",
       "bytes": 1904
@@ -52,17 +57,17 @@
   "manifests": {
     "sources": {
       "path": "evidence/closure/sources.json.gz",
-      "sha256": "fa920803ab8971ac6b2880976f2e638416576929e72c8d1e69adb22e8c4897b5",
-      "bytes": 14640
+      "sha256": "66dc35dce77d3a156697104c5554f9669af18ef777cfcf11193292a82b447708",
+      "bytes": 14865
     },
     "assets": {
       "path": "evidence/closure/assets.json.gz",
-      "sha256": "3336ea54951e5a0bdc6538d40219aad7ae0536f10b04fdd21c286217137db084",
+      "sha256": "e697ba5decc08c08e454cbade7a74a1899ebdb62060bda6abcb40a4a7b901447",
       "bytes": 2207
     },
     "installed-inputs": {
       "path": "evidence/closure/installed-inputs.json.gz",
-      "sha256": "16014cfd2bbd848e7f4ddb4d6bcf57e9d93124dae7bc50c83b6ca016c25b4dc6",
+      "sha256": "1623c1f57e87c3b22ba34f7e4e5610fea1edff68bc41676b8f3bdf789b8d9608",
       "bytes": 273680
     },
     "platform": {
@@ -78,8 +83,8 @@
   },
   "candidates": {
     "path": "evidence/preflight/build-candidates.json",
-    "sha256": "6d2b2e0bc6faea245cf7e87e6021fac1b6b201503894773d5abdfd7c7ccfbbd0",
-    "bytes": 1240
+    "sha256": "7635554a9142057823289ecbbc4c305f5a507e1d376ee1d8a37c3b01caa00b79",
+    "bytes": 1399
   },
   "reproduction": {
     "command": "./run-python tools/fresh-prepare.py fresh-build/locked",
