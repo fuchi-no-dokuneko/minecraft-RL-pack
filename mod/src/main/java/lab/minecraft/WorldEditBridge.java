@@ -14,17 +14,14 @@ import java.util.Map;
 public final class WorldEditBridge {
     public static Object run(Hub h,boolean restore){
         long start=System.nanoTime();
-        Path file=Path.of(System.getProperty("rl.assets","rl-assets"),"templates/house.schem");
+        Path file=Path.of(System.getProperty("rl.assets","rl-assets")).toAbsolutePath().getParent()
+            .resolve("evidence/schematic/roundtrip-"+h.episode+".schem");
         try{
             var world=FabricAdapter.adapt(h.world());
             var low=BlockVector3.at(-5,-60,-5);var high=BlockVector3.at(0,-56,0);
             var format=BuiltInClipboardFormat.SPONGE_V3_SCHEMATIC;
             if(restore){
-                try(var reader=format.getReader(Files.newInputStream(file));
-                    var edit=WorldEdit.getInstance().newEditSession(world)){
-                    var clipboard=reader.read();
-                    Operations.complete(new ClipboardHolder(clipboard).createPaste(edit).to(low).ignoreAirBlocks(false).build());
-                }
+                SchematicIO.paste(h,file,new net.minecraft.util.math.BlockPos(-5,-60,-5));
             }else{
                 var region=new CuboidRegion(world,low,high);
                 var clipboard=new BlockArrayClipboard(region);clipboard.setOrigin(low);

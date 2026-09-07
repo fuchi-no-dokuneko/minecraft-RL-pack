@@ -1,0 +1,9 @@
+{
+  "category.minecraft_rl": "Minecraft RL 控制",
+  "key.minecraft_rl.take": "控制角色",
+  "key.minecraft_rl.release": "釋放角色",
+  "key.minecraft_rl.attack": "近戰",
+  "key.minecraft_rl.shoot": "射擊",
+  "key.minecraft_rl.summon": "召喚",
+  "key.minecraft_rl.aim": "向東瞄準"
+}

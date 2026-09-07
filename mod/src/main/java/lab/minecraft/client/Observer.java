@@ -11,7 +11,7 @@ public final class Observer implements ClientModInitializer {
     @Override public void onInitializeClient(){
         EntityRendererRegistry.register(Registry.ACTOR,ActorRenderer::new);
         EntityRendererRegistry.register(Registry.BULLET,net.minecraft.client.render.entity.FlyingItemEntityRenderer::new);
-        SyncState.init();ObserverHud.init();
+        SyncState.init();ObserverHud.init();NativeKeys.init();
         ClientTickEvents.END_CLIENT_TICK.register(Capture::poll);
     }
 }

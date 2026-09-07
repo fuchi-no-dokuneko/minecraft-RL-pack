@@ -15,6 +15,10 @@ public final class NaturalSpawns {
         int count=credit.intValue();Spawns.credit.put(key,credit.subtract(BigDecimal.valueOf(count)));
         if(count==0){SpawnLedger.record(h,"natural",region,"attempt","");SpawnLedger.record(h,"natural",region,"rejected","FREQUENCY_GATE");return;}
         for(int i=0;i<count;i++){
+            if(SpawnPolicy.speciesConfig(region,"natural")!=null){
+                try{Spawns.spawnAt(h,null,"natural",candidate.getX(),candidate.getY(),candidate.getZ());}
+                catch(IllegalArgumentException ignored){}continue;
+            }
             SpawnLedger.record(h,"natural",region,"attempt","");
             try{
                 SpawnPolicy.check(h,region,"natural");Entity entity=candidate;

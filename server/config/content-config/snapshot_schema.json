@@ -18,7 +18,8 @@
     "spawn_state",
     "pregnancies",
     "deaths",
-    "birth_slots"
+    "birth_slots",
+    "actor_nbt"
   ],
   "frozen_required": true,
   "max_volume": 16384,
@@ -39,6 +40,7 @@
     "spawn_state": "state.spawn_state",
     "pregnancies": "state.pregnancies",
     "deaths": "state.deaths",
-    "birth_slots": "state.birth_slots"
+    "birth_slots": "state.birth_slots",
+    "actor_nbt": "state.actors[*].nbt"
   }
 }

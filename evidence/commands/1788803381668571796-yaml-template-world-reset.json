@@ -1,0 +1,16 @@
+{
+  "source_commit": "31a8eefef505d722c938086a8393f328447f60bf",
+  "runtime_artifacts_before": {
+    "a": "39f19ade7b7eaeaec548a764b090d71bc26a857e347967f0485b9c15a93319b0",
+    "b": "39f19ade7b7eaeaec548a764b090d71bc26a857e347967f0485b9c15a93319b0"
+  },
+  "command": [
+    "./run-python",
+    "tools/test-scene-loader.py"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 151.50353071605787,
+  "output": "evidence/commands/1788803381668571796-yaml-template-world-reset.log.gz"
+}

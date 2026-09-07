@@ -22,12 +22,11 @@ public class Actor extends PathAwareEntity {
             .add(EntityAttributes.GENERIC_FOLLOW_RANGE,16);
     }
     @Override protected void initGoals() {
-        goalSelector.add(1,new SwimGoal(this));
+        goalSelector.add(1,new SwimGoal(this){
+            @Override public boolean canStart(){return data.controller.equals("BUILTIN")&&super.canStart();}
+        });
     }
-    @Override public void tick() {
-        setAiDisabled(!data.controller.equals("BUILTIN"));
-        super.tick();
-    }
+    @Override public void tick(){setAiDisabled(false);super.tick();}
     @Override public boolean damage(net.minecraft.entity.damage.DamageSource source,float amount){
         float before=getHealth();boolean result=super.damage(source,amount);
         if(Hub.active!=null&&!getWorld().isClient&&result)Hub.active.event("damage",java.util.Map.of(

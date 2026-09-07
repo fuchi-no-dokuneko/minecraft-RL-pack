@@ -11,7 +11,8 @@ public final class RlMod implements ModInitializer {
     public static final Logger LOG = LoggerFactory.getLogger("minecraft-rl");
     @Override public void onInitialize() {
         Registry.init();
-        ActorSync.init();
+        ActorSync.init();NativeInput.init();ObserverPlayers.init();
+        if(System.getProperty("fabric-api.gametest")!=null)lab.minecraft.gametest.ReferenceCase.init();
         LOG.info("Minecraft RL mod initialized");
         RpcServer rpc=new RpcServer();
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {

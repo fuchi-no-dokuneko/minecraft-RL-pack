@@ -18,7 +18,7 @@ public final class SceneLayout {
         for(var value:config.getAsJsonArray("buildings")){
             var b=value.getAsJsonObject();
             if(!Json.str(b,"template","").equals("house"))throw new IllegalArgumentException("UNKNOWN_TEMPLATE");
-            var p=pos(b.getAsJsonArray("origin"));Scene.house(h,p.getX(),p.getY(),p.getZ());
+            SchematicIO.house(h,pos(b.getAsJsonArray("origin")));
         }
         var road=config.getAsJsonObject("road");
         for(var p:BlockPos.iterate(pos(road.getAsJsonArray("min")),pos(road.getAsJsonArray("max"))))

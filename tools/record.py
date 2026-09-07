@@ -21,6 +21,7 @@ for name in ('a','b'):
     jar=root/f'runtime/{name}/mods/minecraft-rl.jar'
     if jar.exists():artifacts[name]=hashlib.sha256(jar.read_bytes()).hexdigest()
 begin = time.monotonic()
+wall_begin=time.time();synced=begin
 env = os.environ.copy()
 env['GRADLE_USER_HOME'] = str(root / '.local-tool/gradle-cache')
 env['UV_CACHE_DIR'] = str(root / '.local-tool/uv-cache')
@@ -31,6 +32,7 @@ with gzip.open(out / f'{stamp}.log.gz', 'wb') as log:
                              stderr=subprocess.STDOUT, env=env)
         for line in iter(p.stdout.readline, b''):
             log.write(line);log.flush()
+            if time.monotonic()-synced>1:os.fsync(log.fileno());synced=time.monotonic()
             tail = (tail + [line.decode(errors='replace')])[-12:]
         code = p.wait()
     except OSError as exc:
@@ -39,7 +41,13 @@ with gzip.open(out / f'{stamp}.log.gz', 'wb') as log:
 result = dict(source_commit=source_commit,runtime_artifacts_before=artifacts,command=command, cwd=os.getcwd(), uid=os.getuid(),
               exit_code=code, seconds=time.monotonic()-begin,
               output=f'evidence/commands/{stamp}.log.gz')
-(out / f'{stamp}.json').write_text(json.dumps(result, indent=2)+'\n')
+path=out/f'{stamp}.json';temporary=path.with_suffix('.tmp')
+with temporary.open('w') as f:
+    f.write(json.dumps(result,indent=2)+'\n');f.flush();os.fsync(f.fileno())
+temporary.replace(path)
+for path in (root/'evidence').rglob('*'):
+    if path.is_file() and path.stat().st_mtime>=wall_begin:
+        with path.open('rb') as f:os.fsync(f.fileno())
 print(''.join(tail)[-3500:])
 print(json.dumps(result))
 raise SystemExit(code)

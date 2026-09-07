@@ -12,6 +12,7 @@ public final class Capture {
     private static int frames=0;
     private static Path root;
     public static void poll(MinecraftClient client){
+        ObserverReady.publish(client);
         String directory=System.getProperty("rl.capture");
         if(directory==null||client.world==null||pending!=null)return;
         root=Path.of(directory);Path request=root.resolve("request.json");

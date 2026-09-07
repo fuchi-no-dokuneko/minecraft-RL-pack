@@ -1,15 +1,69 @@
 name: laboratory
 seed: 712367
 world_copy: assets/world-baseline
-region_overlap_priority: [east, west]
+region_overlap_priority:
+- east
+- west
 buildings:
-  - {template: house, origin: [-5, -60, -5], size: [6, 5, 6]}
-  - {template: house, origin: [10, -60, -5], size: [6, 5, 6]}
-road: {min: [-8, -61, 3], max: [23, -61, 5]}
-redstone: {lamp: [0, -60, 9], lever: [1, -60, 9]}
+- template: house
+  origin:
+  - -5
+  - -60
+  - -5
+  size:
+  - 6
+  - 5
+  - 6
+- template: house
+  origin:
+  - 10
+  - -60
+  - -5
+  size:
+  - 6
+  - 5
+  - 6
+road:
+  min:
+  - -8
+  - -61
+  - 3
+  max:
+  - 23
+  - -61
+  - 5
+redstone:
+  lamp:
+  - 0
+  - -60
+  - 9
+  lever:
+  - 1
+  - -60
+  - 9
 spawn_regions:
-  west: {min: [-8, -60, 10], max: [7, -54, 23]}
-  east: {min: [8, -60, 10], max: [23, -54, 23]}
+  west:
+    min:
+    - -8
+    - -60
+    - 10
+    max:
+    - 7
+    - -54
+    - 23
+  east:
+    min:
+    - 8
+    - -60
+    - 10
+    max:
+    - 23
+    - -54
+    - 23
 random_tick_speed: 3
 natural_spawning: false
 global_spawn_multiplier: 1
+templates:
+  house:
+    file: assets/templates/house.schem
+    sha256: 863155985556460fbf857d9f3d78a1fb584e7d07bb3313ef10430cab02e03420

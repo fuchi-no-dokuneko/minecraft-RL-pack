@@ -8,9 +8,12 @@ import lab.minecraft.mixin.BlockEventsAccessor;
 
 public final class PendingUpdates {
     public static Map<String,Object> get(Hub h,BlockPos lo,BlockPos hi){
+        return get(h.world(),lo,hi);
+    }
+    public static Map<String,Object> get(net.minecraft.server.world.ServerWorld world,BlockPos lo,BlockPos hi){
         BlockBox box=BlockBox.create(lo,hi);List<Object> blocks=new ArrayList<>(),fluids=new ArrayList<>(),events=new ArrayList<>();
         for(int x=lo.getX()>>4;x<=hi.getX()>>4;x++)for(int z=lo.getZ()>>4;z<=hi.getZ()>>4;z++){
-            var chunk=h.world().getChunk(x,z);
+            var chunk=world.getChunk(x,z);
             var bt=(ChunkTickScheduler<net.minecraft.block.Block>)chunk.getBlockTickScheduler();
             bt.getQueueAsStream().filter(t->box.contains(t.pos())).sorted(OrderedTick.TRIGGER_TICK_COMPARATOR)
                 .forEach(t->blocks.add(entry(t,Registries.BLOCK.getId(t.type()).toString())));
@@ -18,7 +21,7 @@ public final class PendingUpdates {
             ft.getQueueAsStream().filter(t->box.contains(t.pos())).sorted(OrderedTick.TRIGGER_TICK_COMPARATOR)
                 .forEach(t->fluids.add(entry(t,Registries.FLUID.getId(t.type()).toString())));
         }
-        var accessor=(BlockEventsAccessor)h.world();
+        var accessor=(BlockEventsAccessor)world;
         var both=new ArrayList<>(accessor.rl$getSyncedEvents());both.addAll(accessor.rl$getBlockEvents());
         for(var e:both)if(box.contains(e.pos()))events.add(Map.of("x",e.pos().getX(),"y",e.pos().getY(),"z",e.pos().getZ(),
             "block",Registries.BLOCK.getId(e.block()).toString(),"type",e.type(),"data",e.data()));

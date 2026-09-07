@@ -8,6 +8,12 @@ import java.util.*;
 public final class WorldFixtures {
     public static Object call(Hub h,JsonObject q){
         switch(Json.str(q,"op","")){
+            case "moving_probe" -> {
+                int x=Json.num(q,"x",7);if(x!=7&&x!=8)throw new IllegalArgumentException("PROBE_OUT_OF_BOUNDS");
+                Scene.put(h,7,-60,2,net.minecraft.block.Blocks.AIR);Scene.put(h,8,-60,2,net.minecraft.block.Blocks.AIR);
+                Scene.put(h,x,-60,2,q.get("blue").getAsBoolean()?net.minecraft.block.Blocks.BLUE_CONCRETE:net.minecraft.block.Blocks.RED_CONCRETE);
+                var value=BlockSnapshot.get(h,new net.minecraft.util.math.BlockPos(x,-60,2));h.event("probe_changed",value);return value;
+            }
             case "natural_window" -> {
                 if(h.world().getPlayers().isEmpty())throw new IllegalArgumentException("CLIENT_REQUIRED");
                 h.world().setTimeOfDay(18000);

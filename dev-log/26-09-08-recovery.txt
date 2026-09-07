@@ -1,0 +1,8 @@
+---04:07---主機重啟中斷恢復
+category: devenv_change
+Current status: 外部關機後於 03:20 重開機，測試程序全部停止。
+Issues: 證據稽核發現 21 個空檔與 2 個未收尾壓縮日誌；一支包裝腳本已恢復。
+Apporch chosen: 保存中斷清單、補寫入同步並重跑受影響測試。
+Assumption made to chose this approch: 空檔與未完整日誌不能作通過證據。
+affect scope: 最新整合測試、瀏覽器驗收與平台版本紀錄。
+---

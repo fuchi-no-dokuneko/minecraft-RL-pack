@@ -25,6 +25,7 @@ public final class ReplayScript {
                     var p=new BlockPos(Json.num(q,"x",-6),-60,Json.num(q,"z",10));var state=h.world().getBlockState(p);
                     h.world().setBlockState(p,state.with(LeverBlock.POWERED,q.get("powered").getAsBoolean()),3);
                     h.world().updateNeighbors(p,state.getBlock());h.world().updateNeighbors(p.down(),state.getBlock());
+                }else if(kind.equals("probe")){q.addProperty("op","moving_probe");WorldFixtures.call(h,q);
                 }else if(kind.equals("damage")){
                     var a=h.actor(Json.str(q,"actor_id","monster"));a.timeUntilRegen=0;a.damage(h.world().getDamageSources().generic(),q.get("amount").getAsFloat());
                 }else{

@@ -12,6 +12,8 @@ public final class ActorSnapshot {
         o.addProperty("max_health",a.getMaxHealth());
         o.addProperty("x",a.getX());o.addProperty("y",a.getY());o.addProperty("z",a.getZ());
         o.addProperty("yaw",a.getYaw());o.addProperty("alive",a.isAlive());
+        o.addProperty("on_ground",a.isOnGround());
+        o.add("velocity",Json.GSON.toJsonTree(java.util.List.of(a.getVelocity().x,a.getVelocity().y,a.getVelocity().z)));
         JsonObject eq=new JsonObject();
         for(var slot:EquipmentSlot.values()){
             var stack=a.getEquippedStack(slot);

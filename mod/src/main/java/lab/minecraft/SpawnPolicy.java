@@ -15,7 +15,7 @@ public final class SpawnPolicy {
         for(String id:region.equals("global")?List.of("global"):List.of("global",region)){
             var c=SpawnRules.configs.get(id);if(applies(c,source))value*=c.get("frequency").getAsDouble();
         }
-        return value*RegionEffects.multiplier(region);
+        return value*RegionEffects.multiplier(region,source);
     }
     public static void check(Hub h,String region,String source){
         if(rate(region,source)==0)throw new IllegalArgumentException("SOURCE_DISABLED:"+source);
@@ -29,13 +29,19 @@ public final class SpawnPolicy {
         }
     }
     public static String species(String region,String source){
-        var c=SpawnRules.configs.get(region);if(!applies(c,source))c=SpawnRules.configs.get("global");
-        if(!applies(c,source))return "sentinel";
+        var c=speciesConfig(region,source);if(c==null)return "sentinel";
         if(!c.has("weights"))return Json.str(c,"species","sentinel");
         var weights=c.getAsJsonObject("weights");double total=0;
         for(var v:weights.entrySet())total+=v.getValue().getAsDouble();
         double pick=SpawnRandom.nextInt(1000000)*total/1000000;
         for(var e:weights.entrySet()){pick-=e.getValue().getAsDouble();if(pick<0)return e.getKey();}
         throw new IllegalStateException("INVALID_WEIGHTS");
+    }
+    public static JsonObject speciesConfig(String region,String source){
+        for(String id:List.of(region,"global")){
+            var c=SpawnRules.configs.get(id);
+            if(applies(c,source)&&(c.has("species")||c.has("weights")))return c;
+        }
+        return null;
     }
 }

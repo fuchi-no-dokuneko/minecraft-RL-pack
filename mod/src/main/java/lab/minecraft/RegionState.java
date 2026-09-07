@@ -10,7 +10,10 @@ public final class RegionState {
     public static JsonObject get(Hub h,BlockPos lo,BlockPos hi){
         var box=BlockBox.create(lo,hi);List<JsonObject> entities=new ArrayList<>(),actors=new ArrayList<>();
         for(var e:h.world().iterateEntities())if(box.contains(e.getBlockPos())){
-            if(e instanceof Actor a){actors.add(ActorSnapshot.get(a));continue;}
+            if(e instanceof Actor a){
+                var value=ActorSnapshot.get(a);var nbt=new NbtCompound();a.writeNbt(nbt);
+                value.addProperty("nbt",nbt.toString());actors.add(value);continue;
+            }
             var nbt=new NbtCompound();e.writeNbt(nbt);
             entities.add(Json.object(Map.of("uuid",e.getUuidAsString(),"type",Registries.ENTITY_TYPE.getId(e.getType()).toString(),"nbt",nbt.toString())));
         }

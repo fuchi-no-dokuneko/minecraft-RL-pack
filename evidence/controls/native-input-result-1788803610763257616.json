@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "transport": {
+    "pid": 1937792,
+    "window": 10485767,
+    "transport": "XTest"
+  },
+  "actions": [
+    "move",
+    "jump",
+    "aim",
+    "attack",
+    "shoot",
+    "ability",
+    "release"
+  ],
+  "frozen_move_waited": true,
+  "released_input_rejected": true
+}

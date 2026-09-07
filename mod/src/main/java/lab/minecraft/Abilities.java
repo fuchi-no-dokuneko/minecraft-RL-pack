@@ -22,6 +22,11 @@ public final class Abilities {
             case "breed" -> Breeding.pair(h,a,h.actor(q.getTargetId()));
             default -> throw new IllegalArgumentException("UNKNOWN_ABILITY");
         }
-        a.data.ability_ready=h.tick()+20;
+        int cooldown=switch(q.getAbility()){
+            case "summon" -> Math.max(1,(int)Math.ceil(Content.value("summon","cooldown_ticks")/
+                SpawnPolicy.rate(SpawnRegions.at(a.getX(),a.getY(),a.getZ()),"skill")));
+            case "resurrect" -> Content.value("revival","cooldown_ticks");default -> 20;
+        };
+        a.data.ability_ready=h.tick()+cooldown;
     }
 }

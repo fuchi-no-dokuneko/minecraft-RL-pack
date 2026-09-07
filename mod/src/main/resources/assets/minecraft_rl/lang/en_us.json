@@ -1,0 +1,9 @@
+{
+  "category.minecraft_rl": "Minecraft RL",
+  "key.minecraft_rl.take": "Control Actor",
+  "key.minecraft_rl.release": "Release Actor",
+  "key.minecraft_rl.attack": "Melee",
+  "key.minecraft_rl.shoot": "Shoot",
+  "key.minecraft_rl.summon": "Summon",
+  "key.minecraft_rl.aim": "Aim east"
+}

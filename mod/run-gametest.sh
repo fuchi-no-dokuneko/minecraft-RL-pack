@@ -15,4 +15,5 @@ printf 'server-port=25577\nserver-ip=0.0.0.0\nonline-mode=false\n' > "$run/serve
 cd "$run"
 exec "$project_root/.local-tool/jdk/bin/java" -Xmx900m -Djava.net.preferIPv4Stack=true \
  -Dfabric-api.gametest -Dfabric-api.gametest.report-file="$project_root/evidence/gametest/report.xml" \
+ -Drl.reference.output="$project_root/evidence/gametest/reference.json.gz" \
  -jar "$project_root/mod/.local-tool-app/fabric-server.jar" nogui

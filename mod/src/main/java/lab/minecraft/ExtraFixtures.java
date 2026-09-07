@@ -17,6 +17,8 @@ public final class ExtraFixtures {
             case "regulator" -> {
                 var a=h.actor(Json.str(q,"actor_id","human"));var item=new ItemStack(Registry.REGULATOR);
                 var n=new NbtCompound();n.putInt("multiplier",Json.num(q,"multiplier",2));n.putInt("duration_ticks",Json.num(q,"duration_ticks",40));
+                if(q.has("region"))n.putString("region",q.get("region").getAsString());
+                if(q.has("sources"))n.putString("sources",q.get("sources").toString());
                 item.set(DataComponentTypes.CUSTOM_DATA,NbtComponent.of(n));a.inventory.set(7,item);return ActorSnapshot.get(a);
             }
             case "chest" -> {

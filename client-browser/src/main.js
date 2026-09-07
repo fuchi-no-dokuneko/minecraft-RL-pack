@@ -1,5 +1,6 @@
 import {el,rpc,state,action} from './api.js';
 import {draw} from './render.js';
+import {install,update} from './controls.js';
 async function refresh(){
  try{
   const r=await rpc('Observe');state.snapshot={...r.data,tick:r.tick};
@@ -10,6 +11,7 @@ async function refresh(){
   const selected=el('actor').value;el('actor').replaceChildren();
   for(const a of r.data.actors||[]){const o=new Option(a.actor_id,a.actor_id);el('actor').add(o);}
   if([...el('actor').options].some(o=>o.value===selected))el('actor').value=selected;
+  update();
   const region=await rpc('GetRegionSnapshot',{expected_tick:r.tick,data:{min:[-8,-61,-8],max:[23,-54,23],page:0,page_size:8192}});
   const s={...r.data,blocks:region.data.blocks};draw(s);el('blocks').textContent=s.blocks?.length||0;
  }catch(e){el('connection').textContent=e.message;el('notice').hidden=false;el('notice').textContent=e.message;}
@@ -28,4 +30,6 @@ el('viewport').onkeydown=async e=>{
  else if(k==='j')await action('attack',{target_id:state.snapshot.actors.find(a=>a.actor_id!==el('actor').value)?.actor_id||''});else return;
  e.preventDefault();await refresh();}catch(err){el('result').textContent=err.message;}
 };
-el('instance').onchange=refresh;await refresh();
+el('instance').onchange=()=>{state.lease='';state.sequence=0;refresh();};
+el('actor').onchange=()=>{state.lease='';state.sequence=0;update();};
+install(refresh);await refresh();

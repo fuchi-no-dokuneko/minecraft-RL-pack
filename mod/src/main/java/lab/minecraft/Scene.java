@@ -9,7 +9,7 @@ import java.util.UUID;
 public final class Scene {
     public static void init(Hub h,JsonObject config){
         Content.load();
-        h.ticks.mode("FROZEN");h.actions.clear();ReplayScript.reset();TickTrace.reset();RpcConnections.reset();
+        h.ticks.mode("FROZEN");h.actions.clear();ReplayScript.reset();TickTrace.reset();RpcConnections.reset();NativeControl.reset();ObserverPlayers.prepare(h);
         var remove=new java.util.ArrayList<net.minecraft.entity.Entity>();
         for(var a:h.world().iterateEntities())if(!(a instanceof net.minecraft.server.network.ServerPlayerEntity))remove.add(a);
         remove.forEach(net.minecraft.entity.Entity::discard);

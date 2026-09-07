@@ -13,8 +13,9 @@ def baseline(instance='a'):
     shutil.copytree(source,target)
     return {'baseline':str(target),'instance':instance}
 
-def reset(instance='a'):
-    source=ROOT/'assets/world-baseline'
+def reset(instance='a',world_copy='assets/world-baseline'):
+    source=(ROOT/world_copy).resolve()
+    if not source.is_relative_to(ROOT.resolve()/'assets'):raise ValueError('WORLD_COPY_OUTSIDE_ASSETS')
     if not source.exists():raise FileNotFoundError('Create baseline from a stopped Minecraft world')
     stop(instance)
     target=RUNTIME/instance/'world'

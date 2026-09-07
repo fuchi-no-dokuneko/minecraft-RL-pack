@@ -18,7 +18,7 @@ public final class CameraRig {
         if(!config.has(camera))throw new IllegalArgumentException("UNKNOWN_CAMERA");
         var settings=config.getAsJsonObject(camera);
         c.chunkCullingEnabled=false;c.options.hudHidden=true;c.gameRenderer.setRenderHand(false);
-        c.getToastManager().clear();c.getTutorialManager().setStep(net.minecraft.client.tutorial.TutorialStep.NONE);
+        c.getToastManager().clear();if(c.options.tutorialStep!=net.minecraft.client.tutorial.TutorialStep.NONE)c.getTutorialManager().setStep(net.minecraft.client.tutorial.TutorialStep.NONE);
         c.options.getFov().setValue(settings.get("fov").getAsInt());
         var anchor=new ArmorStandEntity(EntityType.ARMOR_STAND,c.world);
         hiddenActor="";
