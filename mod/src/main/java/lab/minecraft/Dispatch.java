@@ -16,7 +16,7 @@ public final class Dispatch {
             case "GetRegionSnapshot" -> Region.get(h,data);
             case "Fixture" -> Fixtures.call(h,data);
             case "SetSpawnConfig" -> SpawnRules.set(h,data);
-            case "GetSpawnConfig" -> SpawnRules.snapshot();
+            case "GetSpawnConfig" -> SpawnRules.snapshot(data);
             case "Save" -> {StateStore.save(h);h.server.save(false,true,true);yield Map.of("saved",true);}
             default -> throw new IllegalArgumentException("NOT_IMPLEMENTED:"+method);
         };

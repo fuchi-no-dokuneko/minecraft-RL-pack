@@ -1,0 +1,11 @@
+{
+  "command": [
+    "./tools/build-mod.sh",
+    "build"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 91.20684755709954,
+  "output": "evidence/commands/1788798668630406593-natural-spawn-adapter-build.log.gz"
+}

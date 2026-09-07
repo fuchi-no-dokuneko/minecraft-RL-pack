@@ -1,0 +1,23 @@
+{
+  "frame_id": 1788800515628761600,
+  "episode_id": "5b43e587-5a10-47df-9268-15b3279e011c",
+  "server_tick": 96,
+  "actor_id": "human",
+  "camera_id": "fixed",
+  "resource_pack": "baseline",
+  "resource_hash": "faf4910816f4b30b8eb5b269909cf98f175ae4b847e981d2357e319c4fa32df7",
+  "renderer": "fabric_opengl",
+  "ready": true,
+  "code": "OK",
+  "resource_loaded_at_ns": 1788800512592000000,
+  "captured_at_ns": 1788800515788000000,
+  "camera_position": "(24.0, -43.00000011920929, 25.0)",
+  "camera_pitch": 35.0,
+  "camera_yaw": 135.0,
+  "camera_entity": "entity.minecraft.armor_stand",
+  "craftground_capture_ns": 5485384,
+  "width": 640,
+  "height": 480,
+  "wall_seconds": 0.200928129022941,
+  "tick_after_capture": 96
+}

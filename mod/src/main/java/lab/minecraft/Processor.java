@@ -25,6 +25,7 @@ public final class Processor {
         try{
             if(id.isBlank())throw new IllegalArgumentException("MISSING_REQUEST_ID");
             if(r.getExpectedTick()>=0 && r.getExpectedTick()!=h.tick())throw new IllegalArgumentException("TICK_CONFLICT");
+            if(method.equals("SetSpawnConfig")&&r.getExpectedTick()<0)throw new IllegalArgumentException("MISSING_EXPECTED_TICK");
             if(method.equals("Step"))h.ticks.step(r.getTicks()).thenAccept(t->future.complete(reply(r,true,"OK",h.observe())));
             else future.complete(reply(r,true,"OK",Dispatch.call(h,method,r)));
         }catch(Exception e){future.complete(reply(r,false,e.getMessage()==null?e.getClass().getSimpleName():e.getMessage(),Map.of()));}

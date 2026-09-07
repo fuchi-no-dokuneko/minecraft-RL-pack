@@ -17,7 +17,8 @@ public final class CameraRig {
         String camera=Json.str(q,"camera_id","follow");
         if(!config.has(camera))throw new IllegalArgumentException("UNKNOWN_CAMERA");
         var settings=config.getAsJsonObject(camera);
-        c.chunkCullingEnabled=false;
+        c.chunkCullingEnabled=false;c.options.hudHidden=true;c.gameRenderer.setRenderHand(false);
+        c.getToastManager().clear();c.getTutorialManager().setStep(net.minecraft.client.tutorial.TutorialStep.NONE);
         c.options.getFov().setValue(settings.get("fov").getAsInt());
         var anchor=new ArmorStandEntity(EntityType.ARMOR_STAND,c.world);
         hiddenActor="";
@@ -31,7 +32,7 @@ public final class CameraRig {
                 target.getYaw()+settings.get("yaw_offset").getAsFloat(),settings.get("pitch").getAsFloat());
         }else{
             var p=settings.getAsJsonArray("position");
-            anchor.refreshPositionAndAngles(p.get(0).getAsDouble(),p.get(1).getAsDouble(),p.get(2).getAsDouble(),
+            anchor.refreshPositionAndAngles(p.get(0).getAsDouble(),p.get(1).getAsDouble()-anchor.getStandingEyeHeight(),p.get(2).getAsDouble(),
                 settings.get("yaw").getAsFloat(),settings.get("pitch").getAsFloat());
         }
         anchor.prevX=anchor.lastRenderX=anchor.getX();anchor.prevY=anchor.lastRenderY=anchor.getY();

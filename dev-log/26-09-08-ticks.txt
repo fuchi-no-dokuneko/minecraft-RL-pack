@@ -14,3 +14,10 @@ Apporch chosen: 以不可變存檔副本還原，記錄原生程序與每回合�
 Assumption made to chose this approch: 軟重置只用於功能單元測試，RL 預設冷重置。
 affect scope: 基準世界、RL adapter、原生程序管理。
 ---
+---01:33---時間欄位更正
+category: documentation
+Current status: 前兩筆 01:45 為手動時間筆誤；以 Git 提交與 evidence/commands 的實際時間為準。
+Issues: 人工填寫標題時間不可靠。
+Apporch chosen: 後續時間均由系統時鐘產生，原紀錄依規範保留。
+affect scope: 開發日誌標題；測試量測與結果不受影響。
+---

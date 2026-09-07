@@ -2,7 +2,7 @@ import time
 from lab.rpc import Client
 
 def test_connection_loss_clears_lease_and_pending_actions(live):
-    owner=Client('a');state=owner.call('Observe')
+    owner=Client(live.instance);state=owner.call('Observe')
     result=owner.call('AcquireControl',actor_id='human',controller='HUMAN',
       data={'connection_bound':True,'disconnect_policy':'FROZEN'})
     assert result['ok'],result

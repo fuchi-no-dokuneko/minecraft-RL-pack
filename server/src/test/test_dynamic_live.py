@@ -1,7 +1,7 @@
 from lab.parallel_env import MinecraftEnv
 
 def test_dynamic_slot_birth_death_and_exhaustion(live):
-    env=MinecraftEnv(reset_mode="soft");observations,_=env.reset(seed=712367)
+    env=MinecraftEnv(instance=live.instance,reset_mode="soft");observations,_=env.reset(seed=712367)
     try:
         live.call('Fixture',data={'op':'actor','actor_id':'monster','species':'humanoid'})
         before=live.observe();lease=env.leases['human']

@@ -43,7 +43,7 @@ public final class ExtraFixtures {
                 a.damage(h.world().getDamageSources().generic(),q.get("amount").getAsFloat());
                 return Map.of("alive",a.isAlive(),"health",a.getHealth());
             }
-            default -> throw new IllegalArgumentException("UNKNOWN_FIXTURE");
+            default -> {return WorldFixtures.call(h,q);}
         }
     }
 }

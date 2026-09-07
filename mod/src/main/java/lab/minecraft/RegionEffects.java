@@ -7,6 +7,9 @@ import net.minecraft.component.DataComponentTypes;
 public final class RegionEffects {
     public static void validate(Actor a){
         if(!a.inventory.get(7).isOf(Registry.REGULATOR))throw new IllegalArgumentException("NO_REGULATOR");
+        var component=a.inventory.get(7).get(DataComponentTypes.CUSTOM_DATA);
+        if(component!=null){var n=component.copyNbt();int m=n.getInt("multiplier"),d=n.getInt("duration_ticks");
+            if(m<1||m>10||d<1||d>10000)throw new IllegalArgumentException("INVALID_REGULATOR");}
     }
     public static void use(Hub h,Actor a){
         validate(a);var stack=a.inventory.get(7);var component=stack.get(DataComponentTypes.CUSTOM_DATA);

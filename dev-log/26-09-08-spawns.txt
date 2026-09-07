@@ -1,0 +1,8 @@
+---02:13---自然生成与影像整合驗證
+category: refinement
+Current status: 自然生成 84 次、技能召喚 2 次、物品效果 4 次均進入共同帳本。
+Issues: 多載 Mixin 簽名錯誤已修正，登入後步進成功。
+Apporch chosen: 真實玩家載入區塊與夜間生成，另驗證三種鏡頭影片和影格屏障。
+Assumption made to chose this approch: 自然生成需觀察到原版生成候選，不能以自訂排程代替。
+affect scope: 生成控制、影片、資源包與觀察端開關的六次相同軌跡。
+---

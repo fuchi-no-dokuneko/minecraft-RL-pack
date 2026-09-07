@@ -1,0 +1,17 @@
+{
+  "elapsed_seconds": 10846,
+  "directory": "/mnt/agnet/AI-agent-media/milestone/minecraft/20260908-015929",
+  "sources": [
+    "evidence/render/cameras/fixed-training/raw-1788800091252264234.png",
+    "evidence/render/cameras/top-training/raw-1788800103295265790.png",
+    "evidence/render/cameras/follow-training/raw-1788800114526447045.png",
+    "evidence/episodes/a-1788798401533794939-result.json",
+    "evidence/episodes/b-1788797851776134662-result.json",
+    "evidence/gametest/report.xml",
+    "evidence/training/env-checkers-cold.json",
+    "evidence/trajectories/mechanism-result-1788798272668227221.json"
+  ],
+  "files": 9,
+  "bytes": 818983,
+  "uploaded": false
+}

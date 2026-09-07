@@ -10,6 +10,13 @@ def test_schematic_round_trip(live):
     before=region(live)
     export=live.call('Fixture',data={'op':'schematic_export'})
     assert export['ok'],export
+    lease=live.control()
+    live.call('Fixture',data={'op':'actor','actor_id':'human','x':-4,'z':-3})
+    state=live.observe()
+    dig=live.call('SubmitAction',expected_tick=state['tick'],episode_id=state['data']['episode_id'],
+      action={'actor_id':'human','lease':lease,'sequence':1,'kind':'dig','dz':-1})
+    assert dig['ok'],dig
+    live.step(1);assert before!=region(live)
     restore=live.call('Fixture',data={'op':'schematic_import'})
     assert restore['ok'],restore
     assert before==region(live)

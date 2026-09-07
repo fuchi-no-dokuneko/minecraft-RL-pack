@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "b_steps": 826,
+  "a": {
+    "instance": "a",
+    "running": true,
+    "pid": 1909580
+  },
+  "b": {
+    "instance": "b",
+    "running": true,
+    "pid": 1907119
+  }
+}

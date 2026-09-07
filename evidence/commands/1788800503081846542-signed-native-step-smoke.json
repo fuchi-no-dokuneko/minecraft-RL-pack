@@ -1,0 +1,16 @@
+{
+  "source_commit": "f2fa02fa65bce785ed7503410d856f902db0677b",
+  "runtime_artifacts_before": {
+    "a": "2766c0951c56d68e99e3f4718f0a809e4f0be6a9018794edef3000f3ff51cf4d",
+    "b": "59182c052e6155f82c5ee0d1237a612b12c91e63ca2073c61a9ca350bba180e2"
+  },
+  "command": [
+    "./run-python",
+    "-"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 0.2031682040542364,
+  "output": "evidence/commands/1788800503081846542-signed-native-step-smoke.log.gz"
+}

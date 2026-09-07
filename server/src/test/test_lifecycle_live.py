@@ -29,5 +29,5 @@ def test_region_config_idempotent(live):
       'expected_tick':tick,'data':{'scope':'west','frequency':2,'cap':20}}
     one=live.call('SetSpawnConfig',**kwargs);two=live.call('SetSpawnConfig',**kwargs)
     assert one==two and one['ok']
-    invalid=live.call('SetSpawnConfig',data={'scope':'west','frequency':-1})
+    invalid=live.call('SetSpawnConfig',expected_tick=tick,data={'scope':'west','frequency':-1})
     assert invalid['code']=='INVALID_SPAWN_CONFIG'

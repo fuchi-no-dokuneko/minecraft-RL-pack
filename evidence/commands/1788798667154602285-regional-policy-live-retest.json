@@ -1,0 +1,12 @@
+{
+  "command": [
+    "bash",
+    "-c",
+    "./run-python tools/restart-instance.py b && RL_TEST_INSTANCE=b ./run-python -m pytest server/src/test -q"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 106.98556886217557,
+  "output": "evidence/commands/1788798667154602285-regional-policy-live-retest.log.gz"
+}

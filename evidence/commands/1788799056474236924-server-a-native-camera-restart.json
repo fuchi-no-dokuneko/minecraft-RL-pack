@@ -1,0 +1,17 @@
+{
+  "source_commit": "f2fa02fa65bce785ed7503410d856f902db0677b",
+  "runtime_artifacts_before": {
+    "a": "01e8ce0a4564ba9226b92f3094b990dd92842f80eaa21bcfabc58fb34b21d30d",
+    "b": "59182c052e6155f82c5ee0d1237a612b12c91e63ca2073c61a9ca350bba180e2"
+  },
+  "command": [
+    "./run-python",
+    "tools/restart-instance.py",
+    "a"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 41.960070146014914,
+  "output": "evidence/commands/1788799056474236924-server-a-native-camera-restart.log.gz"
+}

@@ -1,4 +1,4 @@
-"""Frame barrier shared by browser and future Fabric capture adapters."""
+"""Validate frames captured by the native Fabric and CraftGround adapters."""
 from dataclasses import dataclass
 import numpy as np
 

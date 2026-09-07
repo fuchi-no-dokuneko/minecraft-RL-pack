@@ -1,0 +1,15 @@
+{
+  "source_commit": "f2fa02fa65bce785ed7503410d856f902db0677b",
+  "runtime_artifacts_before": {
+    "a": "c3ca10d596dac8d6ed50df07d51e0ec04c32b55255310f0557458319e2ea916c",
+    "b": "59182c052e6155f82c5ee0d1237a612b12c91e63ca2073c61a9ca350bba180e2"
+  },
+  "command": [
+    "./client-observer/launch.sh"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 1,
+  "seconds": 368.97335574100725,
+  "output": "evidence/commands/1788799360516006875-observer-overlay-barrier-relaunch.log.gz"
+}

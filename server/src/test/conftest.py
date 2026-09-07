@@ -1,3 +1,4 @@
+import os
 import gzip
 import json
 import time
@@ -9,9 +10,10 @@ from lab.paths import ROOT
 
 @pytest.fixture
 def live(request):
-    c=Client('a');records=[]
+    instance=os.environ.get('RL_TEST_INSTANCE','a');c=Client(instance);records=[]
     grpc.channel_ready_future(c.channel).result(timeout=120)
     class Session:
+        instance=os.environ.get("RL_TEST_INSTANCE","a")
         def call(self,method,**args):
             result=c.call(method,**args)
             records.append({'method':method,'args':args,'reply':result})

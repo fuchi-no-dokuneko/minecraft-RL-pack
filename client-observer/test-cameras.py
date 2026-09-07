@@ -14,12 +14,12 @@ for camera in ['fixed','top','follow']:
         records.append(meta)
         if rgb is not None:
             images[camera,pack]=rgb
-            meta['distinct_rgb_colors']=len(np.unique(rgb.reshape(-1,3),axis=0))
+            meta['distinct_rgb_colors']=len(np.unique(rgb[32:].reshape(-1,3),axis=0))
 after=c.call('Observe');results={'captures':records,'state_equal':before['data']==after['data'],
  'metrics':difference(start,sample()),'pixel_differences':{}}
 for camera in ['fixed','top','follow']:
     if all((camera,p) in images for p in ['baseline','training']):
-        a,b=(images[camera,p].astype(int) for p in ['baseline','training'])
+        a,b=(images[camera,p][32:].astype(int) for p in ['baseline','training'])
         results['pixel_differences'][camera]={'changed_pixels':int(np.any(a!=b,axis=2).sum()),'mean_abs':float(abs(a-b).mean())}
 import time
 with gzip.open(root/f'experiment-{time.time_ns()}.json.gz','wt') as stream:json.dump(results,stream)

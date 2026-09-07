@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "ledger": {
+    "item": {
+      "attempt": 4,
+      "success": 4
+    },
+    "natural": {
+      "attempt": 84,
+      "candidate": 84,
+      "success": 84
+    },
+    "skill": {
+      "attempt": 2,
+      "success": 2
+    }
+  },
+  "tick": 1253
+}
