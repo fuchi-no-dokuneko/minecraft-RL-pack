@@ -10,6 +10,7 @@ mechanisms=read(latest('trajectories/mechanism-result-*.json'));play=mechanisms[
 for row in mechanisms:
     data=read(fresh/row['file']);row['metrics']=data['metrics'];row['speedup_over_play']=play/row['wall_seconds']
 image=read(base/'training/images-fresh/image-training.json.gz')
+timing=read(base/'training/image-timing/result.json.gz');assert timing['pass']
 command=read(latest('commands/*-fresh-native-image-policy.json'))
 captures=image['captures'];capture_seconds=sum(f['wall_seconds'] for f in captures)
 result={'structured_ticks':mechanisms,'image':{
@@ -20,6 +21,8 @@ result={'structured_ticks':mechanisms,'image':{
  'command_timing_scope':'includes Python/import startup, four Step/capture calls, policy update and reload',
  'inference_and_update_seconds':image['inference_and_update_seconds'],
  'model_wait_tick_delta':image['model_wait_tick_delta'],'policy_gpu_bytes':image['policy_gpu_bytes']},
+ 'image_stage_timings':{k:v for k,v in timing.items() if k!='captures'},
+ 'image_capture_stages':[f['timings'] for f in timing['captures']],
  'camera':read(latest('render/cameras/experiment-*.json.gz'))['metrics'],
  'videos':read(latest('render/videos/*/result.json.gz'))['metrics']}
 out=ROOT/'evidence/closure/performance.json';out.write_text(json.dumps(result,indent=2));print(str(out))

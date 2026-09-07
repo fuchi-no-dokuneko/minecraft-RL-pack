@@ -7,59 +7,60 @@
       "report": "reports/01.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "01.1",
           "status": "PASS",
-          "observation": "Build, imports, A/B startup, headed Chrome and Fabric login passed.",
+          "original_requirement": "在 Ubuntu 完成 Java 模組建置、Python 匯入、伺服器啟動及客戶端登入，保存指令與退出碼。",
+          "review_observation": "Build, imports, A/B startup, headed Chrome and Fabric login passed.",
           "evidence_paths": [
             "evidence/closure/fresh-build-artifacts.json",
-            "evidence/closure/fresh-result.json",
-            "versions.lock.json",
+            "evidence/commands/1788812155923214583-complete-locked-fresh-directory-build.json",
+            "evidence/commands/1788812155923214583-complete-locked-fresh-directory-build.log.gz",
             "evidence/final/closure/first-launch-ui.json",
-            "evidence/final/commands",
-            "RUNBOOK.md"
+            "evidence/final/closure/native-suite.json",
+            "evidence/final/commands/1788812272542381567-fresh-start-a.json",
+            "evidence/final/commands/1788812298169473872-fresh-start-b.json"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "01.2",
           "status": "PASS",
-          "observation": "Recorded commands use uid 1001; sudo=0, Docker=0; test ports exceed 1023.",
+          "original_requirement": "專案帳號完成建置、運行及測試；執行過程的 sudo 呼叫數為零，Docker 呼叫數為零。",
+          "review_observation": "Recorded commands use uid 1001; sudo=0, Docker=0; test ports exceed 1023.",
           "evidence_paths": [
-            "evidence/closure/fresh-build-artifacts.json",
-            "evidence/closure/fresh-result.json",
-            "versions.lock.json",
-            "evidence/final/closure/first-launch-ui.json",
-            "evidence/final/commands",
-            "RUNBOOK.md"
+            "evidence/closure/command-account-audit.json",
+            "versions.lock.json"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "01.3",
           "status": "PASS",
-          "observation": "`labctl start|stop|status` and final process/port cleanup were exercised.",
+          "original_requirement": "`start`、`stop` 與 `status` 指令管理測試程序；停止後的殘留測試程序數及占用測試埠數為零。",
+          "review_observation": "`labctl start|stop|status` and final process/port cleanup were exercised.",
           "evidence_paths": [
-            "evidence/closure/fresh-build-artifacts.json",
-            "evidence/closure/fresh-result.json",
-            "versions.lock.json",
             "evidence/final/closure/first-launch-ui.json",
-            "evidence/final/commands",
-            "RUNBOOK.md"
+            "evidence/final/closure/native-suite.json",
+            "evidence/final/commands/1788812272542381567-fresh-start-a.json",
+            "evidence/final/commands/1788812298169473872-fresh-start-b.json",
+            "evidence/final/commands/1788816257502740990-audit-timing-stop-all.json",
+            "evidence/final/process/stop-1788816259653272459.json",
+            "server/src/main/lab/process_state.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "01.4",
           "status": "PASS",
-          "observation": "New-directory build reused verified download/tool caches on this Ubuntu installation.",
+          "original_requirement": "結案鎖檔包含工具版本、Gradle 分發版本、Java／Python 依賴、Git commit、模組 JAR 與資產 SHA-256，並附新目錄建置結果。",
+          "review_observation": "New-directory build reused verified download/tool caches on this Ubuntu installation.",
           "evidence_paths": [
+            "evidence/closure/assets.json.gz",
             "evidence/closure/fresh-build-artifacts.json",
-            "evidence/closure/fresh-result.json",
-            "versions.lock.json",
-            "evidence/final/closure/first-launch-ui.json",
-            "evidence/final/commands",
-            "RUNBOOK.md"
+            "evidence/commands/1788812155923214583-complete-locked-fresh-directory-build.json",
+            "evidence/commands/1788812155923214583-complete-locked-fresh-directory-build.log.gz",
+            "evidence/preflight/build-candidates.json",
+            "mod/gradle.lockfile",
+            "mod/gradle/verification-metadata.xml",
+            "uv.lock",
+            "versions.lock.json"
           ]
         }
       ]
@@ -70,59 +71,56 @@
       "report": "reports/02.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "02.1",
           "status": "PASS",
-          "observation": "Material fixture \u2192 craft \u2192 inventory move \u2192 equip/unequip \u2192 drop/pickup passed with IDs/counts.",
+          "original_requirement": "完成材料取得、合成、背包移動、裝備、卸下及掉落流程，物品 ID、數量與耐久符合測試帳本。",
+          "review_observation": "Material fixture → craft → inventory move → equip/unequip → drop/pickup passed with IDs/counts.",
           "evidence_paths": [
-            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
-            "server/src/test/test_item_ledger_live.py",
-            "evidence/final/integration",
-            "evidence/final/persistence",
             "evidence/final/browser/1788813156389/result.json.gz",
-            "mod/doc/item-extension.md"
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "evidence/final/gametest/survival-reference.json.gz",
+            "evidence/final/integration/1788812345834223419-test_item_craft_equip_drop.json.gz",
+            "evidence/final/integration/1788812348883680850-test_inventory_movement_armor_and_pickup.json.gz",
+            "server/config/content-config/capabilities.yaml",
+            "server/src/test/test_combat_live.py",
+            "server/src/test/test_item_ledger_live.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "02.2",
           "status": "PASS",
-          "observation": "Ten shots consumed ten ammunition and ten durability; ten projectile hits were recorded. Empty/cooldown requests were rejected.",
+          "original_requirement": "執行十次合法射擊，彈藥減少十枚；空彈藥與冷卻期間的射擊請求回傳拒絕原因。",
+          "review_observation": "Ten shots consumed ten ammunition and ten durability; ten projectile hits were recorded. Empty/cooldown requests were rejected.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
             "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
-            "server/src/test/test_item_ledger_live.py",
-            "evidence/final/integration",
-            "evidence/final/persistence",
-            "evidence/final/browser/1788813156389/result.json.gz",
-            "mod/doc/item-extension.md"
+            "evidence/final/integration/1788812345144220904-test_ten_shots_and_refusals.json.gz",
+            "evidence/final/integration/1788812345431056398-test_gun_cooldown_is_atomic.json.gz",
+            "server/src/test/test_combat_live.py"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "02.3",
           "status": "PASS",
-          "observation": "Two turret shots hit only the enemy in range; distant enemy and friendly health were unchanged. Shot/hit ticks matched.",
+          "original_requirement": "砲台攻擊射程內敵方目標，射程外及友方目標的受擊次數為零，射擊與命中事件具有 tick。",
+          "review_observation": "Two turret shots hit only the enemy in range; distant enemy and friendly health were unchanged. Shot/hit ticks matched.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
             "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
-            "server/src/test/test_item_ledger_live.py",
-            "evidence/final/integration",
-            "evidence/final/persistence",
-            "evidence/final/browser/1788813156389/result.json.gz",
-            "mod/doc/item-extension.md"
+            "evidence/final/integration/1788812381534627363-test_turret_faction_range_ammo.json.gz",
+            "server/src/test/test_turret_live.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "02.4",
           "status": "PASS",
-          "observation": "Save/restart preserved Actor inventory, turret and full region hash.",
+          "original_requirement": "存檔重啟後恢復物品、砲台彈藥與耐久；原型報告列出擴充物品種類的資料欄位及程式擴充點。",
+          "review_observation": "Save/restart preserved Actor inventory, turret and full region hash.",
           "evidence_paths": [
-            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
-            "server/src/test/test_item_ledger_live.py",
-            "evidence/final/integration",
-            "evidence/final/persistence",
-            "evidence/final/browser/1788813156389/result.json.gz",
-            "mod/doc/item-extension.md"
+            "evidence/final/persistence/restart-1788812528652870983.json.gz",
+            "mod/doc/item-extension.md",
+            "tools/test-persistence.py"
           ]
         }
       ]
@@ -133,55 +131,54 @@
       "report": "reports/03.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "03.1",
           "status": "PASS",
-          "observation": "YAML coordinates, seed and template hash were loaded into the scene event ledger.",
+          "original_requirement": "場景載入器建立測試世界，建築、道路、紅石及生成區座標符合 YAML 定義。",
+          "review_observation": "YAML coordinates, seed and template hash were loaded into the scene event ledger.",
           "evidence_paths": [
             "evidence/final/scenario/world-copy-template-reset-1788812499791947978.json.gz",
-            "evidence/final/integration/1788812381656500694-test_schematic_round_trip.json.gz",
             "server/config/content-config/scenario.yaml",
-            "evidence/closure/assets.json.gz",
-            "mod/doc/scene-loader.md"
+            "tools/test-scene-loader.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "03.2",
           "status": "PASS",
-          "observation": "WorldEdit export/import preserved selected blocks and chest inventory.",
+          "original_requirement": "匯出並匯入 schematic，選定區域的方塊狀態與容器內容符合來源紀錄。",
+          "review_observation": "WorldEdit export/import preserved selected blocks and chest inventory.",
           "evidence_paths": [
-            "evidence/final/scenario/world-copy-template-reset-1788812499791947978.json.gz",
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812381656500694-test_schematic_round_trip.json.gz",
-            "server/config/content-config/scenario.yaml",
-            "evidence/closure/assets.json.gz",
-            "mod/doc/scene-loader.md"
+            "server/src/test/test_worldedit_live.py"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "03.3",
           "status": "PASS",
-          "observation": "Modified block/Actor state was removed by cold world-copy reset; baseline blocks/Actors matched.",
+          "original_requirement": "修改建築並執行世界重置，測試區的方塊與實體狀態符合基準快照。",
+          "review_observation": "Modified block/Actor state was removed by cold world-copy reset; baseline blocks/Actors matched.",
           "evidence_paths": [
             "evidence/final/scenario/world-copy-template-reset-1788812499791947978.json.gz",
-            "evidence/final/integration/1788812381656500694-test_schematic_round_trip.json.gz",
             "server/config/content-config/scenario.yaml",
-            "evidence/closure/assets.json.gz",
-            "mod/doc/scene-loader.md"
+            "tools/test-scene-loader.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "03.4",
           "status": "PASS",
-          "observation": "Restore/start time, paste time and disk bytes were recorded; a malformed schematic returned SCHEMATIC_ERROR without changing the baseline.",
+          "original_requirement": "報告記錄世界建立時間、模板貼入時間、磁碟用量及格式相容性錯誤，附資產來源與雜湊。",
+          "review_observation": "Restore/start time, paste time and disk bytes were recorded; a malformed schematic returned SCHEMATIC_ERROR without changing the baseline.",
           "evidence_paths": [
-            "evidence/final/scenario/world-copy-template-reset-1788812499791947978.json.gz",
-            "evidence/final/integration/1788812381656500694-test_schematic_round_trip.json.gz",
-            "server/config/content-config/scenario.yaml",
             "evidence/closure/assets.json.gz",
-            "mod/doc/scene-loader.md"
+            "evidence/final/scenario/world-copy-template-reset-1788812499791947978.json.gz",
+            "evidence/preflight/build-candidates.json",
+            "mod/gradle.lockfile",
+            "mod/gradle/verification-metadata.xml",
+            "server/config/content-config/scenario.yaml",
+            "tools/test-scene-loader.py",
+            "uv.lock",
+            "versions.lock.json"
           ]
         }
       ]
@@ -192,55 +189,51 @@
       "report": "reports/04.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "04.1",
           "status": "PASS",
-          "observation": "Identical four-toggle inputs produced 49 matching frames per comparison.",
+          "original_requirement": "五組電路在對照伺服器與測試伺服器完成相同輸入序列，輸出軌跡比較結果為相等。",
+          "review_observation": "Identical four-toggle inputs produced 49 matching frames per comparison.",
           "evidence_paths": [
-            "evidence/final/trajectories/independent-result-1788812428800284869.json.gz",
             "evidence/final/gametest/reference.json.gz",
             "evidence/final/gametest/report.xml",
-            "mod/doc/independent-redstone.md",
-            "reports/failures.md"
+            "evidence/final/trajectories/independent-result-1788812428800284869.json.gz",
+            "tools/test-reference-redstone.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "04.2",
           "status": "PASS",
-          "observation": "PLAY and SPRINT both matched the reference.",
+          "original_requirement": "測試伺服器完成 20 TPS 與加速模式比較，對應 tick 的紅石功率、活塞結果及事件次序相等。",
+          "review_observation": "PLAY and SPRINT both matched the reference.",
           "evidence_paths": [
-            "evidence/final/trajectories/independent-result-1788812428800284869.json.gz",
             "evidence/final/gametest/reference.json.gz",
             "evidence/final/gametest/report.xml",
-            "mod/doc/independent-redstone.md",
-            "reports/failures.md"
+            "evidence/final/trajectories/independent-result-1788812428800284869.json.gz",
+            "tools/test-reference-redstone.py"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "04.3",
           "status": "PASS",
-          "observation": "Three resets \u00d7 two modes passed all six comparisons.",
+          "original_requirement": "世界重置後重放三次測試，電路初始狀態、待執行更新及結果雜湊符合基準。",
+          "review_observation": "Three resets × two modes passed all six comparisons.",
           "evidence_paths": [
-            "evidence/final/trajectories/independent-result-1788812428800284869.json.gz",
             "evidence/final/gametest/reference.json.gz",
             "evidence/final/gametest/report.xml",
-            "mod/doc/independent-redstone.md",
-            "reports/failures.md"
+            "evidence/final/trajectories/independent-result-1788812428800284869.json.gz",
+            "tools/test-reference-redstone.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "04.4",
           "status": "PASS",
-          "observation": "Difference files retain tick, expected/actual circuit coordinates and update records; final difference count is zero.",
+          "original_requirement": "差異報告包含電路座標、輸入、差異 tick、對照值及測試值；差異存在時該項標記 FAIL。",
+          "review_observation": "Difference files retain tick, expected/actual circuit coordinates and update records; final difference count is zero.",
           "evidence_paths": [
-            "evidence/final/trajectories/independent-result-1788812428800284869.json.gz",
             "evidence/final/gametest/reference.json.gz",
             "evidence/final/gametest/report.xml",
-            "mod/doc/independent-redstone.md",
-            "reports/failures.md"
+            "evidence/final/trajectories/independent-result-1788812428800284869.json.gz",
+            "tools/test-reference-redstone.py"
           ]
         }
       ]
@@ -251,51 +244,63 @@
       "report": "reports/05.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "05.1",
           "status": "PASS",
-          "observation": "Exact Step counts and unchanged frozen Actor state passed.",
+          "original_requirement": "凍結後執行 Step(1)、Step(10)、Step(100)，伺服器 tick 增量符合參數，凍結期間的模擬狀態變化量為零。",
+          "review_observation": "Exact Step counts and unchanged frozen Actor state passed.",
           "evidence_paths": [
-            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
-            "evidence/closure/performance.json",
-            "server/src/test/test_tick_live.py",
-            "evidence/final/training/images-fresh/image-training.json.gz"
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "evidence/final/integration/1788812373274530235-test_exact_step[1].json.gz",
+            "evidence/final/integration/1788812373927473145-test_exact_step[10].json.gz",
+            "evidence/final/integration/1788812378929167323-test_exact_step[100].json.gz",
+            "evidence/final/integration/1788812379204949023-test_frozen_world.json.gz",
+            "evidence/final/integration/1788812379753543799-test_sprint_stays_at_completed_boundary[1].json.gz",
+            "evidence/final/integration/1788812380104155764-test_sprint_stays_at_completed_boundary[10].json.gz",
+            "evidence/final/integration/1788812380483775557-test_sprint_stays_at_completed_boundary[100].json.gz",
+            "server/src/test/test_tick_live.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "05.2",
           "status": "PASS",
-          "observation": "Movement, projectile, redstone, cooldown, summon, revival, breeding and growth were present in four equal 97-frame traces.",
+          "original_requirement": "相同種子與動作序列在 PLAY 與 SPRINT 產生相同的測試狀態軌跡，覆蓋測試範圍內八類機制。",
+          "review_observation": "Movement, projectile, redstone, cooldown, summon, revival, breeding and growth were present in four equal 97-frame traces.",
           "evidence_paths": [
             "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
-            "evidence/closure/performance.json",
-            "server/src/test/test_tick_live.py",
-            "evidence/final/training/images-fresh/image-training.json.gz"
+            "server/src/main/lab/mechanism_script.py",
+            "tools/test-mechanisms.py"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "05.3",
           "status": "PASS",
-          "observation": "PLAY: 4.856 s for 96 ticks; SPRINT: 0.090\u20130.103 s, 934\u20131072 ticks/s, approximately 47\u201354\u00d7.",
+          "original_requirement": "結構化模式的 SPRINT 吞吐超過 20 遊戲 tick／秒；報告提供 PLAY／SPRINT 牆鐘耗時、CPU、記憶體及加速比。",
+          "review_observation": "PLAY: 4.856 s for 96 ticks; SPRINT: 0.090–0.103 s, 934–1072 ticks/s, approximately 47–54×.",
           "evidence_paths": [
-            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
             "evidence/closure/performance.json",
-            "server/src/test/test_tick_live.py",
-            "evidence/final/training/images-fresh/image-training.json.gz"
+            "evidence/final/training/images-fresh/image-training.json.gz",
+            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
+            "server/src/main/lab/mechanism_script.py",
+            "tools/test-mechanisms.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "05.4",
           "status": "PASS",
-          "observation": "Native image capture, CPU/RSS and i915 counters were measured separately; image/model waits did not advance ticks.",
+          "original_requirement": "圖像模式與結構化模式具有吞吐紀錄；任一計時器依賴牆鐘而造成結果差異時標記 FAIL，量測資料缺失時標記 BLOCKED。",
+          "review_observation": "Native image capture, CPU/RSS and i915 counters were measured separately; image/model waits did not advance ticks.",
           "evidence_paths": [
-            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
+            "RUNBOOK.md",
+            "client-observer/src/main/craftground/NOTICE.txt",
             "evidence/closure/performance.json",
-            "server/src/test/test_tick_live.py",
-            "evidence/final/training/images-fresh/image-training.json.gz"
+            "evidence/final/commands/1788815959851514308-audit-image-stage-timings.json",
+            "evidence/final/training/image-timing/policy.pt",
+            "evidence/final/training/image-timing/result.json.gz",
+            "evidence/final/training/images-fresh/image-training.json.gz",
+            "report-scope.md",
+            "tools/capture_timing.py",
+            "tools/test-image-timings.py"
           ]
         }
       ]
@@ -306,51 +311,55 @@
       "report": "reports/06.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "06.1",
           "status": "PASS",
-          "observation": "Native frames show both variants; snapshots include identity, equipment, faction and abilities.",
+          "original_requirement": "客戶端顯示新怪物與強化變體，伺服器快照提供身份、生命、裝備、陣營及技能欄位。",
+          "review_observation": "Native frames show both variants; snapshots include identity, equipment, faction and abilities.",
           "evidence_paths": [
+            "client-observer/cameras.json",
+            "client-observer/test-cameras.py",
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812373045338895-test_variant_damage_and_config_reload.json.gz",
-            "evidence/final/persistence/chunk-reload-1788812584620351963.json.gz",
+            "evidence/final/render/cameras/experiment-1788813776848122645.json.gz",
             "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
-            "server/config/content-config/species.json"
+            "server/src/test/test_species_live.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "06.2",
           "status": "PASS",
-          "observation": "Repeated damage 12 killed the 20-HP variant on hit 2 and the 40-HP variant on hit 4.",
+          "original_requirement": "對兩個變體施加相同傷害序列，剩餘生命與死亡時點符合 20／40 生命值測試配置。",
+          "review_observation": "Repeated damage 12 killed the 20-HP variant on hit 2 and the 40-HP variant on hit 4.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812373045338895-test_variant_damage_and_config_reload.json.gz",
-            "evidence/final/persistence/chunk-reload-1788812584620351963.json.gz",
-            "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
-            "server/config/content-config/species.json"
+            "server/src/test/test_species_live.py"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "06.3",
           "status": "PASS",
-          "observation": "Save/restart and actual remote chunk unload/reload preserved both complete Actor snapshots.",
+          "original_requirement": "存檔重啟及區塊卸載／載入後，身份、屬性、裝備與技能狀態符合存檔紀錄。",
+          "review_observation": "Save/restart and actual remote chunk unload/reload preserved both complete Actor snapshots.",
           "evidence_paths": [
-            "evidence/final/integration/1788812373045338895-test_variant_damage_and_config_reload.json.gz",
             "evidence/final/persistence/chunk-reload-1788812584620351963.json.gz",
-            "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
-            "server/config/content-config/species.json"
+            "evidence/final/persistence/restart-1788812528652870983.json.gz",
+            "tools/test-chunk-persistence.py",
+            "tools/test-persistence.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "06.4",
           "status": "PASS",
-          "observation": "Changing enhanced JSON health to 48 and resetting reloaded that value; source behavior stayed the same and config was restored.",
+          "original_requirement": "變更強化 JSON 並重啟場景，屬性結果符合新配置，物種行為程式碼維持同一實作。",
+          "review_observation": "Changing enhanced JSON health to 48 and resetting reloaded that value; source behavior stayed the same and config was restored.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812373045338895-test_variant_damage_and_config_reload.json.gz",
-            "evidence/final/persistence/chunk-reload-1788812584620351963.json.gz",
-            "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
-            "server/config/content-config/species.json"
+            "server/src/test/test_species_live.py"
           ]
         }
       ]
@@ -361,47 +370,53 @@
       "report": "reports/07.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "07.1",
           "status": "PASS",
-          "observation": "The target revived at configured 50% health (10 HP), with abilities restored.",
+          "original_requirement": "目標死亡後產生紀錄，復活者在有效距離內執行技能，復活生命及能力符合配置。",
+          "review_observation": "The target revived at configured 50% health (10 HP), with abilities restored.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812369034631332-test_revival_identity_and_consumed_record.json.gz",
-            "evidence/final/integration/1788812349060825541-test_death_pickup_revival_does_not_duplicate.json.gz",
-            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz"
+            "server/src/test/test_revival_live.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "07.2",
           "status": "PASS",
-          "observation": "OUT_OF_RANGE, ABILITY_COOLDOWN, RECORD_CONSUMED and REVIVAL_LIMIT:1 were observed without extra spawns.",
+          "original_requirement": "距離外、冷卻期間、紀錄消耗後及超過次數上限的請求回傳拒絕原因，新增實體數為零。",
+          "review_observation": "OUT_OF_RANGE, ABILITY_COOLDOWN, RECORD_CONSUMED and REVIVAL_LIMIT:1 were observed without extra spawns.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812369034631332-test_revival_identity_and_consumed_record.json.gz",
-            "evidence/final/integration/1788812349060825541-test_death_pickup_revival_does_not_duplicate.json.gz",
-            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz"
+            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz",
+            "server/src/test/test_revival_live.py",
+            "tools/test-consumed-restart.py"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "07.3",
           "status": "PASS",
-          "observation": "Death \u2192 identified gear pickup \u2192 revival left exactly one live equipment copy.",
+          "original_requirement": "裝備掉落、拾取及復活流程後，同一裝備識別碼的存活副本數為一。",
+          "review_observation": "Death → identified gear pickup → revival left exactly one live equipment copy.",
           "evidence_paths": [
-            "evidence/final/integration/1788812369034631332-test_revival_identity_and_consumed_record.json.gz",
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812349060825541-test_death_pickup_revival_does_not_duplicate.json.gz",
-            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz"
+            "server/src/test/test_item_ledger_live.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "07.4",
           "status": "PASS",
-          "observation": "Consumed state survived restart; death/revival ticks and actor/entity identities are in the event ledger.",
+          "original_requirement": "死亡紀錄經存檔重啟保留消耗狀態，事件帳本連結死亡 tick、復活 tick、actor_id 與新實體 UUID。",
+          "review_observation": "Consumed state survived restart; death/revival ticks and actor/entity identities are in the event ledger.",
           "evidence_paths": [
-            "evidence/final/integration/1788812369034631332-test_revival_identity_and_consumed_record.json.gz",
-            "evidence/final/integration/1788812349060825541-test_death_pickup_revival_does_not_duplicate.json.gz",
-            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz"
+            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz",
+            "evidence/final/persistence/restart-1788812528652870983.json.gz",
+            "tools/test-consumed-restart.py",
+            "tools/test-persistence.py"
           ]
         }
       ]
@@ -412,51 +427,55 @@
       "report": "reports/08.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "08.1",
           "status": "PASS",
-          "observation": "A legal summon created two configured children.",
+          "original_requirement": "一次合法召喚產生配置數量的怪物，物種、座標、召喚者及生成 tick 符合紀錄。",
+          "review_observation": "A legal summon created two configured children.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812359832538130-test_summon_identity_and_expiry.json.gz",
-            "evidence/final/integration/1788812356741416868-test_population_and_summon_limits.json.gz",
-            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
-            "server/config/content-config/lifecycle.json"
+            "server/src/test/test_lifecycle_live.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "08.2",
           "status": "PASS",
-          "observation": "Cooldown and SUMMON_CAP:4 refusals preserved Actor state.",
+          "original_requirement": "冷卻或存活上限阻擋召喚，拒絕結果包含原因及限制值。",
+          "review_observation": "Cooldown and SUMMON_CAP:4 refusals preserved Actor state.",
           "evidence_paths": [
-            "evidence/final/integration/1788812359832538130-test_summon_identity_and_expiry.json.gz",
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "evidence/final/integration/1788812345235864340-test_cooldown_refuses_without_sequence_change.json.gz",
             "evidence/final/integration/1788812356741416868-test_population_and_summon_limits.json.gz",
-            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
-            "server/config/content-config/lifecycle.json"
+            "server/src/test/test_combat_live.py",
+            "server/src/test/test_lifecycle_limits_live.py"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "08.3",
           "status": "PASS",
-          "observation": "Three SPRINT replays matched the PLAY trace, including summon positions and relative ticks.",
+          "original_requirement": "相同世界副本、種子與技能序列重放三次，召喚位置及生成 tick 相等。",
+          "review_observation": "Three SPRINT replays matched the PLAY trace, including summon positions and relative ticks.",
           "evidence_paths": [
-            "evidence/final/integration/1788812359832538130-test_summon_identity_and_expiry.json.gz",
-            "evidence/final/integration/1788812356741416868-test_population_and_summon_limits.json.gz",
             "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
-            "server/config/content-config/lifecycle.json"
+            "server/src/main/lab/mechanism_script.py",
+            "tools/test-mechanisms.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "08.4",
           "status": "PASS",
-          "observation": "At lifetime expiry children disappeared; scenario reset restored the baseline.",
+          "original_requirement": "召喚物壽命到期與回合重置完成清理，剩餘召喚物數符合場景基準。",
+          "review_observation": "At lifetime expiry children disappeared; scenario reset restored the baseline.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812359832538130-test_summon_identity_and_expiry.json.gz",
-            "evidence/final/integration/1788812356741416868-test_population_and_summon_limits.json.gz",
             "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
-            "server/config/content-config/lifecycle.json"
+            "server/src/main/lab/mechanism_script.py",
+            "server/src/test/test_lifecycle_live.py",
+            "tools/test-mechanisms.py"
           ]
         }
       ]
@@ -467,51 +486,61 @@
       "report": "reports/09.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "09.1",
           "status": "PASS",
-          "observation": "A fixed 20-tick window produced west attempts 2\u21924 at multipliers 1\u21922, below population cap.",
+          "original_requirement": "在固定來源及固定 tick 視窗內，倍率 1／2 的生成嘗試次數符合配置比例，測試期間人口低於上限。",
+          "review_observation": "A fixed 20-tick window produced west attempts 2→4 at multipliers 1→2, below population cap.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812363834579880-test_item_multiplier_and_outside_region.json.gz",
-            "evidence/final/integration/1788812371328136185-test_item_explicit_region_and_source_filter.json.gz",
-            "evidence/final/integration/1788812367948528243-test_overlapping_effects_expiry_and_reset.json.gz",
-            "evidence/final/integration/final-contracts.json.gz"
+            "server/src/test/test_region_effects_live.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "09.2",
           "status": "PASS",
-          "observation": "East stayed at two attempts; explicit region/source filtering was verified.",
+          "original_requirement": "物品作用區外的生成嘗試次數符合基準，快照列出區域邊界及有效倍率。",
+          "review_observation": "East stayed at two attempts; explicit region/source filtering was verified.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812363834579880-test_item_multiplier_and_outside_region.json.gz",
             "evidence/final/integration/1788812371328136185-test_item_explicit_region_and_source_filter.json.gz",
-            "evidence/final/integration/1788812367948528243-test_overlapping_effects_expiry_and_reset.json.gz",
-            "evidence/final/integration/final-contracts.json.gz"
+            "server/src/test/test_region_effects_live.py",
+            "server/src/test/test_spawn_sources_live.py"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "09.3",
           "status": "PASS",
-          "observation": "Direct effective-multiplier queries observed 2\u21923\u21923\u21921 as overlapping effects expired.",
+          "original_requirement": "重疊倍率 2／3 的有效物品倍率為 3，效果到期後回復基準或剩餘效果倍率。",
+          "review_observation": "Direct effective-multiplier queries observed 2→3→3→1 as overlapping effects expired.",
           "evidence_paths": [
-            "evidence/final/integration/1788812363834579880-test_item_multiplier_and_outside_region.json.gz",
-            "evidence/final/integration/1788812371328136185-test_item_explicit_region_and_source_filter.json.gz",
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "evidence/final/commands/1788814072058095485-fresh-final-contracts.json",
             "evidence/final/integration/1788812367948528243-test_overlapping_effects_expiry_and_reset.json.gz",
-            "evidence/final/integration/final-contracts.json.gz"
+            "evidence/final/integration/final-contracts.json.gz",
+            "server/src/test/test_region_effects_live.py",
+            "tools/test-final-contracts.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "09.4",
           "status": "PASS",
-          "observation": "Use/create/expiry events carry ticks; reset left zero effects.",
+          "original_requirement": "物品使用、效果建立、效果到期及生成拒絕具有 tick 紀錄，世界重置後的區域效果數為零。",
+          "review_observation": "Use/create/expiry events carry ticks; reset left zero effects.",
           "evidence_paths": [
-            "evidence/final/integration/1788812363834579880-test_item_multiplier_and_outside_region.json.gz",
-            "evidence/final/integration/1788812371328136185-test_item_explicit_region_and_source_filter.json.gz",
+            "client-observer/test-natural-spawns.py",
+            "client-observer/test-natural-weights.py",
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "evidence/final/commands/1788813821138545290-fresh-native-natural-sources.json",
+            "evidence/final/commands/1788813821138545290-fresh-native-natural-sources.log.gz",
+            "evidence/final/commands/1788813827531778787-fresh-native-natural-weights.log.gz",
             "evidence/final/integration/1788812367948528243-test_overlapping_effects_expiry_and_reset.json.gz",
-            "evidence/final/integration/final-contracts.json.gz"
+            "server/src/test/test_region_effects_live.py"
           ]
         }
       ]
@@ -522,49 +551,54 @@
       "report": "reports/10.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "10.1",
           "status": "PASS",
-          "observation": "Set/GetSpawnConfig returned effective configuration/tick; scheduled counts and species followed it.",
+          "original_requirement": "Python 修改全服及區域配置，伺服器回傳生效 tick 與有效配置，生成帳本符合配置。",
+          "review_observation": "Set/GetSpawnConfig returned effective configuration/tick; scheduled counts and species followed it.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812371036756113-test_boxes_priority_weights_and_outside.json.gz",
-            "evidence/final/integration/1788812371083262063-test_invalid_configuration_is_atomic.json.gz",
-            "evidence/final/commands/1788813821138545290-fresh-native-natural-sources.log.gz",
-            "evidence/final/commands/1788813827531778787-fresh-native-natural-weights.log.gz"
+            "evidence/final/integration/1788812372031838582-test_skill_frequency_changes_game_tick_cooldown.json.gz",
+            "server/src/test/test_spawn_config_live.py",
+            "server/src/test/test_spawn_sources_live.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "10.2",
           "status": "PASS",
-          "observation": "The overlapping east rule won; west kept its prior multiplier.",
+          "original_requirement": "修改指定區域後，測試區外的生成配置維持基準，重疊區域遵守 scenario.yaml 優先序。",
+          "review_observation": "The overlapping east rule won; west kept its prior multiplier.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812371036756113-test_boxes_priority_weights_and_outside.json.gz",
-            "evidence/final/integration/1788812371083262063-test_invalid_configuration_is_atomic.json.gz",
-            "evidence/final/commands/1788813821138545290-fresh-native-natural-sources.log.gz",
-            "evidence/final/commands/1788813827531778787-fresh-native-natural-weights.log.gz"
+            "server/src/test/test_spawn_config_live.py"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "10.3",
           "status": "PASS",
-          "observation": "Negative frequency, unknown species, out-of-bounds box and tick conflict were atomic refusals; repeated request_id returned the same result.",
+          "original_requirement": "負數頻率、未知物種、越界座標與 tick 衝突回傳錯誤；相同 request_id 重試產生一筆配置變更。",
+          "review_observation": "Negative frequency, unknown species, out-of-bounds box and tick conflict were atomic refusals; repeated request_id returned the same result.",
           "evidence_paths": [
-            "evidence/final/integration/1788812371036756113-test_boxes_priority_weights_and_outside.json.gz",
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "evidence/final/integration/1788812361362000484-test_region_config_idempotent.json.gz",
             "evidence/final/integration/1788812371083262063-test_invalid_configuration_is_atomic.json.gz",
-            "evidence/final/commands/1788813821138545290-fresh-native-natural-sources.log.gz",
-            "evidence/final/commands/1788813827531778787-fresh-native-natural-weights.log.gz"
+            "server/src/test/test_lifecycle_live.py",
+            "server/src/test/test_spawn_config_live.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "10.4",
           "status": "PASS",
-          "observation": "Native natural-source experiment logged natural=83, skill=2, item=4 successes; a cap experiment recorded 6127 rejections with reasons.",
+          "original_requirement": "自然生成、召喚及物品三種來源納入同一帳本，記錄嘗試數、成功數、拒絕數與拒絕原因。",
+          "review_observation": "Native natural-source experiment logged natural=83, skill=2, item=4 successes; a cap experiment recorded 6127 rejections with reasons.",
           "evidence_paths": [
-            "evidence/final/integration/1788812371036756113-test_boxes_priority_weights_and_outside.json.gz",
-            "evidence/final/integration/1788812371083262063-test_invalid_configuration_is_atomic.json.gz",
+            "client-observer/test-natural-spawns.py",
+            "client-observer/test-natural-weights.py",
+            "evidence/final/commands/1788813821138545290-fresh-native-natural-sources.json",
             "evidence/final/commands/1788813821138545290-fresh-native-natural-sources.log.gz",
             "evidence/final/commands/1788813827531778787-fresh-native-natural-weights.log.gz"
           ]
@@ -577,50 +611,54 @@
       "report": "reports/11.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "11.1",
           "status": "PASS",
-          "observation": "The model observed, moved, attacked and summoned with request IDs matching action events.",
+          "original_requirement": "模型經 MCP 完成觀察、移動、攻擊及技能流程，工具結果與伺服器事件以 request_id 對應。",
+          "review_observation": "The model observed, moved, attacked and summoned with request IDs matching action events.",
           "evidence_paths": [
-            "evidence/final/mcp/final-monster/report.md",
+            "evidence/final/mcp/final-locked/result.json.gz",
+            "evidence/final/mcp/final-locked/transcript.jsonl.gz",
+            "evidence/final/mcp/final-monster/result.json.gz",
             "evidence/final/mcp/final-monster/transcript.jsonl.gz",
-            "evidence/final/mcp/final-locked/report.md",
             "server/src/main/lab/mcp_server.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "11.2",
           "status": "PASS",
-          "observation": "Invalid lease, unknown actor, out-of-range and cooldown requests returned structured errors without queued mutations.",
+          "original_requirement": "無控制權、未知 actor_id、超出射程及技能冷卻的請求回傳拒絕，世界狀態維持請求前值。",
+          "review_observation": "Invalid lease, unknown actor, out-of-range and cooldown requests returned structured errors without queued mutations.",
           "evidence_paths": [
-            "evidence/final/mcp/final-monster/report.md",
+            "evidence/final/mcp/final-locked/result.json.gz",
+            "evidence/final/mcp/final-locked/transcript.jsonl.gz",
+            "evidence/final/mcp/final-monster/result.json.gz",
             "evidence/final/mcp/final-monster/transcript.jsonl.gz",
-            "evidence/final/mcp/final-locked/report.md",
             "server/src/main/lab/mcp_server.py"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "11.3",
           "status": "PASS",
-          "observation": "The service exposed exactly four schema-defined tools; no console/eval tool.",
+          "original_requirement": "工具介面具有結構化參數 schema，任意控制台命令及程式求值入口數為零。",
+          "review_observation": "The service exposed exactly four schema-defined tools; no console/eval tool.",
           "evidence_paths": [
-            "evidence/final/mcp/final-monster/report.md",
+            "evidence/final/mcp/final-locked/result.json.gz",
+            "evidence/final/mcp/final-locked/transcript.jsonl.gz",
+            "evidence/final/mcp/final-monster/result.json.gz",
             "evidence/final/mcp/final-monster/transcript.jsonl.gz",
-            "evidence/final/mcp/final-locked/report.md",
             "server/src/main/lab/mcp_server.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "11.4",
           "status": "PASS",
-          "observation": "Semantic tool arguments replayed after reset with equal normalized outcomes; the server stayed frozen during actual model wait.",
+          "original_requirement": "保存一次模型操作軌跡並以相同工具參數重放，動作結果符合帳本；模型等待期間的 tick 增量為零。",
+          "review_observation": "Semantic tool arguments replayed after reset with equal normalized outcomes; the server stayed frozen during actual model wait.",
           "evidence_paths": [
-            "evidence/final/mcp/final-monster/report.md",
+            "evidence/final/mcp/final-locked/result.json.gz",
+            "evidence/final/mcp/final-locked/transcript.jsonl.gz",
+            "evidence/final/mcp/final-monster/result.json.gz",
             "evidence/final/mcp/final-monster/transcript.jsonl.gz",
-            "evidence/final/mcp/final-locked/report.md",
             "server/src/main/lab/mcp_server.py"
           ]
         }
@@ -632,55 +670,61 @@
       "report": "reports/12.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "12.1",
           "status": "PASS",
-          "observation": "Move/aim/melee/shoot/summon passed in headed Chrome; native keyboard input waited for legal Step.",
+          "original_requirement": "用戶鍵鼠及 RL 動作完成移動、瞄準、攻擊與技能，兩者受同一射程、冷卻及資源限制。",
+          "review_observation": "Move/aim/melee/shoot/summon passed in headed Chrome; native keyboard input waited for legal Step.",
           "evidence_paths": [
+            "client-browser/uat-monster.mjs",
+            "client-observer/test-native-input.py",
             "evidence/final/browser/monster-1788813478940/result.json.gz",
-            "evidence/final/controls/four-owner-monster-1788813516934198772.json.gz",
-            "evidence/final/integration/1788812346083777571-test_competing_control.json.gz",
             "evidence/final/closure/native-suite.json",
-            "evidence/final/controls"
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "evidence/final/controls/native-input-result-1788813756012265083.json",
+            "evidence/final/integration/1788812345431056398-test_gun_cooldown_is_atomic.json.gz",
+            "evidence/final/mcp/final-locked/result.json.gz",
+            "evidence/final/mcp/final-locked/transcript.jsonl.gz",
+            "evidence/final/mcp/final-monster/result.json.gz",
+            "evidence/final/mcp/final-monster/transcript.jsonl.gz",
+            "server/src/main/lab/mcp_server.py",
+            "server/src/test/test_combat_live.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "12.2",
           "status": "PASS",
-          "observation": "HUMAN\u2192RL\u2192MCP\u2192BUILTIN cycles invalidated old leases and executed zero old queued actions.",
+          "original_requirement": "HUMAN、RL、MCP、BUILTIN 換手後，舊租約動作拒絕執行，舊佇列動作執行數為零。",
+          "review_observation": "HUMAN→RL→MCP→BUILTIN cycles invalidated old leases and executed zero old queued actions.",
           "evidence_paths": [
-            "evidence/final/browser/monster-1788813478940/result.json.gz",
             "evidence/final/controls/four-owner-monster-1788813516934198772.json.gz",
-            "evidence/final/integration/1788812346083777571-test_competing_control.json.gz",
-            "evidence/final/closure/native-suite.json",
-            "evidence/final/controls"
+            "tools/test-control-cycle.py"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "12.3",
           "status": "PASS",
-          "observation": "Concurrent acquisition produced exactly one owner and a conflict for the other requester.",
+          "original_requirement": "競爭控制請求產生一個有效租約，其他請求回傳占用者與衝突原因。",
+          "review_observation": "Concurrent acquisition produced exactly one owner and a conflict for the other requester.",
           "evidence_paths": [
-            "evidence/final/browser/monster-1788813478940/result.json.gz",
-            "evidence/final/controls/four-owner-monster-1788813516934198772.json.gz",
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812346083777571-test_competing_control.json.gz",
-            "evidence/final/closure/native-suite.json",
-            "evidence/final/controls"
+            "server/src/test/test_control_live.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "12.4",
           "status": "PASS",
-          "observation": "RPC and native disconnect tests cleared leases/queues and observed configured BUILTIN handoff events.",
+          "original_requirement": "控制端斷線後依配置進入暫停或 BUILTIN，伺服器產生換手事件，Actor 狀態具有對應快照。",
+          "review_observation": "RPC and native disconnect tests cleared leases/queues and observed configured BUILTIN handoff events.",
           "evidence_paths": [
-            "evidence/final/browser/monster-1788813478940/result.json.gz",
-            "evidence/final/controls/four-owner-monster-1788813516934198772.json.gz",
-            "evidence/final/integration/1788812346083777571-test_competing_control.json.gz",
-            "evidence/final/closure/native-suite.json",
-            "evidence/final/controls"
+            "client-observer/test-native-disconnect.py",
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "evidence/final/controls/native-disconnect-1788813859099534711.json.gz",
+            "evidence/final/integration/1788812346577492121-test_connection_loss_clears_lease_and_pending_actions.json.gz",
+            "server/src/test/test_disconnect_live.py"
           ]
         }
       ]
@@ -691,55 +735,55 @@
       "report": "reports/13.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "13.1",
           "status": "PASS",
-          "observation": "Six camera/pack captures and 24 moving frames followed cameras.json; scenes were visually inspected.",
+          "original_requirement": "三種鏡頭輸出圖像與影片，解析度、構圖及跟隨目標符合 cameras.json，附畫面截圖。",
+          "review_observation": "Six camera/pack captures and 24 moving frames followed cameras.json; scenes were visually inspected.",
           "evidence_paths": [
-            "evidence/final/render/cameras",
-            "evidence/final/render/videos/1788813777216853792",
-            "evidence/final/render/barrier/1788813787849765878/results.json.gz",
-            "evidence/closure/performance.json",
-            "evidence/final/trajectories"
+            "client-observer/cameras.json",
+            "client-observer/test-cameras.py",
+            "client-observer/test-videos.py",
+            "evidence/final/render/cameras/experiment-1788813776848122645.json.gz",
+            "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
+            "evidence/final/render/videos/1788813777216853792/frames.json.gz",
+            "evidence/final/render/videos/1788813777216853792/result.json.gz"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "13.2",
           "status": "PASS",
-          "observation": "Observer enabled/disabled and PLAY/SPRINT conditions had equal normalized world trajectories.",
+          "original_requirement": "相同種子與動作序列在觀察端啟用／停用兩種條件下產生相同的測試世界狀態軌跡。",
+          "review_observation": "Observer enabled/disabled and PLAY/SPRINT conditions had equal normalized world trajectories.",
           "evidence_paths": [
-            "evidence/final/render/cameras",
-            "evidence/final/render/videos/1788813777216853792",
-            "evidence/final/render/barrier/1788813787849765878/results.json.gz",
-            "evidence/closure/performance.json",
-            "evidence/final/trajectories"
+            "client-observer/test-appearance-traces.py",
+            "evidence/final/trajectories/observer-off-appearance-result-1788813867223597772.json",
+            "evidence/final/trajectories/observer-on-appearance-result-1788813857896589321.json"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "13.3",
           "status": "PASS",
-          "observation": "The client barrier required loaded blocks/entities and matching tick; invalid observations were rejected.",
+          "original_requirement": "指定區域完成區塊與實體載入後產生畫面；資料缺失時回傳未就緒狀態，禁止將缺失畫面標記為有效觀測。",
+          "review_observation": "The client barrier required loaded blocks/entities and matching tick; invalid observations were rejected.",
           "evidence_paths": [
-            "evidence/final/render/cameras",
-            "evidence/final/render/videos/1788813777216853792",
+            "client-observer/test-frame-errors.py",
+            "client-observer/test-moving-probe.py",
             "evidence/final/render/barrier/1788813787849765878/results.json.gz",
-            "evidence/closure/performance.json",
-            "evidence/final/trajectories"
+            "evidence/final/render/probe/1788813756337339430/result.json.gz",
+            "server/src/main/lab/frames.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "13.4",
           "status": "PASS",
-          "observation": "FFmpeg decoded all three videos; metadata records indices, ticks, render time and i915 GPU counters.",
+          "original_requirement": "FFmpeg 輸出影片通過解碼檢查，旁錄檔記錄 frame_index 與 server_tick，報告包含渲染耗時及 GPU 用量。",
+          "review_observation": "FFmpeg decoded all three videos; metadata records indices, ticks, render time and i915 GPU counters.",
           "evidence_paths": [
-            "evidence/final/render/cameras",
-            "evidence/final/render/videos/1788813777216853792",
-            "evidence/final/render/barrier/1788813787849765878/results.json.gz",
+            "client-observer/test-videos.py",
             "evidence/closure/performance.json",
-            "evidence/final/trajectories"
+            "evidence/final/render/videos/1788813777216853792/frames.json.gz",
+            "evidence/final/render/videos/1788813777216853792/result.json.gz",
+            "evidence/final/training/images-fresh/image-training.json.gz"
           ]
         }
       ]
@@ -750,54 +794,56 @@
       "report": "reports/14.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "14.1",
           "status": "PASS",
-          "observation": "Chests, Actors, turret, powered circuitry and persisted effects/deaths/pregnancies were observed.",
+          "original_requirement": "測試區放入箱子、怪物、砲台、待觸發紅石及區域效果，回傳資料覆蓋 schema 欄位與自訂狀態。",
+          "review_observation": "Chests, Actors, turret, powered circuitry and persisted effects/deaths/pregnancies were observed.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812369676411132-test_schema_pagination_and_hash.json.gz",
-            "evidence/final/integration/1788812369806456664-test_unloaded_region_and_tick_conflict.json.gz",
-            "evidence/final/render/probe/1788813756337339430/result.json.gz",
             "evidence/final/persistence/restart-1788812528652870983.json.gz",
-            "server/config/content-config/snapshot_schema.json"
+            "server/config/content-config/snapshot_schema.json",
+            "server/src/test/test_snapshot_live.py",
+            "tools/test-persistence.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "14.2",
           "status": "PASS",
-          "observation": "Coordinate/Actor queries matched reference data; unknown fields and unloaded chunks returned explicit errors.",
+          "original_requirement": "Python 查詢指定座標與 actor_id，結果符合伺服器端參考值；未知欄位及載入失敗具有錯誤碼。",
+          "review_observation": "Coordinate/Actor queries matched reference data; unknown fields and unloaded chunks returned explicit errors.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812369676411132-test_schema_pagination_and_hash.json.gz",
             "evidence/final/integration/1788812369806456664-test_unloaded_region_and_tick_conflict.json.gz",
-            "evidence/final/render/probe/1788813756337339430/result.json.gz",
-            "evidence/final/persistence/restart-1788812528652870983.json.gz",
-            "server/config/content-config/snapshot_schema.json"
+            "server/src/test/test_snapshot_live.py"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "14.3",
           "status": "PASS",
-          "observation": "Eight pages reconstructed 8192 blocks with one snapshot_id and matching SHA; competing snapshot and tick-conflict cases passed.",
+          "original_requirement": "分頁重組結果的區域範圍、資料筆數、snapshot_id 與雜湊符合伺服器輸出，tick 衝突請求遭拒絕。",
+          "review_observation": "Eight pages reconstructed 8192 blocks with one snapshot_id and matching SHA; competing snapshot and tick-conflict cases passed.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812369676411132-test_schema_pagination_and_hash.json.gz",
             "evidence/final/integration/1788812369806456664-test_unloaded_region_and_tick_conflict.json.gz",
-            "evidence/final/render/probe/1788813756337339430/result.json.gz",
-            "evidence/final/persistence/restart-1788812528652870983.json.gz",
-            "server/config/content-config/snapshot_schema.json"
+            "evidence/final/integration/1788812381793412415-test_snapshot_pages_survive_second_query.json.gz",
+            "server/src/test/test_snapshot_live.py",
+            "server/src/test/test_worldedit_live.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "14.4",
           "status": "PASS",
-          "observation": "Top-down probe frames matched snapshot tick and coordinates; declared adapter gaps were empty.",
+          "original_requirement": "鳥瞰圖與快照具有同一 tick，包含對應座標標記；內部 adapter 的讀取缺口欄位列入 BLOCKED 紀錄。",
+          "review_observation": "Top-down probe frames matched snapshot tick and coordinates; declared adapter gaps were empty.",
           "evidence_paths": [
-            "evidence/final/integration/1788812369676411132-test_schema_pagination_and_hash.json.gz",
-            "evidence/final/integration/1788812369806456664-test_unloaded_region_and_tick_conflict.json.gz",
+            "client-observer/test-moving-probe.py",
             "evidence/final/render/probe/1788813756337339430/result.json.gz",
-            "evidence/final/persistence/restart-1788812528652870983.json.gz",
             "server/config/content-config/snapshot_schema.json"
           ]
         }
@@ -809,56 +855,65 @@
       "report": "reports/15.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "15.1",
           "status": "PASS",
-          "observation": "Browser move/jump/dig/place/inventory/craft/equip/melee/gun/skill passed; death was exercised against the survival reference.",
+          "original_requirement": "用戶完成 MVP 能力清單，對照原版生存人物記錄結果；capabilities.yaml 列出原版能力、預期限制及實作缺口。",
+          "review_observation": "Browser move/jump/dig/place/inventory/craft/equip/melee/gun/skill passed; death was exercised against the survival reference.",
           "evidence_paths": [
-            "server/config/content-config/capabilities.yaml",
             "evidence/final/browser/1788813156389/result.json.gz",
             "evidence/final/gametest/survival-reference.json.gz",
-            "evidence/final/closure/native-suite.json",
-            "report-scope.md"
-          ]
+            "server/config/content-config/capabilities.yaml"
+          ],
+          "functional_scope": "MVP executed; full vanilla parity FAIL. See reports/15.md and capabilities.yaml."
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "15.2",
           "status": "PASS",
-          "observation": "Native input, movement and velocity stayed unchanged while frozen until Step.",
+          "original_requirement": "人形 Actor 在凍結期間的移動、冷卻及技能狀態變化量為零，登入玩家輸入等待下一次合法步進。",
+          "review_observation": "Native input, movement and velocity stayed unchanged while frozen until Step.",
           "evidence_paths": [
-            "server/config/content-config/capabilities.yaml",
-            "evidence/final/browser/1788813156389/result.json.gz",
-            "evidence/final/gametest/survival-reference.json.gz",
+            "client-observer/test-native-input.py",
             "evidence/final/closure/native-suite.json",
-            "report-scope.md"
-          ]
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "evidence/final/controls/native-input-result-1788813756012265083.json",
+            "evidence/final/integration/1788812372980554719-test_grounded_jump_and_frozen_velocity.json.gz",
+            "server/src/test/test_spawn_sources_live.py"
+          ],
+          "functional_scope": "MVP executed; full vanilla parity FAIL. See reports/15.md and capabilities.yaml."
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "15.3",
           "status": "PASS",
-          "observation": "Human Actor trajectories matched PLAY/SPRINT with observers present/absent.",
+          "original_requirement": "相同動作序列在 PLAY 與 SPRINT 產生相同 Actor 狀態軌跡，登入玩家及鏡頭存在與否納入對照。",
+          "review_observation": "Human Actor trajectories matched PLAY/SPRINT with observers present/absent.",
           "evidence_paths": [
-            "server/config/content-config/capabilities.yaml",
-            "evidence/final/browser/1788813156389/result.json.gz",
-            "evidence/final/gametest/survival-reference.json.gz",
-            "evidence/final/closure/native-suite.json",
-            "report-scope.md"
-          ]
+            "client-observer/test-appearance-traces.py",
+            "evidence/final/trajectories/observer-off-appearance-result-1788813867223597772.json",
+            "evidence/final/trajectories/observer-on-appearance-result-1788813857896589321.json"
+          ],
+          "functional_scope": "MVP executed; full vanilla parity FAIL. See reports/15.md and capabilities.yaml."
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "15.4",
           "status": "PASS",
-          "observation": "Creative/console requests were rejected; capability gaps are explicitly FAIL.",
+          "original_requirement": "創造模式與管理指令請求回傳拒絕；能力缺口保留 FAIL／BLOCKED，禁止以 MVP 子集宣稱原版能力全覆蓋。",
+          "review_observation": "Creative/console requests were rejected; capability gaps are explicitly FAIL.",
           "evidence_paths": [
-            "server/config/content-config/capabilities.yaml",
+            "REPORT.md",
+            "RUNBOOK.md",
+            "evidence/closure/final-evidence-index.json.gz",
             "evidence/final/browser/1788813156389/result.json.gz",
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/gametest/survival-reference.json.gz",
-            "evidence/final/closure/native-suite.json",
-            "report-scope.md"
-          ]
+            "evidence/final/integration/1788812346318038323-test_reject_unknown_actor_and_admin.json.gz",
+            "report-scope.md",
+            "reports/15.md",
+            "server/config/content-config/capabilities.yaml",
+            "server/src/test/test_control_live.py"
+          ],
+          "functional_scope": "MVP executed; full vanilla parity FAIL. See reports/15.md and capabilities.yaml."
         }
       ],
       "capability_failures": {
@@ -906,55 +961,57 @@
       "report": "reports/16.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "16.1",
           "status": "PASS",
-          "observation": "Direct ledger checks verified new actor_id, parents, seed and the parents' shared abilities.",
+          "original_requirement": "合法配對消耗配置資源，後代在指定 tick 生成，父母身份及遺傳能力符合規則。",
+          "review_observation": "Direct ledger checks verified new actor_id, parents, seed and the parents' shared abilities.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "evidence/final/commands/1788814072058095485-fresh-final-contracts.json",
+            "evidence/final/integration/1788812361332029730-test_birth_and_maturity.json.gz",
             "evidence/final/integration/final-contracts.json.gz",
-            "evidence/final/integration/1788812349641095472-test_breeding_resource_and_maturity_rejections.json.gz",
-            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz",
-            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
-            "server/config/content-config/lifecycle.json"
+            "server/src/test/test_lifecycle_live.py",
+            "tools/test-final-contracts.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "16.2",
           "status": "PASS",
-          "observation": "Insufficient resources, immature parents and population cap 20 rejected without resource/state changes.",
+          "original_requirement": "資源不足、成熟條件缺失及人口達上限的配對拒絕執行，資源與人口符合拒絕前紀錄。",
+          "review_observation": "Insufficient resources, immature parents and population cap 20 rejected without resource/state changes.",
           "evidence_paths": [
-            "evidence/final/integration/final-contracts.json.gz",
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812349641095472-test_breeding_resource_and_maturity_rejections.json.gz",
-            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz",
-            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
-            "server/config/content-config/lifecycle.json"
+            "evidence/final/integration/1788812356741416868-test_population_and_summon_limits.json.gz",
+            "server/src/test/test_lifecycle_limits_live.py"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "16.3",
           "status": "PASS",
-          "observation": "Pregnancy, mature child, ancestry and abilities survived two restarts.",
+          "original_requirement": "後代於指定成長 tick 取得成熟狀態，存檔重啟後保存生命週期、血統及能力。",
+          "review_observation": "Pregnancy, mature child, ancestry and abilities survived two restarts.",
           "evidence_paths": [
-            "evidence/final/integration/final-contracts.json.gz",
-            "evidence/final/integration/1788812349641095472-test_breeding_resource_and_maturity_rejections.json.gz",
             "evidence/final/persistence/consumed-child-1788812560615259409.json.gz",
-            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
-            "server/config/content-config/lifecycle.json"
+            "evidence/final/persistence/restart-1788812528652870983.json.gz",
+            "tools/test-consumed-restart.py",
+            "tools/test-persistence.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "16.4",
           "status": "PASS",
-          "observation": "PLAY/SPRINT replays matched birth/maturity ticks and capabilities; population stayed within cap.",
+          "original_requirement": "相同種子與操作在 PLAY／SPRINT 的出生 tick、成長 tick 及能力結果相等，人口數符合配置上限。",
+          "review_observation": "PLAY/SPRINT replays matched birth/maturity ticks and capabilities; population stayed within cap.",
           "evidence_paths": [
+            "evidence/final/commands/1788814072058095485-fresh-final-contracts.json",
             "evidence/final/integration/final-contracts.json.gz",
-            "evidence/final/integration/1788812349641095472-test_breeding_resource_and_maturity_rejections.json.gz",
-            "evidence/final/persistence/consumed-child-1788812560615259409.json.gz",
             "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
-            "server/config/content-config/lifecycle.json"
+            "server/src/main/lab/mechanism_script.py",
+            "tools/test-final-contracts.py",
+            "tools/test-mechanisms.py"
           ]
         }
       ]
@@ -965,51 +1022,57 @@
       "report": "reports/17.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "17.1",
           "status": "PASS",
-          "observation": "Both live roles used reset/step/observation with server identity/health cross-checks.",
+          "original_requirement": "高級怪物與人形角色經相同 Env 接口完成 reset、step 及觀测，身份映射與伺服器資料相等。",
+          "review_observation": "Both live roles used reset/step/observation with server identity/health cross-checks.",
           "evidence_paths": [
-            "evidence/final/integration/1788812348332616902-test_dynamic_slot_birth_death_and_exhaustion.json.gz",
-            "evidence/final/integration/1788812361634252713-test_role_capability_mask_and_server_refusal.json.gz",
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "evidence/final/commands/1788814461526012476-fresh-official-env-checkers.log.gz",
+            "evidence/final/integration/1788812348474577207-test_task_success_and_time_limit.json.gz",
             "evidence/final/training/env-checkers-cold.json",
-            "server/config/content-config/scenario.yaml"
+            "server/src/test/test_env_outcomes_live.py",
+            "tools/test-env-checkers.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "17.2",
           "status": "PASS",
-          "observation": "Removing humanoid summon capability changed its mask; the sentinel mask remained enabled and illegal submission was refused.",
+          "original_requirement": "不同角色收到符合能力清單的 action mask，非法動作在伺服器端拒絕執行。",
+          "review_observation": "Removing humanoid summon capability changed its mask; the sentinel mask remained enabled and illegal submission was refused.",
           "evidence_paths": [
-            "evidence/final/integration/1788812348332616902-test_dynamic_slot_birth_death_and_exhaustion.json.gz",
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812361634252713-test_role_capability_mask_and_server_refusal.json.gz",
-            "evidence/final/training/env-checkers-cold.json",
-            "server/config/content-config/scenario.yaml"
+            "server/src/test/test_masks_live.py"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "17.3",
           "status": "PASS",
-          "observation": "Birth filled reserved; death removed human; observation shapes and possible_agents stayed fixed.",
+          "original_requirement": "死亡移除存活 Agent，出生使用預留名額；事件後的張量形狀與 possible_agents 定義相等。",
+          "review_observation": "Birth filled reserved; death removed human; observation shapes and possible_agents stayed fixed.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
             "evidence/final/integration/1788812348332616902-test_dynamic_slot_birth_death_and_exhaustion.json.gz",
-            "evidence/final/integration/1788812361634252713-test_role_capability_mask_and_server_refusal.json.gz",
-            "evidence/final/training/env-checkers-cold.json",
-            "server/config/content-config/scenario.yaml"
+            "server/src/test/test_dynamic_live.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "17.4",
           "status": "PASS",
-          "observation": "Official Gymnasium and PettingZoo Parallel checks passed; exhausted birth slots returned TRAINING_SLOT_CAP:1 without mutation.",
+          "original_requirement": "Gymnasium 環境檢查與 PettingZoo Parallel API 檢查通過，名額耗盡情境回傳配置定義的生成拒絕結果。",
+          "review_observation": "Official Gymnasium and PettingZoo Parallel checks passed; exhausted birth slots returned TRAINING_SLOT_CAP:1 without mutation.",
           "evidence_paths": [
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "evidence/final/commands/1788814461526012476-fresh-official-env-checkers.log.gz",
             "evidence/final/integration/1788812348332616902-test_dynamic_slot_birth_death_and_exhaustion.json.gz",
-            "evidence/final/integration/1788812361634252713-test_role_capability_mask_and_server_refusal.json.gz",
             "evidence/final/training/env-checkers-cold.json",
-            "server/config/content-config/scenario.yaml"
+            "server/src/test/test_dynamic_live.py",
+            "tools/test-env-checkers.py"
           ]
         }
       ]
@@ -1020,51 +1083,59 @@
       "report": "reports/18.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "18.1",
           "status": "PASS",
-          "observation": "Independent worlds/PIDs/ports were exercised; B completed 805 checks during A reset/crash/timeout recovery.",
+          "original_requirement": "兩個實例完成十個回合，實例 A 的 reset 與崩潰測試期間，實例 B 的世界、tick 及連線維持其測試序列。",
+          "review_observation": "Independent worlds/PIDs/ports were exercised; B completed 805 checks during A reset/crash/timeout recovery.",
           "evidence_paths": [
-            "evidence/final/episodes",
-            "evidence/final/training/structured-fresh/training.json",
-            "evidence/final/integration/1788812348474577207-test_task_success_and_time_limit.json.gz",
-            "evidence/closure/fresh-result.json"
+            "evidence/final/episodes/a-1788812667366406128-result.json",
+            "evidence/final/episodes/b-1788812667358630622-result.json",
+            "evidence/final/episodes/isolation-result-1788812666819221747.json",
+            "tools/test-episodes.py",
+            "tools/test-isolation.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "18.2",
           "status": "PASS",
-          "observation": "CPU PyTorch update: loss 0.0169644, gradient norm 0.00742281, parameter delta 0.515311; model reload passed.",
+          "original_requirement": "PyTorch 策略完成一次訓練批次，loss 為有限值，梯度及參數更新具有紀錄，模型檔通過載入測試。",
+          "review_observation": "CPU PyTorch update: loss 0.0169644, gradient norm 0.00742281, parameter delta 0.515311; model reload passed.",
           "evidence_paths": [
-            "evidence/final/episodes",
-            "evidence/final/training/structured-fresh/training.json",
-            "evidence/final/integration/1788812348474577207-test_task_success_and_time_limit.json.gz",
-            "evidence/closure/fresh-result.json"
+            "evidence/final/training/structured-fresh/policy.pt",
+            "evidence/final/training/structured-fresh/training.json"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "18.3",
           "status": "PASS",
-          "observation": "All ten replays per instance shared selected hash bfdbe0bd\u2026ae39b; normalized complete mechanism traces also matched.",
+          "original_requirement": "相同世界副本、版本、平台、種子與動作完成三次重放，選定狀態雜湊相等；差異附對照檔。",
+          "review_observation": "All ten replays per instance shared selected hash bfdbe0bd…ae39b; normalized complete mechanism traces also matched.",
           "evidence_paths": [
-            "evidence/final/episodes",
-            "evidence/final/training/structured-fresh/training.json",
-            "evidence/final/integration/1788812348474577207-test_task_success_and_time_limit.json.gz",
-            "evidence/closure/fresh-result.json"
+            "evidence/final/episodes/a-1788812667366406128-result.json",
+            "evidence/final/episodes/b-1788812667358630622-result.json",
+            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
+            "server/src/main/lab/mechanism_script.py",
+            "tools/test-episodes.py",
+            "tools/test-mechanisms.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "18.4",
           "status": "PASS",
-          "observation": "Process kill and RPC timeout returned truncated reasons; success/death returned terminated; failed instances recovered.",
+          "original_requirement": "程序崩潰與 RPC 超時標記 truncated，任務成功或角色死亡依任務配置標記 terminated，實例管理器完成故障實例回收。",
+          "review_observation": "Process kill and RPC timeout returned truncated reasons; success/death returned terminated; failed instances recovered.",
           "evidence_paths": [
-            "evidence/final/episodes",
-            "evidence/final/training/structured-fresh/training.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.json",
+            "evidence/final/commands/1788812341471847023-fresh-core.log.gz",
+            "evidence/final/commands/1788816257502740990-audit-timing-stop-all.json",
+            "evidence/final/episodes/isolation-result-1788812666819221747.json",
+            "evidence/final/integration/1788812348332616902-test_dynamic_slot_birth_death_and_exhaustion.json.gz",
             "evidence/final/integration/1788812348474577207-test_task_success_and_time_limit.json.gz",
-            "evidence/closure/fresh-result.json"
+            "evidence/final/process/stop-1788816259653272459.json",
+            "server/src/main/lab/process_state.py",
+            "server/src/test/test_dynamic_live.py",
+            "server/src/test/test_env_outcomes_live.py",
+            "tools/test-isolation.py"
           ]
         }
       ]
@@ -1075,59 +1146,67 @@
       "report": "reports/19.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "19.1",
           "status": "PASS",
-          "observation": "Human and enhanced-monster follow views produced uint8 RGB 128\u00d7128\u00d73 through native OpenGL and mapped frame files.",
+          "original_requirement": "CraftGround fork 連接自建 Fabric 伺服器，兩種 Actor 視角產生指定尺寸 RGB，附啟動指令及整合差異。",
+          "review_observation": "Human and enhanced-monster follow views produced uint8 RGB 128×128×3 through native OpenGL and mapped frame files.",
           "evidence_paths": [
-            "evidence/final/training/images-fresh/image-training.json.gz",
-            "evidence/final/render/probe/1788813756337339430/result.json.gz",
-            "evidence/final/render/barrier/1788813787849765878/results.json.gz",
+            "RUNBOOK.md",
             "client-observer/src/main/craftground/NOTICE.txt",
+            "evidence/final/commands/1788815959851514308-audit-image-stage-timings.json",
+            "evidence/final/training/image-timing/policy.pt",
+            "evidence/final/training/image-timing/result.json.gz",
             "report-scope.md",
-            "RUNBOOK.md"
+            "tools/capture_timing.py",
+            "tools/test-image-timings.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "19.2",
           "status": "PASS",
-          "observation": "One-tick probe movement/color matched snapshot/frame metadata; stale tick/frame and wrong episode were rejected.",
+          "original_requirement": "測試物件在指定 tick 改變顏色與位置，RGB、伺服器快照及 frame_id 對照相符，舊畫面與錯回合畫面拒絕接納。",
+          "review_observation": "One-tick probe movement/color matched snapshot/frame metadata; stale tick/frame and wrong episode were rejected.",
           "evidence_paths": [
-            "evidence/final/training/images-fresh/image-training.json.gz",
-            "evidence/final/render/probe/1788813756337339430/result.json.gz",
+            "client-observer/test-frame-errors.py",
+            "client-observer/test-moving-probe.py",
             "evidence/final/render/barrier/1788813787849765878/results.json.gz",
-            "client-observer/src/main/craftground/NOTICE.txt",
-            "report-scope.md",
-            "RUNBOOK.md"
+            "evidence/final/render/probe/1788813756337339430/result.json.gz",
+            "server/src/main/lab/frames.py"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "19.3",
           "status": "PASS",
-          "observation": "Image policy update passed: loss 2.14052, gradient 0.909117, parameter delta 0.343973; model reload succeeded.",
+          "original_requirement": "圖像觀測進入 PyTorch 策略並完成一次參數更新，報告記錄擷取、傳輸、推論時間及 GPU 記憶體。",
+          "review_observation": "Separate-stage image experiment passed: native capture 5.06–24.32 ms, real memmap/copy transfer 0.499–0.608 ms, CPU inference 2.483 ms, backward/update 7.375 ms. Loss 2.14290, gradient 0.901617, parameter delta 0.343844; model reload passed; policy GPU memory 0.",
           "evidence_paths": [
-            "evidence/final/training/images-fresh/image-training.json.gz",
-            "evidence/final/render/probe/1788813756337339430/result.json.gz",
-            "evidence/final/render/barrier/1788813787849765878/results.json.gz",
+            "RUNBOOK.md",
             "client-observer/src/main/craftground/NOTICE.txt",
+            "evidence/final/commands/1788815959851514308-audit-image-stage-timings.json",
+            "evidence/final/training/image-timing/policy.pt",
+            "evidence/final/training/image-timing/result.json.gz",
             "report-scope.md",
-            "RUNBOOK.md"
+            "tools/capture_timing.py",
+            "tools/test-image-timings.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "19.4",
           "status": "PASS",
-          "observation": "Model/render wait tick deltas were zero. CPU inference/update took 0.00532 s; policy GPU memory was 0; capture/i915 counters are retained.",
+          "original_requirement": "渲染等待及模型等待期間 tick 增量為零；外部伺服器、自訂 Actor 或同步屏障整合受阻時標記 BLOCKED 並保留重現原型。",
+          "review_observation": "Model/render wait tick deltas were zero. First capture took 3.324 s including pack/barrier wait; subsequent complete adapter calls took 0.214–0.219 s. These totals include more than transfer.",
           "evidence_paths": [
-            "evidence/final/training/images-fresh/image-training.json.gz",
-            "evidence/final/render/probe/1788813756337339430/result.json.gz",
-            "evidence/final/render/barrier/1788813787849765878/results.json.gz",
+            "RUNBOOK.md",
             "client-observer/src/main/craftground/NOTICE.txt",
+            "client-observer/test-frame-errors.py",
+            "evidence/final/commands/1788815959851514308-audit-image-stage-timings.json",
+            "evidence/final/render/barrier/1788813787849765878/results.json.gz",
+            "evidence/final/training/image-timing/policy.pt",
+            "evidence/final/training/image-timing/result.json.gz",
             "report-scope.md",
-            "RUNBOOK.md"
+            "server/src/main/lab/frames.py",
+            "tools/capture_timing.py",
+            "tools/test-image-timings.py"
           ]
         }
       ]
@@ -1138,59 +1217,68 @@
       "report": "reports/20.md",
       "criteria": [
         {
-          "number": 1,
-          "scope": "specified MVP check",
+          "id": "20.1",
           "status": "PASS",
-          "observation": "Visually identified road/gun/monster-head regions at the same camera/tick each showed 100% expected magenta-change pixels.",
+          "original_requirement": "兩組資源包在相同鏡頭與 tick 產生圖像，指定物件區域具有預期外觀差異，附圖像及資產來源。",
+          "review_observation": "Visually identified road/gun/monster-head regions at the same camera/tick each showed 100% expected magenta-change pixels.",
           "evidence_paths": [
-            "evidence/final/render/object-rois.json",
+            "client-observer/cameras.json",
+            "client-observer/test-cameras.py",
+            "evidence/closure/assets.json.gz",
+            "evidence/final/render/cameras/experiment-1788813776848122645.json.gz",
             "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
             "evidence/final/render/cameras/follow-training/raw-1788813773608407835.png",
-            "evidence/final/trajectories",
-            "evidence/closure/assets.json.gz",
-            "evidence/closure/fresh-build-artifacts.json"
+            "evidence/final/render/object-rois.json",
+            "tools/test-texture-rois.py"
           ]
         },
         {
-          "number": 2,
-          "scope": "specified MVP check",
+          "id": "20.2",
           "status": "PASS",
-          "observation": "Both packs and PLAY/SPRINT produced equal normalized mechanism trajectories, including movement/projectiles, damage and ammunition.",
+          "original_requirement": "相同種子與動作在兩組資源包下產生相同碰撞、傷害、物品消耗及世界狀態軌跡。",
+          "review_observation": "Both packs and PLAY/SPRINT produced equal normalized mechanism trajectories, including movement/projectiles, damage and ammunition.",
           "evidence_paths": [
-            "evidence/final/render/object-rois.json",
-            "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
-            "evidence/final/render/cameras/follow-training/raw-1788813773608407835.png",
-            "evidence/final/trajectories",
-            "evidence/closure/assets.json.gz",
-            "evidence/closure/fresh-build-artifacts.json"
+            "client-observer/test-appearance-traces.py",
+            "evidence/final/trajectories/mechanism-result-1788812439375219712.json",
+            "evidence/final/trajectories/observer-off-appearance-result-1788813867223597772.json",
+            "evidence/final/trajectories/observer-on-appearance-result-1788813857896589321.json",
+            "server/src/main/lab/mechanism_script.py",
+            "tools/test-mechanisms.py"
           ]
         },
         {
-          "number": 3,
-          "scope": "specified MVP check",
+          "id": "20.3",
           "status": "PASS",
-          "observation": "Missing pack returned an error; valid frame timestamps followed resource-load completion and matched episode pack hashes.",
+          "original_requirement": "資源載入失敗回傳錯誤，第一張有效觀測的產生時間晚於載入完成事件，觀測雜湊符合 episode 配置。",
+          "review_observation": "Missing pack returned an error; valid frame timestamps followed resource-load completion and matched episode pack hashes.",
           "evidence_paths": [
-            "evidence/final/render/object-rois.json",
+            "client-observer/cameras.json",
+            "client-observer/test-cameras.py",
+            "client-observer/test-frame-errors.py",
+            "evidence/final/render/barrier/1788813787849765878/results.json.gz",
+            "evidence/final/render/cameras/experiment-1788813776848122645.json.gz",
             "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
-            "evidence/final/render/cameras/follow-training/raw-1788813773608407835.png",
-            "evidence/final/trajectories",
-            "evidence/closure/assets.json.gz",
-            "evidence/closure/fresh-build-artifacts.json"
+            "server/src/main/lab/frames.py"
           ]
         },
         {
-          "number": 4,
-          "scope": "specified MVP check",
+          "id": "20.4",
           "status": "PASS",
-          "observation": "Both pack ZIPs rebuilt with identical hashes; texture/model/mapping sources are in the asset manifest.",
+          "original_requirement": "結案版本鎖包含資源包、貼圖、模型及映射檔雜湊，重放使用鎖定資產並產生對應外觀結果。",
+          "review_observation": "Both pack ZIPs rebuilt with identical hashes; texture/model/mapping sources are in the asset manifest.",
           "evidence_paths": [
-            "evidence/final/render/object-rois.json",
-            "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
-            "evidence/final/render/cameras/follow-training/raw-1788813773608407835.png",
-            "evidence/final/trajectories",
             "evidence/closure/assets.json.gz",
-            "evidence/closure/fresh-build-artifacts.json"
+            "evidence/closure/fresh-build-artifacts.json",
+            "evidence/commands/1788812155923214583-complete-locked-fresh-directory-build.json",
+            "evidence/commands/1788812155923214583-complete-locked-fresh-directory-build.log.gz",
+            "evidence/final/render/cameras/follow-training/raw-1788813773608407835.png",
+            "evidence/final/render/object-rois.json",
+            "evidence/preflight/build-candidates.json",
+            "mod/gradle.lockfile",
+            "mod/gradle/verification-metadata.xml",
+            "tools/test-texture-rois.py",
+            "uv.lock",
+            "versions.lock.json"
           ]
         }
       ]
@@ -1198,10 +1286,86 @@
   ],
   "route_count": 20,
   "criteria_count": 80,
+  "project_criteria": [
+    {
+      "id": "project.1",
+      "status": "PASS",
+      "original_requirement": "二十項目標具有 PASS、FAIL 或 BLOCKED 結論；FAIL 附重現步驟，BLOCKED 附缺失條件及下一個驗證實驗。",
+      "review_observation": "Twenty conclusions recorded; route 15 capability failures have reproduction and a next experiment.",
+      "evidence_paths": [
+        "REPORT.md",
+        "RUNBOOK.md",
+        "evidence/closure/final-evidence-index.json.gz",
+        "report-scope.md",
+        "reports/15.md"
+      ]
+    },
+    {
+      "id": "project.2",
+      "status": "PASS",
+      "original_requirement": "測試原型、啟動指令、設定、日誌、狀態快照及圖像存入同一 Git 專案或其證據目錄，報告引用對應路徑。",
+      "review_observation": "Prototypes, commands, configuration and actual logs/snapshots/images are local Git deliverables.",
+      "evidence_paths": [
+        "REPORT.md",
+        "RUNBOOK.md",
+        "client-observer/cameras.json",
+        "client-observer/test-cameras.py",
+        "client-observer/test-videos.py",
+        "evidence/closure/final-evidence-index.json.gz",
+        "evidence/final/render/cameras/experiment-1788813776848122645.json.gz",
+        "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
+        "evidence/final/render/videos/1788813777216853792/frames.json.gz",
+        "evidence/final/render/videos/1788813777216853792/result.json.gz",
+        "report-scope.md",
+        "reports/15.md"
+      ]
+    },
+    {
+      "id": "project.3",
+      "status": "PASS",
+      "original_requirement": "執行結束產生 `versions.lock.json`、`uv.lock`、Gradle 依賴鎖及驗證中繼資料；候選組合、失敗組合與選用組合具有版本紀錄。",
+      "review_observation": "Final and failed candidate combinations, dependency locks and SHA-256 manifests are present.",
+      "evidence_paths": [
+        "evidence/closure/assets.json.gz",
+        "evidence/preflight/build-candidates.json",
+        "mod/gradle.lockfile",
+        "mod/gradle/verification-metadata.xml",
+        "uv.lock",
+        "versions.lock.json"
+      ]
+    },
+    {
+      "id": "project.4",
+      "status": "PASS",
+      "original_requirement": "使用結案鎖檔建立新 Ubuntu 工作目錄，執行建置及路線測試；報告區分「評估完成」與「功能通過」，禁止以規劃文字充當執行證據。",
+      "review_observation": "Fresh Ubuntu worktree built the locked source; fresh route executions and first-launch retry have actual exit codes. Evaluation is distinct from full functionality.",
+      "evidence_paths": [
+        "REPORT.md",
+        "RUNBOOK.md",
+        "evidence/closure/final-evidence-index.json.gz",
+        "evidence/closure/fresh-build-artifacts.json",
+        "evidence/commands/1788812155923214583-complete-locked-fresh-directory-build.json",
+        "evidence/commands/1788812155923214583-complete-locked-fresh-directory-build.log.gz",
+        "report-scope.md",
+        "reports/15.md"
+      ]
+    }
+  ],
+  "total_criteria_count": 84,
+  "review_source": "evidence/closure/requirement-review.json.gz",
+  "review_sha256": "fed14b01c252a6b96fb2afda37a1594c0b6327035a915e5af3b308ecb5ca9ded",
   "status_counts": {
     "PASS": 19,
     "FAIL": 1,
     "BLOCKED": 0
   },
-  "status_policy": "Route 15 conservatively retains FAIL for documented vanilla parity gaps; its specified MVP experiments passed."
+  "status_policy": "Acceptance evaluation obligation met; functional conclusions remain separate. Route 15 retains full vanilla capability FAIL.",
+  "known_limits": [
+    "Route 15 full vanilla parity FAIL; specified MVP and recording obligations met.",
+    "Fresh directory on the same Ubuntu installation with verified dependency caches.",
+    "MCP replay substitutes episode/lease/random IDs and uses relative ticks.",
+    "CraftGround capture-only fork with project-owned server/Actor synchronization.",
+    "PettingZoo reserved-slot warning retained although official assertions passed.",
+    "GPU is Intel i915 for rendering; policy updates and inference ran on CPU."
+  ]
 }

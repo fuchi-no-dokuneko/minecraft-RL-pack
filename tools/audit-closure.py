@@ -35,7 +35,10 @@ for p in [ROOT/'REPORT.md',ROOT/'README.md',ROOT/'RUNBOOK.md',*list((ROOT/'repor
 assert not broken,broken
 routes=json.loads((ROOT/'evidence/closure/routes.json').read_text())
 assert routes['route_count']==20 and routes['criteria_count']==80
+assert routes['total_criteria_count']==84 and len(routes['project_criteria'])==4
+assert digest(ROOT/routes['review_source'])==routes['review_sha256']
 result={'pass':True,'archived_evidence_files':count,'authored_files_checked':authored,
+ 'original_acceptance_criteria':84,'validation_scope':'Artifact integrity and review consistency; behavioral judgments are in the explicit requirement review.',
  'broken_report_links':broken,'route_counts':routes['status_counts'],
  'known_interrupted_files_excluded':'evidence/recovery/audit-1788807977368098253.json.gz',
  'generated_lock_and_installed_wrapper_size_exemptions':sorted(exempt)}

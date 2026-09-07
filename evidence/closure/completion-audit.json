@@ -1,0 +1,30 @@
+{
+  "checked_at_unix": 1788816997.0913079,
+  "uid": 1001,
+  "running_application_pids": [],
+  "listening_test_ports": {
+    "18443": false,
+    "25575": false,
+    "19443": false,
+    "25576": false,
+    "19444": false
+  },
+  "application_commit": "ada913f93898c962940723d5442207bb33ac3cdd",
+  "current_root_differences_from_original_source_manifest": [
+    "README.md",
+    "RUNBOOK.md",
+    "text-coverage.txt",
+    "todo.txt",
+    "tools/test-env-checkers.py"
+  ],
+  "difference_scope": "Four updated delivery documents plus the separately hashed supplemental official environment-checker experiment; application implementation unchanged.",
+  "fresh_source_file_count": 276,
+  "fresh_directory_proof": "evidence/closure/fresh-result.json",
+  "reviewed_original_requirements": "evidence/closure/requirement-review.json.gz",
+  "project_acceptance_criteria": 4,
+  "route_acceptance_criteria": 80,
+  "evaluation_complete": true,
+  "full_functionality_passed": false,
+  "archived_files_in_git_index": 397,
+  "missing_archived_files_in_git_index": []
+}

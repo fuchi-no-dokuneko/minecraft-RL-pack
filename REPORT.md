@@ -40,5 +40,5 @@ same Ubuntu installation. First native launch needed the Continue welcome button
 新目录重建四类产物哈希相同；同一 Ubuntu 复用已验证缓存，首次原生登录需按 Continue。
 
 [Run / 執行 / 执行](RUNBOOK.md) · [Versions / 版本](versions.lock.json) ·
-[80 checks / 驗收 / 验收](evidence/closure/routes.json) ·
+[84 original checks / 原文驗收 / 原文验收](evidence/closure/routes.json) ·
 [Limits / 限制](report-scope.md) · [Failures / 失敗 / 失败](reports/failures.md).

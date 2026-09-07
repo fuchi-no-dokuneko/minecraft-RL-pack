@@ -1,7 +1,9 @@
 {
   "pass": true,
-  "archived_evidence_files": 372,
-  "authored_files_checked": 322,
+  "archived_evidence_files": 397,
+  "authored_files_checked": 325,
+  "original_acceptance_criteria": 84,
+  "validation_scope": "Artifact integrity and review consistency; behavioral judgments are in the explicit requirement review.",
   "broken_report_links": [],
   "route_counts": {
     "PASS": 19,

@@ -9,6 +9,8 @@ target=Path('/mnt/agnet/AI-agent-media/milestone/minecraft')/stamp;target.mkdir(
 names=['REPORT.md','RUNBOOK.md','report-scope.md','versions.lock.json',
  'evidence/closure/audit.json','evidence/closure/fresh-result.json','evidence/closure/fresh-build-artifacts.json',
  'evidence/closure/performance.json','evidence/closure/routes.json',
+ 'evidence/closure/requirement-review.json.gz','evidence/closure/original-acceptance.json.gz',
+ 'evidence/final/training/image-timing/result.json.gz',
  'evidence/final/mcp/final-monster/report.md','evidence/final/render/object-rois.json',
  'evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png',
  'evidence/final/render/cameras/follow-training/raw-1788813773608407835.png',

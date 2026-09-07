@@ -1,0 +1,425 @@
+{
+  "pass": true,
+  "scope": "Recorded fresh experiment commands; not an OS-wide syscall audit",
+  "recorded_commands": 50,
+  "uids": [
+    1001
+  ],
+  "forbidden_program_arguments": {
+    "sudo": 0,
+    "docker": 0
+  },
+  "commands": [
+    {
+      "path": "evidence/final/commands/1788812272542381567-fresh-start-a.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/restart-instance.py",
+        "a"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788812298169473872-fresh-start-b.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/restart-instance.py",
+        "b"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788812341471847023-fresh-core.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "-m",
+        "pytest",
+        "-q",
+        "server/src/test"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788812382157328880-fresh-gametest.json",
+      "uid": 1001,
+      "command": [
+        "./mod/run-gametest.sh"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788812414561686527-fresh-redstone.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/test-reference-redstone.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788812428866408087-fresh-mechanisms.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/test-mechanisms.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788812439452085460-fresh-world-reset.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/test-scene-loader.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788812501000677989-fresh-persistence.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/test-persistence.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788812529555138460-fresh-consumed-child.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/test-consumed-restart.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788812560964885503-fresh-chunk-reload.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/test-chunk-persistence.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788812584732445837-fresh-isolation.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/test-isolation.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788812666974761281-fresh-episodes-a.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/test-episodes.py",
+        "a"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788812666977089870-fresh-episodes-b.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/test-episodes.py",
+        "b"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813121119550230-fresh-structured-policy.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "-m",
+        "lab.training",
+        "evidence/training/structured-fresh"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813155452214663-fresh-browser.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/run-browser-uat.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813200977143259-fresh-native-suite.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/native-suite.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813201154623343-fresh-native-ready.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/wait-observer.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813201162595621-fresh-native-process.json",
+      "uid": 1001,
+      "command": [
+        "./client-observer/launch.sh"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813352193443286-fresh-stop-all.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/stop-all.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813461293069273-fresh-monster-browser-controls.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "/mnt/agnet/AI-agent/OPENAI/minecraft/tools/post-fresh-controls.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813486916236947-fresh-native-first-launch-review.json",
+      "uid": 1001,
+      "command": [
+        "./client-observer/launch.sh"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813643415322852-fresh-first-launch-continue.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "/mnt/agnet/AI-agent/OPENAI/minecraft/tools/first-launch-continue.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813643634282042-fresh-first-launch-login.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/wait-observer.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813689671063014-fresh-native-first-login-stop.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/stop-observer.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813696238652153-fresh-native-retest.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/native-suite.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813696322118133-fresh-native-process.json",
+      "uid": 1001,
+      "command": [
+        "./client-observer/launch.sh"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813696326493149-fresh-native-ready.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/wait-observer.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813746723461852-fresh-native-keys.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "client-observer/test-native-input.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813756100500298-fresh-native-probe.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "client-observer/test-moving-probe.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813757079164224-fresh-native-cameras.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "client-observer/test-cameras.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813776947892333-fresh-native-videos.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "client-observer/test-videos.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813787643692446-fresh-native-barriers.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "client-observer/test-frame-errors.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813818456885131-fresh-native-image-policy.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "-m",
+        "lab.image_training",
+        "evidence/training/images-fresh"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813821138545290-fresh-native-natural-sources.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "client-observer/test-natural-spawns.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813827531778787-fresh-native-natural-weights.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "client-observer/test-natural-weights.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813837013867690-fresh-native-appearance-on.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "client-observer/test-appearance-traces.py",
+        "observer-on"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813858026739530-fresh-native-disconnect.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "client-observer/test-native-disconnect.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813859244718591-fresh-native-appearance-off.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "client-observer/test-appearance-traces.py",
+        "observer-off"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813921047942184-fresh-three-texture-rois.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "/mnt/agnet/AI-agent/OPENAI/minecraft/tools/test-texture-rois.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788813940802241374-fresh-final-stop.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/stop-all.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788814028886138360-fresh-final-contract-start.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/restart-instance.py",
+        "a"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788814072058095485-fresh-final-contracts.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "/mnt/agnet/AI-agent/OPENAI/minecraft/tools/test-final-contracts.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788814274945871511-fresh-contract-stop-a.json",
+      "uid": 1001,
+      "command": [
+        "./labctl",
+        "stop",
+        "a"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788814461526012476-fresh-official-env-checkers.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "/mnt/agnet/AI-agent/OPENAI/minecraft/tools/test-env-checkers.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788814981362753018-fresh-evaluation-final-stop.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/stop-all.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788815790731371385-audit-timing-start-a.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/restart-instance.py",
+        "a"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788815879819784540-audit-timing-native.json",
+      "uid": 1001,
+      "command": [
+        "./client-observer/launch.sh"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788815880993803709-audit-timing-ready.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/wait-observer.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788815959851514308-audit-image-stage-timings.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "/mnt/agnet/AI-agent/OPENAI/minecraft/tools/test-image-timings.py"
+      ]
+    },
+    {
+      "path": "evidence/final/commands/1788816257502740990-audit-timing-stop-all.json",
+      "uid": 1001,
+      "command": [
+        "./run-python",
+        "tools/stop-all.py"
+      ]
+    }
+  ]
+}

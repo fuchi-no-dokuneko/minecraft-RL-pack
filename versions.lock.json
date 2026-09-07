@@ -100,7 +100,7 @@
     "docker_calls": 0,
     "ipv4_only": true
   },
-  "completed_at_unix": 1788815230.8360367,
+  "completed_at_unix": 1788816895.134712,
   "evaluation": {
     "complete": true,
     "full_functionality_passed": false,
@@ -114,6 +114,29 @@
     "fresh_result": "evidence/closure/fresh-result.json",
     "final_evidence_index": "evidence/closure/final-evidence-index.json.gz",
     "integrity_audit": "evidence/closure/audit.json",
-    "scope_note": "Route 15 retains full vanilla-player parity FAIL; specified MVP experiments passed."
+    "scope_note": "Route 15 retains full vanilla-player parity FAIL; specified MVP experiments passed.",
+    "original_acceptance_criteria": 84,
+    "completion_review": {
+      "path": "evidence/closure/requirement-review.json.gz",
+      "sha256": "fed14b01c252a6b96fb2afda37a1594c0b6327035a915e5af3b308ecb5ca9ded",
+      "bytes": 21482
+    },
+    "separate_image_timings": {
+      "path": "evidence/final/training/image-timing/result.json.gz",
+      "sha256": "992ca088e5c4d121786cb11591287d12b0eb9404640d77680fe907ff1b069eff",
+      "bytes": 1247
+    },
+    "fresh_evidence_files": 397,
+    "supplemental_source_hashes": {
+      "tools/test-env-checkers.py": "3e7a4877f5f19b58f5ae5ebf1bee5cff1a62c729e1d7f3ea71ccdc643918324b",
+      "tools/test-final-contracts.py": "a180cea8ec5ee916ec0e7ec5f62d8c7e7435bee682b71996543547e35bc0ed36",
+      "tools/test-texture-rois.py": "7c32b6aeb9abe6b7dd82dcf46c51c01dc21432b7562c4427b8fffe8d0ee0bfd5",
+      "tools/post-fresh-controls.py": "32e5fb5320b86c63d07d9f8f6fcb95acea6ac58bc5a5a36204847bfc9e950d8d",
+      "tools/test-control-cycle.py": "fdc576fb6171ab9a5b027b7b21555b2cfb9970beb50c0fc9a70fc7e40ae01ff7",
+      "tools/first-launch-continue.py": "f2d96a92356b33836990c85475f7d97dde3dd04ca66241f9789c882eb480040a",
+      "client-browser/uat-monster.mjs": "77c6429f8e6acc289fd155ec9b06ea0d4085b14bddeb593aba72cff0fc639ff8",
+      "tools/test-image-timings.py": "2cf006a73b029599289bba8e107b2bd7383636ddbe0a8a71a81edef9f1d75f24",
+      "tools/capture_timing.py": "0c575d2cacff0bfdf9365eb1b272bc5714769be1b435c34d1464d7f042fdee6e"
+    }
   }
 }

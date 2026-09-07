@@ -1,0 +1,128 @@
+{
+  "directory": "/mnt/agnet/AI-agent-media/milestone/minecraft/20260908-063530",
+  "files": [
+    {
+      "source": "REPORT.md",
+      "milestone_file": "REPORT.md",
+      "bytes": 2604,
+      "sha256": "efbedbd2afbe6e41b0e20ddbaf439ea99cf4c0b4428a04b54b02e20e10e57aad"
+    },
+    {
+      "source": "RUNBOOK.md",
+      "milestone_file": "RUNBOOK.md",
+      "bytes": 2892,
+      "sha256": "5a96befe3acc3c785f9649a8240b5ab01129d0cd76772756c5d45277ac789192"
+    },
+    {
+      "source": "report-scope.md",
+      "milestone_file": "report-scope.md",
+      "bytes": 2743,
+      "sha256": "d66a42783f4a42f6b0c18beebd1d0d0a180d6a7bd26eef2cfbf81dc4bd924830"
+    },
+    {
+      "source": "versions.lock.json",
+      "milestone_file": "versions.lock.json",
+      "bytes": 5785,
+      "sha256": "f3e7b8495610b495853691220231ae831e54da2296aaca683bf0c6c7da84af01"
+    },
+    {
+      "source": "evidence/closure/audit.json",
+      "milestone_file": "evidence__closure__audit.json",
+      "bytes": 642,
+      "sha256": "0c168387f4445cadfc75ecd9b9772ce3cd83282ed9e46efdf809a7cd109ef194"
+    },
+    {
+      "source": "evidence/closure/fresh-result.json",
+      "milestone_file": "evidence__closure__fresh-result.json",
+      "bytes": 4606,
+      "sha256": "58ab831a00157f05361ecdf4bca35184216caafd8d70bccde340b9473c628310"
+    },
+    {
+      "source": "evidence/closure/fresh-build-artifacts.json",
+      "milestone_file": "evidence__closure__fresh-build-artifacts.json",
+      "bytes": 1404,
+      "sha256": "fa5d5e5e28c199fbb8f95faede8270234274efe2443b59d2333d168bc2127547"
+    },
+    {
+      "source": "evidence/closure/performance.json",
+      "milestone_file": "evidence__closure__performance.json",
+      "bytes": 8300,
+      "sha256": "5c80244b195fe0a6c86a939dcfa9cf899f7e3e57698adac72bb0f9e524f8c8d3"
+    },
+    {
+      "source": "evidence/closure/routes.json",
+      "milestone_file": "evidence__closure__routes.json",
+      "bytes": 71869,
+      "sha256": "5dc02322bd592221e948f3c9e32fff220aa180d7c1d6f9dfe4b744b693db9550"
+    },
+    {
+      "source": "evidence/closure/requirement-review.json.gz",
+      "milestone_file": "evidence__closure__requirement-review.json.gz",
+      "bytes": 21482,
+      "sha256": "fed14b01c252a6b96fb2afda37a1594c0b6327035a915e5af3b308ecb5ca9ded"
+    },
+    {
+      "source": "evidence/closure/original-acceptance.json.gz",
+      "milestone_file": "evidence__closure__original-acceptance.json.gz",
+      "bytes": 5254,
+      "sha256": "4ef8abee0f747f7201a2c1ec7ecdcccf59771bea98185010062d2a38dfd68905"
+    },
+    {
+      "source": "evidence/final/training/image-timing/result.json.gz",
+      "milestone_file": "evidence__final__training__image-timing__result.json.gz",
+      "bytes": 1247,
+      "sha256": "992ca088e5c4d121786cb11591287d12b0eb9404640d77680fe907ff1b069eff"
+    },
+    {
+      "source": "evidence/final/mcp/final-monster/report.md",
+      "milestone_file": "evidence__final__mcp__final-monster__report.md",
+      "bytes": 2512,
+      "sha256": "de476913e35d2e4cf7861896a66e8986cc9b2c96052eca878c1180747602b8b7"
+    },
+    {
+      "source": "evidence/final/render/object-rois.json",
+      "milestone_file": "evidence__final__render__object-rois.json",
+      "bytes": 3172,
+      "sha256": "12514a43e14c2f675c7e1d9d47270d31343a66a2bd868f9dd7f00f770d7bfb8c"
+    },
+    {
+      "source": "evidence/final/render/cameras/follow-baseline/raw-1788813770289158854.png",
+      "milestone_file": "evidence__final__render__cameras__follow-baseline__raw-1788813770289158854.png",
+      "bytes": 88779,
+      "sha256": "b6d52e0b35fec200714266344d4027d475b631054743ef6d26e9d90ec431bfb3"
+    },
+    {
+      "source": "evidence/final/render/cameras/follow-training/raw-1788813773608407835.png",
+      "milestone_file": "evidence__final__render__cameras__follow-training__raw-1788813773608407835.png",
+      "bytes": 86519,
+      "sha256": "2cbe1d6992dd9b23a4423f8d30c8fb60eaa835d6d6cf4b9579db4c0b10f5c4fb"
+    },
+    {
+      "source": "evidence/final/browser/monster-1788813478940/monster.png",
+      "milestone_file": "evidence__final__browser__monster-1788813478940__monster.png",
+      "bytes": 119610,
+      "sha256": "ece8c403298e956054d06acb4d991e40959db5b678ab327df9f52c4fc5af1f93"
+    },
+    {
+      "source": "evidence/final/render/videos/1788813777216853792/fixed/camera.mp4",
+      "milestone_file": "evidence__final__render__videos__1788813777216853792__fixed__camera.mp4",
+      "bytes": 89990,
+      "sha256": "d853ddeecc7ff850878e9a6774098d9ad4efb5edc0fcd7400ab1f5e356dc6544"
+    },
+    {
+      "source": "evidence/final/render/videos/1788813777216853792/top/camera.mp4",
+      "milestone_file": "evidence__final__render__videos__1788813777216853792__top__camera.mp4",
+      "bytes": 106917,
+      "sha256": "ff80a528d070e46ed4736d484d189868a59c18e22261bcb6ab4d1187580e6e86"
+    },
+    {
+      "source": "evidence/final/render/videos/1788813777216853792/follow/camera.mp4",
+      "milestone_file": "evidence__final__render__videos__1788813777216853792__follow__camera.mp4",
+      "bytes": 144838,
+      "sha256": "5584b846ca1241396f1740ec4c6a8d33e14fffef6b2f17b9a180a227636f47d4"
+    }
+  ],
+  "elapsed_seconds": 27407.010239839554,
+  "external_upload": false,
+  "scope": "Selected final reports, locks, measurements, inspected images and decoded videos"
+}

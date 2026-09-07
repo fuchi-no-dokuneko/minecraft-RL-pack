@@ -154,6 +154,54 @@
     "model_wait_tick_delta": 0,
     "policy_gpu_bytes": 0
   },
+  "image_stage_timings": {
+    "pass": true,
+    "inference_seconds": 0.0024833549996401416,
+    "loss_backward_update_seconds": 0.007374744000117062,
+    "loss": 2.142895221710205,
+    "gradient_norm": 0.9016165286302567,
+    "parameter_delta": 0.34384370036423206,
+    "model_wait_tick_delta": 0,
+    "policy_gpu_bytes": 0,
+    "device": "cpu",
+    "model_loaded": true,
+    "transfer_scope": "Actual first NumPy memmap creation and copy within the live observer; no substituted data",
+    "native_capture_scope": "Existing native framebuffer capture, resize and mapped-file write counter",
+    "harness_sha256": {
+      "test-image-timings.py": "2cf006a73b029599289bba8e107b2bd7383636ddbe0a8a71a81edef9f1d75f24",
+      "capture_timing.py": "0c575d2cacff0bfdf9365eb1b272bc5714769be1b435c34d1464d7f042fdee6e"
+    }
+  },
+  "image_capture_stages": [
+    {
+      "map_seconds": 0.0005704470004275208,
+      "copy_seconds": 3.715499951795209e-05,
+      "adapter_total_seconds": 3.3241995420012245,
+      "transfer_seconds": 0.0006076019999454729,
+      "native_capture_seconds": 0.024317731
+    },
+    {
+      "map_seconds": 0.00045889899956819136,
+      "copy_seconds": 3.9647999074077234e-05,
+      "adapter_total_seconds": 0.21615952200045285,
+      "transfer_seconds": 0.0004985469986422686,
+      "native_capture_seconds": 0.007015621
+    },
+    {
+      "map_seconds": 0.0005583840011240682,
+      "copy_seconds": 4.0321001506526954e-05,
+      "adapter_total_seconds": 0.21852360899902123,
+      "transfer_seconds": 0.0005987050026305951,
+      "native_capture_seconds": 0.00506029
+    },
+    {
+      "map_seconds": 0.0005376200006139698,
+      "copy_seconds": 3.7325000448618084e-05,
+      "adapter_total_seconds": 0.21449753500019142,
+      "transfer_seconds": 0.0005749450010625878,
+      "native_capture_seconds": 0.01116844
+    }
+  ],
   "camera": {
     "wall_seconds": 19.360461078,
     "cpu_seconds": 47.72999999999999,

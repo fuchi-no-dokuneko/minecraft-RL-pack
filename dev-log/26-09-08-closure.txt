@@ -28,3 +28,17 @@ Current status: 第十五次本機提交完成；依規則執行五秒上限推�
 Issues: Git 未設定遠端目的地，退出碼 128；未修改系統網路，沒有重試。
 TODO for human: 若需要遠端發佈，指定已授權的 Git 遠端。
 ---
+---06:34---原文逐條結案審核
+category: decision_make
+Current status: 84 條原文驗收已對照實測；397 個新目錄證據檔與報告連結通過核對。
+Issues: 圖像原量測合併推論與更新，現已補入擷取、傳輸、推論各段實測。
+Apporch chosen: 獨立保存原文、逐條判定及證據雜湊，索引不再依報告格式自動指定 PASS。
+Assumption made to chose this approch: 評估驗收達成與原版人物功能差距 FAIL 必須分開表達。
+affect scope: 僅新增驗收工具與結案證據；應用提交不變，停止後程序與測試埠皆零。
+---
+---06:38---封存檔提交核對
+category: bug_discovery
+Current status: 八份執行日誌與程序設定已加入 Git。
+Issues: runtime 忽略規則原先排除封存副本。
+Apporch chosen: 僅強制加入已驗證的八份壓縮證據。
+---

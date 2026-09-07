@@ -14,7 +14,9 @@
     "evidence/closure/installed-inputs.json.gz",
     "evidence/closure/platform.json.gz",
     "mod/build/libs/minecraft-rl-0.1.0.jar",
-    "evidence/preflight/build-candidates.json"
+    "evidence/preflight/build-candidates.json",
+    "evidence/closure/requirement-review.json.gz",
+    "evidence/final/training/image-timing/result.json.gz"
   ],
-  "lock_sha256": "4dc23c5cfde88111a777c5e01cc0259b4688bf5bb7043bb7bcc67927e39d4814"
+  "lock_sha256": "f3e7b8495610b495853691220231ae831e54da2296aaca683bf0c6c7da84af01"
 }

@@ -121,7 +121,8 @@
     "seconds": 358.1052125719998
   },
   "final_monster_mcp": "PASS",
-  "stop_evidence": "evidence/process/stop-1788814982026059654.json",
+  "image_stage_timings": "evidence/training/image-timing/result.json.gz",
+  "stop_evidence": "evidence/process/stop-1788816259653272459.json",
   "stopped": {
     "instances": {
       "api": {
@@ -157,7 +158,9 @@
     "tools/post-fresh-controls.py": "32e5fb5320b86c63d07d9f8f6fcb95acea6ac58bc5a5a36204847bfc9e950d8d",
     "tools/test-control-cycle.py": "fdc576fb6171ab9a5b027b7b21555b2cfb9970beb50c0fc9a70fc7e40ae01ff7",
     "tools/first-launch-continue.py": "f2d96a92356b33836990c85475f7d97dde3dd04ca66241f9789c882eb480040a",
-    "client-browser/uat-monster.mjs": "77c6429f8e6acc289fd155ec9b06ea0d4085b14bddeb593aba72cff0fc639ff8"
+    "client-browser/uat-monster.mjs": "77c6429f8e6acc289fd155ec9b06ea0d4085b14bddeb593aba72cff0fc639ff8",
+    "tools/test-image-timings.py": "2cf006a73b029599289bba8e107b2bd7383636ddbe0a8a71a81edef9f1d75f24",
+    "tools/capture_timing.py": "0c575d2cacff0bfdf9365eb1b272bc5714769be1b435c34d1464d7f042fdee6e"
   },
-  "completed_at": 1788815033.8928056
+  "completed_at": 1788816375.802632
 }
