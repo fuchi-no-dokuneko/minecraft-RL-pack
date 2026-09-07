@@ -16,7 +16,7 @@ result={
   'craftground_scope':'capture-only fork; own Fabric server barrier and file-backed shared memory'},
  'dependencies':[entry(p) for p in ['uv.lock','mod/gradle.lockfile',
   'mod/gradle/verification-metadata.xml','mod/gradle/wrapper/gradle-wrapper.properties',
-  'mod/gradle/wrapper/gradle-wrapper.jar','client-browser/package-lock.json']],
+  'mod/gradle/wrapper/gradle-wrapper.jar','mod/gradle/loom-content-lock.json.gz','client-browser/package-lock.json']],
  'manifests':{n:entry('evidence/closure/'+n+'.json.gz')
   for n in ['sources','assets','installed-inputs','platform']},
  'mod_jar':entry('mod/build/libs/minecraft-rl-0.1.0.jar'),

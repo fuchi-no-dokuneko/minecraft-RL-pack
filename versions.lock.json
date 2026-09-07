@@ -1,0 +1,96 @@
+{
+  "source_commit": "3464a7ef0dd74f6dfb8f9dd11b0e6d9fdfbf5a40",
+  "sealed_at_unix": 1788811609.0696428,
+  "state": "SEALED_FOR_FRESH_REBUILD",
+  "selected": {
+    "minecraft": "1.21.1",
+    "yarn": "1.21.1+build.3",
+    "loom": "1.10.5",
+    "fabric_loader": "0.16.14",
+    "fabric_api": "0.116.17+1.21.1",
+    "gradle": "8.12",
+    "jdk": "Temurin 21.0.8+9",
+    "python": "3.12.3",
+    "uv": "0.8.17",
+    "worldedit": "7.3.8+6939-7d32b45",
+    "worldedit_commit": "7d32b456e7c3237a70e19cca129e51b790c33b73",
+    "craftground_commit": "18eba01a87a8481bc4fbb54b42fee1428c0c3719",
+    "craftground_scope": "capture-only fork; own Fabric server barrier and file-backed shared memory"
+  },
+  "dependencies": [
+    {
+      "path": "uv.lock",
+      "sha256": "f1fee71d867fc86c4ae20a73249ffe26de249a8d6ea79a2da5f6bd6840c8fa5f",
+      "bytes": 107030
+    },
+    {
+      "path": "mod/gradle.lockfile",
+      "sha256": "64abc91af3cc75ffb1257b7d5c378f096ced4ccfb92c19a6e6eb86c7ef217d13",
+      "bytes": 47800
+    },
+    {
+      "path": "mod/gradle/verification-metadata.xml",
+      "sha256": "5b3825ff629bdb759c63de40b785ebc7520428e2a66947f88aec22045b78ac34",
+      "bytes": 144380
+    },
+    {
+      "path": "mod/gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "a04a468c1a41f5f9040ba5480460cc7478deb9066e7f400e91799bf3e63a4470",
+      "bytes": 338
+    },
+    {
+      "path": "mod/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046",
+      "bytes": 43583
+    },
+    {
+      "path": "client-browser/package-lock.json",
+      "sha256": "e9a81eb4ea55151cfbf20f90c3a3754155605036cf7f2fe5cd95836049df4c13",
+      "bytes": 1904
+    }
+  ],
+  "manifests": {
+    "sources": {
+      "path": "evidence/closure/sources.json.gz",
+      "sha256": "fa920803ab8971ac6b2880976f2e638416576929e72c8d1e69adb22e8c4897b5",
+      "bytes": 14640
+    },
+    "assets": {
+      "path": "evidence/closure/assets.json.gz",
+      "sha256": "3336ea54951e5a0bdc6538d40219aad7ae0536f10b04fdd21c286217137db084",
+      "bytes": 2207
+    },
+    "installed-inputs": {
+      "path": "evidence/closure/installed-inputs.json.gz",
+      "sha256": "16014cfd2bbd848e7f4ddb4d6bcf57e9d93124dae7bc50c83b6ca016c25b4dc6",
+      "bytes": 273680
+    },
+    "platform": {
+      "path": "evidence/closure/platform.json.gz",
+      "sha256": "9c969748c6ce9cab88be14c7db30d1e2679fc823d8f848b99308ec28fbb9cf7d",
+      "bytes": 23231
+    }
+  },
+  "mod_jar": {
+    "path": "mod/build/libs/minecraft-rl-0.1.0.jar",
+    "sha256": "eaef7cab517b2b13f44051622e79ef868b28f86937ae4bdaf6c64409aa9f9172",
+    "bytes": 19628141
+  },
+  "candidates": {
+    "path": "evidence/preflight/build-candidates.json",
+    "sha256": "6d2b2e0bc6faea245cf7e87e6021fac1b6b201503894773d5abdfd7c7ccfbbd0",
+    "bytes": 1240
+  },
+  "reproduction": {
+    "command": "./run-python tools/fresh-prepare.py fresh-build/locked",
+    "platform": "new working directory on this Ubuntu installation",
+    "cache_policy": "verified local toolchains and download caches may be reused",
+    "report": "evidence/closure/fresh-result.json"
+  },
+  "authorization": {
+    "eula_accepted": true,
+    "sudo_calls": 0,
+    "docker_calls": 0,
+    "ipv4_only": true
+  }
+}

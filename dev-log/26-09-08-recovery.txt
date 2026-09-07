@@ -30,3 +30,11 @@ Apporch chosen: 建置與開發客戶端分時執行，結案於新目錄重建�
 Assumption made to chose this approch: Loom 開發客戶端直接讀取可變編譯目錄。
 affect scope: 啟動指令、結案鎖檔與新目錄重現流程。
 ---
+---05:11---新目錄依賴重映射
+category: bug_discovery
+Current status: 首次新目錄嚴格建置失敗，52 個依賴內容相等但 ZIP 時間戳不同。
+Issues: Loom 產物整包 SHA 不能跨新目錄重映射保持一致。
+Apporch chosen: 原件 SHA 驗證保留，指定產物於編譯前驗證完整項目內容鎖。
+Assumption made to chose this approch: 已逐一比對全部 52 個 JAR，只有封裝中繼資料不同。
+affect scope: Gradle 驗證中繼資料、新目錄重建與結案版本鎖。
+---

@@ -1,0 +1,17 @@
+{
+  "source_commit": "3464a7ef0dd74f6dfb8f9dd11b0e6d9fdfbf5a40",
+  "runtime_artifacts_before": {
+    "a": "ff61f11c969f1c25c71d0d804b34f9ece97e891dbb04b61136157a737d3c874e",
+    "b": "eaef7cab517b2b13f44051622e79ef868b28f86937ae4bdaf6c64409aa9f9172"
+  },
+  "command": [
+    "./run-python",
+    "tools/fresh-prepare.py",
+    "fresh-build/locked-20260908"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 1,
+  "seconds": 26.297242517000086,
+  "output": "evidence/commands/1788811609109214098-locked-fresh-directory-build.log.gz"
+}

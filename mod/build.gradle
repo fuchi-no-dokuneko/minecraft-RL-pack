@@ -53,3 +53,8 @@ jar {
 processResources { inputs.property 'version', version }
 dependencyLocking { lockAllConfigurations() }
 test { useJUnitPlatform() }
+tasks.register('verifyLoomOutputs', Exec) {
+    workingDir rootDir.parentFile
+    commandLine 'python3', 'tools/verify-remaps.py'
+}
+tasks.named('compileJava') { dependsOn 'verifyLoomOutputs' }

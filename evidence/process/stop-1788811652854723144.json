@@ -1,0 +1,28 @@
+{
+  "instances": {
+    "api": {
+      "instance": "api",
+      "running": false,
+      "pid": null
+    },
+    "a": {
+      "instance": "a",
+      "running": false,
+      "pid": null
+    },
+    "b": {
+      "instance": "b",
+      "running": false,
+      "pid": null
+    }
+  },
+  "listening_ports": {
+    "18443": false,
+    "25575": false,
+    "19443": false,
+    "25576": false,
+    "19444": false
+  },
+  "remaining_managed_processes": 0,
+  "occupied_test_ports": 0
+}

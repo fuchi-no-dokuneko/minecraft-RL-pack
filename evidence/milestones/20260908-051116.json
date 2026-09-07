@@ -1,0 +1,47 @@
+{
+  "local_only": true,
+  "created_at": 1788811906.7507055,
+  "files": [
+    {
+      "source": "evidence/render/cameras/fixed-training/raw-1788810445312719534.png",
+      "milestone": "/mnt/agnet/AI-agent-media/milestone/minecraft/20260908-051116/0-raw-1788810445312719534.png",
+      "bytes": 371444
+    },
+    {
+      "source": "evidence/render/cameras/top-baseline/raw-1788810451784745335.png",
+      "milestone": "/mnt/agnet/AI-agent-media/milestone/minecraft/20260908-051116/1-raw-1788810451784745335.png",
+      "bytes": 378976
+    },
+    {
+      "source": "evidence/commands/1788810875413107727-matching-reference-pending-queue.json",
+      "milestone": "/mnt/agnet/AI-agent-media/milestone/minecraft/20260908-051116/2-1788810875413107727-matching-reference-pending-queue.json",
+      "bytes": 580
+    },
+    {
+      "source": "evidence/commands/1788811428382894275-new-lease-native-disconnect.json",
+      "milestone": "/mnt/agnet/AI-agent-media/milestone/minecraft/20260908-051116/3-1788811428382894275-new-lease-native-disconnect.json",
+      "bytes": 547
+    },
+    {
+      "source": "evidence/training/images-recovered/image-training.json.gz",
+      "milestone": "/mnt/agnet/AI-agent-media/milestone/minecraft/20260908-051116/4-image-training.json.gz",
+      "bytes": 728
+    },
+    {
+      "source": "evidence/mcp/recovery/result.json",
+      "milestone": "/mnt/agnet/AI-agent-media/milestone/minecraft/20260908-051116/5-result.json",
+      "bytes": 2268
+    },
+    {
+      "source": "evidence/closure/remapped-artifact-differences.json.gz",
+      "milestone": "/mnt/agnet/AI-agent-media/milestone/minecraft/20260908-051116/6-remapped-artifact-differences.json.gz",
+      "bytes": 5886
+    },
+    {
+      "source": "mod/doc/reproducibility.md",
+      "milestone": "/mnt/agnet/AI-agent-media/milestone/minecraft/20260908-051116/7-reproducibility.md",
+      "bytes": 2355
+    }
+  ],
+  "bytes": 762784
+}
