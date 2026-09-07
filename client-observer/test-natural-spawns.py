@@ -24,7 +24,7 @@ try:
     assert ledger.get('natural',{}).get('success',0)>0,ledger
     lease=call('AcquireControl',actor_id='human',controller='RL')['data']['lease']
     action(1,'summon');step(1);step(20)
-    configure({'scope':'west','frequency':10,'cap':100,'sources':['scheduled']})
+    configure({'scope':'west','frequency':10,'cap':100,'sources':['scheduled','item']})
     action(2,'region');step(20)
     ledger=call('GetSpawnConfig')['data']['ledger']
     for source in ['natural','skill','item']:

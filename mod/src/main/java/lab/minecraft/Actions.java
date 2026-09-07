@@ -30,7 +30,7 @@ public final class Actions {
     static void execute(Hub h,Actor a,Wire.ActorAction q){
         switch(q.getKind()){
             case "move" -> a.move(MovementType.SELF,new Vec3d(q.getDx()*.25,0,q.getDz()*.25));
-            case "jump" -> {if(a.isOnGround())a.setVelocity(a.getVelocity().x,.42,a.getVelocity().z);}
+            case "jump" -> {if(a.isOnGround())a.jump();}
             case "aim" -> {a.setYaw((float)net.minecraft.util.math.MathHelper.wrapDegrees(q.getYaw()));a.setHeadYaw(a.getYaw());}
             case "attack","shoot" -> Combat.hit(h,a,q);
             case "ability" -> Abilities.use(h,a,q);

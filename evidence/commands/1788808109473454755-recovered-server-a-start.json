@@ -1,0 +1,17 @@
+{
+  "source_commit": "d774bf2dad6879382f8a495464e6dff75128f1d8",
+  "runtime_artifacts_before": {
+    "a": "39f19ade7b7eaeaec548a764b090d71bc26a857e347967f0485b9c15a93319b0",
+    "b": "39f19ade7b7eaeaec548a764b090d71bc26a857e347967f0485b9c15a93319b0"
+  },
+  "command": [
+    "./run-python",
+    "tools/restart-instance.py",
+    "a"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 42.9960623689999,
+  "output": "evidence/commands/1788808109473454755-recovered-server-a-start.log.gz"
+}

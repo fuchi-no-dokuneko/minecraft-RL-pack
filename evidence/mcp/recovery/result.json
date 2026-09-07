@@ -1,0 +1,112 @@
+{
+  "route": 11,
+  "final_status": "PASS",
+  "model": {
+    "id": "gpt-5.6-sol",
+    "reasoning_effort": "xhigh"
+  },
+  "transport": "Python MCP SDK stdio -> ./run-python -m lab.mcp_server",
+  "instance": "b",
+  "endpoint": "127.0.0.1:19444 TLS",
+  "seed": 712367,
+  "tools": [
+    "observe_actor",
+    "move_actor",
+    "attack_target",
+    "use_ability"
+  ],
+  "extra_tool_count": 0,
+  "model_wait": {
+    "wall_seconds": 319.893,
+    "before_tick": 1523,
+    "after_tick": 1523
+  },
+  "rejections": {
+    "no_control": {
+      "code": "INVALID_LEASE",
+      "isError": true,
+      "state_equal": true
+    },
+    "unknown_actor": {
+      "code": "UNKNOWN_ACTOR",
+      "isError": true
+    },
+    "range": {
+      "code": "OUT_OF_RANGE",
+      "isError": true,
+      "state_equal": true
+    },
+    "cooldown": {
+      "code": "ABILITY_COOLDOWN",
+      "isError": true,
+      "request_id": "11dc4ebf-e875-47b8-9f3a-bb68fc8494f7",
+      "state_equal": true,
+      "sequence_before": 3,
+      "sequence_after": 3,
+      "queued_event_after_step": false
+    }
+  },
+  "primary": {
+    "request_ids": [
+      "e05990cf-4086-4a62-b192-ff02ad339599",
+      "95c74ba1-3275-4f7c-8de0-15fbd52d1fa7",
+      "f0bfb52e-c001-4641-b0f4-b3d2cadc2507"
+    ],
+    "outcome": {
+      "human_z": 3.5,
+      "monster_health": 16.0,
+      "children": [
+        [
+          0.0,
+          -60.0,
+          5.5
+        ],
+        [
+          1.0,
+          -60.0,
+          5.5
+        ]
+      ],
+      "action_kinds": [
+        "move",
+        "attack",
+        "ability"
+      ]
+    },
+    "all_request_ids_in_action_ledger": true
+  },
+  "replay": {
+    "normalized": [
+      "episode_id",
+      "lease",
+      "expected_tick",
+      "request_id",
+      "uuid",
+      "absolute cooldown/expiry ticks"
+    ],
+    "same_semantic_parameters": true,
+    "outcome": {
+      "human_z": 3.5,
+      "monster_health": 16.0,
+      "children": [
+        [
+          0.0,
+          -60.0,
+          5.5
+        ],
+        [
+          1.0,
+          -60.0,
+          5.5
+        ]
+      ],
+      "action_kinds": [
+        "move",
+        "attack",
+        "ability"
+      ]
+    },
+    "same_outcome": true
+  },
+  "transcript_sha256": "96c616d71e8c3070e8675ffbd7e8fc394688596b77e374cef3f60dd004f024d8"
+}

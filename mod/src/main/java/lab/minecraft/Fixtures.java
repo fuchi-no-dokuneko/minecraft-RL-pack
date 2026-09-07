@@ -16,9 +16,10 @@ public final class Fixtures {
             case "circuits" -> {Circuits.build(h);return Map.of("built",5);}
             case "actor" -> {
                 Actor a=h.actor(Json.str(q,"actor_id",""));
+                if(q.has("fixed_target"))a.getAttributeInstance(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE).setBaseValue(1);
                 if(q.has("health")){a.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH).setBaseValue(q.get("health").getAsDouble());a.setHealth(q.get("health").getAsFloat());}
                 if(q.has("x"))a.refreshPositionAndAngles(q.get("x").getAsDouble(),-60,q.get("z").getAsDouble(),0,0);
-                if(q.has("species"))a.data.species_id=q.get("species").getAsString();
+                if(q.has("species")){a.data.species_id=q.get("species").getAsString();Content.abilities(a);}
                 if(q.has("ammo")){a.data.ammo=q.get("ammo").getAsInt();a.inventory.set(1,new ItemStack(Registry.AMMO,a.data.ammo));}
                 if(q.has("resources"))a.data.resources=q.get("resources").getAsInt();
                 return ActorSnapshot.get(a);

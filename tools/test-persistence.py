@@ -12,19 +12,8 @@ def call(method,**args):
     assert result['ok'],result
     return result
 
-scene=call('InitScenario',data={'seed':712367})
-call('Fixture',data={'op':'materials'})
-call('Fixture',data={'op':'identified_gear','equipment_id':'persistent-gun'})
-call('Fixture',data={'op':'turret','ammo':9})
-call('Fixture',data={'op':'actor','actor_id':'monster','species':'humanoid'})
-lease=call('AcquireControl',actor_id='human',controller='RL')['data']['lease']
-for sequence,action in enumerate([{'kind':'equip'},
- {'kind':'ability','ability':'breed','target_id':'monster'},
- {'kind':'shoot','target_id':'advanced'}],1):
-    state=call('Observe')
-    call('SubmitAction',episode_id=scene['data']['episode_id'],expected_tick=state['tick'],
-      action={'actor_id':'human','lease':lease,'sequence':sequence,**action})
-    call('Step',ticks=1,expected_tick=state['tick'])
+from lab.persistence_setup import prepare
+leases=prepare(call)
 call('Save');before=call('Observe')
 box={'min':[-8,-61,-8],'max':[23,-54,23],'page_size':8192}
 region_before=call('GetRegionSnapshot',data=box)
@@ -40,6 +29,8 @@ while True:
     if time.monotonic()>deadline:raise TimeoutError('RESTART_NOT_READY')
     time.sleep(.5)
 region_after=call('GetRegionSnapshot',data=box)
+assert region_after['data']['state']['deaths']['monster']['consumed']
+assert region_after['data']['state']['region_effects'] and region_after['data']['state']['pregnancies']
 result={'tick_equal':before['tick']==after['tick'],'actors_equal':before['data']['actors']==after['data']['actors'],
  'artifact_equal':artifact_before==hashlib.sha256(jar.read_bytes()).hexdigest(),
  'events_equal':before['data']['events']==after['data']['events'],

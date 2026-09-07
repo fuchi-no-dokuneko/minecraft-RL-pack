@@ -6,3 +6,11 @@ Apporch chosen: 保存中斷清單、補寫入同步並重跑受影響測試。
 Assumption made to chose this approch: 空檔與未完整日誌不能作通過證據。
 affect scope: 最新整合測試、瀏覽器驗收與平台版本紀錄。
 ---
+---04:33---恢復後驗證結果
+category: bug_discovery
+Current status: 35 項整合、瀏覽器能力、存檔與區塊卸載載入通過。
+Issues: 原版物理造成連續射擊靶怪移出射程；後代來源誤標為場景。
+Apporch chosen: 固定靶測試使用抗擊退屬性；後代標記 birth 並記入生成帳本。
+Assumption made to chose this approch: 合法射擊條件與身份來源需明確可重現。
+affect scope: 十發彈藥帳本、後代成熟保存、原版生存對照。
+---

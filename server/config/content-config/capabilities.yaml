@@ -1,24 +1,64 @@
-implemented_prototype:
-  - movement
-  - jump
-  - aim
-  - digging
-  - placing
-  - inventory
-  - crafting
-  - equip
-  - melee
-  - shooting
-  - abilities
-  - death
-forbidden: [creative_mode, administrative_commands]
+mvp_evidence: evidence/browser/1788808183031/result.json.gz
+native_input_evidence: evidence/commands/1788803602662316266-complete-native-keyboard-flow.json
+vanilla_reference: evidence/gametest/survival-reference.json.gz
+mvp:
+  movement:
+    status: PASS
+  jump:
+    status: PASS
+  aim:
+    status: PASS
+  placing:
+    status: PASS
+  inventory:
+    status: PASS
+  crafting:
+    status: PASS
+  equip:
+    status: PASS
+  melee:
+    status: PASS
+  shooting:
+    status: PASS
+  abilities:
+    status: PASS
+  death:
+    status: PASS
+digging:
+  status: PASS
+  limit: Instant block removal; vanilla bare-hand stone reference takes 150 ticks
+inventory_limit:
+  actor_slots: 9
+  vanilla_total_slots: 41
+forbidden:
+- creative_mode
+- administrative_commands
 vanilla_gaps:
-  - swimming_input
-  - boats_and_mounts
-  - sleeping
-  - hunger_and_exhaustion
-  - enchanting
-  - portals
-  - elytra
-  - complete_player_inventory_ui
-validation: pending_live_world
+  swimming_input:
+    status: FAIL
+    reason: Not implemented in Actor adapter
+  boats_and_mounts:
+    status: FAIL
+    reason: Not implemented in Actor adapter
+  sleeping:
+    status: FAIL
+    reason: Not implemented in Actor adapter
+  hunger_and_exhaustion:
+    status: FAIL
+    reason: Not implemented in Actor adapter
+  enchanting:
+    status: FAIL
+    reason: Not implemented in Actor adapter
+  portals:
+    status: FAIL
+    reason: Not implemented in Actor adapter
+  elytra:
+    status: FAIL
+    reason: Not implemented in Actor adapter
+  complete_player_inventory_ui:
+    status: FAIL
+    reason: Not implemented in Actor adapter
+  survival_mining_progress:
+    status: FAIL
+    reason: Not implemented in Actor adapter
+validation: MVP executed; full vanilla parity is FAIL

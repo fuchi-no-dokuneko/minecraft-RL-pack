@@ -1,0 +1,94 @@
+{
+  "primary": {
+    "actions": [
+      {
+        "type": "action",
+        "tick": 1523,
+        "details": {
+          "request_id": "e05990cf-4086-4a62-b192-ff02ad339599",
+          "actor_id": "human",
+          "kind": "move"
+        }
+      },
+      {
+        "type": "action",
+        "tick": 1524,
+        "details": {
+          "request_id": "95c74ba1-3275-4f7c-8de0-15fbd52d1fa7",
+          "actor_id": "human",
+          "kind": "attack"
+        }
+      },
+      {
+        "type": "action",
+        "tick": 1525,
+        "details": {
+          "request_id": "f0bfb52e-c001-4641-b0f4-b3d2cadc2507",
+          "actor_id": "human",
+          "kind": "ability"
+        }
+      }
+    ],
+    "children": [
+      [
+        0.0,
+        -60.0,
+        5.5
+      ],
+      [
+        1.0,
+        -60.0,
+        5.5
+      ]
+    ],
+    "rejected_request_ids_absent": [
+      "bd7326af-0c05-4ddb-81a5-4f8b51041c1d",
+      "4553d291-c5ff-4c17-9aee-7b1a04fee339",
+      "e3a11b7b-00bd-4279-885c-1a9c54341e87",
+      "11dc4ebf-e875-47b8-9f3a-bb68fc8494f7"
+    ]
+  },
+  "replay": {
+    "actions": [
+      {
+        "type": "action",
+        "tick": 1527,
+        "details": {
+          "request_id": "5d575683-ea4a-4d07-b5c7-ed89cb5758ae",
+          "actor_id": "human",
+          "kind": "move"
+        }
+      },
+      {
+        "type": "action",
+        "tick": 1528,
+        "details": {
+          "request_id": "db84174a-b5db-4e2f-bf80-aabe39824442",
+          "actor_id": "human",
+          "kind": "attack"
+        }
+      },
+      {
+        "type": "action",
+        "tick": 1529,
+        "details": {
+          "request_id": "57eb3e9f-8235-458b-96c9-57666d58169b",
+          "actor_id": "human",
+          "kind": "ability"
+        }
+      }
+    ],
+    "children": [
+      [
+        0.0,
+        -60.0,
+        5.5
+      ],
+      [
+        1.0,
+        -60.0,
+        5.5
+      ]
+    ]
+  }
+}

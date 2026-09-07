@@ -15,6 +15,7 @@ public final class SceneLayout {
     }
     public static void build(Hub h,JsonObject config){
         SpawnRegions.load(config);SpawnLedger.totals.clear();
+        h.world().setTimeOfDay(Json.num(config,"time_of_day",6000));
         for(var value:config.getAsJsonArray("buildings")){
             var b=value.getAsJsonObject();
             if(!Json.str(b,"template","").equals("house"))throw new IllegalArgumentException("UNKNOWN_TEMPLATE");

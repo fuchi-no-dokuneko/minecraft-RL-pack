@@ -1,0 +1,16 @@
+{
+  "source_commit": "d774bf2dad6879382f8a495464e6dff75128f1d8",
+  "runtime_artifacts_before": {
+    "a": "f0c410000db78c6fddba84eef5c9d6ca30f510f32c96c22c8b9325c321c9f841",
+    "b": "f0c410000db78c6fddba84eef5c9d6ca30f510f32c96c22c8b9325c321c9f841"
+  },
+  "command": [
+    "./run-python",
+    "tools/run-browser-uat.py"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 49.357294267999805,
+  "output": "evidence/commands/1788808182225409722-resumed-browser-capability-uat.log.gz"
+}

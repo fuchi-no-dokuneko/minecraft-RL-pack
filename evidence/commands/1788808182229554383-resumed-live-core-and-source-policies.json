@@ -1,0 +1,21 @@
+{
+  "source_commit": "d774bf2dad6879382f8a495464e6dff75128f1d8",
+  "runtime_artifacts_before": {
+    "a": "f0c410000db78c6fddba84eef5c9d6ca30f510f32c96c22c8b9325c321c9f841",
+    "b": "f0c410000db78c6fddba84eef5c9d6ca30f510f32c96c22c8b9325c321c9f841"
+  },
+  "command": [
+    "env",
+    "RL_TEST_INSTANCE=b",
+    "./run-python",
+    "-m",
+    "pytest",
+    "server/src/test",
+    "-q"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 1,
+  "seconds": 34.559159375000036,
+  "output": "evidence/commands/1788808182229554383-resumed-live-core-and-source-policies.log.gz"
+}

@@ -1,0 +1,17 @@
+{
+  "source_commit": "d774bf2dad6879382f8a495464e6dff75128f1d8",
+  "runtime_artifacts_before": {
+    "a": "2f41fce3276d7c788a2a08e762977dabeff41bc5582f79cc78ad37b685d2d63e",
+    "b": "2f41fce3276d7c788a2a08e762977dabeff41bc5582f79cc78ad37b685d2d63e"
+  },
+  "command": [
+    "timeout",
+    "180",
+    "mod/run-gametest.sh"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 1,
+  "seconds": 28.68895621999991,
+  "output": "evidence/commands/1788808643070456515-vanilla-survival-and-redstone-reference.log.gz"
+}

@@ -1,7 +1,7 @@
 from test_control_live import submit
 
 def test_ten_shots_and_refusals(live):
-    live.call('Fixture',data={'op':'actor','actor_id':'advanced','health':100})
+    live.call('Fixture',data={'op':'actor','actor_id':'advanced','health':100,'fixed_target':True})
     lease=live.control();before=live.call('Observe',actor_id='human')['data']['ammo']
     for i in range(10):
         shot=submit(live,lease,i+1,kind='shoot',target_id='advanced')

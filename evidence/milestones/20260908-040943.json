@@ -1,0 +1,18 @@
+{
+  "files": [
+    "evidence/gametest/reference.json.gz",
+    "evidence/gametest/report.xml",
+    "evidence/render/probe/1788802712553852445/after/raw-1788802713000202802.png",
+    "evidence/render/probe/1788802712553852445/before/raw-1788802712613345873.png",
+    "evidence/controls/native-input-result-1788803610763257616.json",
+    "evidence/scenario/world-copy-template-reset-1788803531550591339.json.gz",
+    "evidence/recovery/audit-1788807977368098253.json.gz"
+  ],
+  "destination": "/mnt/agnet/AI-agent-media/milestone/minecraft/20260908-040943",
+  "count": 7,
+  "bytes": 780171,
+  "source_commit": "d774bf2",
+  "baseline_assets_verified": 20,
+  "elapsed_seconds": 18660.423671483994,
+  "interruption_recorded": true
+}

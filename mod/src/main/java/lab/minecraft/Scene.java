@@ -17,6 +17,9 @@ public final class Scene {
         h.seed=config.has("seed")?config.get("seed").getAsLong():712367;
         h.birthSlots=Json.num(config,"agent_slots",-1);
         Spawns.reset(h.seed);Breeding.pregnancies.clear();
+        for(long packed:h.world().getForcedChunks().toLongArray()){
+            var p=new net.minecraft.util.math.ChunkPos(packed);h.world().setChunkForced(p.x,p.z,false);
+        }
         for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)h.world().setChunkForced(x,z,true);
         for(int x=-8;x<24;x++)for(int z=-8;z<24;z++){
             put(h,x,-61,z,Blocks.GRASS_BLOCK);

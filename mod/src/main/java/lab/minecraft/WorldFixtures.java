@@ -8,6 +8,7 @@ import java.util.*;
 public final class WorldFixtures {
     public static Object call(Hub h,JsonObject q){
         switch(Json.str(q,"op","")){
+            case "chunk_probe" -> {return ChunkProbe.run(h,q);}
             case "moving_probe" -> {
                 int x=Json.num(q,"x",7);if(x!=7&&x!=8)throw new IllegalArgumentException("PROBE_OUT_OF_BOUNDS");
                 Scene.put(h,7,-60,2,net.minecraft.block.Blocks.AIR);Scene.put(h,8,-60,2,net.minecraft.block.Blocks.AIR);

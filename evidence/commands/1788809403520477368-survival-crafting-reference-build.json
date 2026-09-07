@@ -1,0 +1,16 @@
+{
+  "source_commit": "d774bf2dad6879382f8a495464e6dff75128f1d8",
+  "runtime_artifacts_before": {
+    "a": "f9e1ff2af83463575e26527206dca1f391376179103b67774e43af603054d83d",
+    "b": "2f41fce3276d7c788a2a08e762977dabeff41bc5582f79cc78ad37b685d2d63e"
+  },
+  "command": [
+    "./tools/build-mod.sh",
+    "build"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 47.58508092399916,
+  "output": "evidence/commands/1788809403520477368-survival-crafting-reference-build.log.gz"
+}
