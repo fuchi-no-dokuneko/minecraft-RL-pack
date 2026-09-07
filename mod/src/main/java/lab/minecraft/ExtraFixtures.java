@@ -11,6 +11,14 @@ import java.util.Map;
 public final class ExtraFixtures {
     public static Object call(Hub h,JsonObject q){
         switch(Json.str(q,"op","")){
+            case "trace_begin" -> {return TickTrace.begin(h);}
+            case "trace_read" -> {return TickTrace.result();}
+            case "script" -> {return ReplayScript.begin(h,q);}
+            case "regulator" -> {
+                var a=h.actor(Json.str(q,"actor_id","human"));var item=new ItemStack(Registry.REGULATOR);
+                var n=new NbtCompound();n.putInt("multiplier",Json.num(q,"multiplier",2));n.putInt("duration_ticks",Json.num(q,"duration_ticks",40));
+                item.set(DataComponentTypes.CUSTOM_DATA,NbtComponent.of(n));a.inventory.set(7,item);return ActorSnapshot.get(a);
+            }
             case "chest" -> {
                 var chest=(net.minecraft.block.entity.ChestBlockEntity)h.world().getBlockEntity(new BlockPos(-4,-60,-4));
                 chest.setStack(0,new ItemStack(Items.IRON_INGOT,7));chest.setStack(1,new ItemStack(Registry.AMMO,9));chest.markDirty();

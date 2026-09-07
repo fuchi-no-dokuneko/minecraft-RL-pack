@@ -1,0 +1,10 @@
+{
+  "command": [
+    "client-observer/launch.sh"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 1,
+  "seconds": 499.18008174491115,
+  "output": "evidence/commands/1788792469262749409-observer-quickplay.log.gz"
+}

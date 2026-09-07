@@ -1,0 +1,10 @@
+{
+  "command": [
+    "./client-observer/launch.sh"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 1,
+  "seconds": 445.5274827280082,
+  "output": "evidence/commands/1788793636754088778-craftground-synchronized-launch.log.gz"
+}

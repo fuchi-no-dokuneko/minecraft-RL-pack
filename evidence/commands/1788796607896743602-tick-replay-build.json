@@ -1,0 +1,11 @@
+{
+  "command": [
+    "./tools/build-mod.sh",
+    "build"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 33.88227300089784,
+  "output": "evidence/commands/1788796607896743602-tick-replay-build.log.gz"
+}

@@ -1,0 +1,11 @@
+{
+  "elapsed_seconds": 7422.441160202026,
+  "selected_files": [
+    "evidence/render/cameras/top-training/raw-1788794691297331099.png",
+    "evidence/commands/1788795548564218940-physical-items-ready-integration.json",
+    "evidence/commands/1788795548564218940-physical-items-ready-integration.log.gz",
+    "evidence/regressions/spawn-wall-damage.json"
+  ],
+  "local_milestone": "/mnt/agnet/AI-agent-media/milestone/minecraft",
+  "uploaded": false
+}

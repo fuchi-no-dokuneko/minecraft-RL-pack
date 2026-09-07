@@ -20,3 +20,13 @@ def test_sprint_throughput(live):
     assert r['ok'],r
     assert 100/elapsed>20
     live.call('SetMode',data={'mode':'FROZEN'})
+
+@pytest.mark.parametrize('n',[1,10,100])
+def test_sprint_stays_at_completed_boundary(live,n):
+    live.call('SetMode',data={'mode':'SPRINT'})
+    before=live.observe()['tick'];finished=live.step(n)
+    assert finished['ok'] and finished['tick']==before+n
+    time.sleep(.25)
+    after=live.observe()
+    assert after['tick']==finished['tick']
+    assert after['data']['actors']==finished['data']['actors']

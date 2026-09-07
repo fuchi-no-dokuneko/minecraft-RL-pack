@@ -1,0 +1,11 @@
+{
+  "command": [
+    "./run-python",
+    "-"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 27.533151606097817,
+  "output": "evidence/commands/1788797696646581638-server-a-mechanism-restart.log.gz"
+}

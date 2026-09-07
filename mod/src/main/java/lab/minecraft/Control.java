@@ -9,13 +9,15 @@ public final class Control {
         Actor a=h.actor(r.getActorId());String owner=r.getController();
         if(!Set.of("HUMAN","RL","MCP","BUILTIN").contains(owner))throw new IllegalArgumentException("INVALID_CONTROLLER");
         if(!a.data.lease.isEmpty())throw new IllegalArgumentException("CONTROL_OCCUPIED:"+a.data.controller);
-        a.data.controller=owner;a.data.lease=UUID.randomUUID().toString();a.data.sequence=0;
+        RpcConnections.check(r);
+        a.data.controller=owner;a.data.lease=UUID.randomUUID().toString();a.data.sequence=0;RpcConnections.bind(a,r);
         h.event("control_acquired",Map.of("actor_id",a.data.actor_id,"controller",owner,"request_id",r.getRequestId()));
         return Json.object(Map.of("lease",a.data.lease,"controller",owner));
     }
     public static JsonObject release(Hub h,Wire.Request r){
         Actor a=h.actor(r.getActorId());
         if(!a.data.lease.equals(Json.str(Json.parse(r.getDataJson()),"lease",""))||a.data.lease.isEmpty())throw new IllegalArgumentException("INVALID_LEASE");
+        h.actions.removeIf(q->q.actorId().equals(a.data.actor_id));RpcConnections.unbind(a);
         a.data.lease="";a.data.controller="BUILTIN";
         h.event("control_released",Map.of("actor_id",a.data.actor_id,"request_id",r.getRequestId()));
         return ActorSnapshot.get(a);

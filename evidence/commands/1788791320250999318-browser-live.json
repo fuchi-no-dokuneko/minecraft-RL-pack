@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "client-browser/inspect.mjs"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 2.1100305099971592,
+  "output": "evidence/commands/1788791320250999318-browser-live.log.gz"
+}

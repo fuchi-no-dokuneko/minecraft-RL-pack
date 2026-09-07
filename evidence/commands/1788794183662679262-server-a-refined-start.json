@@ -1,0 +1,12 @@
+{
+  "command": [
+    "./labctl",
+    "start",
+    "a"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 0.06800128985196352,
+  "output": "evidence/commands/1788794183662679262-server-a-refined-start.log.gz"
+}

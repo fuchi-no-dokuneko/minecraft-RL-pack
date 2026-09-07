@@ -1,0 +1,12 @@
+{
+  "command": [
+    "./labctl",
+    "start",
+    "a"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 0.08648415701463819,
+  "output": "evidence/commands/1788791987241582938-server-a-worldedit-start.log.gz"
+}

@@ -11,7 +11,7 @@ public final class Hub {
     public final TickControl ticks;
     public String episode="uninitialized";
     public final ArrayDeque<JsonObject> events=new ArrayDeque<>();
-    public final ArrayDeque<Runnable> actions=new ArrayDeque<>();
+    public final ArrayDeque<QueuedAction> actions=new ArrayDeque<>();
     public final Map<String,JsonObject> deaths=new LinkedHashMap<>();
     public long seed=712367;
     public int birthSlots=-1;

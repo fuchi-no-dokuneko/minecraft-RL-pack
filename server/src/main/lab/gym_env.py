@@ -3,8 +3,8 @@ from .parallel_env import MinecraftEnv
 
 class SingleActorEnv(gym.Env):
     metadata={'render_modes':[]}
-    def __init__(self,instance='a'):
-        self.env=MinecraftEnv(instance)
+    def __init__(self,instance='a',reset_mode='cold'):
+        self.env=MinecraftEnv(instance,reset_mode=reset_mode)
         self.observation_space=self.env.observation_space('human')
         self.action_space=self.env.action_space('human')
     def reset(self,seed=None,options=None):

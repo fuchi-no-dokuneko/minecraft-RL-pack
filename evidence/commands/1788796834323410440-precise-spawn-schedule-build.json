@@ -1,0 +1,11 @@
+{
+  "command": [
+    "./tools/build-mod.sh",
+    "build"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 31.911537900101393,
+  "output": "evidence/commands/1788796834323410440-precise-spawn-schedule-build.log.gz"
+}

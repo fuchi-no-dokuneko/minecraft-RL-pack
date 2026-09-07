@@ -1,0 +1,11 @@
+{
+  "command": [
+    "./run-python",
+    "client-observer/test-cameras.py"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 1,
+  "seconds": 14.688820059876889,
+  "output": "evidence/commands/1788793758705999195-native-cameras-and-packs.log.gz"
+}

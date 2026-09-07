@@ -1,4 +1,5 @@
 import hashlib,json
+from lab.canonical import encode
 
 def test_schema_pagination_and_hash(live):
     live.call('Fixture',data={'op':'circuits'})
@@ -15,7 +16,7 @@ def test_schema_pagination_and_hash(live):
         assert result['data']['snapshot_sha256']==data['snapshot_sha256']
         blocks.extend(result['data']['blocks'])
     value={key:data[key] for key in ['state','tick','min','max']};value['blocks']=blocks
-    digest=hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+    digest=hashlib.sha256(encode(value).encode()).hexdigest()
     assert digest==data['snapshot_sha256']
     assert not data['gaps']
     assert len(data['state']['actors'])==3

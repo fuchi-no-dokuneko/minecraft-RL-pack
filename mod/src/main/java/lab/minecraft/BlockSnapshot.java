@@ -15,6 +15,8 @@ public final class BlockSnapshot {
         b.addProperty("redstone_power",h.world().getReceivedRedstonePower(p));
         b.addProperty("block_light",h.world().getLightLevel(LightType.BLOCK,p));
         b.addProperty("sky_light",h.world().getLightLevel(LightType.SKY,p));
+        b.addProperty("biome",h.world().getBiome(p).getKey().map(k->k.getValue().toString()).orElse("unknown"));
+        b.addProperty("surface_y",h.world().getTopY(net.minecraft.world.Heightmap.Type.MOTION_BLOCKING,p.getX(),p.getZ()));
         b.addProperty("block_entity",entity==null?"":entity.createNbtWithId(h.world().getRegistryManager()).toString());
         return b;
     }

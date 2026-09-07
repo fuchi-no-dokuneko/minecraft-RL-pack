@@ -1,0 +1,14 @@
+{
+  "command": [
+    "tools/build-mod.sh",
+    "build",
+    "--write-locks",
+    "--write-verification-metadata",
+    "sha256"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 36.857757278950885,
+  "output": "evidence/commands/1788792227663301423-sync-and-mcp-build.log.gz"
+}

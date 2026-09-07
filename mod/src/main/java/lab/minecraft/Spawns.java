@@ -4,7 +4,7 @@ import java.util.*;
 
 public final class Spawns {
     public static long serial=0;
-    public static final Map<String,Double> credit=new HashMap<>();
+    public static final Map<String,java.math.BigDecimal> credit=new HashMap<>();
     public static void reset(long seed){SpawnRandom.state=seed==0?1:seed;serial=0;credit.clear();SpawnRules.configs.clear();SpawnRules.effects.clear();}
     public static Actor spawn(Hub h,Actor parent,String source,double x,double z){
         int cap=SpawnRules.configs.containsKey("global")?SpawnRules.configs.get("global").get("cap").getAsInt():20;
@@ -29,12 +29,6 @@ public final class Spawns {
     public static void tick(Hub h){
         SpawnRules.effects.removeIf(e->{if(e.get("expires").getAsLong()>h.tick())return false;h.event("region_effect_expired",e);return true;});
         for(var a:h.actors())if(a.data.expiry_tick>=0&&h.tick()>=a.data.expiry_tick){h.event("expired",ActorSnapshot.get(a));a.discard();}
-        for(String region:List.of("west","east")){
-            double value=credit.getOrDefault(region,0.)+SpawnRules.multiplier(h,region)/100;
-            while(value>=1){value--;h.event("spawn_attempt",Map.of("source","scheduled","region",region));
-                try{spawn(h,null,"scheduled",(region.equals("west")?0:16)+SpawnRandom.nextInt(5),15+SpawnRandom.nextInt(5));}
-                catch(IllegalArgumentException e){h.event("spawn_rejected",Map.of("reason",e.getMessage()));}
-            }credit.put(region,value);
-        }
+        SpawnSchedule.tick(h);
     }
 }

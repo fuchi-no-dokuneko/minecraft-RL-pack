@@ -1,0 +1,12 @@
+{
+  "command": [
+    "./labctl",
+    "stop",
+    "a"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 0.5497879979666322,
+  "output": "evidence/commands/1788796202568809160-persistence-server-stop.log.gz"
+}

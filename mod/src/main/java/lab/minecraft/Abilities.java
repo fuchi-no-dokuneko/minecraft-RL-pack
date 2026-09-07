@@ -10,6 +10,7 @@ public final class Abilities {
             case "summon" -> Spawns.checkSummon(h,a);
             case "breed" -> Breeding.validate(h,a,h.actor(q.getTargetId()));
             case "resurrect" -> Revival.validate(h,a,q.getTargetId());
+            case "region" -> RegionEffects.validate(a);
         }
     }
     public static void use(Hub h,Actor a,Wire.ActorAction q){
@@ -17,7 +18,7 @@ public final class Abilities {
         switch(q.getAbility()){
             case "summon" -> Spawns.summon(h,a);
             case "resurrect" -> Revival.revive(h,a,q.getTargetId());
-            case "region" -> SpawnRules.effect(h,a);
+            case "region" -> RegionEffects.use(h,a);
             case "breed" -> Breeding.pair(h,a,h.actor(q.getTargetId()));
             default -> throw new IllegalArgumentException("UNKNOWN_ABILITY");
         }

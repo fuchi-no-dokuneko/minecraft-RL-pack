@@ -1,0 +1,11 @@
+{
+  "command": [
+    "./tools/build-mod.sh",
+    "build"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 34.20713827293366,
+  "output": "evidence/commands/1788793348166982604-render-barrier-build.log.gz"
+}

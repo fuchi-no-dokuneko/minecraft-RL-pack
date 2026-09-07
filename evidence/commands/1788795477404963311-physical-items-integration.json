@@ -1,0 +1,15 @@
+{
+  "command": [
+    "./run-python",
+    "-m",
+    "pytest",
+    "-q",
+    "server/src/test",
+    "--ignore=server/src/test/test_worldedit_live.py"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 1,
+  "seconds": 3.619730308186263,
+  "output": "evidence/commands/1788795477404963311-physical-items-integration.log.gz"
+}

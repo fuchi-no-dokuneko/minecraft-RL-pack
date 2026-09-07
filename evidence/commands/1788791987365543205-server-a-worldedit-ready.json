@@ -1,0 +1,12 @@
+{
+  "command": [
+    "./run-python",
+    "tools/wait-rpc.py",
+    "a"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 39.736140542896464,
+  "output": "evidence/commands/1788791987365543205-server-a-worldedit-ready.log.gz"
+}

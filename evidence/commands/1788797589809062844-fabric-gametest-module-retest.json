@@ -1,0 +1,12 @@
+{
+  "command": [
+    "timeout",
+    "180s",
+    "./mod/run-gametest.sh"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 26.326263343915343,
+  "output": "evidence/commands/1788797589809062844-fabric-gametest-module-retest.log.gz"
+}

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "./tools/build-mod.sh",
+    "build"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 71.60513273999095,
+  "output": "evidence/commands/1788797964810102188-connection-control-build.log.gz"
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "tools/build-mod.sh",
+    "build",
+    "--write-locks",
+    "--write-verification-metadata",
+    "sha256"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 43.6924844509922,
+  "output": "evidence/commands/1788791883504256015-worldedit-bridge-build.log.gz"
+}

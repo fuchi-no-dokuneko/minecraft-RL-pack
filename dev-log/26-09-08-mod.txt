@@ -14,3 +14,11 @@ Apporch chosen: 就緒後完整重測，保留兩次執行紀錄。
 Assumption made to chose this approch: 啟動失敗與遊戲邏輯失敗應分開辨識。
 affect scope: 測試啟動順序、物品與死亡掉落帳本。
 ---
+---01:14---遊戲時間與狀態證據
+category: refinement
+Current status: 26 項整合測試及五組 Fabric 紅石 GameTest 通過；三種紅石軌跡雜湊相同。
+Issues: 發行版 Fabric API 不含 GameTest 模組，首輪啟動超時。
+Apporch chosen: 測試程序單獨載入已鎖定的 GameTest API，保留原失敗日誌。
+Assumption made to chose this approch: 遊戲測試程序使用正常 tick，自建伺服器另驗證加速。
+affect scope: 紅石、分頁快照、區域物品效果與存檔重啟。
+---

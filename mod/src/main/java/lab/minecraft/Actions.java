@@ -11,11 +11,11 @@ public final class Actions {
         var q=r.getAction();Actor a=h.actor(q.getActorId());Control.validate(h,r,a);
         validateInput(h,a,q);
         a.data.sequence=q.getSequence();
-        h.actions.add(()->{
+        h.actions.add(new QueuedAction(a.data.actor_id,()->{
             if(!a.isAlive()||!a.data.lease.equals(q.getLease()))return;
             try{execute(h,a,q);h.event("action",Map.of("request_id",r.getRequestId(),"kind",q.getKind(),"actor_id",a.data.actor_id));}
             catch(IllegalArgumentException e){h.event("action_rejected",Map.of("request_id",r.getRequestId(),"reason",e.getMessage()));}
-        });
+        }));
         return Json.object(Map.of("queued",true,"sequence",q.getSequence()));
     }
     public static void validateInput(Hub h,Actor a,Wire.ActorAction q){

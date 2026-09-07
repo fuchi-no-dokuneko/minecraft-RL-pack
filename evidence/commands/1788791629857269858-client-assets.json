@@ -1,0 +1,13 @@
+{
+  "command": [
+    "timeout",
+    "1200",
+    "tools/build-mod.sh",
+    "downloadAssets"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 215.14836544916034,
+  "output": "evidence/commands/1788791629857269858-client-assets.log.gz"
+}

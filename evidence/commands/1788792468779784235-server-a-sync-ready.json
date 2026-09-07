@@ -1,0 +1,12 @@
+{
+  "command": [
+    "./run-python",
+    "tools/wait-rpc.py",
+    "a"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 40.00452077179216,
+  "output": "evidence/commands/1788792468779784235-server-a-sync-ready.log.gz"
+}

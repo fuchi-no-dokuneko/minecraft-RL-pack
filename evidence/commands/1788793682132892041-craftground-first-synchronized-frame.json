@@ -1,0 +1,12 @@
+{
+  "command": [
+    "./run-python",
+    "-m",
+    "lab.observer"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 8.711525380145758,
+  "output": "evidence/commands/1788793682132892041-craftground-first-synchronized-frame.log.gz"
+}

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "./run-python",
+    "-m",
+    "lab.training",
+    "evidence/training/structured"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 5.08582729799673,
+  "output": "evidence/commands/1788792847422972099-torch-native-batch.log.gz"
+}

@@ -14,6 +14,7 @@ public final class StateStore {
                 "effects",SpawnRules.effects,"pregnancies",Breeding.pregnancies,
                 "spawn",java.util.Map.of("serial",Spawns.serial,"random",SpawnRandom.state,"credit",Spawns.credit)));
             o.addProperty("birth_slots",h.birthSlots);
+            o.add("events",Json.GSON.toJsonTree(h.events));
             NbtCompound nbt=new NbtCompound();nbt.putString("state",o.toString());
             Files.createDirectories(file(h).getParent());NbtIo.writeCompressed(nbt,file(h));
         }catch(Exception e){throw new IllegalStateException("STATE_SAVE_FAILED",e);}
@@ -24,9 +25,10 @@ public final class StateStore {
             var nbt=NbtIo.readCompressed(file(h),NbtSizeTracker.ofUnlimitedBytes());
             var o=Json.parse(nbt.getString("state"));h.episode=o.get("episode").getAsString();h.seed=o.get("seed").getAsLong();
             h.birthSlots=Json.num(o,"birth_slots",-1);
+            if(o.has("events"))for(var event:o.getAsJsonArray("events"))h.events.add(event.getAsJsonObject());
             if(o.has("spawn")){
                 var spawn=o.getAsJsonObject("spawn");Spawns.serial=spawn.get("serial").getAsLong();SpawnRandom.state=spawn.get("random").getAsLong();
-                spawn.getAsJsonObject("credit").entrySet().forEach(e->Spawns.credit.put(e.getKey(),e.getValue().getAsDouble()));
+                spawn.getAsJsonObject("credit").entrySet().forEach(e->Spawns.credit.put(e.getKey(),e.getValue().getAsBigDecimal()));
             }
             o.getAsJsonObject("deaths").entrySet().forEach(e->h.deaths.put(e.getKey(),e.getValue().getAsJsonObject()));
             o.getAsJsonObject("configs").entrySet().forEach(e->SpawnRules.configs.put(e.getKey(),e.getValue().getAsJsonObject()));

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "./run-python",
+    "tools/test-episodes.py",
+    "b"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 399.2667382848449,
+  "output": "evidence/commands/1788797851475496202-server-b-ten-cold-episodes.log.gz"
+}

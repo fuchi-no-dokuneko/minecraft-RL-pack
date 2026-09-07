@@ -1,7 +1,7 @@
 import shutil
 from .paths import ROOT, RUNTIME, PORTS, CONFIG
 
-def prepare(name):
+def prepare(name,refresh_mod=True):
     run = RUNTIME/name
     run.mkdir(parents=True, exist_ok=True)
     if name=='api':
@@ -16,7 +16,8 @@ def prepare(name):
     jars = [x for x in builds if not x.name.endswith(('-dev.jar','-sources.jar'))]
     if not jars:
         raise FileNotFoundError('Build mod first')
-    shutil.copy2(jars[-1], run/'mods/minecraft-rl.jar')
+    if refresh_mod or not (run/'mods/minecraft-rl.jar').exists():
+        shutil.copy2(jars[-1], run/'mods/minecraft-rl.jar')
     shutil.copy2(ROOT/'mod/.local-tool-app/fabric-api.jar', run/'mods/fabric-api.jar')
     worldedit=ROOT/'mod/.local-tool-app/worldedit.jar'
     if worldedit.exists():shutil.copy2(worldedit,run/'mods/worldedit.jar')

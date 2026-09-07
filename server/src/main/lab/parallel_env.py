@@ -5,7 +5,9 @@ from .env_spaces import OBSERVATION,observe,action
 
 class MinecraftEnv(ParallelEnv):
     metadata={'name':'minecraft_rl_v0','render_modes':[]}
-    def __init__(self,instance='a',max_cycles=100):
+    def __init__(self,instance='a',max_cycles=100,reset_mode='cold'):
+        if reset_mode not in ('cold','soft'):raise ValueError('INVALID_RESET_MODE')
+        self.instance=instance;self.reset_mode=reset_mode
         self.client=Client(instance);self.max_cycles=max_cycles
         self.possible_agents=['advanced','human','reserved']
         self.agents=[];self.mapping={};self.leases={};self.sequences={}
@@ -14,6 +16,9 @@ class MinecraftEnv(ParallelEnv):
     def observation_space(self,a):return self.observation_spaces[a]
     def action_space(self,a):return self.action_spaces[a]
     def reset(self,seed=None,options=None):
+        if self.reset_mode=='cold':
+            from .reset import reset
+            self.client.close();reset(self.instance);self.client=Client(self.instance)
         r=self.client.call('InitScenario',data={'seed':712367 if seed is None else seed,'agent_slots':1})
         if not r['ok']:raise RuntimeError(r)
         self.snapshot=r;self.cycles=0;self.mapping={a:a for a in self.possible_agents[:2]}

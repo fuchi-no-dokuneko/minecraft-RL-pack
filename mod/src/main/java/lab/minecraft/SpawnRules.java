@@ -21,14 +21,7 @@ public final class SpawnRules {
     public static double multiplier(Hub h,String region){
         double global=configs.containsKey("global")?configs.get("global").get("frequency").getAsDouble():1;
         double local=configs.containsKey(region)?configs.get(region).get("frequency").getAsDouble():1;
-        double item=1;
-        for(var e:effects)if(e.get("region").getAsString().equals(region))item=Math.max(item,e.get("multiplier").getAsDouble());
-        return global*local*item;
-    }
-    public static void effect(Hub h,Actor a){
-        String region=a.getX()<8?"west":"east";
-        var e=Json.object(Map.of("region",region,"multiplier",2,"expires",h.tick()+40));
-        effects.add(e);h.event("region_effect_created",e);
+        return global*local*RegionEffects.multiplier(region);
     }
     public static JsonObject snapshot(){return Json.object(Map.of("configs",configs,"effects",effects));}
 }

@@ -1,0 +1,6 @@
+{
+  "attempted_after_commit": "ca66bfd",
+  "result": "FAIL",
+  "reason": "No origin remote configured",
+  "network_retry": false
+}

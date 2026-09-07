@@ -1,0 +1,23 @@
+[
+  {
+    "equal": true,
+    "frames": 49,
+    "wall_seconds": 2.436496391892433,
+    "sha256": "9f561dcc40ac641af000345befd75b1c40cd01c468754f8b1e6082bc1ba19185",
+    "file": "evidence/trajectories/redstone-0-1788797270407973885.json.gz"
+  },
+  {
+    "equal": true,
+    "frames": 49,
+    "wall_seconds": 2.371821903856471,
+    "sha256": "9f561dcc40ac641af000345befd75b1c40cd01c468754f8b1e6082bc1ba19185",
+    "file": "evidence/trajectories/redstone-1-1788797270641563731.json.gz"
+  },
+  {
+    "equal": true,
+    "frames": 49,
+    "wall_seconds": 0.24301236402243376,
+    "sha256": "9f561dcc40ac641af000345befd75b1c40cd01c468754f8b1e6082bc1ba19185",
+    "file": "evidence/trajectories/redstone-2-1788797271067732242.json.gz"
+  }
+]

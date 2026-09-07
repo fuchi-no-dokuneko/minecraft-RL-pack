@@ -14,7 +14,11 @@
     "turrets",
     "region_effects",
     "entities",
-    "pending_block_events"
+    "pending_block_events",
+    "spawn_state",
+    "pregnancies",
+    "deaths",
+    "birth_slots"
   ],
   "frozen_required": true,
   "max_volume": 16384,
@@ -31,6 +35,10 @@
     "region_effects": "state.region_effects",
     "pending_block_ticks": "state.pending_block_ticks",
     "pending_fluid_ticks": "state.pending_fluid_ticks",
-    "pending_block_events": "state.pending_block_events"
+    "pending_block_events": "state.pending_block_events",
+    "spawn_state": "state.spawn_state",
+    "pregnancies": "state.pregnancies",
+    "deaths": "state.deaths",
+    "birth_slots": "state.birth_slots"
   }
 }

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "./run-python",
+    "tools/restart-instance.py",
+    "a"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 41.94914877600968,
+  "output": "evidence/commands/1788797868306938328-server-a-event-trace-restart.log.gz"
+}

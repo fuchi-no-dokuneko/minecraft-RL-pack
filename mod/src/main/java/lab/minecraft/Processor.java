@@ -19,14 +19,16 @@ public final class Processor {
             if(!requests.get(id).equals(fingerprint))return CompletableFuture.completedFuture(reply(r,false,"REQUEST_ID_CONFLICT",Map.of()));
             return cache.get(id);
         }
-        var future=new CompletableFuture<Wire.Reply>();cache.put(id,future);requests.put(id,fingerprint);
+        var future=new CompletableFuture<Wire.Reply>();
+        boolean read=Set.of("Observe","GetRegionSnapshot","GetSpawnConfig").contains(method);
+        if(!read){cache.put(id,future);requests.put(id,fingerprint);}
         try{
             if(id.isBlank())throw new IllegalArgumentException("MISSING_REQUEST_ID");
             if(r.getExpectedTick()>=0 && r.getExpectedTick()!=h.tick())throw new IllegalArgumentException("TICK_CONFLICT");
             if(method.equals("Step"))h.ticks.step(r.getTicks()).thenAccept(t->future.complete(reply(r,true,"OK",h.observe())));
             else future.complete(reply(r,true,"OK",Dispatch.call(h,method,r)));
         }catch(Exception e){future.complete(reply(r,false,e.getMessage()==null?e.getClass().getSimpleName():e.getMessage(),Map.of()));}
-        if(cache.size()>10000){String first=cache.keySet().iterator().next();if(cache.get(first).isDone()){cache.remove(first);requests.remove(first);}}
+        if(cache.size()>256){String first=cache.keySet().iterator().next();if(cache.get(first).isDone()){cache.remove(first);requests.remove(first);}}
         return future;
     }
 }

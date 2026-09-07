@@ -9,7 +9,7 @@ import java.util.UUID;
 public final class Scene {
     public static void init(Hub h,JsonObject config){
         Content.load();
-        h.ticks.mode("FROZEN");h.actions.clear();
+        h.ticks.mode("FROZEN");h.actions.clear();ReplayScript.reset();TickTrace.reset();RpcConnections.reset();
         var remove=new java.util.ArrayList<net.minecraft.entity.Entity>();
         for(var a:h.world().iterateEntities())if(!(a instanceof net.minecraft.server.network.ServerPlayerEntity))remove.add(a);
         remove.forEach(net.minecraft.entity.Entity::discard);
@@ -24,9 +24,11 @@ public final class Scene {
         }
         SceneLayout.build(h,config);
         PendingUpdates.clear(h);
+        if(!config.has("reference")||!config.get("reference").getAsBoolean()){
         spawn(h,"monster","sentinel","base",Content.health("sentinel","base"),0,2,"red");
         spawn(h,"advanced","sentinel","enhanced",Content.health("sentinel","enhanced"),4,1,"red");
         spawn(h,"human","humanoid","base",Content.health("humanoid","base"),0,6,"blue");
+        }
         h.event("scene_ready",config);
     }
     static void house(Hub h,int ox,int oy,int oz){

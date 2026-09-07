@@ -1,0 +1,162 @@
+{
+  "fixture": {
+    "ok": true,
+    "code": "OK",
+    "tick": 21,
+    "request_id": "1d8930cc-9a7a-4f4c-89dc-b64b8d70f1b6",
+    "data": {
+      "actor_id": "monster",
+      "species_id": "sentinel",
+      "variant_id": "base",
+      "faction": "red",
+      "controller": "RL",
+      "lease": "",
+      "parent_id": "",
+      "source": "scenario",
+      "login_account": "",
+      "equipment_id": "",
+      "training_slot": "",
+      "parents": [],
+      "abilities": [
+        "shoot",
+        "summon",
+        "resurrect",
+        "region"
+      ],
+      "sequence": 0,
+      "birth_tick": 0,
+      "expiry_tick": -1,
+      "mature_tick": 0,
+      "shoot_ready": 0,
+      "ability_ready": 0,
+      "lease_deadline": 0,
+      "ammo": 20,
+      "durability": 100,
+      "resources": 10,
+      "revivals": 0,
+      "mature": true,
+      "uuid": "60289b01-74f4-49c7-91b9-22035193fb26",
+      "health": 20.0,
+      "max_health": 20.0,
+      "x": 0.0,
+      "y": -60.0,
+      "z": 1.0,
+      "yaw": 0.0,
+      "alive": true,
+      "equipment": {
+        "mainhand": {
+          "count": 1,
+          "equipment_id": "",
+          "id": "minecraft_rl:gun",
+          "damage": 0
+        },
+        "offhand": {
+          "count": 0,
+          "equipment_id": "",
+          "id": "minecraft:air",
+          "damage": 0
+        },
+        "feet": {
+          "count": 0,
+          "equipment_id": "",
+          "id": "minecraft:air",
+          "damage": 0
+        },
+        "legs": {
+          "count": 0,
+          "equipment_id": "",
+          "id": "minecraft:air",
+          "damage": 0
+        },
+        "chest": {
+          "count": 0,
+          "equipment_id": "",
+          "id": "minecraft:air",
+          "damage": 0
+        },
+        "head": {
+          "count": 0,
+          "equipment_id": "",
+          "id": "minecraft:air",
+          "damage": 0
+        },
+        "body": {
+          "count": 0,
+          "equipment_id": "",
+          "id": "minecraft:air",
+          "damage": 0
+        }
+      },
+      "inventory": [
+        {
+          "count": 0,
+          "equipment_id": "",
+          "id": "minecraft:air",
+          "damage": 0
+        },
+        {
+          "count": 20,
+          "equipment_id": "",
+          "id": "minecraft_rl:ammo",
+          "damage": 0
+        },
+        {
+          "count": 0,
+          "equipment_id": "",
+          "id": "minecraft:air",
+          "damage": 0
+        },
+        {
+          "count": 0,
+          "equipment_id": "",
+          "id": "minecraft:air",
+          "damage": 0
+        },
+        {
+          "count": 0,
+          "equipment_id": "",
+          "id": "minecraft:air",
+          "damage": 0
+        },
+        {
+          "count": 0,
+          "equipment_id": "",
+          "id": "minecraft:air",
+          "damage": 0
+        },
+        {
+          "count": 1,
+          "equipment_id": "",
+          "id": "minecraft_rl:vest",
+          "damage": 0
+        },
+        {
+          "count": 0,
+          "equipment_id": "",
+          "id": "minecraft:air",
+          "damage": 0
+        },
+        {
+          "count": 0,
+          "equipment_id": "",
+          "id": "minecraft:air",
+          "damage": 0
+        }
+      ]
+    }
+  },
+  "damage_events": [
+    {
+      "details": {
+        "actor_id": "monster",
+        "amount": 1.0,
+        "before": 20.0,
+        "source": "inWall",
+        "after": 19.0
+      },
+      "tick": 22,
+      "type": "damage"
+    }
+  ],
+  "tick": 22
+}

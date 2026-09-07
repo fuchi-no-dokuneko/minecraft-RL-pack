@@ -1,0 +1,14 @@
+{
+  "command": [
+    "tools/build-mod.sh",
+    "build",
+    "--write-locks",
+    "--write-verification-metadata",
+    "sha256"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 1,
+  "seconds": 12.518407062860206,
+  "output": "evidence/commands/1788791498247982726-observer-build.log.gz"
+}

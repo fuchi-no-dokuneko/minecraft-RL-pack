@@ -7,6 +7,7 @@ from .paths import TLS, PORTS, CONFIG
 
 class Client:
     def __init__(self, instance='a'):
+        self.timeout=CONFIG['rpc_timeout_seconds']
         credentials = grpc.ssl_channel_credentials((TLS/'server.pem').read_bytes())
         self.channel = grpc.secure_channel(
             f"127.0.0.1:{PORTS['rpc_'+instance]['port']}", credentials)
@@ -24,7 +25,7 @@ class Client:
             req.data_json = json.dumps(data)
         if action is not None:
             req.action.CopyFrom(pb.ActorAction(**action))
-        reply = getattr(self.stub, method)(req, timeout=CONFIG['rpc_timeout_seconds'])
+        reply = getattr(self.stub, method)(req, timeout=self.timeout)
         return dict(ok=reply.ok, code=reply.code, tick=reply.tick,
                     request_id=reply.request_id,
                     data=json.loads(reply.data_json or '{}'))

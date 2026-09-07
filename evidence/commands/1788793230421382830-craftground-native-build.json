@@ -1,0 +1,10 @@
+{
+  "command": [
+    "./client-observer/build-native.sh"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 0.16246587503701448,
+  "output": "evidence/commands/1788793230421382830-craftground-native-build.log.gz"
+}

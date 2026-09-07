@@ -1,0 +1,10 @@
+{
+  "command": [
+    "./client-observer/launch.sh"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 1,
+  "seconds": 335.0609438139945,
+  "output": "evidence/commands/1788794184848879293-observer-complete-cameras.log.gz"
+}

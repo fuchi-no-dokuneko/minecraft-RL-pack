@@ -6,10 +6,10 @@ from .paths import ROOT, VENV, TLS, PORTS, CONFIG, environment
 from .prepare import prepare
 from .process_state import status, stop, state_path
 
-def start(name):
+def start(name,refresh_mod=True):
     if status(name)['running']:
         return status(name)
-    run = prepare(name)
+    run = prepare(name,refresh_mod)
     if name=='api':
         command = [str(VENV), '-m', 'lab.web']
     else:

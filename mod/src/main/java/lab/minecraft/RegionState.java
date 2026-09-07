@@ -22,6 +22,8 @@ public final class RegionState {
         result.add("spawn_config",SpawnRules.snapshot());
         result.add("pregnancies",Json.GSON.toJsonTree(Breeding.pregnancies));
         result.add("deaths",Json.GSON.toJsonTree(h.deaths));
+        result.add("spawn_state",Json.object(Map.of("serial",Spawns.serial,"random",SpawnRandom.state,"credit",Spawns.credit)));
+        result.addProperty("birth_slots",h.birthSlots);
         result.addProperty("episode_id",h.episode);return result;
     }
 }

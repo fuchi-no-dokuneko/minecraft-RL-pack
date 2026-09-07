@@ -1,0 +1,10 @@
+{
+  "command": [
+    "mod/install-worldedit.sh"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 4.700811064103618,
+  "output": "evidence/commands/1788791755234039774-worldedit-install.log.gz"
+}

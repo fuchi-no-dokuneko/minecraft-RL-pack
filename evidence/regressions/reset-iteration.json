@@ -1,0 +1,10 @@
+{
+  "observed_reply": {
+    "ok": false,
+    "code": "Index 94 out of bounds for length 65",
+    "tick": 847
+  },
+  "source": "Interactive execution of Client.call InitScenario seed 712367 before reset-and-pending-build",
+  "cause": "Discarding entities while iterating the live entity collection",
+  "repair": "Collect references before discard; integration retest pending"
+}

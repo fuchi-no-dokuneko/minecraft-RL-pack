@@ -1,0 +1,11 @@
+{
+  "command": [
+    "./tools/wait-rpc.py",
+    "a"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 126,
+  "seconds": 0.0005463229026645422,
+  "output": "evidence/commands/1788794081529336480-readiness-permission-reproduction.log.gz"
+}

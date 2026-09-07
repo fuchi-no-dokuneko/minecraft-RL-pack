@@ -1,0 +1,13 @@
+{
+  "command": [
+    "./run-python",
+    "-m",
+    "lab.image_training",
+    "evidence/training/images"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 3.8904040360357612,
+  "output": "evidence/commands/1788793996446109548-craftground-image-policy.log.gz"
+}

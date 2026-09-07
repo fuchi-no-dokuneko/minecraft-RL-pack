@@ -1,0 +1,14 @@
+{
+  "command": [
+    "./run-python",
+    "-m",
+    "pytest",
+    "-q",
+    "server/src/test"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 15.497260521864519,
+  "output": "evidence/commands/1788792561205906572-native-route-tests.log.gz"
+}

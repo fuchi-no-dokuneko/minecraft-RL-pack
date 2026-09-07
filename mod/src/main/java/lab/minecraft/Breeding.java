@@ -28,10 +28,10 @@ public final class Breeding {
     public static void tick(Hub h){
         pregnancies.removeIf(p->{
             if(h.tick()<p.get("due").getAsLong())return false;
-            String id="child-"+p.get("due").getAsLong()+"-"+p.getAsJsonArray("parents").get(0).getAsString();
+            String id="child-"+(++Spawns.serial)+"-"+p.getAsJsonArray("parents").get(0).getAsString();
             Actor a=Scene.spawn(h,id,"humanoid","base",20,p.get("x").getAsDouble(),p.get("z").getAsDouble()+2,p.get("faction").getAsString());
             a.data.mature=false;a.data.birth_tick=h.tick();a.data.mature_tick=h.tick()+Content.value("breeding","growth_ticks");
-            a.data.training_slot=Json.str(p,"slot","");
+            a.data.lineage_seed=p.get("seed").getAsLong();a.data.training_slot=Json.str(p,"slot","");
             a.data.abilities.clear();for(var ability:p.getAsJsonArray("abilities"))a.data.abilities.add(ability.getAsString());
             for(var parent:p.getAsJsonArray("parents"))a.data.parents.add(parent.getAsString());
             h.event("birth",ActorSnapshot.get(a));return true;

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "./tools/build-mod.sh",
+    "build"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 65.65497530507855,
+  "output": "evidence/commands/1788798108024330104-authoritative-step-boundary-build.log.gz"
+}

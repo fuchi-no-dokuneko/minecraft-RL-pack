@@ -1,0 +1,10 @@
+{
+  "command": [
+    "tools/review-download.sh"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 28,
+  "seconds": 183.20677819801494,
+  "output": "evidence/commands/1788791149566849786-upstream-source.log.gz"
+}

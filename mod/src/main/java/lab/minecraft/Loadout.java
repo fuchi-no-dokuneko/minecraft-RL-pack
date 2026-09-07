@@ -8,6 +8,7 @@ public final class Loadout {
         a.equipStack(EquipmentSlot.MAINHAND,new ItemStack(Registry.GUN));
         a.inventory.set(1,new ItemStack(Registry.AMMO,20));
         a.inventory.set(6,new ItemStack(Registry.ARMOR));
+        a.inventory.set(7,new ItemStack(Registry.REGULATOR));
     }
     public static int ammo(Actor a){var s=a.inventory.get(1);return s.isOf(Registry.AMMO)?s.getCount():0;}
     public static int durability(Actor a){

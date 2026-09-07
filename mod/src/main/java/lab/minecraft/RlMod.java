@@ -15,6 +15,7 @@ public final class RlMod implements ModInitializer {
         LOG.info("Minecraft RL mod initialized");
         RpcServer rpc=new RpcServer();
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            if(System.getProperty("fabric-api.gametest")!=null)return;
             try {Content.load();rpc.start(new Hub(server));}
             catch(Exception e){throw new RuntimeException("RL RPC startup failed",e);}
         });

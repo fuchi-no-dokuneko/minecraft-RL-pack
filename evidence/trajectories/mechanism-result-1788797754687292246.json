@@ -1,0 +1,106 @@
+[
+  {
+    "mode": "PLAY",
+    "equal": true,
+    "frames": 97,
+    "wall_seconds": 4.78739486518316,
+    "game_tps": 20.05265968307111,
+    "events": [
+      "birth",
+      "control_acquired",
+      "damage",
+      "expired",
+      "hit",
+      "mature",
+      "spawn",
+      "spawn_attempt"
+    ],
+    "missing_events": [
+      "death",
+      "pregnancy",
+      "revival",
+      "shot"
+    ],
+    "script_rejected": false,
+    "sha256": "bc0e2256445987f17772c48b9d7da6d40d31af0ce41f7691943f2edd37b06959",
+    "file": "evidence/trajectories/mechanisms-0-1788797750186408021.json.gz"
+  },
+  {
+    "mode": "SPRINT",
+    "equal": true,
+    "frames": 97,
+    "wall_seconds": 0.11808129283599555,
+    "game_tps": 812.9992287036989,
+    "events": [
+      "birth",
+      "control_acquired",
+      "damage",
+      "expired",
+      "hit",
+      "mature",
+      "spawn",
+      "spawn_attempt"
+    ],
+    "missing_events": [
+      "death",
+      "pregnancy",
+      "revival",
+      "shot"
+    ],
+    "script_rejected": false,
+    "sha256": "bc0e2256445987f17772c48b9d7da6d40d31af0ce41f7691943f2edd37b06959",
+    "file": "evidence/trajectories/mechanisms-1-1788797751668489057.json.gz"
+  },
+  {
+    "mode": "SPRINT",
+    "equal": true,
+    "frames": 97,
+    "wall_seconds": 0.15582247194834054,
+    "game_tps": 616.0857211392889,
+    "events": [
+      "birth",
+      "control_acquired",
+      "damage",
+      "expired",
+      "hit",
+      "mature",
+      "spawn",
+      "spawn_attempt"
+    ],
+    "missing_events": [
+      "death",
+      "pregnancy",
+      "revival",
+      "shot"
+    ],
+    "script_rejected": false,
+    "sha256": "bc0e2256445987f17772c48b9d7da6d40d31af0ce41f7691943f2edd37b06959",
+    "file": "evidence/trajectories/mechanisms-2-1788797753130113595.json.gz"
+  },
+  {
+    "mode": "SPRINT",
+    "equal": true,
+    "frames": 97,
+    "wall_seconds": 0.09267479297704995,
+    "game_tps": 1035.880382530485,
+    "events": [
+      "birth",
+      "control_acquired",
+      "damage",
+      "expired",
+      "hit",
+      "mature",
+      "spawn",
+      "spawn_attempt"
+    ],
+    "missing_events": [
+      "death",
+      "pregnancy",
+      "revival",
+      "shot"
+    ],
+    "script_rejected": false,
+    "sha256": "bc0e2256445987f17772c48b9d7da6d40d31af0ce41f7691943f2edd37b06959",
+    "file": "evidence/trajectories/mechanisms-3-1788797754489388705.json.gz"
+  }
+]
