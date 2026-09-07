@@ -14,6 +14,7 @@ public final class Hub {
     public final ArrayDeque<Runnable> actions=new ArrayDeque<>();
     public final Map<String,JsonObject> deaths=new LinkedHashMap<>();
     public long seed=712367;
+    public int birthSlots=-1;
     public Hub(MinecraftServer server){
         this.server=server;ticks=new TickControl(this);active=this;
         StateStore.load(this);

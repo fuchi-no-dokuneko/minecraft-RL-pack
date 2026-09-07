@@ -19,14 +19,17 @@ env = os.environ.copy()
 env['GRADLE_USER_HOME'] = str(root / '.local-tool/gradle-cache')
 env['UV_CACHE_DIR'] = str(root / '.local-tool/uv-cache')
 with gzip.open(out / f'{stamp}.log.gz', 'wb') as log:
-    p = subprocess.Popen(command, stdout=subprocess.PIPE,
-                         stderr=subprocess.STDOUT, env=env)
     tail = []
-    for line in iter(p.stdout.readline, b''):
-        log.write(line)
-        log.flush()
-        tail = (tail + [line.decode(errors='replace')])[-12:]
-    code = p.wait()
+    try:
+        p = subprocess.Popen(command, stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, env=env)
+        for line in iter(p.stdout.readline, b''):
+            log.write(line);log.flush()
+            tail = (tail + [line.decode(errors='replace')])[-12:]
+        code = p.wait()
+    except OSError as exc:
+        code=126 if isinstance(exc,PermissionError) else 127
+        tail=[str(exc)+'\n'];log.write(tail[0].encode())
 result = dict(command=command, cwd=os.getcwd(), uid=os.getuid(),
               exit_code=code, seconds=time.monotonic()-begin,
               output=f'evidence/commands/{stamp}.log.gz')

@@ -9,10 +9,7 @@ import java.util.Map;
 public final class Actions {
     public static JsonObject submit(Hub h,Wire.Request r){
         var q=r.getAction();Actor a=h.actor(q.getActorId());Control.validate(h,r,a);
-        if(!java.util.Set.of("move","jump","aim","attack","shoot","ability","craft","equip","unequip","drop","dig","place").contains(q.getKind()))throw new IllegalArgumentException("UNSUPPORTED_ACTION");
-        if(!Double.isFinite(q.getDx())||!Double.isFinite(q.getDz())||Math.abs(q.getDx())>1||Math.abs(q.getDz())>1)throw new IllegalArgumentException("INVALID_MOVEMENT");
-        if(q.getKind().equals("attack")||q.getKind().equals("shoot"))Combat.validate(h,a,q);
-        if(q.getKind().equals("ability"))Abilities.validate(h,a,q);
+        validateInput(h,a,q);
         a.data.sequence=q.getSequence();
         h.actions.add(()->{
             if(!a.isAlive()||!a.data.lease.equals(q.getLease()))return;
@@ -21,14 +18,21 @@ public final class Actions {
         });
         return Json.object(Map.of("queued",true,"sequence",q.getSequence()));
     }
+    public static void validateInput(Hub h,Actor a,Wire.ActorAction q){
+        if(!java.util.Set.of("move","jump","aim","attack","shoot","ability","craft","equip","unequip","drop","dig","place","pickup","inventory_move").contains(q.getKind()))throw new IllegalArgumentException("UNSUPPORTED_ACTION");
+        if(!Double.isFinite(q.getDx())||!Double.isFinite(q.getDz())||Math.abs(q.getDx())>1||Math.abs(q.getDz())>1)throw new IllegalArgumentException("INVALID_MOVEMENT");
+        if(q.getKind().equals("attack")||q.getKind().equals("shoot"))Combat.validate(h,a,q);
+        if(q.getKind().equals("ability"))Abilities.validate(h,a,q);
+        InventoryCheck.validate(h,a,q);
+    }
     static void execute(Hub h,Actor a,Wire.ActorAction q){
         switch(q.getKind()){
             case "move" -> a.move(MovementType.SELF,new Vec3d(q.getDx()*.25,0,q.getDz()*.25));
             case "jump" -> {if(a.isOnGround())a.setVelocity(a.getVelocity().add(0,.42,0));}
-            case "aim" -> a.setYaw((float)q.getYaw());
+            case "aim" -> {a.setYaw((float)q.getYaw());a.setHeadYaw((float)q.getYaw());}
             case "attack","shoot" -> Combat.hit(h,a,q);
             case "ability" -> Abilities.use(h,a,q);
-            case "craft","equip","unequip","drop","dig","place" -> InventoryActions.use(h,a,q);
+            case "craft","equip","unequip","drop","dig","place","pickup","inventory_move" -> InventoryActions.use(h,a,q);
             default -> throw new IllegalArgumentException("UNSUPPORTED_ACTION");
         }
     }

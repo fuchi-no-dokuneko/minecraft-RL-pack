@@ -6,6 +6,11 @@ public final class Abilities {
     public static void validate(Hub h,Actor a,Wire.ActorAction q){
         if(!a.data.abilities.contains(q.getAbility()))throw new IllegalArgumentException("UNKNOWN_ABILITY");
         if(h.tick()<a.data.ability_ready)throw new IllegalArgumentException("ABILITY_COOLDOWN");
+        switch(q.getAbility()){
+            case "summon" -> Spawns.checkSummon(h,a);
+            case "breed" -> Breeding.validate(h,a,h.actor(q.getTargetId()));
+            case "resurrect" -> Revival.validate(h,a,q.getTargetId());
+        }
     }
     public static void use(Hub h,Actor a,Wire.ActorAction q){
         validate(h,a,q);

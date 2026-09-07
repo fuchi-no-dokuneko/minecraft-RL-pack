@@ -25,6 +25,7 @@ public final class TickControl {
     public void before(){
         if(h.server.getTickManager().shouldTick()){
             while(!h.actions.isEmpty())h.actions.remove().run();
+            Builtin.tick(h);
         }
     }
     public void after(){

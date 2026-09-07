@@ -41,6 +41,10 @@ loom {
     }
 }
 tasks.withType(JavaCompile).configureEach { options.release = 21 }
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
 jar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from { configurations.rpcLib.collect { zipTree(it) } }

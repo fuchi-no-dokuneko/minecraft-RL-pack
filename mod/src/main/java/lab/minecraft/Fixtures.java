@@ -19,12 +19,13 @@ public final class Fixtures {
                 if(q.has("health")){a.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH).setBaseValue(q.get("health").getAsDouble());a.setHealth(q.get("health").getAsFloat());}
                 if(q.has("x"))a.refreshPositionAndAngles(q.get("x").getAsDouble(),-60,q.get("z").getAsDouble(),0,0);
                 if(q.has("species"))a.data.species_id=q.get("species").getAsString();
-                if(q.has("ammo"))a.data.ammo=q.get("ammo").getAsInt();
+                if(q.has("ammo")){a.data.ammo=q.get("ammo").getAsInt();a.inventory.set(1,new ItemStack(Registry.AMMO,a.data.ammo));}
                 if(q.has("resources"))a.data.resources=q.get("resources").getAsInt();
                 return ActorSnapshot.get(a);
             }
             case "materials" -> {
                 Actor a=h.actor(Json.str(q,"actor_id","human"));
+                a.equipStack(net.minecraft.entity.EquipmentSlot.MAINHAND,ItemStack.EMPTY);a.inventory.set(0,ItemStack.EMPTY);
                 a.inventory.set(2,new ItemStack(Items.IRON_INGOT,2));
                 a.inventory.set(3,new ItemStack(Items.STICK,1));
                 a.inventory.set(4,new ItemStack(Items.STONE,10));
@@ -37,7 +38,7 @@ public final class Fixtures {
                 h.world().updateNeighbors(p,s.getBlock());h.world().updateNeighbors(p.down(),s.getBlock());
                 return BlockSnapshot.get(h,p);
             }
-            default -> throw new IllegalArgumentException("UNKNOWN_FIXTURE");
+            default -> {return ExtraFixtures.call(h,q);}
         }
     }
 }

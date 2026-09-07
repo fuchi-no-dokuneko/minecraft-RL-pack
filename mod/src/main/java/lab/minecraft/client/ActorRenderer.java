@@ -11,6 +11,9 @@ public final class ActorRenderer extends BipedEntityRenderer<Actor,BipedEntityMo
         super(context,new BipedEntityModel<>(context.getPart(EntityModelLayers.ZOMBIE)),.5f);
     }
     @Override public Identifier getTexture(Actor actor){return Identifier.of("minecraft_rl","textures/entity/actor.png");}
+    @Override public boolean shouldRender(Actor actor,net.minecraft.client.render.Frustum frustum,double x,double y,double z){
+        return !actor.getUuidAsString().equals(CameraRig.hiddenActor)&&super.shouldRender(actor,frustum,x,y,z);
+    }
     @Override protected void scale(Actor actor,MatrixStack matrices,float tickDelta){
         if(actor.data.variant_id.equals("enhanced"))matrices.scale(1.2f,1.2f,1.2f);
     }

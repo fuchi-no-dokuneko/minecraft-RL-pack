@@ -7,6 +7,7 @@ public final class ActorData {
     public String species_id="sentinel", variant_id="base", faction="red";
     public String controller="RL", lease="", parent_id="", source="scenario";
     public String login_account="", equipment_id="";
+    public String training_slot="";
     public List<String> parents=new ArrayList<>();
     public List<String> abilities=new ArrayList<>(List.of("shoot","summon","resurrect","region","breed"));
     public long sequence=0, birth_tick=0, expiry_tick=-1, mature_tick=0;

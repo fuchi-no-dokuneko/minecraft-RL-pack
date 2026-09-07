@@ -23,11 +23,26 @@ public class Actor extends PathAwareEntity {
     }
     @Override protected void initGoals() {
         goalSelector.add(1,new SwimGoal(this));
-        goalSelector.add(2,new WanderAroundFarGoal(this,0.6));
     }
     @Override public void tick() {
         setAiDisabled(!data.controller.equals("BUILTIN"));
         super.tick();
+    }
+    @Override public boolean damage(net.minecraft.entity.damage.DamageSource source,float amount){
+        float before=getHealth();boolean result=super.damage(source,amount);
+        if(Hub.active!=null&&!getWorld().isClient&&result)Hub.active.event("damage",java.util.Map.of(
+            "actor_id",data.actor_id,"source",source.getName(),"amount",amount,"before",before,"after",getHealth()));
+        return result;
+    }
+    @Override public void onDeath(net.minecraft.entity.damage.DamageSource source){
+        if(!getWorld().isClient&&Hub.active!=null)Revival.death(Hub.active,this);
+        super.onDeath(source);
+    }
+    @Override protected void dropInventory(){
+        for(int i=0;i<inventory.size();i++){DropLedger.drop(this,inventory.get(i),"inventory",Integer.toString(i));inventory.set(i,net.minecraft.item.ItemStack.EMPTY);}
+    }
+    @Override protected void dropEquipment(net.minecraft.server.world.ServerWorld world,net.minecraft.entity.damage.DamageSource source,boolean player){
+        for(var slot:EquipmentSlot.values()){DropLedger.drop(this,getEquippedStack(slot),"equipment",slot.getName());equipStack(slot,net.minecraft.item.ItemStack.EMPTY);}
     }
     @Override public void writeCustomDataToNbt(NbtCompound nbt) {
         super.writeCustomDataToNbt(nbt);

@@ -10,6 +10,7 @@ import java.nio.file.*;
 
 public final class CameraRig {
     private static JsonObject config;
+    public static String hiddenActor="";
     public static boolean position(MinecraftClient c,JsonObject q){
         try{if(config==null)config=Json.parse(Files.readString(Path.of(System.getProperty("rl.cameras"))));}
         catch(Exception e){throw new IllegalStateException("CAMERA_CONFIG_FAILED",e);}
@@ -19,11 +20,13 @@ public final class CameraRig {
         c.chunkCullingEnabled=false;
         c.options.getFov().setValue(settings.get("fov").getAsInt());
         var anchor=new ArmorStandEntity(EntityType.ARMOR_STAND,c.world);
+        hiddenActor="";
         if(camera.equals("follow")){
             Actor target=null;
             for(var entity:c.world.getEntities())if(entity instanceof Actor a &&
                 a.data.actor_id.equals(Json.str(q,"actor_id","human"))){target=a;break;}
             if(target==null)return false;
+            hiddenActor=target.getUuidAsString();
             anchor.refreshPositionAndAngles(target.getX(),target.getY()+target.getStandingEyeHeight()-anchor.getStandingEyeHeight(),target.getZ(),
                 target.getYaw()+settings.get("yaw_offset").getAsFloat(),settings.get("pitch").getAsFloat());
         }else{

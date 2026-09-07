@@ -13,6 +13,11 @@ class Client:
         self.stub = service.WorldStub(self.channel)
 
     def call(self, method, *, expected_tick=-1, data=None, action=None, **kw):
+        if method=='InitScenario':
+            import yaml
+            from .paths import ROOT
+            defaults=yaml.safe_load((ROOT/'server/config/content-config/scenario.yaml').read_text())
+            data={**defaults,**(data or {})}
         req = pb.Request(request_id=kw.pop('request_id', str(uuid.uuid4())),
                          expected_tick=expected_tick, **kw)
         if data is not None:

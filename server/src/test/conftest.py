@@ -3,12 +3,14 @@ import json
 import time
 from pathlib import Path
 import pytest
+import grpc
 from lab.rpc import Client
 from lab.paths import ROOT
 
 @pytest.fixture
 def live(request):
     c=Client('a');records=[]
+    grpc.channel_ready_future(c.channel).result(timeout=120)
     class Session:
         def call(self,method,**args):
             result=c.call(method,**args)

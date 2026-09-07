@@ -9,6 +9,11 @@ def test_ten_shots_and_refusals(live):
         live.step(5)
     after=live.call('Observe',actor_id='human')['data']
     assert before-after['ammo']==10
+    assert after['inventory'][1]['count']==10
+    assert after['equipment']['mainhand']['damage']==10
+    events=live.observe()['data']['events']
+    assert len([e for e in events if e['type']=='shot'])==10
+    assert len([e for e in events if e['type']=='hit' and e['details'].get('projectile_uuid')])==10
     live.call('Fixture',data={'op':'actor','actor_id':'human','ammo':0})
     assert submit(live,lease,11,kind='shoot',target_id='advanced')['code']=='NO_AMMO'
 

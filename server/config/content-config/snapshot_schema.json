@@ -1,1 +1,36 @@
-{"fields":["blocks","block_states","block_entities","containers","actors","redstone_power","pending_block_ticks","pending_fluid_ticks","block_light","sky_light","terrain","turrets","region_effects"],"frozen_required":true,"max_volume":16384,"page_size":512,"gaps_must_be_explicit":true}
+{
+  "fields": [
+    "blocks",
+    "block_states",
+    "block_entities",
+    "containers",
+    "actors",
+    "redstone_power",
+    "pending_block_ticks",
+    "pending_fluid_ticks",
+    "block_light",
+    "sky_light",
+    "terrain",
+    "turrets",
+    "region_effects",
+    "entities",
+    "pending_block_events"
+  ],
+  "frozen_required": true,
+  "max_volume": 16384,
+  "page_size": 512,
+  "gaps_must_be_explicit": true,
+  "paths": {
+    "block_states": "blocks[*].state",
+    "block_entities": "blocks[*].block_entity",
+    "containers": "blocks[*].block_entity NBT Items",
+    "actors": "state.actors",
+    "entities": "state.entities",
+    "terrain": "blocks[*]",
+    "turrets": "blocks[*].block_entity NBT minecraft_rl:turret",
+    "region_effects": "state.region_effects",
+    "pending_block_ticks": "state.pending_block_ticks",
+    "pending_fluid_ticks": "state.pending_fluid_ticks",
+    "pending_block_events": "state.pending_block_events"
+  }
+}

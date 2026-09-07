@@ -12,6 +12,9 @@ message ActorAction {
   double yaw = 7;
   string target_id = 8;
   string ability = 9;
+  int32 slot = 10;
+  int32 target_slot = 11;
+  string equipment_slot = 12;
 }
 message Request {
   string request_id = 1;

@@ -8,6 +8,8 @@ import net.minecraft.world.LightType;
 public final class Region {
     private static final Map<String,RegionPage> snapshots=new LinkedHashMap<>();
     public static JsonObject get(Hub h,JsonObject q){
+        if(q.has("fields"))for(var field:q.getAsJsonArray("fields"))
+            if(!Content.snapshotFields().contains(field))throw new IllegalArgumentException("UNKNOWN_FIELD:"+field.getAsString());
         if(!h.server.getTickManager().isFrozen()||h.server.getTickManager().isStepping()||h.server.getTickManager().isSprinting())throw new IllegalArgumentException("NOT_FROZEN");
         int page=Json.num(q,"page",0),size=Json.num(q,"page_size",512);
         if(size<1||size>8192||page<0)throw new IllegalArgumentException("INVALID_PAGE");
@@ -24,7 +26,7 @@ public final class Region {
                 blocks.add(BlockSnapshot.get(h,p));
             }
             snapshot=new RegionPage(UUID.randomUUID().toString(),h.tick(),List.copyOf(blocks),
-                List.of(lo.getX(),lo.getY(),lo.getZ()),List.of(hi.getX(),hi.getY(),hi.getZ()));
+                List.of(lo.getX(),lo.getY(),lo.getZ()),List.of(hi.getX(),hi.getY(),hi.getZ()),RegionState.get(h,lo,hi));
             snapshots.put(snapshot.id(),snapshot);
             if(snapshots.size()>16)snapshots.remove(snapshots.keySet().iterator().next());
         }else{

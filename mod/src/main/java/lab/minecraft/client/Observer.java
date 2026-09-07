@@ -10,6 +10,7 @@ import net.minecraft.client.MinecraftClient;
 public final class Observer implements ClientModInitializer {
     @Override public void onInitializeClient(){
         EntityRendererRegistry.register(Registry.ACTOR,ActorRenderer::new);
+        EntityRendererRegistry.register(Registry.BULLET,net.minecraft.client.render.entity.FlyingItemEntityRenderer::new);
         SyncState.init();
         ClientTickEvents.END_CLIENT_TICK.register(Capture::poll);
         WorldRenderEvents.END.register(context->Capture.frame(MinecraftClient.getInstance()));

@@ -12,11 +12,10 @@ public final class RlMod implements ModInitializer {
     @Override public void onInitialize() {
         Registry.init();
         ActorSync.init();
-        ServerLivingEntityEvents.AFTER_DEATH.register((entity,source)->{if(entity instanceof Actor a && Hub.active!=null)Revival.death(Hub.active,a);});
         LOG.info("Minecraft RL mod initialized");
         RpcServer rpc=new RpcServer();
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
-            try {rpc.start(new Hub(server));}
+            try {Content.load();rpc.start(new Hub(server));}
             catch(Exception e){throw new RuntimeException("RL RPC startup failed",e);}
         });
         ServerLifecycleEvents.SERVER_STOPPING.register(server->{if(Hub.active!=null)StateStore.save(Hub.active);rpc.stop();});

@@ -14,7 +14,7 @@ class MinecraftEnv(ParallelEnv):
     def observation_space(self,a):return self.observation_spaces[a]
     def action_space(self,a):return self.action_spaces[a]
     def reset(self,seed=None,options=None):
-        r=self.client.call('InitScenario',data={'seed':seed or 712367})
+        r=self.client.call('InitScenario',data={'seed':712367 if seed is None else seed,'agent_slots':1})
         if not r['ok']:raise RuntimeError(r)
         self.snapshot=r;self.cycles=0;self.mapping={a:a for a in self.possible_agents[:2]}
         self.agents=list(self.mapping);self.leases={};self.sequences={}
@@ -23,7 +23,7 @@ class MinecraftEnv(ParallelEnv):
             self.leases[slot]=q['data']['lease'];self.sequences[slot]=0
         return self._obs(),{a:{} for a in self.agents}
     def _actors(self):return {a['actor_id']:a for a in self.snapshot['data']['actors']}
-    def _obs(self):return {a:observe(self._actors().get(self.mapping[a])) for a in self.agents}
+    def _obs(self):return {a:observe(self._actors().get(self.mapping[a]),self.snapshot['tick'],self._actors()) for a in self.agents}
     def step(self,actions):
         from .env_step import advance
         return advance(self,actions)

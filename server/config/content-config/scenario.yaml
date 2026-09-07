@@ -11,4 +11,5 @@ spawn_regions:
   west: {min: [-8, -60, 10], max: [7, -54, 23]}
   east: {min: [8, -60, 10], max: [23, -54, 23]}
 random_tick_speed: 3
+natural_spawning: false
 global_spawn_multiplier: 1

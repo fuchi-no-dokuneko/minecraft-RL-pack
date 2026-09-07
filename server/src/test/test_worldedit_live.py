@@ -6,6 +6,7 @@ def region(live):
     return r['data']['blocks']
 
 def test_schematic_round_trip(live):
+    assert live.call('Fixture',data={'op':'chest'})['ok']
     before=region(live)
     export=live.call('Fixture',data={'op':'schematic_export'})
     assert export['ok'],export

@@ -18,6 +18,7 @@ def start(name):
           f"-Xmx{CONFIG['max_heap_mb']}m",
           f"-Drl.port={PORTS['rpc_'+name]['port']}",f'-Drl.tls={TLS}',
           f'-Drl.assets={ROOT/"assets"}',
+          f'-Drl.config={ROOT/"server/config/content-config"}',
           '-jar',str(ROOT/'mod/.local-tool-app/fabric-server.jar'),'nogui']
     with (run/'console.log').open('ab') as log:
         p = subprocess.Popen(command, cwd=run, env=environment(),
