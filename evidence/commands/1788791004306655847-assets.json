@@ -1,0 +1,11 @@
+{
+  "command": [
+    "server/.local-tool-app/venv/bin/python",
+    "tools/make-assets.py"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 0.27721461514011025,
+  "output": "evidence/commands/1788791004306655847-assets.log.gz"
+}

@@ -1,0 +1,1 @@
+{"sentinel":{"base":{"health":20},"enhanced":{"health":40},"faction":"red","abilities":["shoot","summon","resurrect","region"]},"humanoid":{"base":{"health":20},"faction":"blue","abilities":["shoot","breed","region"]}}

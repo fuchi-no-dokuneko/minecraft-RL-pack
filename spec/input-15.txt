@@ -1,0 +1,42 @@
+行為合約：episode 配置指定資源包及雜湊，資源載入完成事件作取圖條件；外觀變更與遊戲規則使用分開的配置欄位。  
+
+### 驗收條件
+
+- [ ] 兩組資源包在相同鏡頭與 tick 產生圖像，指定物件區域具有預期外觀差異，附圖像及資產來源。
+- [ ] 相同種子與動作在兩組資源包下產生相同碰撞、傷害、物品消耗及世界狀態軌跡。
+- [ ] 資源載入失敗回傳錯誤，第一張有效觀測的產生時間晚於載入完成事件，觀測雜湊符合 episode 配置。
+- [ ] 結案版本鎖包含資源包、貼圖、模型及映射檔雜湊，重放使用鎖定資產並產生對應外觀結果。
+
+## 技術參考
+
+- [Fabric 開發文件](https://docs.fabricmc.net/develop/)
+- [Fabric GameTest](https://docs.fabricmc.net/develop/automatic-testing)
+- [WorldEdit 安裝文件](https://worldedit.enginehub.org/en/latest/install/)
+- [Minecraft tick 控制與玩家例外](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-20-3)
+- [gRPC Java](https://grpc.io/docs/languages/java/basics/)
+- [MCP SDK](https://modelcontextprotocol.io/docs/sdk)
+- [PettingZoo Parallel API](https://pettingzoo.farama.org/api/parallel/)
+- [CraftGround 原始碼與安裝文件](https://github.com/yhs0602/CraftGround)
+- [Fabric 資源介面](https://wiki.fabricmc.net/tutorial%3Acustom_resources)
+
+
+
+
+. 執行預算：今天可持續執行多久？CPU、GPU、記憶體、磁碟及下載量有沒有使用上限？
+this pc. 
+expect time is 9 hour.
+you should complete all task or spot out all blocker.
+i not sure can you complete all , i not family minecraft , so do your best . tell me if it is unresolve blocker, do as much as you can before all task is blocker
+
+  2. Minecraft 授權與登入：你是否接受測試伺服器所需的 Minecraft EULA？這台電腦是否已有可登入的正版 Java
+     Edition 客戶端？請勿傳送密碼。
+No, use server side + browser client.
+check skill to test milestone and control the browser
+  3. 原作者程式碼限制：「原作者程式碼依賴為無」具體排除哪些程式碼？第 19 項要求的 CraftGround fork，以及
+     WorldEdit 等第三方依賴，是否允許使用？
+YES after ensure no danger code or binary attaced
+  4. MCP 模型端：第 11 項要使用哪個模型與服務？若已有設定，請提供設定檔位置及付費呼叫預算，勿貼 API 金鑰。
+  start a gpt 5.6 xhigh sub agent to contorl it
+  5. 真人操作驗收：需要驗證鍵鼠控制、控制權切換與角色附身時，你是否能配合短時間操作？無法實測的真人操作條件
+you should use the skill to complete it
+ 

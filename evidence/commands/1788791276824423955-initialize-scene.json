@@ -1,0 +1,12 @@
+{
+  "command": [
+    "./run-python",
+    "-m",
+    "lab.scenario"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 0.16818232694640756,
+  "output": "evidence/commands/1788791276824423955-initialize-scene.log.gz"
+}

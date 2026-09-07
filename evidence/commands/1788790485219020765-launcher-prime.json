@@ -1,0 +1,15 @@
+{
+  "command": [
+    ".local-tool/jdk/bin/java",
+    "-Djava.net.preferIPv4Stack=true",
+    "-Xmx512m",
+    "-jar",
+    "mod/.local-tool-app/fabric-server.jar",
+    "--initSettings"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 156.07117892801762,
+  "output": "evidence/commands/1788790485219020765-launcher-prime.log.gz"
+}

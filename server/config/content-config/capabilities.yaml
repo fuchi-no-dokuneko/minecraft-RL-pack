@@ -1,0 +1,24 @@
+implemented_prototype:
+  - movement
+  - jump
+  - aim
+  - digging
+  - placing
+  - inventory
+  - crafting
+  - equip
+  - melee
+  - shooting
+  - abilities
+  - death
+forbidden: [creative_mode, administrative_commands]
+vanilla_gaps:
+  - swimming_input
+  - boats_and_mounts
+  - sleeping
+  - hunger_and_exhaustion
+  - enchanting
+  - portals
+  - elytra
+  - complete_player_inventory_ui
+validation: pending_live_world

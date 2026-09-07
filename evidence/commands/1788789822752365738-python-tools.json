@@ -1,0 +1,10 @@
+{
+  "command": [
+    "server/install-local.sh"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 163.66874022595584,
+  "output": "evidence/commands/1788789822752365738-python-tools.log.gz"
+}

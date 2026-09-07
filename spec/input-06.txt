@@ -1,0 +1,44 @@
+14) for each applcation dir config/content-config only store config that is affect run time delievery content but not server behaviour.
+e.g. schema. log format. game object default value etc
+15) for each applcation dir config.yaml only store config that is affect server / client start up/
+16) for server or client that need set up port  use a specific field
+it only exit 3 mode
+local : listen local host only
+standard : listen internet prefix that start with  wg* and tails*
+public: 0.0.0.0
+Note, standard can also enable whitelist
+
+port: int
+purpose : string # short description
+policy : Enum  #local standard  public
+enable_whitelist : Bool
+whitelist : string, comma separate ivp4 only
+
+
+
+17)During development use public without whitelist. only set up white list if user explicit ask you to do.
+
+
+You are the only coding agent in this PC. You may face list of sub task and ticket across different repo.
+
+Assume file will not change by any reason unless you and your program touch it.
+No need exam file hash as it will waste token.
+Focus on feature but not future adaptability.
+If face permission error that is necessary for the task, move to next sub task or ticket.
+If a task required software dependence that not yet install , priority this task at last.
+If remaining task completed, try to handle he task need dependence.
+If dependence is can be built in local tool, make it build in .local-dep with install.sh and installBuildTool.sh.  
+installBuildTool.sh should not be run during current session.
+It should be sudo for root which for reproducibility in other PC.
+If fail to build in local for 20 minutes trial, stop on this sub task.
+If no more sub task can futher progress, stop and list the sub task (with ticket if exit) that not yet complete.
+
+During implement, trave the following guidelines.
+When given a list of sub task,
+Do not always handle with sequence execution with water fall approach.
+We will run in iter approach.
+
+Parallel approch : analysis the dependence of sub task. Find out which task is total isolated ( not in same repo and do not have api/https api connected to other task).
+For small scale isolated task.
+Analyst the task with no cross dependence, then ask sub agent to implement those sub task. You should pass this prompt and permission guidelines, file io boundaries to sub agent.
+MVP approach (apply to feature only, not apply to test case and data migration): never try to complete the any tickets or sub task cover 100% case. If given 2 task, both complete with 50% is much more preference for me than completing 100% of one task and leaving remaining in know. You should deliver MVP with todo.txt to mark the complicated/ non complete part in (bi language).

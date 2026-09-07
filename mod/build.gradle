@@ -1,0 +1,39 @@
+plugins {
+    id 'fabric-loom' version '1.10.5'
+    id 'com.google.protobuf' version '0.9.4'
+}
+version = '0.1.0'
+group = 'lab.minecraft'
+base { archivesName = 'minecraft-rl' }
+repositories { mavenCentral() }
+configurations {
+    rpcLib
+    implementation.extendsFrom rpcLib
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    rpcLib 'io.grpc:grpc-netty-shaded:1.68.1'
+    rpcLib 'io.grpc:grpc-protobuf:1.68.1'
+    rpcLib 'io.grpc:grpc-stub:1.68.1'
+    compileOnly 'javax.annotation:javax.annotation-api:1.3.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+}
+sourceSets.main.proto.srcDir '../protocol'
+protobuf {
+    protoc { artifact = 'com.google.protobuf:protoc:3.25.5' }
+    plugins { grpc { artifact = 'io.grpc:protoc-gen-grpc-java:1.68.1' } }
+    generateProtoTasks { all()*.plugins { grpc {} } }
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from { configurations.rpcLib.collect { zipTree(it) } }
+    exclude 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA'
+}
+processResources { inputs.property 'version', version }
+dependencyLocking { lockAllConfigurations() }
+test { useJUnitPlatform() }

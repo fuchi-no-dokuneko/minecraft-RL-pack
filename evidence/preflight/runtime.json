@@ -1,0 +1,8 @@
+{
+  "uid": 1001,
+  "username": "ai-agent",
+  "ipv4_only": true,
+  "sudo_calls": 0,
+  "docker_calls": 0,
+  "desktop_capture": "/mnt/agnet/AI-agent-media/process-cache/minecraft/preflight-desktop.png"
+}

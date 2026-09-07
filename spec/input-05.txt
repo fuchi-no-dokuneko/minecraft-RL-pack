@@ -1,0 +1,59 @@
+You should assume python and nvm is installed by https://github.com/to-sora/Useful_shell_script (check the usage) if not exist and you need it, tell me.
+only install tool that across application in `./.local-tool`
+for tool in specific application only install to ./{server|client-{platform}|plugin|mod}/.local-tool-app with a script in ./{server|client-{platform}|plugin|mod}/.local-tool-app/install-local.sh  similar to install-local-build.sh
+e.g.
+使用者第一次建置環境：執行 install-build-tool-*.sh（sudo）
+
+代理初始化專案：執行 install-local-build.sh
+
+特定應用依賴：執行 ./{app}/install-local.sh
+
+
+
+E.g.
+├── README.md
+├── .local-tool
+├── install-build-tool-ubuntu-headless.sh      
+├── install-build-tool-ubuntu-22-desktop.sh
+├── install-local-build.sh
+├── dev-log
+│   └── YY-MM-DD-{server|client-{platform}|plugin|mod}.txt
+└── {server|client-{platform}|plugin|mod}
+    ├── config
+    │   ├── config.yaml
+    │   ├── port-config.yaml
+    │   └── content-config
+    ├── doc
+    ├── .local-tool-app
+        └── venv                      // if it is  python project require non default package.
+    ├── install-local.sh
+    ├── install-app-dep.sh
+    └── src
+        ├── main
+        └── test
+12) if you create item in /temp/ please remove after job complete
+13) for dev log. keep the format of the file as txt. use traditional Chinese. NO advert is allow in this file.
+we use ticket approach, each ticket with multi line. append only. no ticket can longer than 7 line content(exclude --- line)
+what dev log should trace?
+category {enum}
+category : migration, refactor ,  bug_discovery , db_schema_change, api_schema_change , devenv_change, decision_make  {http rpc package etc}
+
+migration refactor db_schema_change, api_schema_change : the migration refactor that i ask you to done no matter succsss or fail
+bug_discovery : the bug that you discover which is unexpected before task start, clear mark you fixed or leave it as pending.
+devenv_change : status is it change by you or external. aka if you suddently find hdd/gpu / network drop/ mark it in here
+decision_make: if user requirment is not very clear and you need make decision. such the spec is more clear. write down the decison
+ 
+
+write the the most important info in this 7 line. no necessart to use 7 line completely
+use --- to sepearte
+---HH:MM---{title:max 20 utf8 character}
+category: ENUM
+Current status:
+Issues:
+Apporch chosen: //option field
+Assumption made to chose this approch: //necessary field if Apporch chosen is included
+trade off : //option field
+TODO for human: //option field
+affect scope:  //necessary field if Apporch chosen is included
+---
+

@@ -1,0 +1,10 @@
+{
+  "command": [
+    "client-browser/.local-tool-app/install-local.sh"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 15.42893078387715,
+  "output": "evidence/commands/1788789759251274752-browser-tools.log.gz"
+}

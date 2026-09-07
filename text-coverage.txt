@@ -1,0 +1,4 @@
+preflight: actual workstation discovery; no mocks; no behavioral acceptance yet.
+mod: not built yet; no mocks.
+server: not implemented yet; no mocks.
+client-browser: not implemented yet; no mocks.

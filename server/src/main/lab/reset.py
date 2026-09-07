@@ -1,0 +1,22 @@
+import shutil
+from .paths import RUNTIME,ROOT
+from .process_state import stop,status
+from .manager import start
+
+def baseline(instance='a'):
+    stop(instance)
+    source=RUNTIME/instance/'world'
+    if not source.exists():raise FileNotFoundError('No Minecraft world to snapshot')
+    target=ROOT/'assets/world-baseline'
+    if target.exists():raise FileExistsError('Baseline already exists')
+    shutil.copytree(source,target)
+    return {'baseline':str(target),'instance':instance}
+
+def reset(instance='a'):
+    source=ROOT/'assets/world-baseline'
+    if not source.exists():raise FileNotFoundError('Create baseline from a stopped Minecraft world')
+    stop(instance)
+    target=RUNTIME/instance/'world'
+    if target.exists():shutil.rmtree(target)
+    shutil.copytree(source,target)
+    return start(instance)

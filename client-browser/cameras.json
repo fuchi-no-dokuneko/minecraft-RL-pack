@@ -1,0 +1,1 @@
+{"renderer":"browser_snapshot_reconstruction","resolution":[1280,800],"cameras":[{"camera_id":"fixed","position":[30,26,37],"target":[5,0,5],"fov":55},{"camera_id":"follow","offset":[8,8,10],"actor_id":"human","fov":55},{"camera_id":"top","position":[6,45,7],"target":[6,0,6],"fov":55}],"sampling":"after_frozen_snapshot"}

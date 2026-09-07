@@ -1,0 +1,1 @@
+{"gun":{"ammo":"minecraft_rl:ammo","cooldown_ticks":5,"damage":4,"range":16,"durability":100},"turret":{"ammo":20,"range":8,"faction":"blue","cooldown_ticks":10},"regulator":{"multiplier":2,"duration_ticks":40,"overlap":"max"},"vest":{"durability":100}}

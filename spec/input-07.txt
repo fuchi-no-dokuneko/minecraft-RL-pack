@@ -1,0 +1,28 @@
+Iter approch: if contain task that is related to unity testing and backend integration test, you should complete it after the first version MVP delivery implement of all feature in task list. The test case should maintain a text-coverage.txt in root of repo such it clearly status what module mocked and what module is tested for on test with one line(not more than 50 work). Do no cover the behavior. You may require UAT and full integration test. YOU SHOULD ENSURE you have gui interface and browser tool before you start. If you do no have the tool, I mean user send this task you you in MISTAKES and you should stop working on this task and report the end. Also UAT and integration test should complete after refine of feature.
+
+MVP for all feature and sub task -> test case for all feature and edge case that expect to be fail if it leave in todo.txt + test case that not related to current feature -> refine of all feature task -> UAT and integration test if software/ gui / adb available.
+
+For git policy, git may fail in network as your working env is affected by vpn. DO not try to fix system levels network config in any time.
+You should open brench for this batch of work and commit for each feature MVP / refinement/ test with standard ticket format
+
+
+You should add Jira ticket (if skill connect to jira is provided)  no in commit message with total commit message not longer than 20 word in traditional Chinese+ 20 word in English
+(You need bi language).
+You should push after every 5 commit to GitHub. You should never retry GitHub push if fail due to network. You should auto kill git push when the process of GitHub push which
+not complete in 5 second( it is the problem in network).you should use one cli for push and Auto kill it after 5 second under one tool call.
+
+</guide>
+
+
+
+# Minecraft RL 技術路線 MVP 測試規格
+
+目標：驗證二十項技術路線的接入、行為與開發障礙；交付範圍為測試原型、證據及可行性結論。  
+環境：Ubuntu 原生程序、Fabric 自建模組、Python 控制服務；Docker 依賴為無，原作者程式碼依賴為無。  
+版本：探索階段選擇候選組合；執行結束時鎖定實際測試版本、原始碼提交、依賴與資產雜湊；執行狀態為待執行。  
+
+## 專案驗收條件
+
+- [ ] 二十項目標具有 PASS、FAIL 或 BLOCKED 結論；FAIL 附重現步驟，BLOCKED 附缺失條件及下一個驗證實驗。
+- [ ] 測試原型、啟動指令、設定、日誌、狀態快照及圖像存入同一 Git 專案或其證據目錄，報告引用對應路徑。
+- [ ] 執行結束產生 `versions.lock.json`、`uv.lock`、Gradle 依賴鎖及驗證中繼資料；候選組合、失敗組合與選用組合具有版本紀錄。

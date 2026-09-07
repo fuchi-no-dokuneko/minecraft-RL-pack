@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONPATH="$PWD/server/src/main:$PWD/server/.local-tool-app/generated"
+exec server/.local-tool-app/venv/bin/python -m lab.manager "$@"

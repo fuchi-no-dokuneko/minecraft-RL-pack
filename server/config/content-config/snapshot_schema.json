@@ -1,0 +1,1 @@
+{"fields":["blocks","block_states","block_entities","containers","actors","redstone_power","pending_block_ticks","pending_fluid_ticks","block_light","sky_light","terrain","turrets","region_effects"],"frozen_required":true,"max_volume":16384,"page_size":512,"gaps_must_be_explicit":true}

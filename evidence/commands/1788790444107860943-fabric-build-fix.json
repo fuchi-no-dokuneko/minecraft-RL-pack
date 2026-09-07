@@ -1,0 +1,15 @@
+{
+  "command": [
+    "tools/build-mod.sh",
+    "build",
+    "wrapper",
+    "--write-locks",
+    "--write-verification-metadata",
+    "sha256"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 1,
+  "seconds": 625.5622474409174,
+  "output": "evidence/commands/1788790444107860943-fabric-build-fix.log.gz"
+}

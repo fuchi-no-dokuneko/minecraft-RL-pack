@@ -1,0 +1,10 @@
+version_pair: same_minecraft
+circuits:
+  - {name: lamp, input: [-6, -60, 10], output: [-2, -60, 10]}
+  - {name: repeater, input: [-6, -60, 12], output: [-2, -60, 12]}
+  - {name: comparator, input: [-6, -60, 14], output: [-2, -60, 14]}
+  - {name: observer, input: [-6, -60, 16], output: [-2, -60, 16]}
+  - {name: piston, input: [-6, -60, 18], output: [-1, -60, 18]}
+inputs: [{tick: 0, powered: false}, {tick: 5, powered: true}, {tick: 15, powered: false}]
+trace_ticks: 30
+replays: 3

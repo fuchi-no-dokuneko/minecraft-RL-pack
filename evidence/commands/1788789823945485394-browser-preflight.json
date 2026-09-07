@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "client-browser/preflight.mjs"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 9.602608685847372,
+  "output": "evidence/commands/1788789823945485394-browser-preflight.log.gz"
+}

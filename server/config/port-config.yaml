@@ -1,0 +1,30 @@
+api:
+  port: 18443
+  purpose: Browser HTTPS and actions
+  policy: public
+  enable_whitelist: false
+  whitelist: ''
+instance_a:
+  port: 25575
+  purpose: Minecraft test A
+  policy: public
+  enable_whitelist: false
+  whitelist: ''
+rpc_a:
+  port: 19443
+  purpose: Fabric gRPC TLS A
+  policy: public
+  enable_whitelist: false
+  whitelist: ''
+instance_b:
+  port: 25576
+  purpose: Minecraft test B
+  policy: public
+  enable_whitelist: false
+  whitelist: ''
+rpc_b:
+  port: 19444
+  purpose: Fabric gRPC TLS B
+  policy: public
+  enable_whitelist: false
+  whitelist: ''

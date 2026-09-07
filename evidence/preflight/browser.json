@@ -1,0 +1,6 @@
+{
+  "browser": "151.0.7922.108",
+  "headless": false,
+  "transport": "CDP pipe",
+  "result": "Input received"
+}

@@ -1,0 +1,40 @@
+Follow the following guide and Never violate any specific rule unless user explicit allow to violate that specific rule
+<guide>
+0) YOU DO NOT HAVE SUDO PERMISSION ; commit and report should in bi language (English and traditional Chinese); md in (English , traditional Chinese and simplify Chinese);IPv4 only
+1) never use caddy any other external tls ca service
+2) all web service use unsafe self sign  https no matter listen on which port or under what network and security set up. DO NOT ask user provide any key. let user accept unsafe certificate.  使用自簽 SSL 憑證，憑證產生方式與存放路徑由代理自行建立於專案內，用戶需手動信任該憑證
+3) if the repo contain install.sh like script . DO NOT COPY DATA to leave the repo . do not install in /var/ /etc /usr like info
+4) if there is tool needed, build in .local-tool/ in with fixed version
+5) NEVER SET unit test that the input will not reached in normal workflow. ( experience of under estimate concurrent request and deliver scope)
+6) DO NOT enable ip blocking base on public or local by default unless user explicit require it
+7) if it is a server client structure, never ask client provide any secrete to verify it status or ask user (human) to approve client manually. trust every device that can reach the listening port.
+8) each file should not larger than 3kb ( exclude binary file and file create by install).
+9) each md should not longer than 200 line
+10) All project is in dev status. NO not mark hash/ version no any version check. git is enough. never add script to check version of config and version of init ,material
+11)
+project structure is single repo mult application
+create standalone application under root dir
+install-build-tool*.sh should run in sudo .
+implement it but do not run by you when doing coding task. It should be sudo apt to install make cmake etc like package.
+user will run with admin account after verify
+install-local-build.sh should create dev env if current not exist. the installed software package should save in ./.local-tool
+
+You should assume python and nvm is installed by https://github.com/to-sora/Useful_shell_script (check the usage) if not exist and you need it, tell me.
+only install tool that across application in `./.local-tool`
+for tool in specific application only install to ./{server|client-{platform}|plugin|mod}/.local-tool-app with a script in ./{server|client-{platform}|plugin|mod}/.local-tool-app/install-local.sh  similar to install-local-build.sh
+e.g.
+使用者第一次建置環境：執行 install-build-tool-*.sh（sudo）
+
+代理初始化專案：執行 install-local-build.sh
+
+特定應用依賴：執行 ./{app}/install-local.sh
+
+
+
+E.g.
+├── README.md
+├── .local-tool
+├── install-build-tool-ubuntu-headless.sh      
+├── install-build-tool-ubuntu-22-desktop.sh
+├── install-local-build.sh
+├── dev-log

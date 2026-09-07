@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minecraft RL · Laboratory</title><link rel="stylesheet" href="/assets/style.css">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
+</head><body><header><div class="brand">▦ <b>MINECRAFT RL</b><span>技術實驗室</span></div>
+<div id="connection">Connecting…</div></header><main>
+<aside><p class="eyebrow">WORLD CONTROL / 世界控制</p><h1>Observe.<br>Act. Learn.</h1>
+<p class="muted">Native Fabric · Python · Browser</p>
+<label>Instance <select id="instance"><option>a</option><option>b</option></select></label>
+<button id="initialize">Build laboratory / 建立場景</button>
+<div class="row"><button id="freeze">Freeze</button><button id="play">Play · 20 TPS</button></div>
+<div class="row"><button data-step="1">+1 tick</button><button data-step="10">+10</button><button data-step="100">+100</button></div>
+<label>Actor <select id="actor"></select></label>
+<div class="row"><button id="acquire">Take control</button><button id="release">Release</button></div>
+<p class="hint">Click the world, then WASD to move.<br>J attack · K ability · Space jump</p>
+<label>Camera <select id="camera"><option value="fixed">Fixed / 固定</option><option value="follow">Follow / 跟隨</option><option value="top">Top / 俯視</option></select></label>
+<p class="eyebrow">LATEST RESULT / 操作結果</p><pre id="result">Waiting for Fabric…</pre></aside>
+<section><div class="toolbar"><span id="episode">No episode</span><b id="tick">TICK —</b><span id="mode">NOT READY</span></div>
+<div id="viewport" tabindex="0"><div id="notice">Waiting for server state</div></div>
+<div class="foot"><span>Browser reconstruction from server snapshots</span><span>伺服器快照重建畫面</span></div>
+<div class="stats"><article><small>ACTORS</small><strong id="actors">—</strong></article><article><small>BLOCKS</small><strong id="blocks">—</strong></article><article><small>CONTROLLER</small><strong id="controller">—</strong></article></div>
+</section></main><script type="module" src="/assets/main.js"></script></body></html>

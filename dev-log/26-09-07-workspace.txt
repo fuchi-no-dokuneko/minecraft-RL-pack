@@ -1,0 +1,8 @@
+---23:00---建立測試專案
+category: devenv_change
+Current status: 代理建立分支與證據目錄；使用者已接受 EULA。
+Issues: 只有 JRE；缺少 uv、JDK 編譯器與 Gradle。
+Apporch chosen: 專案內安裝固定工具；原生程序與自簽 HTTPS。
+Assumption made to chose this approch: 使用者要求無 sudo、Docker 與 IPv6。
+affect scope: 二十項路線的建置與測試環境。
+---

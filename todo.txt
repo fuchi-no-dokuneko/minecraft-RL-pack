@@ -1,0 +1,6 @@
+EN: All twenty routes require prototypes and observed acceptance results.
+繁中：二十項路線均須原型與實測驗收結果，目前建置中。
+EN: Browser input is automated UAT; it cannot prove a human performed it.
+繁中：瀏覽器自動化驗收不代表真人操作。
+EN: CraftGround and Fabric rendering need a Java client; inspect compatibility.
+繁中：CraftGround 與 Fabric 渲染需要 Java 客戶端，須驗證相容性。

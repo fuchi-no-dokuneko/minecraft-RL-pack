@@ -1,0 +1,10 @@
+{
+  "command": [
+    "tools/certificate.sh"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 0.7262840368784964,
+  "output": "evidence/commands/1788789926305215819-certificate.log.gz"
+}

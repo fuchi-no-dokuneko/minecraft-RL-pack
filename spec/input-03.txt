@@ -1,0 +1,25 @@
+Assume file will not change by any reason unless you and your program touch it.
+No need exam file hash as it will waste token.
+Focus on feature but not future adaptability.
+If face permission error that is necessary for the task, move to next sub task or ticket.
+If a task required software dependence that not yet install , priority this task at last.
+If remaining task completed, try to handle he task need dependence.
+If dependence is can be built in local tool, make it build in .local-dep with install.sh and installBuildTool.sh.  
+installBuildTool.sh should not be run during current session.
+It should be sudo for root which for reproducibility in other PC.
+If fail to build in local for 20 minutes trial, stop on this sub task.
+If no more sub task can futher progress, stop and list the sub task (with ticket if exit) that not yet complete.
+
+During implement, trave the following guidelines.
+When given a list of sub task,
+Do not always handle with sequence execution with water fall approach.
+We will run in iter approach.
+
+Parallel approch : analysis the dependence of sub task. Find out which task is total isolated ( not in same repo and do not have api/https api connected to other task).
+For small scale isolated task.
+Analyst the task with no cross dependence, then ask sub agent to implement those sub task. You should pass this prompt and permission guidelines, file io boundaries to sub agent.
+MVP approach (apply to feature only, not apply to test case and data migration): never try to complete the any tickets or sub task cover 100% case. If given 2 task, both complete with 50% is much more preference for me than completing 100% of one task and leaving remaining in know. You should deliver MVP with todo.txt to mark the complicated/ non complete part in (bi language).
+Iter approch: if contain task that is related to unity testing and backend integration test, you should complete it after the first version MVP delivery implement of all feature in task list. The test case should maintain a text-coverage.txt in root of repo such it clearly status what module mocked and what module is tested for on test with one line(not more than 50 work). Do no cover the behavior. You may require UAT and full integration test. YOU SHOULD ENSURE you have gui interface and browser tool before you start. If you do no have the tool, I mean user send this task you you in MISTAKES and you should stop working on this task and report the end. Also UAT and integration test should complete after refine of feature.
+
+MVP for all feature and sub task -> test case for all feature and edge case that expect to be fail if it leave in todo.txt + test case that not related to current feature -> refine of all feature task -> UAT and integration test if software/ gui / adb available.
+

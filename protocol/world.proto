@@ -1,0 +1,46 @@
+syntax = "proto3";
+package minecraft.rl;
+option java_package = "lab.minecraft.rpc";
+option java_outer_classname = "Wire";
+message ActorAction {
+  string actor_id = 1;
+  string lease = 2;
+  int64 sequence = 3;
+  string kind = 4;
+  double dx = 5;
+  double dz = 6;
+  double yaw = 7;
+  string target_id = 8;
+  string ability = 9;
+}
+message Request {
+  string request_id = 1;
+  int64 expected_tick = 2;
+  string episode_id = 3;
+  ActorAction action = 4;
+  int32 ticks = 5;
+  string actor_id = 6;
+  string controller = 7;
+  string data_json = 8;
+}
+message Reply {
+  bool ok = 1;
+  string code = 2;
+  int64 tick = 3;
+  string data_json = 4;
+  string request_id = 5;
+}
+service World {
+  rpc Observe(Request) returns (Reply);
+  rpc Step(Request) returns (Reply);
+  rpc SetMode(Request) returns (Reply);
+  rpc InitScenario(Request) returns (Reply);
+  rpc AcquireControl(Request) returns (Reply);
+  rpc ReleaseControl(Request) returns (Reply);
+  rpc SubmitAction(Request) returns (Reply);
+  rpc SetSpawnConfig(Request) returns (Reply);
+  rpc GetSpawnConfig(Request) returns (Reply);
+  rpc GetRegionSnapshot(Request) returns (Reply);
+  rpc Fixture(Request) returns (Reply);
+  rpc Save(Request) returns (Reply);
+}

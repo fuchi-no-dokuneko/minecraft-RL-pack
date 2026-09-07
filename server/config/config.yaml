@@ -1,0 +1,6 @@
+world_seed: 712367
+view_distance: 3
+simulation_distance: 3
+max_heap_mb: 1200
+disconnect_policy: FROZEN
+rpc_timeout_seconds: 20
