@@ -27,6 +27,12 @@ def test_cooldown_refuses_without_sequence_change(live):
     after=live.call('Observe',actor_id='human')['data']
     assert before==after
 
+def test_gun_cooldown_is_atomic(live):
+    lease=live.control();assert submit(live,lease,kind='shoot',target_id='advanced')['ok']
+    live.step(1);before=live.observe()['data']['actors']
+    assert submit(live,lease,2,kind='shoot',target_id='advanced')['code']=='COOLDOWN'
+    assert live.observe()['data']['actors']==before
+
 def test_item_craft_equip_drop(live):
     live.call('Fixture',data={'op':'materials','actor_id':'human'})
     lease=live.control()

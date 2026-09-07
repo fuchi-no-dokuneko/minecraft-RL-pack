@@ -22,3 +22,11 @@ Apporch chosen: 桌面依帳號選取、對照清除同區更新，斷線檢查�
 Assumption made to chose this approch: 比較需相同初始條件，內建動作有獨立來源。
 affect scope: 原生控制、五種電路對照與回合觀察證據。
 ---
+---05:04---建置並行防護
+category: bug_discovery
+Current status: 開發客戶端與 Gradle 同時重編譯造成類別缺失，已加專案互斥鎖。
+Issues: 啟動曾回傳 ClassNotFoundException，並非顯示權限故障。
+Apporch chosen: 建置與開發客戶端分時執行，結案於新目錄重建。
+Assumption made to chose this approch: Loom 開發客戶端直接讀取可變編譯目錄。
+affect scope: 啟動指令、結案鎖檔與新目錄重現流程。
+---

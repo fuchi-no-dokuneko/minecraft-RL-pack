@@ -1,0 +1,18 @@
+{
+  "source_commit": "487e7236c10387f7e41d68dd5c1c2ca24deed661",
+  "runtime_artifacts_before": {
+    "a": "ff61f11c969f1c25c71d0d804b34f9ece97e891dbb04b61136157a737d3c874e",
+    "b": "ff61f11c969f1c25c71d0d804b34f9ece97e891dbb04b61136157a737d3c874e"
+  },
+  "command": [
+    "./tools/build-mod.sh",
+    "--offline",
+    "--dependency-verification=strict",
+    "build"
+  ],
+  "cwd": "/mnt/agnet/AI-agent/OPENAI/minecraft",
+  "uid": 1001,
+  "exit_code": 0,
+  "seconds": 33.684629043000314,
+  "output": "evidence/commands/1788811294588759934-final-turret-ledger-build.log.gz"
+}

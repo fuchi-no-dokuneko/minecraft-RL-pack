@@ -1,7 +1,7 @@
 Independent reference / 獨立對照 / 独立对照
 
 `mod/run-gametest.sh` starts the same Minecraft version with Hub and its
-TickController disabled. Six GameTests include five circuits and a 49-frame
+TickController disabled. Seven GameTests include survival, five circuits and a 49-frame
 reference recorded at normal world tick boundaries.
 `./run-python tools/test-reference-redstone.py` compares three PLAY and three
 SPRINT runs against that reference.
@@ -24,5 +24,9 @@ Lighting, biome and surface height are outside this circuit comparison.
 
 Evidence / 證據 / 证据:
 `evidence/gametest/reference.json.gz`, `evidence/gametest/report.xml`,
-`evidence/commands/1788802924228996668-independent-redstone-relative-order-retest.json`.
+`evidence/commands/1788810875413107727-matching-reference-pending-queue.json`.
 Earlier unnormalized failures remain under `evidence/trajectories/independent-*`.
+
+Reference reset clears pending updates before circuit construction.
+對照重設在建立電路前清理待執行更新。
+对照重置在建立电路前清理待执行更新。

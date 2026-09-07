@@ -4,11 +4,12 @@ Native Ubuntu, Fabric and Python prototypes for twenty technical routes.
 Ubuntu 原生 Fabric 與 Python 二十項技術路線原型。
 Ubuntu 原生 Fabric 与 Python 二十项技术路线原型。
 
-Work in progress; route acceptance requires execution evidence.
-開發中；路線驗收須有執行證據。
-开发中；路线验收须有执行证据。
+Prototypes and execution evidence are local. Evaluation and feature acceptance
+are reported separately; full vanilla player parity is outside this MVP.
+原型與實測證據保存在本機；評估結案與功能通過分開列出。
+原型与实测证据保存在本机；评估结案与功能通过分别列出。
 
-Run / 執行 / 执行: `./install-local-build.sh`
+Commands / 指令 / 命令: [RUNBOOK](RUNBOOK.md).
 
 System packages are an administrator task. The agent never runs sudo.
 系統套件由管理員處理；代理不執行 sudo。

@@ -14,10 +14,11 @@ public final class Turret extends BlockEntity {
     public long ready=0;
     public Turret(BlockPos pos,BlockState state){super(Registry.TURRET_TYPE,pos,state);}
     public static void tick(World world,BlockPos pos,BlockState state,Turret turret){
-        Hub h=Hub.active;if(h==null||h.tick()<turret.ready||turret.ammo<=0)return;
+        Hub h=Hub.active;if(h==null||h.tick()<turret.ready||turret.ammo<=0||turret.durability<=0)return;
         for(Actor a:h.actors()){
             if(a.data.faction.equals(turret.faction)||a.squaredDistanceTo(pos.toCenterPos())>turret.range*turret.range)continue;
             turret.ammo--;turret.durability--;turret.ready=h.tick()+10;
+            h.event("turret_shot",Map.of("x",pos.getX(),"y",pos.getY(),"z",pos.getZ(),"target",a.data.actor_id,"ammo",turret.ammo));
             a.timeUntilRegen=0;a.damage(world.getDamageSources().generic(),2);
             h.event("turret_hit",Map.of("x",pos.getX(),"y",pos.getY(),"z",pos.getZ(),"target",a.data.actor_id));
             turret.markDirty();break;
