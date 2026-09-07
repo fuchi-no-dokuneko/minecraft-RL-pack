@@ -22,3 +22,9 @@ Apporch chosen: 同時依 Git 新增／修改與本輪執行時間選取證據�
 Assumption made to chose this approch: 內容相同的重產檔仍須保留本轮來源路徑。
 affect scope: 結案證據 372 檔、逐項報告連結及完整性索引。
 ---
+---06:10---本機提交與推送
+category: devenv_change
+Current status: 第十五次本機提交完成；依規則執行五秒上限推送一次。
+Issues: Git 未設定遠端目的地，退出碼 128；未修改系統網路，沒有重試。
+TODO for human: 若需要遠端發佈，指定已授權的 Git 遠端。
+---
