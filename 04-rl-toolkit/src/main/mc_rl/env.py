@@ -51,8 +51,5 @@ class CastleEnv(gym.Env):
         return self.observation(), result["reward"], result["terminated"], result["truncated"], info
 
     def close(self):
-        self.heartbeat.close()
-        if self.leases:
-            self._call("ReleaseActor", dict(self.leases[0], next_mode="EXTERNAL_WAIT"))
-        self._call("ReleaseEnvironment", {"mode": "FROZEN"})
-        self.client.close()
+        from .cleanup import release
+        release(self)

@@ -4,4 +4,5 @@ class DomainError(Exception):
         self.code, self.details = code, details
 
     def result(self):
-        return {"code": self.code, "actual_ticks": 0, **self.details}
+        ticks = None if self.code == "OUTCOME_UNKNOWN" else 0
+        return {"code": self.code, "actual_ticks": ticks, **self.details}

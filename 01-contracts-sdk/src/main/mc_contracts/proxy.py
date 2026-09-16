@@ -12,7 +12,7 @@ def launch(app, cert, key, mcp=False):
     routes = f"location / {{ proxy_pass http://unix:{data / backend}:; proxy_buffering off; }}"
     if not mcp:
         routes = f"""
-location /mcwire.WorldLink/ {{ grpc_pass grpc://unix:{data / 'grpc.sock'}; grpc_read_timeout 1d; }}
+location /mcwire.WorldLink/ {{ client_max_body_size 0; grpc_pass grpc://unix:{data / 'grpc.sock'}; grpc_read_timeout 1d; }}
 location /api/ {{ proxy_pass http://unix:{data / backend}:; proxy_buffering off; }}
 location / {{ root {root / '07-webui/dist'}; try_files $uri /index.html; }}
 """
