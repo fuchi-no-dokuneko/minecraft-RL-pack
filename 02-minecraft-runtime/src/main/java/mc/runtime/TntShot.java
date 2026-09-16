@@ -7,7 +7,7 @@ import net.minecraft.util.math.Vec3d;
 public final class TntShot extends TntEntity {
     final Core core;
     final String actorId,requestId;
-    final JsonObject weapon;
+    final JsonObject weapon,origin;
     final Vec3d direction;
     final double speed;
     double travelled;
@@ -15,6 +15,7 @@ public final class TntShot extends TntEntity {
         super(c.server.getOverworld(),a.entity.getX(),a.entity.getEyeY(),a.entity.getZ(),a.entity);
         core=c;actorId=a.id;requestId=a.skills.requestId;
         weapon=ItemData.encode(c,a.entity.getMainHandStack());
+        origin=DamageSourceData.actor(c,a.entity,a.entity.getMainHandStack());origin.addProperty("request_id",requestId);
         direction=a.entity.getRotationVec(1).normalize();speed=c.rules.number("tnt_speed_blocks_per_tick");
         setVelocity(direction.multiply(speed));setNoGravity(true);setFuse(Integer.MAX_VALUE);
         addCommandTag("tnt_projectile");

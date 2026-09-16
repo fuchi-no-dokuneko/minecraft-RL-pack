@@ -22,7 +22,8 @@
     "WitchDrinking",
     "WitchAttack",
     "ActorAiPhase",
-    "ActorProjectileRandom"
+    "ActorProjectileRandom",
+    "ProjectileEvidence"
   ],
   "injectors": {
     "defaultRequire": 1

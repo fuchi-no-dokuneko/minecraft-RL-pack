@@ -6,6 +6,7 @@ import mc.contracts.WorldPacket;
 public final class QueryDispatch {
     public static JsonObject read(Core c,WorldPacket p,JsonObject args) {
         return switch(p.getOperation()) {
+            case "GetDamageLedger" -> DamageQuery.read(c,args);
             case "GetCapabilities" -> Capabilities.read(c);
             case "GetAdvancements" -> AdvancementQuery.read(c,args);
             case "GetSpawnConfig" -> SpawnCommands.run(c,p,args);

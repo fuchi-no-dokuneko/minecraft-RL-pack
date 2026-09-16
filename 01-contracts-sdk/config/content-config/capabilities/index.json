@@ -15,5 +15,6 @@
   "economy.storage.json",
   "camera.observe.json",
   "camera.configure.json",
-  "camera.list.json"
+  "camera.list.json",
+  "metrics.damage_ledger.json"
 ]

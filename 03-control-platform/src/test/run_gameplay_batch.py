@@ -3,24 +3,8 @@ from datetime import datetime,timezone
 import json,os,subprocess,time
 from pathlib import Path
 
-CASES={
-    'builtin-witch':('03-control-platform','live_builtin_witch.py'),
-    'builtin-revival':('03-control-platform','live_builtin_eligibility.py'),
-    'revive':('03-control-platform','live_revive.py'),
-    'revive-blocked':('03-control-platform','live_revive_blocked.py'),
-    'potions':('03-control-platform','live_potions.py'),
-    'command-group':('03-control-platform','live_command_group.py'),
-    'command-override':('03-control-platform','live_command_override.py'),
-    'monster-attributes':('03-control-platform','live_monster_attributes.py'),
-    'night-attributes':('03-control-platform','live_night_attributes.py'),
-    'night-melee':('03-control-platform','live_night_melee.py'),
-    'lava-damage':('03-control-platform','live_lava_damage.py'),
-    'summon-weights':('03-control-platform','live_summon_weights.py'),
-    'soul-boundaries':('03-control-platform','live_soul_boundaries.py'),
-    'soul-water':('03-control-platform','live_soul_water.py'),
-    'witch-self':('03-control-platform','live_witch_self.py'),
-    'mcp-witch-self':('05-mcp-gateway','live_witch_self_tool.py'),
-}
+from gameplay_cases import CASES
+
 
 
 def main():

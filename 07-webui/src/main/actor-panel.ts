@@ -3,9 +3,9 @@ import {facts,section,choices} from './details';
 import {PagedQuery} from './paged-query';
 section('actor-panel','角色與查詢',`<label>角色 <select id="actor"></select></label><dl id="actor-values"></dl>
 <button id="advancements">查詢成就</button><button id="storage-query">查詢儲物櫃</button>
-<button id="camera-query">查詢鏡頭</button><button id="next-query" disabled>下一頁</button>
+<button id="camera-query">查詢鏡頭</button><button id="damage-query">傷害帳本</button><button id="next-query" disabled>下一頁</button>
 <label>距離目標 <select id="distance-target"></select></label><button id="distance-query">量度距離</button>
-<pre id="query-result">選擇角色後查詢</pre>`);
+<div id="damage-view" hidden></div><pre id="query-result">選擇角色後查詢</pre>`);
 const actors=document.querySelector<HTMLSelectElement>('#actor')!,target=document.querySelector<HTMLSelectElement>('#distance-target')!;
 let world:World,lastKey='';
 const queries=new PagedQuery(()=>world);
@@ -25,4 +25,5 @@ actors.onchange=()=>{queries.clear();render();};
 document.querySelector('#advancements')!.addEventListener('click',()=>void queries.run('GetAdvancements',{actor_uuid:actors.value,page_size:16}));
 document.querySelector('#storage-query')!.addEventListener('click',()=>void queries.run('GetStorage',{page_size:16}));
 document.querySelector('#camera-query')!.addEventListener('click',()=>void queries.run('GetCameras'));
+document.querySelector('#damage-query')!.addEventListener('click',()=>void queries.run('GetDamageLedger',{region_id:'score',page_size:16}));
 document.querySelector('#distance-query')!.addEventListener('click',()=>void queries.run('DistanceBetween',{actor_a_uuid:actors.value,actor_b_uuid:target.value}));

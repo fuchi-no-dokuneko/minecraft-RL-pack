@@ -35,7 +35,7 @@ def register(mcp,client):
     for entry in catalog():
         if entry.get('requires_environment'):
             mcp.add_tool(world_tool(client,entry),name=entry['capability_id'].replace('.','_'),description=entry['description'])
-        if entry['handler'] in {'SetCamera','GetCameras'}:
+        if entry['handler'] in {'SetCamera','GetCameras','GetDamageLedger'}:
             mcp.add_tool(camera_tool(client,entry),name=entry['capability_id'].replace('.','_'),description=entry['description'])
         if entry["handler"]=="ActorAction":
             mcp.add_tool(action_tool(client,entry),name=entry["capability_id"].replace(".","_"),

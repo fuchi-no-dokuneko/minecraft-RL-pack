@@ -1,4 +1,4 @@
-READ_ONLY = frozenset({"Observe", "GetEvents", "GetOccupancy", "DistanceBetween",
+READ_ONLY = frozenset({"Observe", "GetEvents", "GetDamageLedger", "GetOccupancy", "DistanceBetween",
     "NearestSpeciesToPoint", "GetStorage", "GetRegionSnapshot", "GetSpawnConfig",
     "GetAdvancements", "GetCapabilities", "GetCameras", "Heartbeat"})
 

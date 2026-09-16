@@ -1,5 +1,5 @@
 requirement,new_status,evidence,remaining
-34,PARTIAL,fan-out/live-revive.json,weapon snapshots and full source region matrix
+34,PARTIAL,fan-out/damage-ledger-final-20260917/result.json;fan-out/mcp-damage-tool.json;fan-out/damage-monitor-uat.json,melee arrow splash TNT self environment region pages and revival lives passed; damage-over-time source and persistence pending
 35,PARTIAL,fan-out/metrics-native.json,complete dimension and tie cases
 36,PARTIAL,fan-out/metrics-native.json,full death revisit and reset cases
 37,PARTIAL,fan-out/reset-cycles-result.json,native light fences tested; full custom state and internal adapters pending
