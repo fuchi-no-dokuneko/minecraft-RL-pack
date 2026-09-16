@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import psutil
-from .gpu_usage import gpu_usage
+from mc_contracts.drm import gpu_usage
 
 
 class Resources:

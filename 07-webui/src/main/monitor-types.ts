@@ -1,0 +1,4 @@
+export interface ResourceWorld {world_uuid:string;incarnation:number;episode_id:string;tick:number;running:boolean;pid?:number;rss_bytes?:number;cpu_percent?:number|null;}
+export interface ResourceSample {sampled_at_unix_ms:number;cpu_percent:number|null;ram_total_bytes:number;ram_used_bytes:number;swap_used_bytes:number;swap_written_bytes:number;worlds:ResourceWorld[];gpu:{status:string;resident_bytes:number|null;engine_percent:Record<string,number>};}
+export interface TrainingSample {job_id:string;sequence:number;status:string;worlds:{world_uuid:string;incarnation:number;episode_id:string;tick:number}[];transitions:number;elapsed_seconds:number;transitions_per_second:number;successes:number;loss:number|null;}
+export interface TrainingJob {job_id:string;latest:TrainingSample;samples:TrainingSample[];}

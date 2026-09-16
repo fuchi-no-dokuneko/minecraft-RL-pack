@@ -4,7 +4,8 @@ import torch
 from stable_baselines3 import DQN
 from .vector import WorldFactory,WorldVectorEnv
 from .vector_report import parameters,trained,loaded_actions
-from .provenance import TaggedReplayBuffer,ProvenanceCallback
+from .provenance import TaggedReplayBuffer
+from .training_progress import TrainingProgress
 from .settings import timeouts
 
 
@@ -30,7 +31,10 @@ def main():
     try:
         model=DQN('MlpPolicy',env,replay_buffer_class=TaggedReplayBuffer,**config)
         before=parameters(model);started=time.monotonic()
-        model.learn(total,callback=ProvenanceCallback(output/'transitions.jsonl',args.job_id))
+        progress=TrainingProgress(output,args.job_id)
+        try:model.learn(total,callback=progress)
+        except BaseException:
+            progress.finish('ABORTED');raise
         result=trained(model,before,worlds,args.job_id)
         result['training_seconds']=time.monotonic()-started
         model.save(output/'model')

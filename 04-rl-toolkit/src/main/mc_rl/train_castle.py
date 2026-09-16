@@ -33,7 +33,10 @@ def main():
         before = evaluate(env, predict, output/"before.json")
         random = evaluate(env, None, output/"random.json")
         initial = torch.cat([p.detach().flatten().clone() for p in model.policy.parameters()])
-        model.learn(total, callback=TrainingProgress(output, output.name))
+        progress=TrainingProgress(output,output.name)
+        try:model.learn(total,callback=progress)
+        except BaseException:
+            progress.finish('ABORTED');raise
         delta = float((torch.cat([p.detach().flatten() for p in model.policy.parameters()])-initial).abs().sum())
         loss = float(model.logger.name_to_value["train/loss"])
         assert delta>0 and torch.isfinite(torch.tensor([delta,loss])).all()

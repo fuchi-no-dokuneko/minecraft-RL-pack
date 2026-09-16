@@ -58,4 +58,6 @@ def application(registry, control, manager=None):
         install(app, manager)
     from .broadcasts import install as broadcasts
     broadcasts(app,control)
+    from .monitor_api import install as monitoring
+    monitoring(app,registry,manager)
     return app

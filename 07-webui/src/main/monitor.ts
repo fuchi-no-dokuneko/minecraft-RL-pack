@@ -2,6 +2,7 @@ import type {World} from './types';
 import {facts,object,section} from './details';
 import {updateActor} from './actor-panel';
 import {updateSettings} from './settings';
+import {selectPerformance} from './performance';
 section('world-panel','世界與模擬','<dl id="world-values"></dl>');
 section('economy-panel','經濟與計分','<dl id="economy-values"></dl>');
 export function updateMonitor(world:World){
@@ -18,4 +19,5 @@ export function updateMonitor(world:World){
  document.querySelector('#panels')!.setAttribute('data-episode',world.episode_id);
  document.querySelector('#panels')!.setAttribute('data-tick',String(world.tick));
  updateActor(world);updateSettings(world);
+ selectPerformance(world.world_uuid);
 }
