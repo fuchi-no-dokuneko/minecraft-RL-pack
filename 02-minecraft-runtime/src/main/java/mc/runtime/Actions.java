@@ -6,6 +6,7 @@ import java.util.*;
 public final class Actions {
     public static void validate(Core core,JsonArray frames) {
         core.economy.begin();
+        core.storage.begin();
         Set<String> seen=new HashSet<>();
         for(var item:frames) {
             var f=item.getAsJsonObject();String id=f.get("actor_uuid").getAsString();
@@ -25,6 +26,7 @@ public final class Actions {
     }
     public static void apply(Core core,JsonArray frames,String requestId) {
         core.economy.commit();
+        core.storage.commit();
         core.actors.clearInputs();
         for(var item:frames) {
             var f=item.getAsJsonObject();var a=core.actors.require(f.get("actor_uuid").getAsString());

@@ -6,6 +6,7 @@ import java.util.*;
 public final class RuleValidation {
     public static void check(JsonObject j) {
         EconomyRules.check(j);
+        if(!j.getAsJsonPrimitive("shared_storage_enabled").isBoolean()||!j.get("initial_stock").isJsonArray())bad();
         for(String k:List.of("day_minutes","refill_minutes","command_radius","target_tolerance",
             "revive_radius","summon_radius"))number(j,k,false);
         for(String k:List.of("potion_cap","command_duration_ticks","revive_cd_ticks","summon_z","drop_count")) {

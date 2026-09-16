@@ -14,7 +14,7 @@ requirement,new_status,evidence,remaining
 27,PARTIAL,fan-out/human-prototype.json,full vanilla player capability matrix
 28,NOT_IMPLEMENTED,,patrol combat return and weapon eligibility
 29,PARTIAL,fan-out/human-prototype.json,runtime switch and vanilla hunger comparison
-30,NOT_IMPLEMENTED,,shared storage transactions persistence and pagination
+30,PARTIAL,fan-out/storage-native.json;fan-out/storage-pages.json;fan-out/storage-restart.json,manual UI and full inventory persistence; pagination tested 10000 component records of one item ID
 31,NOT_IMPLEMENTED,,individual advancements and extension conditions
 32,PARTIAL,fan-out/purchase-native.json,craft equip use drop and shared item operations
 33,NOT_IMPLEMENTED,,TNT cannon sweep collisions range and attribution

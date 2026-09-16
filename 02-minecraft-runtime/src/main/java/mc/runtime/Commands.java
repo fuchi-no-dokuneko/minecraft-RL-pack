@@ -28,10 +28,11 @@ public final class Commands {
             if(!p.getIdentity().getEpisodeId().equals(core.episode))throw new IllegalArgumentException("STALE_EPISODE");
             var args=JsonParser.parseString(p.getBodyJson()).getAsJsonObject().getAsJsonObject("args");
             switch(p.getOperation()) {
+                case "GetStorage" -> reply(p,core.storage.pages.read(core,args));
                 case "GetOccupancy","DistanceBetween","NearestSpeciesToPoint" -> reply(p,MetricQuery.read(core,p.getOperation(),args));
                 case "Observe","GetEvents" -> reply(p,Queries.read(core,p,args));
-                case "Step" -> step(p,args);
-                case "SetConfig" -> {ModeConfig.apply(core,args);reply(p,ok());}
+                case "Step" -> StepCommand.run(core,p,args);
+                case "SetConfig" -> {ModeConfig.apply(core,args);var result=ok();result.addProperty("applied_tick",core.clock.tick);reply(p,result);}
                 case "Reset" -> {Reset.apply(core,args);reply(p,ok());}
                 default -> { Ownership.apply(core,p.getOperation(),args);reply(p,ok()); }
             }
@@ -39,14 +40,5 @@ public final class Commands {
             var j=new JsonObject();j.addProperty("code",error instanceof IllegalArgumentException?
                 error.getMessage():"CONFIG_INVALID");j.addProperty("actual_ticks",0);reply(p,j);
         }
-    }
-    private void step(WorldPacket p,JsonObject args) {
-        if(core.clock.pending!=null)throw new IllegalArgumentException("BUSY");
-        if(!core.stops.completed.isEmpty())throw new IllegalArgumentException("EPISODE_FINISHED");
-        if(args.get("expected_tick").getAsLong()!=core.clock.tick)throw new IllegalArgumentException("TICK_CONFLICT");
-        int n=args.get("n_ticks").getAsInt();
-        if(n<1||n>10000)throw new IllegalArgumentException("CONFIG_INVALID");
-        var frames=args.getAsJsonArray("actions");Actions.validate(core,frames);FrameSignals.validate(core,args);
-        Actions.apply(core,frames,p.getIdentity().getRequestId());core.clock.step(p,n);
     }
 }

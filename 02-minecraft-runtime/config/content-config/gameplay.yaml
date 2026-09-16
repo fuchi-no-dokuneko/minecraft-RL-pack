@@ -16,6 +16,8 @@ pickup_species: [skeleton_r, zombie_r, witch_r, creeper_r, human_r, human_s]
 enabled_species: [skeleton_r, zombie_r, witch_r, creeper_r]
 night_bonus: [5, 1, 1]
 hunger_enabled: true
+shared_storage_enabled: true
+initial_stock: []
 birth_soul_cost: 10
 birth_actor_kind: human_s
 birth_attribute_pools:

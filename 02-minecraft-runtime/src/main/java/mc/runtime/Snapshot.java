@@ -12,6 +12,7 @@ public final class Snapshot {
             "effective_config",c.rules.data,"ground_souls",c.souls.groundTotal(),"damage_ledger",c.damage.json());
         s.addProperty("command_seq",c.commands.sequence);
         s.add("transactions",c.economy.json());
+        s.add("shared_storage",c.storage.summary());
         var dead=new JsonArray();c.life.deaths.values().forEach(d->dead.add(d.json()));s.add("deaths",dead);
         var coverage=new JsonObject();
         for(String f:List.of("actor_pose_health_identity","potion_inventory","death_records","day_cycle"))coverage.addProperty(f,"COMPLETE");

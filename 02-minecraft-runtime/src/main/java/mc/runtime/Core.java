@@ -16,7 +16,7 @@ public final class Core {
     public long seed=11;
     public JsonArray initialActors;
     public final Rules baseline;
-    public Rules rules;
+    public Rules rules,resetRules;
     public final Events events;
     public final DayCycle cycle;
     public final Randoms randoms;
@@ -32,6 +32,7 @@ public final class Core {
     public final Occupancy occupancy=new Occupancy(this);
     public final SnapshotCache snapshots=new SnapshotCache();
     public final Economy economy=new Economy(this);
+    public final SharedStorage storage=new SharedStorage(this);
     public final Driver driver;
     public final Commands commands;
     public final Queue<WorldPacket> inbox = new ConcurrentLinkedQueue<>();
@@ -40,13 +41,14 @@ public final class Core {
         clock = new Clock(this); actors = new Actors(this);
         metrics = new Metrics(this); driver = new Driver(this);
         commands = new Commands(this);
-        baseline=Rules.load();rules=baseline;
+        baseline=Rules.load();rules=baseline;resetRules=baseline;
         events=new Events(this);cycle=new DayCycle(this);randoms=new Randoms(this);
         life=new LifeService(this);souls=new Souls(this);potions=new PotionAbilities(this);damage=new DamageLedger(this);
         stops=new StopRules(this);
         boundary=new Boundary(this);
     }
     public void start() {
+        StoragePersistence.load(storage);
         Scene.build(server.getOverworld());
         cycle.reset();
     }
