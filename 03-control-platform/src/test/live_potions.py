@@ -20,6 +20,7 @@ try:
     records = t.call("GetEvents", {"after":0})["events"]
     assert sum(e["event_type"] == "POTION_THROW" for e in records) == 1
     assert sum(e["event_type"] == "SPAWN" for e in records) == 3
+    assert sum(v["successes"] for k,v in t.world["spawn"]["ledger"].items() if k.startswith("SUMMON:"))==3
     print("NATIVE_POTION_SUMMON_AND_RETRY_PASS")
 finally:
     t.close()

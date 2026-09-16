@@ -14,6 +14,7 @@ public final class Snapshot {
         s.add("transactions",c.economy.json());
         s.add("shared_storage",c.storage.summary());
         s.add("tnt_projectiles",TntCannon.snapshot(c));
+        s.add("spawn",c.spawns.json());
         var dead=new JsonArray();c.life.deaths.values().forEach(d->dead.add(d.json()));s.add("deaths",dead);
         var coverage=new JsonObject();
         for(String f:List.of("actor_pose_health_identity","potion_inventory","death_records","day_cycle"))coverage.addProperty(f,"COMPLETE");

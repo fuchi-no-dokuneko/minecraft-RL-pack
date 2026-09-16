@@ -28,6 +28,7 @@ public final class Commands {
             if(!p.getIdentity().getEpisodeId().equals(core.episode))throw new IllegalArgumentException("STALE_EPISODE");
             var args=JsonParser.parseString(p.getBodyJson()).getAsJsonObject().getAsJsonObject("args");
             switch(p.getOperation()) {
+                case "GetSpawnConfig","SetSpawnConfig","AddSpawnEffect" -> reply(p,SpawnCommands.run(core,p,args));
                 case "GetRegionSnapshot" -> reply(p,core.regions.read(core,args));
                 case "ReplaceMaterials" -> reply(p,MaterialReplace.apply(core,args));
                 case "GetStorage" -> reply(p,core.storage.pages.read(core,args));

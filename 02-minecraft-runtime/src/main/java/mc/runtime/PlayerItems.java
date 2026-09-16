@@ -12,7 +12,7 @@ public final class PlayerItems {
         switch(args.get("operation_id").getAsString()) {
             case "select_slot" -> integer(args,"slot",0,8);
             case "drop" -> {if(args.has("all")&&!args.getAsJsonPrimitive("all").isBoolean())bad();}
-            case "use_item" -> {if(p.getMainHandStack().isOf(mc.content.Content.TNT_CANNON))TntCannon.validate(RuntimeMod.active,a);}
+            case "use_item" -> ItemUse.validate(RuntimeMod.active,a);
             case "close_container","stop_use" -> {}
             case "interact_block","break_start","break_stop","break_abort" -> InteractionTarget.hit(p,args);
             case "slot_click" -> {
@@ -35,10 +35,7 @@ public final class PlayerItems {
             case "stop_use" -> p.stopUsingItem();
             case "close_container" -> p.closeHandledScreen();
             case "slot_click" -> p.currentScreenHandler.onSlotClick(args.get("slot").getAsInt(),args.get("button").getAsInt(),SlotActionType.valueOf(args.get("slot_action").getAsString()),p);
-            case "use_item" -> {
-                if(p.getMainHandStack().isOf(mc.content.Content.TNT_CANNON))TntCannon.fire(c,a);
-                else result=p.interactionManager.interactItem(p,p.getWorld(),p.getMainHandStack(),Hand.MAIN_HAND).toString();
-            }
+            case "use_item" -> result=ItemUse.run(c,a);
             default -> result=PlayerBlocks.run(p,op,args);
         }
         c.events.emit("PLAYER_INTERACT",Events.fields("actor_uuid",a.id,"request_id",a.skills.requestId,"operation_id",op,"result",result));

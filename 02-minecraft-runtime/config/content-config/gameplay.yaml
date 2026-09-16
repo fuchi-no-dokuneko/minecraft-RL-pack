@@ -41,3 +41,13 @@ purchase_buckets:
     items:
       - {value: {item_id: 'minecraft:diamond_sword', count: 1}, weight: 1}
       - {value: {item_id: 'minecraft:diamond_chestplate', count: 1}, weight: 1}
+global_spawn_rate: {skeleton_r: 0, zombie_r: 0, witch_r: 0, creeper_r: 0}
+world_cap: {skeleton_r: 10, zombie_r: 10, witch_r: 10, creeper_r: 10}
+spawn_item_multiplier: 2
+spawn_modifier_duration_ticks: 1200
+spawn_regions:
+  - region_id: score
+    priority: 0
+    region: {dimension_id: "minecraft:overworld", xmin: -16, ymin: 64, zmin: -16, xmax: 16, ymax: 96, zmax: 16}
+    multipliers: {}
+    cap: {skeleton_r: 10, zombie_r: 10, witch_r: 10, creeper_r: 10}

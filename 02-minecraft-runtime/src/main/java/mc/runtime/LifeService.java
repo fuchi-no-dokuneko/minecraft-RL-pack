@@ -25,7 +25,7 @@ public final class LifeService {
         if(!d.status.equals("DEAD"))code="ALREADY_REVIVED";
         else if(!core.rules.strings("enabled_species").contains(a.species))code="SPECIES_DISABLED";
         else if(!Locations.legal(core,d.position))code="BLOCKED_POSITION";
-        if(!code.equals("OK"))return Events.fields("death_id",d.id,"code",code);
+        if(!code.equals("OK")){SpawnRecords.record(core,"REVIVE",a.species,d.position,code,a.id);return Events.fields("death_id",d.id,"code",code);}
         var old=a.entity;
         a.entity=ActorFactory.create(core,a.id,a.species,d.position.x,d.position.z).entity;
         for(var slot:net.minecraft.entity.EquipmentSlot.values())a.entity.equipStack(slot,net.minecraft.item.ItemStack.EMPTY);
@@ -39,6 +39,6 @@ public final class LifeService {
         d.status="REVIVED";d.schedule="COMPLETED";
         var result=Events.fields("code","OK","death_id",d.id,"actor_uuid",a.id,"life_index",a.life,
             "entity_uuid",a.entity.getUuidAsString(),"equipment_restored",false);
-        core.events.emit("REVIVED",result);return result;
+        core.events.emit("REVIVED",result);SpawnRecords.record(core,"REVIVE",a.species,d.position,"OK",a.id);return result;
     }
 }

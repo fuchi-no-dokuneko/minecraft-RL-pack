@@ -9,6 +9,9 @@ import java.util.UUID;
 
 public final class ActorFactory {
     public static ActorState create(Core core,String id,String species,double x,double z) {
+        return createAt(core,id,species,new net.minecraft.util.math.Vec3d(x,64,z),SpawnReason.COMMAND);
+    }
+    public static ActorState createAt(Core core,String id,String species,net.minecraft.util.math.Vec3d p,SpawnReason reason) {
         var world=core.server.getOverworld();LivingEntity entity;
         if(species.startsWith("human_")) {
             var profile=new GameProfile(UUID.randomUUID(),species+"_"+id.substring(0,6));
@@ -27,10 +30,10 @@ public final class ActorFactory {
             };
             ((MobEntity)entity).setPersistent();
         }
-        entity.refreshPositionAndAngles(x,64,z,180,0);
+        entity.refreshPositionAndAngles(p.x,p.y,p.z,180,0);
         entity.setHeadYaw(180);entity.bodyYaw=180;
         entity.getRandom().setSeed(core.seed^id.hashCode());
-        if(entity instanceof MobEntity mob)mob.initialize(world,world.getLocalDifficulty(entity.getBlockPos()),SpawnReason.COMMAND,null);
+        if(entity instanceof MobEntity mob)mob.initialize(world,world.getLocalDifficulty(entity.getBlockPos()),reason,null);
         entity.addCommandTag("mc_actor");
         if(entity instanceof MobEntity)world.spawnEntity(entity);
         return new ActorState(id,species,entity);

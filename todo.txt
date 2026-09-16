@@ -1,6 +1,6 @@
 PARTIAL IMPLEMENTATION / 部分實作；尚未完成整份47項驗收。
 01: TypeScript bindings need consumer integration; capability/config coverage incomplete / TS綁定需接入，能力及設定合約未齊。
-02: Native stepping, 20/20 routes, summon/revive, refills/night lengths and soul transfers passed. Full reset, redstone, persistence, natural spawns, complete storage UI, patrol, complete TNT integration and full snapshots remain incomplete / 原生步進、二十回合路線、召喚復活、補給日夜及靈魂石轉帳通過；完整重置、紅石、持久化、自然生成、完整儲物介面、巡邏、完整TNT整合及完整快照未完成。
+02: Native stepping, 20/20 routes, summon/revive, refills/night lengths and soul transfers passed. Full reset, redstone, persistence, full spawning acceptance, complete storage UI, patrol, complete TNT integration and full snapshots remain incomplete / 原生步進、二十回合路線、召喚復活、補給日夜及靈魂石轉帳通過；完整重置、紅石、持久化、完整生成驗收、完整儲物介面、巡邏、完整TNT整合及完整快照未完成。
 03: Two worlds/TLS tested; request history and bounded caches implemented with unit tests. Restart recovery, activation and broadcasts incomplete / 雙世界與TLS已測；請求持久紀錄及保留上限已實作並通過單元測試；完整重啟復原、功能激活及廣播未完成。
 04: Gym/SB3 checks, 1000 real steps, DQN update and 100 loaded actions passed on the initial fixture; 100000-transition DQN loaded policy passed 20/20; PPO/custom updates passed; multiworld sampling remains incomplete / 舊夾具之環境檢查、千次步進、DQN更新及載入百次動作通過；十萬筆DQN載入策略20/20、PPO與自訂更新通過；多世界採樣未完成。
 05: Real MCP move and actor handoff passed; full capability generation and gameplay coverage incomplete / MCP實機移動及角色交接通過；完整能力工具及玩法未完成。

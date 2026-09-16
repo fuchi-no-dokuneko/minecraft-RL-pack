@@ -20,7 +20,7 @@ public final class Reset {
         core.scene=scene;core.seed=seed;core.rules=rules;core.resetRules=rules;core.clock.tick=0;
         core.episode=UUID.randomUUID().toString();core.events.reset();core.randoms.reset();
         core.snapshots.clear();core.regions.clear();
-        core.economy.reset();
+        core.economy.reset();core.spawns.reset();
         core.storage.reset(stock);
         core.life.deaths.clear();core.souls.ground.clear();core.damage.entries.clear();core.cycle.reset();
         SceneEdits.restore(core);Scene.build(core.server.getOverworld());SceneEdits.apply(core);

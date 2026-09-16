@@ -1,6 +1,6 @@
 requirement,new_status,evidence,remaining
 15,PARTIAL,fan-out/live-revive.json,vanilla inheritance matrix and spawn controls
-16,NOT_IMPLEMENTED,,natural spawn rate cap regions and modifier item
+16,PARTIAL,fan-out/spawn-native.json;fan-out/spawn-effects.json,full inheritance overlap allocation persistence and PLAY-SPRINT replay; prototype region/rate limits
 17,PARTIAL,fan-out/live-revive.json,all probability and duplicate death cases
 18,PARTIAL,fan-out/live-soul-transfer.json,water boundary attraction and pickup competition
 19,PARTIAL,fan-out/birth-native.json,manual interaction and full template acceptance; batch and blocked tests in economy-atomic.json

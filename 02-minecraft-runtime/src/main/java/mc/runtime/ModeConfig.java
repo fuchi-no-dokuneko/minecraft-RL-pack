@@ -9,11 +9,12 @@ public final class ModeConfig {
         if(mode!=null&&!java.util.Set.of("FROZEN","PLAY","SPRINT").contains(mode))throw new IllegalArgumentException("CONFIG_INVALID");
         var changes=new JsonObject();
         for(var e:args.entrySet())if(!e.getKey().equals("mode")) {
-            if(!java.util.Set.of("hunger_enabled","shared_storage_enabled").contains(e.getKey()))
+            if(!java.util.Set.of("hunger_enabled","shared_storage_enabled","global_spawn_rate","world_cap","spawn_regions","enabled_species").contains(e.getKey()))
                 throw new IllegalArgumentException(core.baseline.data.has(e.getKey())?"RESET_REQUIRED":"CONFIG_INVALID");
             changes.add(e.getKey(),e.getValue());
         }
-        core.rules=core.rules.with(changes);
+        var next=core.rules.with(changes);core.spawns.effects.validateRules(next);
+        core.rules=next;core.spawns.reload();Hunger.apply(core);
         if(mode!=null){core.clock.accelerated=mode.equals("SPRINT");
             core.clock.mode=mode.equals("SPRINT")?"FROZEN":mode;
             core.server.getTickManager().setFrozen(!mode.equals("PLAY"));}

@@ -22,6 +22,7 @@ try:
         assert a["health"] == a["max_health"], a
     assert t.world["ground_souls"] == 4
     assert all(d["status"] == "REVIVED" for d in t.world["deaths"])
+    assert sum(v["successes"] for k,v in t.world["spawn"]["ledger"].items() if k.startswith("REVIVE:"))==4
     print("FOUR_SPECIES_REVIVE_AND_SOUL_PRESERVATION_PASS")
 finally:
     t.close()
