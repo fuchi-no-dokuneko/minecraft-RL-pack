@@ -1,0 +1,18 @@
+{
+  "capability_id": "actor.use_self_ability",
+  "module": "actors",
+  "handler": "ActorAction",
+  "action_type": "use_self_ability",
+  "actor_kinds": ["witch_r"],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "ability_id": {"enum": ["minecraft:healing", "minecraft:fire_resistance", "minecraft:water_breathing", "minecraft:swiftness"]}
+    },
+    "required": ["ability_id"],
+    "additionalProperties": false
+  },
+  "output_schema": {"type": "object", "required": ["code", "actual_ticks"]},
+  "preconditions": ["live controlled witch", "native potion eligibility", "not already drinking"],
+  "description": "Start the witch's native self-drinking ability; game ticks apply the potion and movement penalty."
+}

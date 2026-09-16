@@ -11,10 +11,13 @@ public final class Souls {
         var orb=new SoulOrb(core,p,amount);core.server.getOverworld().spawnEntity(orb);ground.add(orb);
         core.events.emit("SOUL_SPAWN",Events.fields("soul_count",amount,"source",source,"entity_uuid",orb.getUuidAsString()));
     }
-    public void attract(SoulOrb orb) {
-        var a=core.actors.all.values().stream().filter(v->v.entity.isAlive()&&
+    public ActorState target(SoulOrb orb) {
+        return core.actors.all.values().stream().filter(v->v.entity.isAlive()&&
             core.rules.strings("pickup_species").contains(v.species)&&v.entity.getPos().squaredDistanceTo(orb.getPos())<=100)
             .min(Comparator.comparingDouble((ActorState v)->v.entity.getPos().squaredDistanceTo(orb.getPos())).thenComparing(v->v.id)).orElse(null);
+    }
+    public void attract(SoulOrb orb) {
+        var a=target(orb);
         if(a==null)return;
         if(a.entity.getBoundingBox().expand(.2).intersects(orb.getBoundingBox())) {
             a.skills.souls=Math.addExact(a.skills.souls,orb.count);

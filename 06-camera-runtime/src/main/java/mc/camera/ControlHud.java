@@ -10,13 +10,18 @@ public final class ControlHud {
             var a=InputChannel.actor();String line="F6: Actor control";
             if(a!=null) {
                 line=a.get("species").getAsString()+" | WASD + mouse | F6 release | F7 step";
-                if(a.get("species").getAsString().equals("witch_r"))line+=" | "+new String[]{"1 COMMAND","2 REVIVE","3 SUMMON"}[ControlOperations.potion];
+                if(a.get("species").getAsString().equals("witch_r"))line+=" | "+new String[]{"1 COMMAND","2 REVIVE","3 SUMMON"}[ControlOperations.potion]+" | R heal";
                 else line+=" | E inventory";
                 int x=draw.getScaledWindowWidth()/2,y=draw.getScaledWindowHeight()/2;
                 draw.fill(x-4,y,x+5,y+1,0xffffffff);draw.fill(x,y-4,x+1,y+5,0xffffffff);
             }
             String code=InputChannel.state.has("code")?InputChannel.state.get("code").getAsString():"Connecting";
             if(InputChannel.state.has("feedback"))code+=" | "+InputChannel.state.get("feedback").getAsString();
+            if(a!=null) {
+                code+=" | HP "+a.get("health")+"/"+a.get("max_health");
+                if(a.has("self_ability")&&a.getAsJsonObject("self_ability").get("drinking").getAsBoolean())
+                    code+=" | Drinking: "+a.getAsJsonObject("self_ability").get("remaining_ticks")+" ticks";
+            }
             draw.fill(4,4,Math.max(c.textRenderer.getWidth(line),c.textRenderer.getWidth(code))+16,31,0xb0000000);
             draw.drawTextWithShadow(c.textRenderer,line,10,8,0xffffff);
             draw.drawTextWithShadow(c.textRenderer,code,10,19,0xffdd77);

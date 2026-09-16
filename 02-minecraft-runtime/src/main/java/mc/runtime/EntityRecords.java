@@ -23,7 +23,12 @@ public final class EntityRecords {
                 row.add("equipment",equipment);
             }
             if(e instanceof ItemEntity item)row.add("item",ItemData.encode(c,item.getStack()));
-            if(e instanceof SoulOrb soul)row.addProperty("soul_count",soul.count);
+            if(e instanceof SoulOrb soul) {
+                row.addProperty("soul_count",soul.count);var target=c.souls.target(soul);
+                row.add("attraction",Events.fields("eligible",target!=null,"radius",10,
+                    "target_actor_uuid",target==null?null:target.id,
+                    "distance",target==null?null:target.entity.getPos().distanceTo(soul.getPos())));
+            }
             if(e instanceof TntShot shot)row.add("projectile",shot.json());
             rows.add(row);
         });

@@ -23,6 +23,8 @@ public final class ActorState {
         j.addProperty("life_state",entity.isAlive()?"ALIVE":"DEAD");
         j.addProperty("health",entity.getHealth());j.addProperty("controller",source);
         j.addProperty("max_health",entity.getMaxHealth());j.add("skills",skills.json());
+        j.add("attributes",AttributeView.read(this));j.addProperty("burning",entity.isOnFire());
+        if(entity instanceof net.minecraft.entity.mob.WitchEntity witch)j.add("self_ability",WitchSelf.view(witch));
         j.addProperty("actor_session_id",session);
         j.addProperty("yaw",entity.getYaw());j.addProperty("pitch",entity.getPitch());
         if(entity instanceof HumanPlayer player) {

@@ -3,6 +3,7 @@
   "actor.look.json",
   "actor.attack.json",
   "actor.cast_potion.json",
+  "actor.use_self_ability.json",
   "actor.player_interact.json",
   "actor.clone_human.json",
   "actor.set_patrol.json",

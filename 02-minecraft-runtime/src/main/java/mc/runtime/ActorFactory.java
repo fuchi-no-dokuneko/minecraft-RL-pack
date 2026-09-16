@@ -36,6 +36,6 @@ public final class ActorFactory {
         if(entity instanceof MobEntity mob)mob.initialize(world,world.getLocalDifficulty(entity.getBlockPos()),reason,null);
         entity.addCommandTag("mc_actor");
         if(entity instanceof MobEntity)world.spawnEntity(entity);
-        return new ActorState(id,species,entity);
+        var actor=new ActorState(id,species,entity);MonsterAttributes.apply(core,actor);return actor;
     }
 }

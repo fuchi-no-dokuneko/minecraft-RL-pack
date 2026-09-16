@@ -21,7 +21,10 @@ public final class ControlOperations {
             else{result=ControlAim.player("select_slot");result.getAsJsonObject("args").addProperty("slot",i);}
         }
         if(edge(win,GLFW.GLFW_KEY_Q)&&!witch)result=ControlAim.player("drop");
-        if(edge(win,GLFW.GLFW_KEY_R)&&!witch)result=ControlAim.player("respawn");
+        if(edge(win,GLFW.GLFW_KEY_R)) {
+            var args=new JsonObject();args.addProperty("ability_id","minecraft:healing");
+            result=witch?ControlAim.operation("use_self_ability",args):ControlAim.player("respawn");
+        }
         boolean left=mouse(win,0),right=mouse(win,1);
         if(witch&&right) {
             var d=ControlAim.direction(c);var v=new JsonObject();v.addProperty("x",d.x);v.addProperty("y",d.y);v.addProperty("z",d.z);

@@ -5,7 +5,8 @@ import java.util.*;
 
 public final class RuleValidation {
     public static void check(JsonObject j) {
-        EconomyRules.check(j);TntRules.check(j);SpawnRules.check(j);
+        EconomyRules.check(j);TntRules.check(j);SpawnRules.check(j);SummonWeights.validate(j);MonsterAttributes.validate(j);
+        SoulBaseline.validate(j);
         if(!j.getAsJsonPrimitive("shared_storage_enabled").isBoolean()||!j.get("initial_stock").isJsonArray())bad();
         for(String k:List.of("day_minutes","refill_minutes","command_radius","target_tolerance",
             "revive_radius","summon_radius"))number(j,k,false);

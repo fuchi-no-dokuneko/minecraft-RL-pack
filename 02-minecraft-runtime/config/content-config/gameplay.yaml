@@ -10,14 +10,17 @@ revive_radius: 6
 revive_cd_ticks: 1200
 summon_z: 3
 summon_radius: 4
+summon_weights: {skeleton_r: 1, zombie_r: 1, creeper_r: 1}
 drop_probability: 1
 drop_count: 1
 pickup_species: [skeleton_r, zombie_r, witch_r, creeper_r, human_r, human_s]
 enabled_species: [skeleton_r, zombie_r, witch_r, creeper_r]
 night_bonus: [5, 1, 1]
+species_attributes: {}
 hunger_enabled: true
 shared_storage_enabled: true
 initial_stock: []
+initial_soul_stones: []
 scene_blocks: []
 tnt_speed_blocks_per_tick: 2
 tnt_power: 4

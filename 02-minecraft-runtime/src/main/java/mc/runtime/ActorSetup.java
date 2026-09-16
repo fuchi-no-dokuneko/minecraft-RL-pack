@@ -23,6 +23,6 @@ public final class ActorSetup {
             all.put(id,a);
             if(spec.has("dead")&&spec.get("dead").getAsBoolean())a.entity.damage(w.getDamageSources().genericKill(),Float.MAX_VALUE);
         }
-        c.life.capture();
+        c.life.capture();SoulBaseline.spawn(c);
     }
 }

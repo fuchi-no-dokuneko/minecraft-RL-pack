@@ -35,14 +35,14 @@ public final class PotionAbilities {
             core.events.emit("POTION_REFILL",Events.fields("actor_uuid",a.id,"inventory",a.skills.json().get("potions")));
         }
     }
-    public void hit(ActorState owner,String kind,Vec3d p) {
+    public void hit(ActorState owner,String kind,Vec3d p,String requestId) {
         var result=switch(kind) {
-            case "COMMAND" -> CommandEffect.apply(core,p);
+            case "COMMAND" -> CommandEffect.apply(core,owner,p,requestId);
             case "REVIVE" -> ReviveArea.apply(core,p);
             case "SUMMON" -> Summoning.apply(core,owner,p);
             default -> throw new IllegalArgumentException("ACTION_UNSUPPORTED");
         };
         core.events.emit("POTION_HIT",Events.fields("actor_uuid",owner.id,"potion_kind",kind,
-            "position",new double[]{p.x,p.y,p.z},"result",result));
+            "position",new double[]{p.x,p.y,p.z},"result",result,"request_id",requestId));
     }
 }

@@ -1,20 +1,20 @@
 requirement,new_status,evidence,remaining
-15,PARTIAL,fan-out/live-revive.json,vanilla inheritance matrix and spawn controls
+15,PARTIAL,fan-out/monster-attributes-native.json,base overrides passed; full vanilla inheritance matrix pending
 16,PARTIAL,fan-out/spawn-native.json;fan-out/spawn-effects.json,full inheritance overlap allocation persistence and PLAY-SPRINT replay; prototype region/rate limits
 17,PARTIAL,fan-out/live-revive.json,all probability and duplicate death cases
-18,PARTIAL,fan-out/live-soul-transfer.json,water boundary attraction and pickup competition
+18,PARTIAL,fan-out/soul-boundaries-native.json;fan-out/soul-water-native.json,radius water competition passed; process persistence pending
 19,PARTIAL,fan-out/birth-native.json,manual interaction and full template acceptance; batch and blocked tests in economy-atomic.json
 20,PARTIAL,fan-out/purchase-native.json,config component validation and user interaction
 21,PARTIAL,fan-out/live-potions.json,death refill and full PLAY versus SPRINT comparison
-22,IMPLEMENTED_UNVERIFIED,,command path expiry and creeper explosion cases
+22,PARTIAL,fan-out/command-path-retest-20260917/result.json,four-species target explosion precedence expiry passed; blocked paths and combat parity pending
 23,PARTIAL,fan-out/live-revive.json,blocked positions and potion scheduling race
-24,PARTIAL,fan-out/live-potions.json,empty candidates space shortage and replay matrix
+24,PARTIAL,fan-out/summon-weights-biased.json;fan-out/summon-weights-replay.json,weighted seed replay enabled filtering and empty candidates passed; space shortage pending
 25,PARTIAL,fan-out/live-game-time.json,all CD and potion race cases
-26,IMPLEMENTED_UNVERIFIED,,sun lava bonus stage and damage source cases
+26,PARTIAL,fan-out/night-attributes-result.json;fan-out/night-melee-night.json;fan-out/lava-damage-native.json,sun lava stages health ratios melee passed; arrow potion explosion sources pending
 27,PARTIAL,fan-out/clone-human-native.json;fan-out/mcp-clone-tool.json;fan-out/human-prototype.json,template clone and identity tested; full vanilla player capability matrix pending
-28,PARTIAL,fan-out/patrol-native.json;fan-out/patrol-combat.json;fan-out/patrol-revenge.json,village anger parity ranged AI swimming baseline persistence and full equipment controls incomplete
+28,PARTIAL,fan-out/patrol-native.json;fan-out/patrol-combat.json;fan-out/patrol-revenge.json,ranged AI swimming persistence and equipment controls incomplete
 29,PARTIAL,fan-out/human-prototype.json,runtime switch and vanilla hunger comparison
 30,PARTIAL,fan-out/storage-native.json;fan-out/storage-pages.json;fan-out/storage-restart.json,manual UI and full inventory persistence; pagination tested 10000 component records of one item ID
-31,PARTIAL,fan-out/advancements-native.json,native root and custom trade progress handoff respawn Reset passed; full persistence baseline and condition coverage incomplete
-32,PARTIAL,fan-out/player-items-native.json;fan-out/native-inventory-results.json;fan-out/container-identity-native.json,native crafting equipment and stale container tested; full player interaction matrix and recipe-book controls pending
+31,PARTIAL,fan-out/advancements-native.json,root custom trade handoff respawn Reset passed; persistence and condition coverage incomplete
+32,PARTIAL,fan-out/player-items-native.json;fan-out/native-inventory-results.json;fan-out/container-identity-native.json,native crafting equipment stale container passed; full player matrix and recipe-book controls pending
 33,PARTIAL,fan-out/tnt-native.json;fan-out/tnt-boundaries.json;fan-out/tnt-objects.json;fan-out/native-human-events.json,complete object and visual parity; in-flight persistence
