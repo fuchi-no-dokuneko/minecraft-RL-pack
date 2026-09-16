@@ -11,6 +11,6 @@ public final class Simulation {
         Hunger.apply(core);core.actors.inputs();core.actors.simulateHumans();
     }
     public static void finish(Core core) {
-        Hunger.apply(core);core.life.capture();core.metrics.update();core.clock.finish();
+        TntCannon.advance(core);Hunger.apply(core);core.life.capture();core.metrics.update();core.clock.finish();
     }
 }

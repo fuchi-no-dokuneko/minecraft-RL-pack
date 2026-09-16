@@ -12,6 +12,7 @@ public final class Reset {
         var base=args.has("scene")?core.baseline:core.resetRules;
         var rules=args.has("config")?base.with(args.getAsJsonObject("config")):base;
         var stock=Stock.read(core,rules.data.getAsJsonArray("initial_stock"));
+        SceneEdits.validate(rules.data.getAsJsonArray("scene_blocks"));
         var actors=args.has("actors")?args.getAsJsonArray("actors").deepCopy():args.has("scene")?null:core.initialActors;
         if(actors!=null)ActorLayout.validate(actors);
         if(args.has("stop_spec"))StopRules.validate(args.getAsJsonObject("stop_spec"));
@@ -22,7 +23,8 @@ public final class Reset {
         core.economy.reset();
         core.storage.reset(stock);
         core.life.deaths.clear();core.souls.ground.clear();core.damage.entries.clear();core.cycle.reset();
-        Scene.build(core.server.getOverworld());EconomyStations.build(core);core.actors.reset();core.metrics.reset();
+        SceneEdits.restore(core);Scene.build(core.server.getOverworld());SceneEdits.apply(core);
+        EconomyStations.build(core);core.actors.reset();core.metrics.reset();
         core.stops.reset(args);
     }
 }

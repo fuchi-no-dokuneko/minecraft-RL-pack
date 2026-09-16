@@ -1,0 +1,46 @@
+package mc.runtime;
+
+import com.google.gson.JsonObject;
+import net.minecraft.util.Hand;
+import net.minecraft.screen.slot.SlotActionType;
+import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket.Action;
+
+public final class PlayerItems {
+    public static void validate(ActorState a,JsonObject args) {
+        if(!a.species.equals("human_r"))throw new IllegalArgumentException("ACTOR_KIND_UNSUPPORTED");
+        var p=(HumanPlayer)a.entity;
+        switch(args.get("operation_id").getAsString()) {
+            case "select_slot" -> integer(args,"slot",0,8);
+            case "drop" -> {if(args.has("all")&&!args.getAsJsonPrimitive("all").isBoolean())bad();}
+            case "use_item" -> {if(p.getMainHandStack().isOf(mc.content.Content.TNT_CANNON))TntCannon.validate(RuntimeMod.active,a);}
+            case "close_container","stop_use" -> {}
+            case "interact_block","break_start","break_stop","break_abort" -> InteractionTarget.hit(p,args);
+            case "slot_click" -> {
+                integer(args,"slot",0,p.currentScreenHandler.slots.size()-1);
+                integer(args,"button",0,8);
+                if(!java.util.Set.of("PICKUP","QUICK_MOVE","SWAP","THROW").contains(args.get("slot_action").getAsString()))bad();
+            }
+            default -> throw new IllegalArgumentException("ACTION_UNSUPPORTED");
+        }
+    }
+    static void integer(JsonObject args,String key,int min,int max) {
+        double n=args.get(key).getAsDouble();if(!Double.isFinite(n)||n%1!=0||n<min||n>max)bad();
+    }
+    static void bad(){throw new IllegalArgumentException("CONFIG_INVALID");}
+    public static void run(Core c,ActorState a,JsonObject args) {
+        var p=(HumanPlayer)a.entity;String op=args.get("operation_id").getAsString();String result="SUCCESS";
+        switch(op) {
+            case "select_slot" -> p.getInventory().selectedSlot=args.get("slot").getAsInt();
+            case "drop" -> p.dropSelectedItem(args.has("all")&&args.get("all").getAsBoolean());
+            case "stop_use" -> p.stopUsingItem();
+            case "close_container" -> p.closeHandledScreen();
+            case "slot_click" -> p.currentScreenHandler.onSlotClick(args.get("slot").getAsInt(),args.get("button").getAsInt(),SlotActionType.valueOf(args.get("slot_action").getAsString()),p);
+            case "use_item" -> {
+                if(p.getMainHandStack().isOf(mc.content.Content.TNT_CANNON))TntCannon.fire(c,a);
+                else result=p.interactionManager.interactItem(p,p.getWorld(),p.getMainHandStack(),Hand.MAIN_HAND).toString();
+            }
+            default -> result=PlayerBlocks.run(p,op,args);
+        }
+        c.events.emit("PLAYER_INTERACT",Events.fields("actor_uuid",a.id,"request_id",a.skills.requestId,"operation_id",op,"result",result));
+    }
+}

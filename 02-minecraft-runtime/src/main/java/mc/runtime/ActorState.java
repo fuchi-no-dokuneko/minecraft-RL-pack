@@ -25,6 +25,7 @@ public final class ActorState {
         j.addProperty("yaw",entity.getYaw());j.addProperty("pitch",entity.getPitch());
         if(entity instanceof HumanPlayer player) {
             j.add("inventory",ItemData.inventory(RuntimeMod.active,player));
+            j.add("player_screen",PlayerView.read(RuntimeMod.active,player));
             j.addProperty("attack_damage",player.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.GENERIC_ATTACK_DAMAGE));
             j.addProperty("armor",player.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.GENERIC_ARMOR));
             j.addProperty("simulation_updates",player.simulationUpdates);

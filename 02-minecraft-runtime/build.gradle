@@ -20,6 +20,8 @@ dependencies {
 }
 sourceSets.main.proto.srcDir '../01-contracts-sdk/src/main/proto'
 sourceSets.main.java.srcDir '../01-contracts-sdk/src/main/java'
+sourceSets.main.java.srcDir 'src/shared/java'
+sourceSets.main.resources.srcDir 'src/shared/resources'
 protobuf {
  protoc { artifact='com.google.protobuf:protoc:3.25.5' }
  plugins { grpc { artifact='io.grpc:protoc-gen-grpc-java:1.68.1' } }

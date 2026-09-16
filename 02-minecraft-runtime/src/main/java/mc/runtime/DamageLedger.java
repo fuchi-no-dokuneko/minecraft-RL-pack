@@ -18,6 +18,9 @@ public final class DamageLedger {
             "absorption_delta",shield,"instant_death",before>0&&victim.getHealth()<=0,
             "source_actor_uuid",actor==null?null:actor.id,"damage_type",source.getName(),
             "position",new double[]{p.x,p.y,p.z});
+        if(source.getSource() instanceof TntShot shot) {
+            data.add("weapon_snapshot",shot.weapon.deepCopy());data.addProperty("request_id",shot.requestId);
+        }
         entries.add(core.events.emit("DAMAGE",data));
     }
     public JsonObject json() {

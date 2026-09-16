@@ -18,6 +18,12 @@ night_bonus: [5, 1, 1]
 hunger_enabled: true
 shared_storage_enabled: true
 initial_stock: []
+scene_blocks: []
+tnt_speed_blocks_per_tick: 2
+tnt_power: 4
+tnt_damage_scale: 1
+tnt_break_blocks: true
+tnt_cooldown_ticks: 10
 birth_soul_cost: 10
 birth_actor_kind: human_s
 birth_attribute_pools:

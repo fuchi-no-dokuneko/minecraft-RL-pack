@@ -10,6 +10,8 @@ dependencies {
 }
 java { toolchain.languageVersion=JavaLanguageVersion.of(21) }
 sourceSets.main.java.srcDir '../01-contracts-sdk/src/main/java'
+sourceSets.main.java.srcDir '../02-minecraft-runtime/src/shared/java'
+sourceSets.main.resources.srcDir '../02-minecraft-runtime/src/shared/resources'
 def cameraId=project.findProperty('cameraId')?:'uat'
 loom { runs { client {
  runDir ".local-tool-app/runtime-${cameraId}"

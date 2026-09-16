@@ -16,5 +16,5 @@ requirement,new_status,evidence,remaining
 29,PARTIAL,fan-out/human-prototype.json,runtime switch and vanilla hunger comparison
 30,PARTIAL,fan-out/storage-native.json;fan-out/storage-pages.json;fan-out/storage-restart.json,manual UI and full inventory persistence; pagination tested 10000 component records of one item ID
 31,NOT_IMPLEMENTED,,individual advancements and extension conditions
-32,PARTIAL,fan-out/purchase-native.json,craft equip use drop and shared item operations
-33,NOT_IMPLEMENTED,,TNT cannon sweep collisions range and attribution
+32,PARTIAL,fan-out/player-items-native.json;fan-out/storage-native.json,full player interaction matrix and native user controls
+33,PARTIAL,fan-out/tnt-native.json;fan-out/tnt-boundaries.json;fan-out/tnt-objects.json,native user controls and complete object and visual parity; in-flight persistence
