@@ -1,0 +1,29 @@
+package mc.runtime;
+
+import com.google.gson.*;
+import net.minecraft.util.math.BlockPos;
+import java.util.*;
+
+public final class Metrics {
+    private final Core core;
+    private final Set<String> cells=new LinkedHashSet<>();
+    public Metrics(Core core) { this.core=core; }
+    public void reset() { cells.clear();update(); }
+    public void update() {
+        for(var a:core.actors.all.values()) if(a.entity.isAlive()) {
+            var p=a.entity.getBlockPos();
+            if(p.getX()>=-16&&p.getX()<16&&p.getZ()>=-16&&p.getZ()<16&&p.getY()>=64&&p.getY()<96)
+                cells.add(p.getX()+","+p.getZ());
+        }
+    }
+    public JsonArray visited() {
+        var out=new JsonArray();for(String c:cells){var a=new JsonArray();
+            for(String v:c.split(","))a.add(Integer.parseInt(v));out.add(a);}
+        return out;
+    }
+    public boolean success() {
+        return core.actors.all.values().stream().anyMatch(a -> a.entity.isAlive() &&
+            a.entity.getX()>=0&&a.entity.getX()<1&&a.entity.getZ()>=0&&a.entity.getZ()<1&&
+            a.entity.getY()>=64&&a.entity.getY()<66);
+    }
+}

@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"mc_runtime","version":"dev","name":"Minecraft RL Runtime","environment":"*","entrypoints":{"main":["mc.runtime.RuntimeMod"]},"mixins":["mc-runtime.mixins.json"],"depends":{"fabricloader":">=0.16.14","minecraft":"1.21.1","java":">=21","fabric-api":"*"}}

@@ -1,0 +1,50 @@
+package mc.runtime;
+
+import com.google.gson.JsonObject;
+import mc.contracts.*;
+import io.grpc.ManagedChannel;
+import io.grpc.netty.shaded.io.grpc.netty.*;
+import io.grpc.stub.StreamObserver;
+import java.io.File;
+import java.util.concurrent.*;
+
+public final class Driver implements AutoCloseable {
+    private final Core core;
+    private final ScheduledExecutorService network = Executors.newSingleThreadScheduledExecutor();
+    private ManagedChannel channel;
+    private volatile StreamObserver<WorldPacket> outbound;
+    private volatile boolean closed;
+    public Driver(Core core) { this.core = core; }
+    public void start() { network.execute(this::connect); }
+    private void connect() {
+        if (closed) return;
+        try {
+            var tls = GrpcSslContexts.forClient().trustManager(new File(System.getProperty("mc.ca"))).build();
+            channel = NettyChannelBuilder.forAddress(System.getProperty("mc.host", "127.0.0.1"),
+                Integer.getInteger("mc.port", 8443)).sslContext(tls).overrideAuthority("localhost").build();
+            outbound = WorldLinkGrpc.newStub(channel).connect(new StreamObserver<>() {
+                public void onNext(WorldPacket p) { core.inbox.add(p); }
+                public void onError(Throwable error) { System.err.println("WORLD_LINK_ERROR "+error);reconnect(); }
+                public void onCompleted() { reconnect(); }
+            });
+            core.server.execute(() -> send("register", "", core.snapshot(), ""));
+        } catch (Exception error) { System.err.println("WORLD_LINK_CONNECT "+error);reconnect(); }
+    }
+    private void reconnect() {
+        if (channel != null) channel.shutdownNow();
+        outbound = null;
+        if (!closed) network.schedule(this::connect, 1, TimeUnit.SECONDS);
+    }
+    public synchronized void send(String kind, String operation, JsonObject data, String request) {
+        var sink = outbound;
+        if (sink == null) return;
+        sink.onNext(WorldPacket.newBuilder().setKind(kind).setOperation(operation)
+            .setIdentity(Identity.newBuilder().setWorldUuid(core.worldId).setIncarnation(core.incarnation)
+                .setEpisodeId(core.episode).setRequestId(request))
+            .setBodyJson(data.toString()).build());
+    }
+    public void close() {
+        closed = true; network.shutdownNow();
+        if (channel != null) channel.shutdownNow();
+    }
+}

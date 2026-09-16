@@ -1,0 +1,11 @@
+ports:
+  - port: 25565
+    purpose: Minecraft instance A
+    policy: public
+    enable_whitelist: false
+    whitelist: ''
+  - port: 25566
+    purpose: Minecraft instance B
+    policy: public
+    enable_whitelist: false
+    whitelist: ''

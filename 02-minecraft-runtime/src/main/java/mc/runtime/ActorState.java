@@ -1,0 +1,26 @@
+package mc.runtime;
+
+import com.google.gson.*;
+import net.minecraft.entity.mob.MobEntity;
+
+public final class ActorState {
+    public final String id, species;
+    public final MobEntity entity;
+    public String session="", source="BUILTIN";
+    public int life=1;
+    public double dx,dz;
+    public ActorState(String id,String species,MobEntity entity) {
+        this.id=id;this.species=species;this.entity=entity;
+    }
+    public JsonObject json() {
+        var j=new JsonObject(); j.addProperty("actor_uuid",id);j.addProperty("species",species);
+        j.addProperty("entity_uuid",entity.getUuidAsString());j.addProperty("life_index",life);
+        j.addProperty("life_state",entity.isAlive()?"ALIVE":"DEAD");
+        j.addProperty("health",entity.getHealth());j.addProperty("controller",source);
+        j.addProperty("actor_session_id",session);
+        var p=new JsonArray();p.add(entity.getX());p.add(entity.getY());p.add(entity.getZ());j.add("position",p);
+        var v=new JsonArray();v.add(entity.getVelocity().x);v.add(entity.getVelocity().y);
+        v.add(entity.getVelocity().z);j.add("velocity",v);
+        return j;
+    }
+}

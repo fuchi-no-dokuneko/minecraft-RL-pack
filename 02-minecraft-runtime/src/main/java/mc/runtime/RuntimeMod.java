@@ -1,0 +1,24 @@
+package mc.runtime;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+
+public final class RuntimeMod implements ModInitializer {
+    public static volatile Core active;
+    public void onInitialize() {
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            active = new Core(server);
+            active.start();
+        });
+        ServerTickEvents.START_SERVER_TICK.register(server -> {
+            if (active != null) active.before();
+        });
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            if (active != null) active.after();
+        });
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+            if (active != null) { active.close(); active = null; }
+        });
+    }
+}

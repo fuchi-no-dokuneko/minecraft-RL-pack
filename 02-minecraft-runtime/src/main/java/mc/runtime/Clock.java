@@ -1,0 +1,36 @@
+package mc.runtime;
+
+import mc.contracts.WorldPacket;
+
+public final class Clock {
+    private final Core core;
+    public long tick, target, start;
+    public String mode = "FROZEN";
+    public WorldPacket pending;
+    public Clock(Core core) {
+        this.core = core;
+        core.server.getTickManager().setFrozen(true);
+    }
+    public boolean permit() { return mode.equals("PLAY") || pending != null && tick < target; }
+    public void step(WorldPacket packet, int count) {
+        if (pending != null) throw new IllegalArgumentException("BUSY");
+        start = tick; target = tick + count; pending = packet; mode = "STEPPING";
+        core.server.getTickManager().step(count);
+    }
+    public void finish() {
+        if (pending == null) return;
+        String reason = core.metrics.success() ? "SUCCESS" : tick >= 2000 ? "TIME_LIMIT" : "";
+        if (tick < target && reason.isEmpty()) return;
+        var request = pending; pending = null; mode = "FROZEN";
+        core.server.getTickManager().stopStepping();
+        core.server.getTickManager().setFrozen(true);
+        core.actors.clearInputs();
+        var result = core.commands.ok();
+        result.addProperty("tick_start", start); result.addProperty("tick_end", tick);
+        result.addProperty("actual_ticks", tick - start);
+        result.addProperty("end_reason", reason);
+        result.addProperty("terminated", reason.equals("SUCCESS"));
+        result.addProperty("truncated", reason.equals("TIME_LIMIT"));
+        core.commands.reply(request, result);
+    }
+}
