@@ -1,0 +1,24 @@
+{
+  "capability_id": "actor.clone_human",
+  "module": "actors",
+  "handler": "CloneHuman",
+  "actor_kinds": ["human_r", "human_s"],
+  "requires_environment": true,
+  "description": "Create a new human from the shared initial survival template, independently of the source human's current state.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "source_actor_uuid": {"type": "string", "format": "uuid"},
+      "position": {
+        "type": "object",
+        "properties": {"x": {"type": "number"}, "y": {"type": "number"}, "z": {"type": "number"}},
+        "required": ["x", "y", "z"],
+        "additionalProperties": false
+      }
+    },
+    "required": ["source_actor_uuid", "position"],
+    "additionalProperties": false
+  },
+  "output_schema": {"type": "object"},
+  "preconditions": ["world environment session", "human source", "legal unoccupied standing position"]
+}

@@ -4,6 +4,7 @@
   "actor.attack.json",
   "actor.cast_potion.json",
   "actor.player_interact.json",
+  "actor.clone_human.json",
   "actor.set_patrol.json",
   "actor.fire_tnt.json",
   "economy.trade_souls.json",

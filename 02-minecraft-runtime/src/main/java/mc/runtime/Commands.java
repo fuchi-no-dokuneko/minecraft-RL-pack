@@ -28,18 +28,14 @@ public final class Commands {
                 throw new IllegalArgumentException("WORLD_UNAVAILABLE");
             if(!p.getIdentity().getEpisodeId().equals(core.episode))throw new IllegalArgumentException("STALE_EPISODE");
             var args=JsonParser.parseString(p.getBodyJson()).getAsJsonObject().getAsJsonObject("args");
+            var query=QueryDispatch.read(core,p,args);if(query!=null){reply(p,query);return;}
             switch(p.getOperation()) {
-                case "GetCapabilities" -> reply(p,Capabilities.read(core));
-                case "GetAdvancements" -> reply(p,AdvancementQuery.read(core,args));
-                case "GetSpawnConfig","SetSpawnConfig","AddSpawnEffect" -> reply(p,SpawnCommands.run(core,p,args));
-                case "GetRegionSnapshot" -> reply(p,core.regions.read(core,args));
+                case "SetSpawnConfig","AddSpawnEffect" -> reply(p,SpawnCommands.run(core,p,args));
                 case "ReplaceMaterials" -> reply(p,MaterialReplace.apply(core,args));
-                case "GetStorage" -> reply(p,core.storage.pages.read(core,args));
-                case "GetOccupancy","DistanceBetween","NearestSpeciesToPoint" -> reply(p,MetricQuery.read(core,p.getOperation(),args));
-                case "Observe","GetEvents" -> reply(p,Queries.read(core,p,args));
+                case "CloneHuman" -> reply(p,HumanClone.create(core,args,id));
                 case "Step" -> StepCommand.run(core,p,args);
                 case "Act" -> reply(p,PlayActions.submit(core,p,args));
-                case "SetConfig","SetFeature","SetCamera","GetCameras" -> reply(p,FeatureCommands.apply(core,p.getOperation(),args));
+                case "SetConfig","SetFeature","SetCamera" -> reply(p,FeatureCommands.apply(core,p.getOperation(),args));
                 case "Reset" -> ResetCommand.run(core,p,args);
                 default -> { Ownership.apply(core,p.getOperation(),args);reply(p,ok()); }
             }

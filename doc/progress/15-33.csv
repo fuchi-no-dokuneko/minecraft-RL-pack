@@ -11,7 +11,7 @@ requirement,new_status,evidence,remaining
 24,PARTIAL,fan-out/live-potions.json,empty candidates space shortage and replay matrix
 25,PARTIAL,fan-out/live-game-time.json,all CD and potion race cases
 26,IMPLEMENTED_UNVERIFIED,,sun lava bonus stage and damage source cases
-27,PARTIAL,fan-out/native-human-events.json;fan-out/human-prototype.json,full vanilla player capability matrix
+27,PARTIAL,fan-out/clone-human-native.json;fan-out/mcp-clone-tool.json;fan-out/human-prototype.json,template clone and identity tested; full vanilla player capability matrix pending
 28,PARTIAL,fan-out/patrol-native.json;fan-out/patrol-combat.json;fan-out/patrol-revenge.json,village anger parity ranged AI swimming baseline persistence and full equipment controls incomplete
 29,PARTIAL,fan-out/human-prototype.json,runtime switch and vanilla hunger comparison
 30,PARTIAL,fan-out/storage-native.json;fan-out/storage-pages.json;fan-out/storage-restart.json,manual UI and full inventory persistence; pagination tested 10000 component records of one item ID

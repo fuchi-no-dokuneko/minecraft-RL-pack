@@ -5,6 +5,7 @@ from jsonschema import Draft202012Validator, ValidationError
 from mc_contracts.catalog import catalog
 from mc_contracts.models import ActionFrame, Step
 from .camera_tools import camera_tool
+from .world_tools import world_tool
 
 
 def action_tool(client, capability):
@@ -32,6 +33,8 @@ def action_tool(client, capability):
 
 def register(mcp,client):
     for entry in catalog():
+        if entry.get('requires_environment'):
+            mcp.add_tool(world_tool(client,entry),name=entry['capability_id'].replace('.','_'),description=entry['description'])
         if entry['handler'] in {'SetCamera','GetCameras'}:
             mcp.add_tool(camera_tool(client,entry),name=entry['capability_id'].replace('.','_'),description=entry['description'])
         if entry["handler"]=="ActorAction":
