@@ -10,6 +10,7 @@ class NativeSession:
         self.actor=None
         self.code='READY'
         self.feedback=''
+        self.receipt={}
 
     def call(self,op,args=None):
         result=self.client.call(self.world,op,args,self.env)
@@ -40,7 +41,10 @@ class NativeSession:
             result=self.call('Step',dict(expected_tick=self.world['tick'],
                 n_ticks=value['step_ticks'],actions=[frame]))
         else:return
-        if 'operation' in frame:self.feedback=frame['operation']['action_type']+': '+result['code']
+        if 'operation' in frame:
+            self.feedback=frame['operation']['action_type']+': '+result['code']
+            self.receipt=dict(input_id=value.get('input_id'),code=result['code'],
+                applied_tick=result.get('tick_end',result.get('applied_tick',self.world['tick'])))
         if result['code'] in {'CONTROL_CONFLICT','STALE_EPISODE','WORLD_UNAVAILABLE'}:
             self.lease=None;self.actor=None
 

@@ -9,6 +9,9 @@ public final class PlayerItems {
     public static void validate(ActorState a,JsonObject args) {
         if(!a.species.equals("human_r"))throw new IllegalArgumentException("ACTOR_KIND_UNSUPPORTED");
         var p=(HumanPlayer)a.entity;
+        if(args.has("sync_id"))integer(args,"sync_id",0,Integer.MAX_VALUE);
+        if(args.has("sync_id")&&args.get("sync_id").getAsInt()!=p.currentScreenHandler.syncId)
+            throw new IllegalArgumentException("STALE_SCREEN");
         switch(args.get("operation_id").getAsString()) {
             case "respawn" -> {if(p.isAlive())throw new IllegalArgumentException("ACTOR_ALIVE");}
             case "select_slot" -> integer(args,"slot",0,8);

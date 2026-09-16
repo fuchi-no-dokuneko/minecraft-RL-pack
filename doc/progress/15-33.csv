@@ -16,5 +16,5 @@ requirement,new_status,evidence,remaining
 29,PARTIAL,fan-out/human-prototype.json,runtime switch and vanilla hunger comparison
 30,PARTIAL,fan-out/storage-native.json;fan-out/storage-pages.json;fan-out/storage-restart.json,manual UI and full inventory persistence; pagination tested 10000 component records of one item ID
 31,PARTIAL,fan-out/advancements-native.json,native root and custom trade progress handoff respawn Reset passed; full persistence baseline and condition coverage incomplete
-32,PARTIAL,fan-out/player-items-native.json;fan-out/storage-native.json;fan-out/native-human-events.json,full player interaction matrix and inventory GUI
+32,PARTIAL,fan-out/player-items-native.json;fan-out/native-inventory-results.json;fan-out/container-identity-native.json,native crafting equipment and stale container tested; full player interaction matrix and recipe-book controls pending
 33,PARTIAL,fan-out/tnt-native.json;fan-out/tnt-boundaries.json;fan-out/tnt-objects.json;fan-out/native-human-events.json,complete object and visual parity; in-flight persistence

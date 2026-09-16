@@ -17,15 +17,17 @@ public final class InputChannel {
         for(var e:state.getAsJsonArray("actors"))if(e.getAsJsonObject().get("actor_uuid").getAsString().equals(id))return e.getAsJsonObject();
         return null;
     }
-    public static void send(String operation,JsonObject value) {
-        if(!state.has("episode_id")||state.get("episode_id").isJsonNull())return;
+    public static String send(String operation,JsonObject value) {
+        if(!state.has("episode_id")||state.get("episode_id").isJsonNull())return "";
+        String id=String.format("%020d",System.nanoTime());value.addProperty("input_id",id);
         value.addProperty("operation",operation);value.addProperty("sent_ms",System.currentTimeMillis());
         value.add("episode_id",state.get("episode_id"));
         try {
             var dir=folder.resolve("input");Files.createDirectories(dir);
-            var path=dir.resolve(String.format("%020d.json",System.nanoTime()));
+            var path=dir.resolve(id+".json");
             Files.writeString(path.resolveSibling(path.getFileName()+".part"),value.toString());
             Files.move(path.resolveSibling(path.getFileName()+".part"),path,StandardCopyOption.REPLACE_EXISTING);
-        }catch(Exception e){System.err.println("NATIVE_INPUT_WRITE_FAILED "+e);}
+            return id;
+        }catch(Exception e){System.err.println("NATIVE_INPUT_WRITE_FAILED "+e);return "";}
     }
 }
