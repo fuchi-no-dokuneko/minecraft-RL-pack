@@ -1,0 +1,44 @@
+syntax = "proto3";
+package mcwire;
+option java_package = "mc.contracts";
+option java_multiple_files = true;
+
+message Identity {
+  string request_id = 1;
+  string world_uuid = 2;
+  uint64 incarnation = 3;
+  string episode_id = 4;
+  uint64 command_seq = 5;
+}
+message Vec3 { double x = 1; double y = 2; double z = 3; }
+message ActorAction {
+  string actor_uuid = 1;
+  string actor_session_id = 2;
+  string action_type = 3;
+  string args_json = 4;
+}
+message ActionFrame {
+  string actor_uuid = 1;
+  string actor_session_id = 2;
+  optional Vec3 move = 3;
+  optional Vec3 look = 4;
+  optional ActorAction operation = 5;
+}
+message StepRequest {
+  Identity identity = 1;
+  string env_session_id = 2;
+  uint64 expected_tick = 3;
+  uint32 n_ticks = 4;
+  repeated ActionFrame actions = 5;
+  string observation_json = 6;
+}
+// Body schemas are described by the capability registry. No console/eval entry.
+message WorldPacket {
+  Identity identity = 1;
+  string kind = 2;
+  string operation = 3;
+  string body_json = 4;
+}
+service WorldLink {
+  rpc Connect(stream WorldPacket) returns (stream WorldPacket);
+}

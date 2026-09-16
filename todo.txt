@@ -1,0 +1,10 @@
+Implementation / 實作狀態: NEW; archived MVP results are not new-module evidence / 舊測試不作新模組證據。
+01 contracts: protocol, bindings, schemas, validation / 合約、綁定、驗證待完成。
+02 runtime: real Fabric Driver, clock, scene, six actors, all gameplay / 真實遊戲驅動、時鐘、場景、角色及玩法待完成。
+03 platform: world routing, ownership, lifecycle, TLS, reset and reward / 世界路由、控制權、生命週期、重置及計分待完成。
+04 RL: Gym, DQN, PPO, custom adapter and castle evaluation / 環境與模型及城堡評估待完成。
+05 MCP: shared capabilities, sessions and real game actions / 共用能力、會話與實際遊戲動作待完成。
+06 camera: native six modes, FrameFence, isolated RGB and textures / 原生六種鏡頭、同步及材質隔離待完成。
+07 WebUI: world facts, SSE, species map, configuration and camera / 世界資料、事件、物種圖及鏡頭待完成。
+Integration: 47 requirements, 141 criteria, GUI evidence and 1–2 world measurements / 完整驗收、圖形證據及一至兩服量測待完成。
+Capacity: 20–30 worlds and LAN require separate measurements; not tested here / 二十至三十服及跨機容量未量測。

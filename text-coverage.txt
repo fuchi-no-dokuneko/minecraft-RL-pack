@@ -1,0 +1,7 @@
+01-contracts-sdk: NOT RUN / 未執行；new implementation has no acceptance evidence yet / 新實作尚無驗收證據。
+02-minecraft-runtime: NOT RUN / 未執行；new implementation has no acceptance evidence yet / 新實作尚無驗收證據。
+03-control-platform: NOT RUN / 未執行；new implementation has no acceptance evidence yet / 新實作尚無驗收證據。
+04-rl-toolkit: NOT RUN / 未執行；new implementation has no acceptance evidence yet / 新實作尚無驗收證據。
+05-mcp-gateway: NOT RUN / 未執行；new implementation has no acceptance evidence yet / 新實作尚無驗收證據。
+06-camera-runtime: NOT RUN / 未執行；new implementation has no acceptance evidence yet / 新實作尚無驗收證據。
+07-webui: NOT RUN / 未執行；new implementation has no acceptance evidence yet / 新實作尚無驗收證據。
