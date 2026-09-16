@@ -8,8 +8,9 @@ public final class Metrics {
     private final Core core;
     private final Set<String> cells=new LinkedHashSet<>();
     public Metrics(Core core) { this.core=core; }
-    public void reset() { cells.clear();update(); }
+    public void reset() { cells.clear();core.occupancy.reset();update(); }
     public void update() {
+        core.occupancy.update();
         for(var a:core.actors.all.values()) if(a.entity.isAlive()&&Species.MONSTERS.contains(a.species)) {
             var p=a.entity.getBlockPos();
             if(p.getX()>=-16&&p.getX()<16&&p.getZ()>=-16&&p.getZ()<16&&p.getY()>=64&&p.getY()<96)

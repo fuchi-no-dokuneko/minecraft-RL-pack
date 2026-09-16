@@ -15,6 +15,9 @@ public final class Snapshot {
         var coverage=new JsonObject();
         for(String f:List.of("actor_pose_health_identity","potion_inventory","death_records","day_cycle"))coverage.addProperty(f,"COMPLETE");
         for(String f:List.of("blocks","inventories","redstone","scheduled_updates","light","persistence"))coverage.addProperty(f,"PENDING");
-        s.add("coverage",coverage);return s;
+        var occupancy=c.occupancy.state();
+        s.add("occupancy",OccupancyView.read(occupancy,Region.score()));
+        coverage.addProperty("occupancy","COMPLETE");
+        s.add("coverage",coverage);c.snapshots.put(s,occupancy);return s;
     }
 }

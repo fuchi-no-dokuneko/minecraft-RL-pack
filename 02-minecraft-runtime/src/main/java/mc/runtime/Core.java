@@ -29,6 +29,8 @@ public final class Core {
     public final Clock clock;
     public final Actors actors;
     public final Metrics metrics;
+    public final Occupancy occupancy=new Occupancy(this);
+    public final SnapshotCache snapshots=new SnapshotCache();
     public final Driver driver;
     public final Commands commands;
     public final Queue<WorldPacket> inbox = new ConcurrentLinkedQueue<>();

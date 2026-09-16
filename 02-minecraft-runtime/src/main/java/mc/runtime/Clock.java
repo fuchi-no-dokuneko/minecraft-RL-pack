@@ -18,6 +18,7 @@ public final class Clock {
         if (pending != null) throw new IllegalArgumentException("BUSY");
         if(!core.stops.completed.isEmpty())throw new IllegalArgumentException("EPISODE_FINISHED");
         startedNanos=System.nanoTime();
+        core.occupancy.beginStep();
         start = tick; target = tick + count; pending = packet; mode = "STEPPING";
         if(accelerated)core.server.getTickManager().startSprint(count);
         else core.server.getTickManager().step(count);
