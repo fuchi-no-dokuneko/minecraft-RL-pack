@@ -12,7 +12,9 @@ class LiveWorld:
         self.path = Path(f"fan-out/{evidence}.json")
         instance = json.loads(Path(f"02-minecraft-runtime/data/{name}/instance.json").read_text())
         self.world = self.client.wait_world(instance["world_uuid"],instance["incarnation"])
-        self.env = self.client.call(self.world, "AcquireEnvironment", {"job_id": evidence, "mode": "TRAINING"})["env_session_id"]
+        acquired = self.client.call(self.world, "AcquireEnvironment", {"job_id": evidence, "mode": "TRAINING"})
+        self.env = acquired["env_session_id"]
+        self.world.update(acquired["observation"])
         self.heartbeat = Heartbeat(self.world, self.env, self.leases)
 
     def call(self, op, args=None, code="OK", request_id=None):

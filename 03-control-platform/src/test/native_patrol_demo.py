@@ -1,0 +1,20 @@
+import json
+from pathlib import Path
+from live_session import LiveWorld
+
+root=Path(__file__).resolve().parents[3]
+spec=json.loads((root/"02-minecraft-runtime/config/content-config/patrol-demo.json").read_text())
+t=LiveWorld("a","native-patrol-demo")
+try:
+    t.call("Reset",dict(scene="gameplay",actors=spec["actors"],config=dict(day_minutes=600)))
+    f=t.acquire("human_r")
+    t.step(1,[dict(f,operation=dict(action_type="set_patrol",args=dict(
+        human_s_uuid=t.actor("human_s")["actor_uuid"],waypoints=spec["waypoints"],
+        dwell_ticks=spec["dwell_ticks"],loop=True)))])
+    (root/"06-camera-runtime/data/uat/camera.json").write_text(json.dumps(spec["camera"]))
+finally:
+    t.heartbeat.close()
+    for lease in t.leases:t.call("ReleaseActor",dict(lease,next_mode="EXTERNAL_WAIT"))
+    t.call("ReleaseEnvironment",dict(mode="PLAY"))
+    t.client.close()
+print("NATIVE_PATROL_DEMO_PLAYING")

@@ -10,6 +10,7 @@ public final class CameraMod implements ClientModInitializer {
     private long modified=-1;
     public void onInitializeClient() {
         ClientFence.install();
+        ClientTickEvents.END_CLIENT_TICK.register(DisplaySetup::tick);
         ClientTickEvents.END_CLIENT_TICK.register(client->ClientFence.apply(client));
         net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.START.register(context->ClientFence.apply(net.minecraft.client.MinecraftClient.getInstance()));
         net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.END.register(context->FrameCapture.capture(net.minecraft.client.MinecraftClient.getInstance()));
