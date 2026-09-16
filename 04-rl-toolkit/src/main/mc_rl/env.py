@@ -1,6 +1,7 @@
 import gymnasium as gym
 import numpy as np
 from mc_contracts.client import Client
+from mc_contracts.heartbeat import Heartbeat
 
 
 class CastleEnv(gym.Env):
@@ -9,6 +10,8 @@ class CastleEnv(gym.Env):
         self.client = Client(url)
         self.world = next(w for w in self.client.worlds() if w["world_uuid"] == world_uuid)
         self.session = self._call("AcquireEnvironment", {"job_id": "gym", "mode": "TRAINING"})["env_session_id"]
+        self.leases = []
+        self.heartbeat = Heartbeat(self.world, self.session, self.leases, url)
         self.action_space = gym.spaces.Discrete(5)
         self.observation_space = gym.spaces.Box(
             np.array([0]*3+[-np.inf]*3+[-1]*3, dtype=np.float32),
@@ -33,8 +36,10 @@ class CastleEnv(gym.Env):
         super().reset(seed=seed)
         self._call("Reset", {"seed": seed or 11})
         self.actor = self.world["actors"][0]["actor_uuid"]
-        lease = self._call("AcquireActor", {"actor_uuid": self.actor, "controller_id": "gym"})
-        self.actor_session = lease["actor_session_id"]
+        if not self.leases:
+            lease = self._call("AcquireActor", {"actor_uuid": self.actor, "controller_id": "gym"})
+            self.actor_session = lease["actor_session_id"]
+            self.leases.append(dict(actor_uuid=self.actor, actor_session_id=self.actor_session))
         return self.observation(), dict(world_uuid=self.world["world_uuid"], episode_id=self.world["episode_id"])
 
     def step(self, action):
@@ -45,4 +50,8 @@ class CastleEnv(gym.Env):
         return self.observation(), result["reward"], result["terminated"], result["truncated"], result
 
     def close(self):
+        self.heartbeat.close()
+        if self.leases:
+            self._call("ReleaseActor", dict(self.leases[0], next_mode="EXTERNAL_WAIT"))
+        self._call("ReleaseEnvironment", {"mode": "FROZEN"})
         self.client.close()

@@ -27,6 +27,7 @@ class InstanceManager:
         if not 1024 <= port <= 65535:
             raise DomainError("CONFIG_INVALID", field="port")
         with socket.socket(socket.AF_INET) as test:
+            test.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             try:
                 test.bind(("0.0.0.0", port))
             except OSError:

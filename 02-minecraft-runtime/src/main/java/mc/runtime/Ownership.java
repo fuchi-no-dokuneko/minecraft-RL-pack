@@ -25,6 +25,6 @@ public final class Ownership {
             a.source=operation.equals("TransferActor")?"EXTERNAL_WAIT":args.get("next_mode").getAsString();
         }
         a.dx=0;a.dz=0;a.entity.forwardSpeed=0;a.entity.sidewaysSpeed=0;
-        a.entity.setAiDisabled(!a.source.equals("BUILTIN"));
+        if(a.entity instanceof net.minecraft.entity.mob.MobEntity mob)mob.setAiDisabled(false);
     }
 }

@@ -27,7 +27,9 @@ public final class Actions {
         for(var item:frames) {
             var f=item.getAsJsonObject();var a=core.actors.require(f.get("actor_uuid").getAsString());
             if(f.has("look")) {var l=f.getAsJsonObject("look");
-                a.entity.setYaw(l.get("yaw").getAsFloat());a.entity.setPitch(l.get("pitch").getAsFloat());}
+                float yaw=l.get("yaw").getAsFloat();
+                a.entity.setYaw(yaw);a.entity.setHeadYaw(yaw);a.entity.bodyYaw=yaw;
+                a.entity.setPitch(l.get("pitch").getAsFloat());}
             if(f.has("move")) {var m=f.getAsJsonObject("move");
                 a.dx=m.get("world_dx").getAsDouble();a.dz=m.get("world_dz").getAsDouble();}
             a.source="EXTERNAL_ACTIVE";

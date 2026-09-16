@@ -1,0 +1,21 @@
+package mc.runtime;
+
+import com.google.gson.JsonArray;
+import net.minecraft.util.math.ChunkPos;
+import mc.runtime.mixin.WorldEntities;
+
+public final class Readiness {
+    public static boolean complete(Core core) {
+        var manager=((WorldEntities)core.server.getOverworld()).entities();
+        for(int x=-1;x<=0;x++)for(int z=-1;z<=0;z++)
+            if(!manager.isLoaded(ChunkPos.toLong(x,z)))return false;
+        return true;
+    }
+    public static JsonArray chunks() {
+        var result=new JsonArray();
+        for(int x=-1;x<=0;x++)for(int z=-1;z<=0;z++){
+            var p=new JsonArray();p.add(x);p.add(z);result.add(p);
+        }
+        return result;
+    }
+}

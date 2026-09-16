@@ -1,1 +1,1 @@
-{"required":true,"package":"mc.runtime.mixin","compatibilityLevel":"JAVA_21","mixins":["TickGate"],"injectors":{"defaultRequire":1}}
+{"required":true,"package":"mc.runtime.mixin","compatibilityLevel":"JAVA_21","mixins":["TickGate","ExternalInput","SprintDone","WorldEntities"],"injectors":{"defaultRequire":1}}

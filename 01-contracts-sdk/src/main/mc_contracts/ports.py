@@ -9,6 +9,7 @@ def check_ports(app, force):
         config = Port.model_validate(raw)
         address = "127.0.0.1" if config.policy == "local" else "0.0.0.0"
         with socket.socket(socket.AF_INET) as sock:
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             try:
                 sock.bind((address, config.port))
                 continue

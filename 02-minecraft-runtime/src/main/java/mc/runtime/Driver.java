@@ -20,8 +20,9 @@ public final class Driver implements AutoCloseable {
         if (closed) return;
         try {
             var tls = GrpcSslContexts.forClient().trustManager(new File(System.getProperty("mc.ca"))).build();
-            channel = NettyChannelBuilder.forAddress(System.getProperty("mc.host", "127.0.0.1"),
-                Integer.getInteger("mc.port", 8443)).sslContext(tls).overrideAuthority("localhost").build();
+            var address = new java.net.InetSocketAddress(System.getProperty("mc.host", "127.0.0.1"),
+                Integer.getInteger("mc.port", 8443));
+            channel = NettyChannelBuilder.forAddress(address).sslContext(tls).overrideAuthority("localhost").build();
             outbound = WorldLinkGrpc.newStub(channel).connect(new StreamObserver<>() {
                 public void onNext(WorldPacket p) { core.inbox.add(p); }
                 public void onError(Throwable error) { System.err.println("WORLD_LINK_ERROR "+error);reconnect(); }

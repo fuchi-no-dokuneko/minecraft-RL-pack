@@ -1,8 +1,8 @@
 camera_id: uat
 mode: FIXED
-position: [0.5, 68, -19]
+position: [0.5, 66.8, -15.7]
 yaw: 0
-pitch: 30
-fov: 60
+pitch: 42
+fov: 80
 width: 1600
 height: 900

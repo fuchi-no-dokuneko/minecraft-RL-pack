@@ -26,8 +26,14 @@ public final class Commands {
             switch(p.getOperation()) {
                 case "Observe" -> reply(p,ok());
                 case "Step" -> step(p,args);
+                case "SetConfig" -> {ModeConfig.apply(core,args);reply(p,ok());}
                 case "Reset" -> {
                     if(core.clock.pending!=null)throw new IllegalArgumentException("BUSY");
+                    if(args.has("scene")) {
+                        String scene=args.get("scene").getAsString();
+                        if(!Set.of("castle_smoke","gameplay").contains(scene))throw new IllegalArgumentException("CONFIG_INVALID");
+                        core.scene=scene;
+                    }
                     Scene.build(core.server.getOverworld());core.actors.reset();core.metrics.reset();
                     core.episode=UUID.randomUUID().toString();core.clock.tick=0;reply(p,ok());
                 }

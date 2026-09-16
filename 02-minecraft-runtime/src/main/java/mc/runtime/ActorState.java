@@ -1,15 +1,15 @@
 package mc.runtime;
 
 import com.google.gson.*;
-import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.LivingEntity;
 
 public final class ActorState {
     public final String id, species;
-    public final MobEntity entity;
+    public LivingEntity entity;
     public String session="", source="BUILTIN";
     public int life=1;
     public double dx,dz;
-    public ActorState(String id,String species,MobEntity entity) {
+    public ActorState(String id,String species,LivingEntity entity) {
         this.id=id;this.species=species;this.entity=entity;
     }
     public JsonObject json() {
@@ -18,6 +18,8 @@ public final class ActorState {
         j.addProperty("life_state",entity.isAlive()?"ALIVE":"DEAD");
         j.addProperty("health",entity.getHealth());j.addProperty("controller",source);
         j.addProperty("actor_session_id",session);
+        j.addProperty("yaw",entity.getYaw());j.addProperty("pitch",entity.getPitch());
+        if(entity instanceof HumanPlayer player)j.addProperty("simulation_updates",player.simulationUpdates);
         var p=new JsonArray();p.add(entity.getX());p.add(entity.getY());p.add(entity.getZ());j.add("position",p);
         var v=new JsonArray();v.add(entity.getVelocity().x);v.add(entity.getVelocity().y);
         v.add(entity.getVelocity().z);j.add("velocity",v);

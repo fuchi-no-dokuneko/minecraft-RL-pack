@@ -26,9 +26,33 @@ protobuf {
 }
 java { toolchain.languageVersion=JavaLanguageVersion.of(21) }
 tasks.withType(JavaCompile).configureEach { options.encoding='UTF-8'; options.release=21 }
+def serviceDir=layout.buildDirectory.dir('rpc-services')
+tasks.register('mergeRpcServices') {
+ inputs.files configurations.rpc
+ outputs.dir serviceDir
+ doLast {
+  def entries=[:]
+  configurations.rpc.each { library ->
+   zipTree(library).matching { include 'META-INF/services/*' }.visit { entry ->
+    if(!entry.directory) {
+     def lines=entries.computeIfAbsent(entry.relativePath.toString()) { new LinkedHashSet() }
+     entry.file.eachLine { line -> if(line.trim() && !line.startsWith('#')) lines.add(line) }
+    }
+   }
+  }
+  entries.each { name,lines ->
+   def target=new File(serviceDir.get().asFile,name)
+   target.parentFile.mkdirs(); target.text=lines.join('\n')+'\n'
+  }
+ }
+}
 jar {
+ dependsOn mergeRpcServices
  duplicatesStrategy=DuplicatesStrategy.EXCLUDE
- from { configurations.rpc.collect { it.isDirectory()?it:zipTree(it) } }
+ from({ configurations.rpc.collect { it.isDirectory()?it:zipTree(it) } }) {
+  exclude 'META-INF/services/**'
+ }
+ from serviceDir
  exclude 'META-INF/*.SF','META-INF/*.RSA','META-INF/*.DSA'
 }
 test { useJUnitPlatform() }

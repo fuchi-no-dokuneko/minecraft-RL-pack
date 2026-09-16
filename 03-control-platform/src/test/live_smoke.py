@@ -6,7 +6,8 @@ from mc_contracts.client import Client
 
 
 client = Client()
-world = next(w for w in client.worlds() if w["connected"])
+instance = json.loads(Path("02-minecraft-runtime/data/a/instance.json").read_text())
+world = next(w for w in client.worlds() if w["world_uuid"] == instance["world_uuid"] and w["connected"])
 trace = []
 env = ""
 

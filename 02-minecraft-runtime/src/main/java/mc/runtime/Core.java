@@ -11,6 +11,8 @@ public final class Core {
     public final String worldId = System.getProperty("mc.world");
     public final long incarnation = Long.getLong("mc.incarnation", 1);
     public String episode = UUID.randomUUID().toString();
+    public String scene="castle_smoke";
+    public boolean ready;
     public final Clock clock;
     public final Actors actors;
     public final Metrics metrics;
@@ -25,14 +27,18 @@ public final class Core {
     }
     public void start() {
         Scene.build(server.getOverworld());
-        actors.reset(); metrics.reset(); driver.start();
     }
     public void before() {
+        if(!ready) {
+            if(Readiness.complete(this)) {actors.reset();metrics.reset();ready=true;driver.start();}
+            return;
+        }
         WorldPacket packet;
         while ((packet = inbox.poll()) != null) commands.accept(packet);
-        if (clock.permit()) actors.inputs();
+        if (clock.permit()) {actors.inputs();actors.simulateHumans();}
     }
     public void after() {
+        if(!ready)return;
         if (server.getTickManager().shouldTick()) {
             clock.tick++; metrics.update(); clock.finish();
         }
@@ -42,7 +48,8 @@ public final class Core {
         s.addProperty("world_uuid", worldId); s.addProperty("incarnation", incarnation);
         s.addProperty("episode_id", episode); s.addProperty("tick", clock.tick);
         s.addProperty("snapshot_id", UUID.randomUUID().toString());
-        s.addProperty("ready", true); s.addProperty("mode", clock.mode);
+        s.addProperty("ready", ready); s.addProperty("mode", clock.mode);
+        s.add("required_chunks",Readiness.chunks());s.add("ready_chunks",Readiness.chunks());
         s.add("actors", actors.snapshot()); s.add("visited_cells", metrics.visited());
         s.addProperty("castle_blocks", Scene.structure.size());
         var coverage = new JsonObject(); coverage.addProperty("actors", "COMPLETE");

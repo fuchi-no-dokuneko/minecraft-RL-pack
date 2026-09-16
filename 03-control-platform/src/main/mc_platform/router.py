@@ -32,10 +32,11 @@ class Router:
             result = await future
             if "observation" in result:
                 w.info.update(result["observation"])
-            self.registry.event(w, "OPERATION_COMPLETED",
-                                dict(request_id=request.request_id, result=result))
+            event = self.registry.event(w, "OPERATION_COMPLETED",
+                dict(request_id=request.request_id, operation=operation, code=result.get("code")))
             return dict(result, request_id=request.request_id,
-                        world_uuid=w.world_uuid, incarnation=w.incarnation)
+                        world_uuid=w.world_uuid, incarnation=w.incarnation,
+                        event_cursor=event["event_id"])
         finally:
             w.pending.pop(request.request_id, None)
 

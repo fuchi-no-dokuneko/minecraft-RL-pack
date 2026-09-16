@@ -21,12 +21,19 @@ def owned(state):
 
 def stop(p):
     if p:
+        children = p.children(recursive=True)
         os.killpg(p.pid, signal.SIGTERM)
         try:
             p.wait(12)
         except psutil.TimeoutExpired:
             os.killpg(p.pid, signal.SIGKILL)
             p.wait(5)
+        _, remaining = psutil.wait_procs(children, timeout=2)
+        for child in remaining:
+            try:
+                child.kill()
+            except psutil.NoSuchProcess:
+                pass
 
 
 def main():

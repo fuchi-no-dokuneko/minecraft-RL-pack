@@ -28,6 +28,15 @@ def application(registry, control, manager=None):
 
     @app.get("/api/operations/{world_uuid}/{request_id}")
     async def operation(world_uuid: str, request_id: str):
+        tasks = [task for (world, _, key), task in control.requests.items()
+                 if world == world_uuid and key == request_id]
+        if tasks:
+            task = tasks[-1]
+            if not task.done():
+                return {"status": "RUNNING"}
+            if task.cancelled() or task.exception():
+                return {"status": "OUTCOME_UNKNOWN"}
+            return {"status": "COMPLETED", "result": task.result()}
         return control.router.operation(world_uuid, request_id)
 
     @app.get("/api/events")

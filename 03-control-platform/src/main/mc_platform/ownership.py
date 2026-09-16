@@ -4,6 +4,8 @@ from mc_contracts.errors import DomainError
 async def ownership(service, request, operation):
     w = service.registry.get(request.world_uuid)
     s, args = service.sessions, request.args
+    if operation != "AcquireEnvironment" and w.world_uuid in s.environments:
+        s.environment(w.world_uuid, request.env_session_id)
     if operation == "AcquireEnvironment":
         lease = s.acquire(s.environments, w.world_uuid, args["job_id"])
         try:

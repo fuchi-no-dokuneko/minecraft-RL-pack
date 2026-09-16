@@ -1,4 +1,6 @@
-package mc.camera;
+package mc.camera.mixin;
+
+import mc.camera.CameraMod;
 
 import net.minecraft.client.render.GameRenderer;
 import org.spongepowered.asm.mixin.Mixin;

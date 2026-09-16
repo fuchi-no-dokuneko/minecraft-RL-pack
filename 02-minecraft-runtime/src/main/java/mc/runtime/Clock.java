@@ -6,6 +6,7 @@ public final class Clock {
     private final Core core;
     public long tick, target, start;
     public String mode = "FROZEN";
+    public boolean accelerated;
     public WorldPacket pending;
     public Clock(Core core) {
         this.core = core;
@@ -15,13 +16,16 @@ public final class Clock {
     public void step(WorldPacket packet, int count) {
         if (pending != null) throw new IllegalArgumentException("BUSY");
         start = tick; target = tick + count; pending = packet; mode = "STEPPING";
-        core.server.getTickManager().step(count);
+        if(accelerated)core.server.getTickManager().startSprint(count);
+        else core.server.getTickManager().step(count);
     }
     public void finish() {
         if (pending == null) return;
         String reason = core.metrics.success() ? "SUCCESS" : tick >= 2000 ? "TIME_LIMIT" : "";
         if (tick < target && reason.isEmpty()) return;
         var request = pending; pending = null; mode = "FROZEN";
+        if(core.server.getTickManager().isSprinting())
+            ((mc.runtime.mixin.SprintDone)core.server.getTickManager()).completeSprint();
         core.server.getTickManager().stopStepping();
         core.server.getTickManager().setFrozen(true);
         core.actors.clearInputs();
