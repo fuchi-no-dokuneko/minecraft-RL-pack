@@ -1,0 +1,20 @@
+requirement,new_status,evidence,remaining
+15,PARTIAL,fan-out/live-revive.json,vanilla inheritance matrix and spawn controls
+16,NOT_IMPLEMENTED,,natural spawn rate cap regions and modifier item
+17,PARTIAL,fan-out/live-revive.json,all probability and duplicate death cases
+18,PARTIAL,fan-out/live-soul-transfer.json,water boundary attraction and pickup competition
+19,PARTIAL,fan-out/birth-native.json,manual interaction and full template acceptance; batch and blocked tests in economy-atomic.json
+20,PARTIAL,fan-out/purchase-native.json,config component validation and user interaction
+21,PARTIAL,fan-out/live-potions.json,death refill and full PLAY versus SPRINT comparison
+22,IMPLEMENTED_UNVERIFIED,,command path expiry and creeper explosion cases
+23,PARTIAL,fan-out/live-revive.json,blocked positions and potion scheduling race
+24,PARTIAL,fan-out/live-potions.json,empty candidates space shortage and replay matrix
+25,PARTIAL,fan-out/live-game-time.json,all CD and potion race cases
+26,IMPLEMENTED_UNVERIFIED,,sun lava bonus stage and damage source cases
+27,PARTIAL,fan-out/human-prototype.json,full vanilla player capability matrix
+28,NOT_IMPLEMENTED,,patrol combat return and weapon eligibility
+29,PARTIAL,fan-out/human-prototype.json,runtime switch and vanilla hunger comparison
+30,NOT_IMPLEMENTED,,shared storage transactions persistence and pagination
+31,NOT_IMPLEMENTED,,individual advancements and extension conditions
+32,PARTIAL,fan-out/purchase-native.json,craft equip use drop and shared item operations
+33,NOT_IMPLEMENTED,,TNT cannon sweep collisions range and attribution

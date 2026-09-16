@@ -24,7 +24,7 @@ try:
     tags = adapter.model.replay_buffer.provenance[:adapter.model.replay_buffer.size()].tolist()
     assert all(t[0]["world_uuid"] == world and t[0]["episode_id"] for t in tags)
     adapter.save("fan-out/dqn-smoke")
-    loaded = SB3Adapter.load("DQN", "fan-out/dqn-smoke", env)
+    loaded = SB3Adapter.load("fan-out/dqn-smoke", env)
     observation, _ = env.reset(seed=11)
     for _ in range(100):
         observation, _, terminated, truncated, _ = env.step(loaded.predict(observation))

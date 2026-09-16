@@ -39,6 +39,7 @@ def main():
         assert delta>0 and torch.isfinite(torch.tensor([delta,loss])).all()
         assert all(torch.isfinite(p.grad).all() for p in model.policy.parameters() if p.grad is not None)
         model.save(output/"model")
+        (output/"model.adapter.json").write_text(json.dumps(dict(algorithm="DQN")))
         loaded = DQN.load(output/"model", env=env)
         success = evaluate(env, lambda obs: loaded.predict(obs, deterministic=True)[0], output/"loaded.json")
         result = dict(before=before, random=random, loaded=success, parameter_delta=delta, loss=loss,
