@@ -13,6 +13,7 @@ public abstract class ExternalInput {
         var core=RuntimeMod.active;
         if(core==null)return;
         for(var actor:core.actors.all.values()) {
+            if(actor.entity==(Object)this&&mc.runtime.CommandEffect.tick(core,actor)){callback.cancel();return;}
             if(actor.entity==(Object)this && actor.source.startsWith("EXTERNAL")) {
                 core.actors.input(actor);
                 callback.cancel();return;

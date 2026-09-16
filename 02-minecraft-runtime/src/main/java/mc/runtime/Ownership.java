@@ -25,7 +25,8 @@ public final class Ownership {
             a.session=operation.equals("TransferActor")?args.get("next_session_id").getAsString():"";
             a.source=operation.equals("TransferActor")?"EXTERNAL_WAIT":args.get("next_mode").getAsString();
         }
-        a.dx=0;a.dz=0;a.entity.forwardSpeed=0;a.entity.sidewaysSpeed=0;
+        a.dx=0;a.dz=0;a.jump=false;a.sprint=false;a.sneak=false;a.skills.operation=null;
+        a.entity.forwardSpeed=0;a.entity.sidewaysSpeed=0;a.entity.setJumping(false);
         if(a.entity instanceof net.minecraft.entity.mob.MobEntity mob)mob.setAiDisabled(false);
     }
 }

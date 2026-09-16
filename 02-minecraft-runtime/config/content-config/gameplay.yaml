@@ -1,0 +1,18 @@
+day_minutes: 10
+night_minutes: [10, 20]
+refill_minutes: 1
+potion_cap: 2
+initial_potions: 1
+command_radius: 4
+command_duration_ticks: 200
+target_tolerance: 1
+revive_radius: 6
+revive_cd_ticks: 1200
+summon_z: 3
+summon_radius: 4
+drop_probability: 1
+drop_count: 1
+pickup_species: [skeleton_r, zombie_r, witch_r, creeper_r, human_r, human_s]
+enabled_species: [skeleton_r, zombie_r, witch_r, creeper_r]
+night_bonus: [5, 1, 1]
+hunger_enabled: true

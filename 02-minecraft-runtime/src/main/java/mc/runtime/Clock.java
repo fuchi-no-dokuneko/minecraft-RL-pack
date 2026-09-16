@@ -15,13 +15,14 @@ public final class Clock {
     public boolean permit() { return mode.equals("PLAY") || pending != null && tick < target; }
     public void step(WorldPacket packet, int count) {
         if (pending != null) throw new IllegalArgumentException("BUSY");
+        if(!core.stops.completed.isEmpty())throw new IllegalArgumentException("EPISODE_FINISHED");
         start = tick; target = tick + count; pending = packet; mode = "STEPPING";
         if(accelerated)core.server.getTickManager().startSprint(count);
         else core.server.getTickManager().step(count);
     }
     public void finish() {
         if (pending == null) return;
-        String reason = core.metrics.success() ? "SUCCESS" : tick >= 2000 ? "TIME_LIMIT" : "";
+        String reason=core.stops.reason();
         if (tick < target && reason.isEmpty()) return;
         var request = pending; pending = null; mode = "FROZEN";
         if(core.server.getTickManager().isSprinting())
@@ -29,11 +30,12 @@ public final class Clock {
         core.server.getTickManager().stopStepping();
         core.server.getTickManager().setFrozen(true);
         core.actors.clearInputs();
+        core.stops.completed=reason;
         var result = core.commands.ok();
         result.addProperty("tick_start", start); result.addProperty("tick_end", tick);
         result.addProperty("actual_ticks", tick - start);
         result.addProperty("end_reason", reason);
-        result.addProperty("terminated", reason.equals("SUCCESS"));
+        result.addProperty("terminated", reason.equals("SUCCESS")||reason.equals("ACTOR_DEAD"));
         result.addProperty("truncated", reason.equals("TIME_LIMIT"));
         core.commands.reply(request, result);
     }

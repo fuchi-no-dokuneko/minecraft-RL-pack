@@ -14,6 +14,17 @@ public final class Core {
     public String scene="castle_smoke";
     public boolean ready;
     public long seed=11;
+    public JsonArray initialActors;
+    public final Rules baseline;
+    public Rules rules;
+    public final Events events;
+    public final DayCycle cycle;
+    public final Randoms randoms;
+    public final LifeService life;
+    public final Souls souls;
+    public final PotionAbilities potions;
+    public final DamageLedger damage;
+    public final StopRules stops;
     public final Clock clock;
     public final Actors actors;
     public final Metrics metrics;
@@ -25,9 +36,14 @@ public final class Core {
         clock = new Clock(this); actors = new Actors(this);
         metrics = new Metrics(this); driver = new Driver(this);
         commands = new Commands(this);
+        baseline=Rules.load();rules=baseline;
+        events=new Events(this);cycle=new DayCycle(this);randoms=new Randoms(this);
+        life=new LifeService(this);souls=new Souls(this);potions=new PotionAbilities(this);damage=new DamageLedger(this);
+        stops=new StopRules(this);
     }
     public void start() {
         Scene.build(server.getOverworld());
+        cycle.reset();
     }
     public void before() {
         if(!ready) {
@@ -36,26 +52,20 @@ public final class Core {
         }
         WorldPacket packet;
         while ((packet = inbox.poll()) != null) commands.accept(packet);
-        if (server.getTickManager().shouldTick()) {actors.inputs();actors.simulateHumans();}
+        if (server.getTickManager().shouldTick()) {
+            clock.tick++;cycle.tick();ReviveSchedule.tick(this);potions.refill();
+            for(var actor:List.copyOf(actors.all.values()))Operations.run(this,actor);
+            Hunger.apply(this);actors.inputs();actors.simulateHumans();
+        }
     }
     public void after() {
         if(!ready)return;
         if (server.getTickManager().shouldTick()) {
-            clock.tick++; metrics.update(); clock.finish();
+            Hunger.apply(this);life.capture();metrics.update();clock.finish();
         }
     }
     public JsonObject snapshot() {
-        var s = new JsonObject();
-        s.addProperty("world_uuid", worldId); s.addProperty("incarnation", incarnation);
-        s.addProperty("episode_id", episode); s.addProperty("tick", clock.tick);
-        s.addProperty("snapshot_id", UUID.randomUUID().toString());
-        s.addProperty("ready", ready); s.addProperty("mode", clock.mode);
-        s.add("required_chunks",Readiness.chunks());s.add("ready_chunks",Readiness.chunks());
-        s.add("actors", actors.snapshot()); s.add("visited_cells", metrics.visited());
-        s.addProperty("castle_blocks", Scene.structure.size());
-        var coverage = new JsonObject(); coverage.addProperty("actors", "COMPLETE");
-        coverage.addProperty("blocks", "PENDING"); s.add("coverage", coverage);
-        return s;
+        return Snapshot.build(this);
     }
     public void close() { driver.close(); }
 }

@@ -25,6 +25,7 @@ public final class Commands {
             var args=JsonParser.parseString(p.getBodyJson()).getAsJsonObject().getAsJsonObject("args");
             switch(p.getOperation()) {
                 case "Observe" -> reply(p,ok());
+                case "GetEvents" -> {var r=ok();r.add("events",core.events.after(args.has("after")?args.get("after").getAsLong():0));reply(p,r);}
                 case "Step" -> step(p,args);
                 case "SetConfig" -> {ModeConfig.apply(core,args);reply(p,ok());}
                 case "Reset" -> {Reset.apply(core,args);reply(p,ok());}
@@ -37,10 +38,11 @@ public final class Commands {
     }
     private void step(WorldPacket p,JsonObject args) {
         if(core.clock.pending!=null)throw new IllegalArgumentException("BUSY");
+        if(!core.stops.completed.isEmpty())throw new IllegalArgumentException("EPISODE_FINISHED");
         if(args.get("expected_tick").getAsLong()!=core.clock.tick)throw new IllegalArgumentException("TICK_CONFLICT");
         int n=args.get("n_ticks").getAsInt();
         if(n<1||n>10000)throw new IllegalArgumentException("CONFIG_INVALID");
         var frames=args.getAsJsonArray("actions");Actions.validate(core,frames);
-        Actions.apply(core,frames);core.clock.step(p,n);
+        Actions.apply(core,frames,p.getIdentity().getRequestId());core.clock.step(p,n);
     }
 }

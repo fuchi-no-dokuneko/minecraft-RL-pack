@@ -29,6 +29,8 @@ public final class ActorFactory {
         }
         entity.refreshPositionAndAngles(x,64,z,180,0);
         entity.setHeadYaw(180);entity.bodyYaw=180;
+        entity.getRandom().setSeed(core.seed^id.hashCode());
+        if(entity instanceof MobEntity mob)mob.initialize(world,world.getLocalDifficulty(entity.getBlockPos()),SpawnReason.COMMAND,null);
         entity.addCommandTag("mc_actor");
         if(entity instanceof MobEntity)world.spawnEntity(entity);
         return new ActorState(id,species,entity);

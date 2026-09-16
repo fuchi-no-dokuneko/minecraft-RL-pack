@@ -1,0 +1,19 @@
+package mc.runtime;
+
+import com.google.gson.*;
+import java.util.*;
+
+public final class Snapshot {
+    public static JsonObject build(Core c) {
+        var s=Events.fields("world_uuid",c.worldId,"incarnation",c.incarnation,"episode_id",c.episode,
+            "tick",c.clock.tick,"snapshot_id",UUID.randomUUID().toString(),"ready",c.ready,"mode",c.clock.mode,
+            "required_chunks",Readiness.chunks(),"ready_chunks",Readiness.chunks(),"actors",c.actors.snapshot(),
+            "visited_cells",c.metrics.visited(),"castle_blocks",Scene.structure.size(),"day_cycle",c.cycle.json(),
+            "effective_config",c.rules.data,"ground_souls",c.souls.groundTotal(),"damage_ledger",c.damage.json());
+        var dead=new JsonArray();c.life.deaths.values().forEach(d->dead.add(d.json()));s.add("deaths",dead);
+        var coverage=new JsonObject();
+        for(String f:List.of("actor_pose_health_identity","potion_inventory","death_records","day_cycle"))coverage.addProperty(f,"COMPLETE");
+        for(String f:List.of("blocks","inventories","redstone","scheduled_updates","light","persistence"))coverage.addProperty(f,"PENDING");
+        s.add("coverage",coverage);return s;
+    }
+}

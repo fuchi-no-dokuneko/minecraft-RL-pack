@@ -9,6 +9,8 @@ public final class ActorState {
     public String session="", source="BUILTIN";
     public int life=1;
     public double dx,dz;
+    public boolean jump,sprint,sneak;
+    public final SkillState skills=new SkillState();
     public ActorState(String id,String species,LivingEntity entity) {
         this.id=id;this.species=species;this.entity=entity;
     }
@@ -17,9 +19,14 @@ public final class ActorState {
         j.addProperty("entity_uuid",entity.getUuidAsString());j.addProperty("life_index",life);
         j.addProperty("life_state",entity.isAlive()?"ALIVE":"DEAD");
         j.addProperty("health",entity.getHealth());j.addProperty("controller",source);
+        j.addProperty("max_health",entity.getMaxHealth());j.add("skills",skills.json());
         j.addProperty("actor_session_id",session);
         j.addProperty("yaw",entity.getYaw());j.addProperty("pitch",entity.getPitch());
-        if(entity instanceof HumanPlayer player)j.addProperty("simulation_updates",player.simulationUpdates);
+        if(entity instanceof HumanPlayer player) {
+            j.addProperty("simulation_updates",player.simulationUpdates);
+            j.addProperty("food",player.getHungerManager().getFoodLevel());
+            j.addProperty("exhaustion",player.getHungerManager().getExhaustion());
+        }
         var p=new JsonArray();p.add(entity.getX());p.add(entity.getY());p.add(entity.getZ());j.add("position",p);
         var v=new JsonArray();v.add(entity.getVelocity().x);v.add(entity.getVelocity().y);
         v.add(entity.getVelocity().z);j.add("velocity",v);

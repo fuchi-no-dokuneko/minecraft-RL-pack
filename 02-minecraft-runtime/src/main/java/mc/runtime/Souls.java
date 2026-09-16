@@ -1,0 +1,33 @@
+package mc.runtime;
+
+import net.minecraft.util.math.Vec3d;
+import java.util.*;
+
+public final class Souls {
+    final Core core;
+    final List<SoulOrb> ground=new ArrayList<>();
+    public Souls(Core core){this.core=core;}
+    public void spawn(Vec3d p,int amount,String source) {
+        var orb=new SoulOrb(core,p,amount);core.server.getOverworld().spawnEntity(orb);ground.add(orb);
+        core.events.emit("SOUL_SPAWN",Events.fields("soul_count",amount,"source",source,"entity_uuid",orb.getUuidAsString()));
+    }
+    public void attract(SoulOrb orb) {
+        var a=core.actors.all.values().stream().filter(v->v.entity.isAlive()&&
+            core.rules.strings("pickup_species").contains(v.species)&&v.entity.getPos().squaredDistanceTo(orb.getPos())<=100)
+            .min(Comparator.comparingDouble((ActorState v)->v.entity.getPos().squaredDistanceTo(orb.getPos())).thenComparing(v->v.id)).orElse(null);
+        if(a==null)return;
+        if(a.entity.getBoundingBox().expand(.2).intersects(orb.getBoundingBox())) {
+            a.skills.souls=Math.addExact(a.skills.souls,orb.count);
+            core.events.emit("SOUL_PICKUP",Events.fields("actor_uuid",a.id,"amount",orb.count,"entity_uuid",orb.getUuidAsString()));
+            orb.count=0;orb.discard();return;
+        }
+        Vec3d delta=a.entity.getPos().add(0,.3,0).subtract(orb.getPos());
+        orb.addVelocity(delta.normalize().multiply(.04));
+    }
+    public int groundTotal(){ground.removeIf(e->e.isRemoved());return ground.stream().mapToInt(e->e.count).sum();}
+    public void transfer(ActorState a,ActorState b,int amount) {
+        if(amount<1||a.skills.souls<amount)throw new IllegalArgumentException("INSUFFICIENT_RESOURCE");
+        if(a!=b){int result=Math.addExact(b.skills.souls,amount);a.skills.souls-=amount;b.skills.souls=result;}
+        core.events.emit("SOUL_TRADE",Events.fields("from",a.id,"to",b.id,"amount",amount));
+    }
+}

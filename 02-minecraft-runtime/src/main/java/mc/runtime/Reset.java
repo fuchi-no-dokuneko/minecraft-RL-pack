@@ -9,8 +9,15 @@ public final class Reset {
         String scene=args.has("scene")?args.get("scene").getAsString():core.scene;
         if(!Set.of("castle_smoke","gameplay").contains(scene))throw new IllegalArgumentException("CONFIG_INVALID");
         long seed=args.has("seed")?args.get("seed").getAsLong():11;
-        core.scene=scene;core.seed=seed;
+        var rules=args.has("config")?core.baseline.with(args.getAsJsonObject("config")):core.baseline;
+        var actors=args.has("actors")?args.getAsJsonArray("actors").deepCopy():null;
+        if(actors!=null)ActorLayout.validate(actors);
+        if(args.has("stop_spec"))StopRules.validate(args.getAsJsonObject("stop_spec"));
+        core.initialActors=actors;
+        core.scene=scene;core.seed=seed;core.rules=rules;core.clock.tick=0;
+        core.episode=UUID.randomUUID().toString();core.events.reset();core.randoms.reset();
+        core.life.deaths.clear();core.souls.ground.clear();core.damage.entries.clear();core.cycle.reset();
         Scene.build(core.server.getOverworld());core.actors.reset();core.metrics.reset();
-        core.episode=UUID.randomUUID().toString();core.clock.tick=0;
+        core.stops.reset(args);
     }
 }

@@ -1,5 +1,5 @@
 01-contracts-sdk: Input rejection cases passed; Java/Python/TypeScript bindings generated / 輸入拒絕案例通過；三種語言綁定已產生，TS尚待接入頁面。
-02-minecraft-runtime: Real freeze, Step1/10/100, movement and player quota passed / 真實凍結、步進、移動與玩家更新配額通過；完整玩家能力及玩法未驗收。
+02-minecraft-runtime: Native stepping, player quota, 20/20 routes, summon/revive, soul transfer and day/refill tests passed / 原生步進、玩家配額、二十回合路線、召喚復活、資源及日夜補給通過；完整玩家能力未驗收。
 03-control-platform: Ten unit cases across contracts/platform; two live worlds registered / 合約與平台共十例通過，兩個世界實際登記；未以替身冒充遊戲。
 04-rl-toolkit: Gym/SB3 checks, 1000 real steps, DQN update and 100 loaded actions passed / 環境檢查、千次步進、DQN更新及載入百次動作通過；策略成功率未驗收。
 05-mcp-gateway: Real HTTPS MCP move, handoff and old-session rejection passed / 真實MCP移動、交接與舊會話拒絕通過；投藥未验收。

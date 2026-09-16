@@ -1,5 +1,6 @@
 import json
 import shutil
+import yaml
 
 
 def prepare(root, name, port):
@@ -17,6 +18,8 @@ def prepare(root, name, port):
     shutil.copy2(app / "build/libs/minecraft-runtime-dev.jar", run / "mods/runtime.jar")
     shutil.copy2(tools / "fabric-api.jar", run / "mods/fabric-api.jar")
     (run / "eula.txt").write_text("eula=true\n")
+    rules = yaml.safe_load((app / "config/content-config/gameplay.yaml").read_text())
+    (run / "gameplay.json").write_text(json.dumps(rules))
     layers = [dict(block="minecraft:air", height=122), dict(block="minecraft:bedrock", height=1),
               dict(block="minecraft:stone", height=5)]
     values = {"server-ip": "0.0.0.0", "server-port": port, "online-mode": "false",
