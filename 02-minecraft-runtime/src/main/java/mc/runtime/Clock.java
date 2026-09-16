@@ -7,6 +7,7 @@ public final class Clock {
     public long tick, target, start;
     public String mode = "FROZEN";
     public boolean accelerated;
+    private long startedNanos;
     public WorldPacket pending;
     public Clock(Core core) {
         this.core = core;
@@ -16,6 +17,7 @@ public final class Clock {
     public void step(WorldPacket packet, int count) {
         if (pending != null) throw new IllegalArgumentException("BUSY");
         if(!core.stops.completed.isEmpty())throw new IllegalArgumentException("EPISODE_FINISHED");
+        startedNanos=System.nanoTime();
         start = tick; target = tick + count; pending = packet; mode = "STEPPING";
         if(accelerated)core.server.getTickManager().startSprint(count);
         else core.server.getTickManager().step(count);
@@ -34,6 +36,7 @@ public final class Clock {
         var result = core.commands.ok();
         result.addProperty("tick_start", start); result.addProperty("tick_end", tick);
         result.addProperty("actual_ticks", tick - start);
+        result.addProperty("simulation_ms",(System.nanoTime()-startedNanos)/1e6);
         result.addProperty("end_reason", reason);
         result.addProperty("terminated", reason.equals("SUCCESS")||reason.equals("ACTOR_DEAD"));
         result.addProperty("truncated", reason.equals("TIME_LIMIT"));

@@ -27,7 +27,7 @@ public final class Driver implements AutoCloseable {
                 Integer.getInteger("mc.port", 8443));
             channel = NettyChannelBuilder.forAddress(address).sslContext(tls).overrideAuthority("localhost").build();
             outbound = WorldLinkGrpc.newStub(channel).connect(new StreamObserver<>() {
-                public void onNext(WorldPacket p) { if(p.getKind().equals("command"))core.inbox.add(p); }
+                public void onNext(WorldPacket p) { if(p.getKind().equals("command"))core.boundary.submit(p); }
                 public void onError(Throwable error) { System.err.println("WORLD_LINK_ERROR "+error);reconnect(); }
                 public void onCompleted() { reconnect(); }
             });

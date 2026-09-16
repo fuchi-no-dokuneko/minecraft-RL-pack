@@ -1,1 +1,1 @@
-{"required":true,"package":"mc.runtime.mixin","compatibilityLevel":"JAVA_21","mixins":["TickGate","ExternalInput","SprintDone","WorldEntities","DamageAudit","SunGuard","SoulPhysics","CreeperBlast","WitchDecision"],"injectors":{"defaultRequire":1}}
+{"required":true,"package":"mc.runtime.mixin","compatibilityLevel":"JAVA_21","mixins":["TickGate","ExternalInput","SprintDone","WorldEntities","DamageAudit","SunGuard","SoulPhysics","CreeperBlast","WitchDecision","SprintWake"],"injectors":{"defaultRequire":1}}

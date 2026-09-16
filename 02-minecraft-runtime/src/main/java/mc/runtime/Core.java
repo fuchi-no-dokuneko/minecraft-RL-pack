@@ -25,6 +25,7 @@ public final class Core {
     public final PotionAbilities potions;
     public final DamageLedger damage;
     public final StopRules stops;
+    public final Boundary boundary;
     public final Clock clock;
     public final Actors actors;
     public final Metrics metrics;
@@ -40,6 +41,7 @@ public final class Core {
         events=new Events(this);cycle=new DayCycle(this);randoms=new Randoms(this);
         life=new LifeService(this);souls=new Souls(this);potions=new PotionAbilities(this);damage=new DamageLedger(this);
         stops=new StopRules(this);
+        boundary=new Boundary(this);
     }
     public void start() {
         Scene.build(server.getOverworld());
@@ -53,6 +55,7 @@ public final class Core {
         WorldPacket packet;
         while ((packet = inbox.poll()) != null) commands.accept(packet);
         if (server.getTickManager().shouldTick()) {
+            boundary.simulating=true;
             clock.tick++;cycle.tick();ReviveSchedule.tick(this);potions.refill();
             for(var actor:List.copyOf(actors.all.values()))Operations.run(this,actor);
             Hunger.apply(this);actors.inputs();actors.simulateHumans();
@@ -63,6 +66,7 @@ public final class Core {
         if (server.getTickManager().shouldTick()) {
             Hunger.apply(this);life.capture();metrics.update();clock.finish();
         }
+        boundary.simulating=false;
     }
     public JsonObject snapshot() {
         return Snapshot.build(this);
