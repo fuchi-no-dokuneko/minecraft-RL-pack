@@ -2,6 +2,7 @@ import asyncio
 from dataclasses import dataclass, field
 from mc_contracts.errors import DomainError
 from collections import deque
+from .event_counter import EventCounter
 
 
 @dataclass
@@ -17,10 +18,11 @@ class World:
 
 
 class Registry:
-    def __init__(self):
+    def __init__(self, cursor_path=None):
         self.worlds = {}
         self.events = deque(maxlen=10000)
-        self.event_counter = 0
+        self.counter=EventCounter(cursor_path)
+        self.event_counter = self.counter.current
 
     def register(self, identity, info):
         old = self.worlds.get(identity.world_uuid)
@@ -39,7 +41,7 @@ class Registry:
         return w
 
     def event(self, w, kind, payload):
-        self.event_counter += 1
+        self.event_counter = self.counter.take()
         event = dict(event_id=str(self.event_counter), world_uuid=w.world_uuid,
                      incarnation=w.incarnation, episode_id=payload.get("episode_id",w.info.get("episode_id")),
                      tick=payload.get("tick",w.info.get("tick",0)), event_type=kind, payload=payload)

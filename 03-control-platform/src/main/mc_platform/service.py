@@ -20,7 +20,7 @@ from .history import History
 async def main():
     app = Path(os.environ["MC_APP"])
     data = app / "data"
-    registry = Registry()
+    registry = Registry(data / "event-cursor.txt")
     router = Router(registry)
     control = Control(registry, router, Sessions(), History(data / "operations.sqlite3"))
     expiry = asyncio.create_task(sweep(control))
