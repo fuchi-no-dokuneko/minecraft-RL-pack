@@ -11,16 +11,7 @@ class LiveWorld:
         self.client, self.trace, self.leases = Client(), [], []
         self.path = Path(f"fan-out/{evidence}.json")
         instance = json.loads(Path(f"02-minecraft-runtime/data/{name}/instance.json").read_text())
-        deadline = time.monotonic() + 60
-        while True:
-            candidates = [w for w in self.client.worlds() if w["world_uuid"] == instance["world_uuid"]
-                          and w["incarnation"] == instance["incarnation"] and w["connected"] and w["ready"]]
-            if candidates:
-                self.world = candidates[0]
-                break
-            if time.monotonic() >= deadline:
-                raise TimeoutError("World did not become READY")
-            time.sleep(.25)
+        self.world = self.client.wait_world(instance["world_uuid"],instance["incarnation"])
         self.env = self.client.call(self.world, "AcquireEnvironment", {"job_id": evidence, "mode": "TRAINING"})["env_session_id"]
         self.heartbeat = Heartbeat(self.world, self.env, self.leases)
 

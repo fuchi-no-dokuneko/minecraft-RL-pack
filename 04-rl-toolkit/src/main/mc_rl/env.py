@@ -7,7 +7,7 @@ from .observations import castle, castle_space
 class CastleEnv(gym.Env):
     def __init__(self, world_uuid, url="https://127.0.0.1:8443", job_id="gym"):
         self.client = Client(url)
-        self.world = next(w for w in self.client.worlds() if w["world_uuid"] == world_uuid)
+        self.world = self.client.wait_world(world_uuid)
         self.session = self._call("AcquireEnvironment", {"job_id": job_id, "mode": "TRAINING"})["env_session_id"]
         self.leases = []
         self.heartbeat = Heartbeat(self.world, self.session, self.leases, url)

@@ -23,7 +23,7 @@ class InstanceManager:
         run = self.path(name)
         state = run / "instance.json"
         if owned(state):
-            return json.loads(state.read_text())
+            return self.status(name)
         if not 1024 <= port <= 65535:
             raise DomainError("CONFIG_INVALID", field="port")
         with socket.socket(socket.AF_INET) as test:
@@ -56,4 +56,6 @@ class InstanceManager:
 
     def status(self, name):
         state = self.path(name) / "instance.json"
-        return dict(json.loads(state.read_text()), running=bool(owned(state))) if state.exists() else {"running": False}
+        if not state.exists():return {"running":False,"status":"STOPPED"}
+        running=bool(owned(state))
+        return dict(json.loads(state.read_text()),running=running,status="RUNNING" if running else "STOPPED")

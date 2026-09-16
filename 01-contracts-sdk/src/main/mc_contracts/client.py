@@ -12,6 +12,20 @@ class Client:
         response.raise_for_status()
         return response.json()["worlds"]
 
+    def wait_world(self, world_uuid, incarnation=None, timeout=60):
+        deadline=time.monotonic()+timeout
+        while True:
+            try:
+                for world in self.worlds():
+                    if (world["world_uuid"]==world_uuid and world["connected"] and world["ready"]
+                            and (incarnation is None or world["incarnation"]==incarnation)):
+                        return world
+            except httpx.HTTPError:
+                pass
+            if time.monotonic()>=deadline:
+                raise TimeoutError(f"World {world_uuid} incarnation {incarnation} did not become READY")
+            time.sleep(.25)
+
     def call(self, world, operation, args=None, env_session_id="", request_id=None):
         key = request_id or str(uuid4())
         request = dict(request_id=key, world_uuid=world["world_uuid"],
