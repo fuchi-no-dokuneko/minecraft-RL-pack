@@ -10,6 +10,6 @@ requirement,new_status,evidence,remaining
 42,PARTIAL,fan-out/gym-current.log,environment handoff and failure lifecycle matrix
 43,PARTIAL,fan-out/multiworld-native.log;fan-out/job-isolation.json,full RGB model and transport recovery matrix; short DQN smoke is update-only
 44,PARTIAL,fan-out/castle-learning/result.json,DQN loaded policy 20/20; all species center checks remain
-45,PARTIAL,fan-out/capacity-two-structured-20260917/result.json,two-world structured 30-minute thresholds passed; model/replay RGB and one-world pending; LAN and 20-30 worlds outside scope
+45,PARTIAL,fan-out/capacity-two-structured-20260917/result.json;fan-out/capacity-one-structured-20260917/result.json,two-world structured PASS; single-world FAIL from swap writes despite throughput/latency PASS; model/replay RGB pending; LAN and 20-30 outside scope
 46,NOT_IMPLEMENTED,,complete end-to-end scenarios
 47,PARTIAL,doc/progress,141 acceptance records and all technical gates

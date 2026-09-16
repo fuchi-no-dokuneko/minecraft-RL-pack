@@ -20,4 +20,4 @@ EN: RAM peak 72.62%; last/first ten-minute tracked RSS ratio 1.0065; swap-write/
 
 简体：RAM峰值72.62%，首末RSS比1.0065，swap/OOM增量零，无程序消失。CPU p95为46.43%；整合GPU共享内存。两服距离2、必要四区块；全部加载区块未采集，存在桌面背景负载。
 
-EN / 繁 / 简: Evidence / 證據 / 证据: `fan-out/capacity-two-structured-20260917/` contains configuration, hardware, world metadata, transition/resource JSONL and result JSON. Queue/network timing, one-world and RGB cases remain pending. 佇列網絡拆分、單服及RGB仍待測。队列网络拆分、单服及RGB待测。
+EN / 繁 / 简: Evidence / 證據 / 证据: `fan-out/capacity-two-structured-20260917/` contains configuration, hardware, world metadata, transition/resource JSONL and result JSON. See [single-world result / 單服 / 单服](capacity-one-result.md). Queue/network timing and RGB cases remain pending. 佇列網絡拆分與RGB待測。队列网络拆分和RGB待测。
