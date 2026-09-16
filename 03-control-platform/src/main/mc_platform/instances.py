@@ -3,6 +3,7 @@ import os
 import re
 import socket
 import subprocess
+from threading import Thread
 from uuid import uuid4
 import psutil
 from mc_contracts.process import owned, stop
@@ -49,6 +50,7 @@ class InstanceManager:
         data = dict(world_uuid=world, incarnation=incarnation, port=port, pid=p.pid,composition=composition,
                     created=psutil.Process(p.pid).create_time(), status="STARTING")
         state.write_text(json.dumps(data))
+        Thread(target=p.wait, daemon=True, name=f"reap-{name}").start()
         return data
 
     def stop(self, name):
