@@ -17,6 +17,7 @@ loom { runs { client {
  runDir ".local-tool-app/runtime-${cameraId}"
  vmArg "-Dcamera.data=${project.file('data')}/${cameraId}"
  vmArg "-Dcamera.id=${cameraId}"
+ vmArg "-Dcamera.server=${project.findProperty('serverAddress')?:'127.0.0.1:25565'}"
  programArgs '--username',cameraId=='uat'?'Observer':'Render_train','--width',cameraId=='uat'?'1600':'512','--height',cameraId=='uat'?'900':'512'
  programArgs '--quickPlayMultiplayer',project.findProperty('serverAddress')?:'127.0.0.1:25565'
 } } }
