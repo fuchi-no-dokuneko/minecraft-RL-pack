@@ -29,8 +29,11 @@ public final class FrameSignals {
         result.add("frame_fence",fence.deepCopy());fence.add("camera",camera);fence.add("actors",s.get("actors"));
         fence.add("camera_pose",CameraViews.build(c,camera).get("camera_pose"));
         fence.add("required_chunks",Readiness.chunks());
+        FrameChunks.flush(c);
         for(var player:c.server.getPlayerManager().getPlayerList())
             if(player.getCommandTags().contains("mc_observer")&&ServerPlayNetworking.canSend(player,FencePayload.ID))
+            {
                 ServerPlayNetworking.send(player,new FencePayload(fence.toString()));
+            }
     }
 }

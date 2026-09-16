@@ -12,7 +12,7 @@ public final class CameraConfig {
         String mode=camera.get("mode").getAsString();
         if(!Set.of("fixed","free","first_person","third_person","tracking","top_down").contains(mode))bad();
         if(!camera.has("resource_pack_id"))camera.addProperty("resource_pack_id","vanilla");
-        if(!camera.get("resource_pack_id").getAsString().equals("vanilla"))throw new IllegalArgumentException("RESOURCE_PACK_UNAVAILABLE");
+        if(!Set.of("vanilla","training").contains(camera.get("resource_pack_id").getAsString()))throw new IllegalArgumentException("RESOURCE_PACK_UNAVAILABLE");
         if(mode.equals("fixed")||mode.equals("free")) {
             var pose=camera.getAsJsonObject("pose");
             for(String key:new String[]{"x","y","z","yaw","pitch","fov"})finite(pose.get(key));

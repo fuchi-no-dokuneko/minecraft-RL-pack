@@ -14,8 +14,8 @@ EN: Fabric clients render real Minecraft frames. Each capture waits for loaded c
 PYTHONPATH=03-control-platform/src/test 06-camera-runtime/.local-tool-app/venv/bin/python 06-camera-runtime/src/test/live_rgb.py
 ```
 
-EN: Contexts use separate directories. Six static poses, frozen Observe and an RGB model update have real evidence in `fan-out`. Captures record the source framebuffer size; observed 1920×1080 is not a native 256×256 framebuffer. Thousand-frame projection accuracy, texture switching, revival tracking and observer parity remain unverified.
+EN: Contexts use separate directories. Six static poses, frozen Observe and an RGB model update have real evidence in `fan-out`. Captures record the source framebuffer size; observed 1920×1080 is not a native 256×256 framebuffer. Native tracking and texture isolation are tested. The 1000-frame piston target passed with maximum error 0.84 pixels; see frames.md and resources.md. Observer parity and long capacity tests remain unverified.
 
-繁體：兩種用途使用獨立目錄。六種靜態視角、凍結觀測及圖片模型更新的證據位於 `fan-out`。每張圖記錄來源 framebuffer 尺寸；實測 1920×1080，並非原生 256×256 framebuffer。千張投影精度、材質切換、復活追蹤及觀察端一致性尚未驗收。
+繁體：兩種用途使用獨立目錄。六種靜態視角、凍結觀測及圖片模型更新的證據位於 `fan-out`。每張圖記錄來源 framebuffer 尺寸；實測 1920×1080，並非原生 256×256 framebuffer。原生追蹤及材質隔離已測；千張活塞標靶最大偏差 0.84 像素，詳見 frames.md 與 resources.md。觀察端一致性及長時間容量尚未驗收。
 
-简体：两种用途使用独立目录。六种静态视角、冻结观测及图片模型更新的证据位于 `fan-out`。图像记录来源 framebuffer 尺寸；实测 1920×1080，并非原生 256×256 framebuffer。千张投影精度、材质切换、复活追踪及观察端一致性尚未验收。
+简体：两种用途使用独立目录。六种静态视角、冻结观测及图片模型更新的证据位于 `fan-out`。图像记录来源 framebuffer 尺寸；实测 1920×1080，并非原生 256×256 framebuffer。原生追踪及材质隔离已测；千张活塞标靶最大偏差 0.84 像素，详见 frames.md 与 resources.md。观察端一致性及长时间容量尚未验收。

@@ -9,6 +9,7 @@ public final class CameraMod implements ClientModInitializer {
     public static JsonObject pose;
     private long modified=-1;
     public void onInitializeClient() {
+        ResourcePacks.install();
         ClientFence.install();
         LiveView.install();
         CameraHud.install();
@@ -19,6 +20,7 @@ public final class CameraMod implements ClientModInitializer {
             var c=net.minecraft.client.MinecraftClient.getInstance();LiveView.apply(c);ClientFence.apply(c);
         });
         net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.END.register(context->FrameCapture.capture(net.minecraft.client.MinecraftClient.getInstance()));
+        net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.AFTER_SETUP.register(context->ChunkBarrier.beforeDraw(net.minecraft.client.MinecraftClient.getInstance()));
         net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.END.register(context->LiveView.record(net.minecraft.client.MinecraftClient.getInstance()));
         var path=Path.of(System.getProperty("camera.data"),"camera.json");
         ClientTickEvents.END_CLIENT_TICK.register(client->{

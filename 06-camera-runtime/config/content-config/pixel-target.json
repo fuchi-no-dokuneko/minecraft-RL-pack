@@ -1,0 +1,14 @@
+{
+  "actors": [{"key":"operator","species":"human_r","x":-2.5,"z":-13.5,"yaw":0}],
+  "config": {
+    "day_minutes":600,
+    "scene_blocks":[
+      {"x":-1,"y":64,"z":-12,"block":"minecraft:sticky_piston","properties":{"facing":"east"}},
+      {"x":-2,"y":64,"z":-12,"block":"minecraft:stone"},
+      {"x":-2,"y":65,"z":-12,"block":"minecraft:lever","properties":{"face":"floor","facing":"north","powered":"false"}},
+      {"x":0,"y":64,"z":-12,"block":"minecraft:magenta_concrete"}
+    ]
+  },
+  "camera": {"mode":"fixed","pose":{"x":1,"y":64.5,"z":-15.5,"yaw":0,"pitch":0,"fov":60}},
+  "region": {"dimension_id":"minecraft:overworld","xmin":-2,"ymin":64,"zmin":-12,"xmax":3,"ymax":66,"zmax":-11}
+}

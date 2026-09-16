@@ -1,0 +1,44 @@
+import json
+import subprocess
+from pathlib import Path
+import torch
+from stable_baselines3 import DQN
+from mc_rl.rgb_env import RgbEnv
+
+torch.set_num_threads(2)
+wid=json.loads(Path('02-minecraft-runtime/data/a/instance.json').read_text())['world_uuid']
+env=RgbEnv(wid);calls=[];original=env.client.call
+
+
+def record(*args,**kwargs):
+    result=original(*args,**kwargs)
+    calls.append(dict(operation=args[1],result={k:v for k,v in result.items() if k!='frame'}))
+    return result
+
+
+env.client.call=record
+result={}
+try:
+    env._call('SetConfig',dict(mode='SPRINT'))
+    model=DQN('CnnPolicy',env,buffer_size=8,batch_size=2,learning_starts=8,
+              train_freq=1,gradient_steps=0,seed=11,device='cpu',verbose=0)
+    model.learn(total_timesteps=1)
+    before=model.replay_buffer.size();tick=env.world['tick']
+    subprocess.run(['06-camera-runtime/start.sh','--context','train','--stop'],check=True,timeout=25)
+    try:
+        model.learn(total_timesteps=1,reset_num_timesteps=False)
+        raise AssertionError('missing observation was accepted')
+    except RuntimeError as error:
+        assert 'OBSERVATION_UNAVAILABLE' in str(error),str(error)
+    failed=next(c['result'] for c in reversed(calls) if c['operation']=='Step')
+    assert failed['code']=='OBSERVATION_UNAVAILABLE' and failed['sampling']=='discard'
+    assert failed['actual_ticks']==10 and failed['tick_end']==tick+10
+    after=model.replay_buffer.size();assert before==after==1,(before,after)
+    observed=env._call('Observe')['observation'];assert observed['tick']==tick+10
+    result=dict(status='PASS',failed_operation=failed,replay_before=before,replay_after=after,
+                invalid_transitions_added=after-before,observed_tick=observed['tick'])
+    print('NATIVE_RGB_TIMEOUT_REPLAY_DISCARD_PASS',before,after,observed['tick'])
+finally:
+    Path('fan-out/rgb-timeout.json').write_text(json.dumps(dict(result=result,calls=calls),indent=2))
+    env.close()
+    subprocess.run(['06-camera-runtime/start.sh','--context','train'],check=True,timeout=10)

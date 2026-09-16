@@ -18,9 +18,13 @@ class Frames:
             UUID(frame["frame_id"])
             for key in KEYS:
                 frame[key]
-            pixels=base64.b64decode(frame["rgb"],validate=True)
-            if len(pixels)!=196608 or frame["shape"]!=[256,256,3] or frame["dtype"]!="uint8" or frame["interpolation"]!=0:
-                raise ValueError("invalid RGB frame")
+            if frame.get('code')=='OBSERVATION_UNAVAILABLE':
+                if not isinstance(frame.get('reason'),str) or not frame['reason']:raise ValueError('missing failure reason')
+            else:
+                pixels=base64.b64decode(frame["rgb"],validate=True)
+                if len(pixels)!=196608 or frame["shape"]!=[256,256,3] or frame["dtype"]!="uint8" or frame["interpolation"]!=0:
+                    raise ValueError("invalid RGB frame")
+                if frame['captured_ns']<=frame['resource_ready_ns']:raise ValueError('resources not ready at capture')
         except (KeyError,ValueError,TypeError) as error:
             raise DomainError("CONFIG_INVALID",reason=str(error)) from error
         async with self.changed:
@@ -42,6 +46,7 @@ class Frames:
                     created,frame=self.ready.pop(fence["frame_id"])
             if time.monotonic()-created>5 or any(frame[k]!=fence[k] for k in KEYS):
                 raise ValueError("stale or mismatched frame")
+            if frame.get('code')=='OBSERVATION_UNAVAILABLE':raise ValueError(frame['reason'])
             return dict(result,frame=frame,sampling="accept")
         except (TimeoutError,ValueError) as error:
             return dict(result,code="OBSERVATION_UNAVAILABLE",sampling="discard",reason=str(error) or "render timeout")

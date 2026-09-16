@@ -7,9 +7,10 @@ import java.nio.file.*;
 
 public final class FrameCapture {
     public static void capture(MinecraftClient client) {
-        var fence=ClientFence.pending;if(fence==null||!ClientFence.applied||!client.worldRenderer.isTerrainRenderComplete())return;
+        var fence=ClientFence.pending;if(fence==null||!ClientFence.applied||!ChunkBarrier.drawReady||!ChunkBarrier.ready(client))return;
         String id=java.util.UUID.fromString(fence.get("frame_id").getAsString()).toString();
         var folder=Path.of(System.getProperty("camera.data"),"frames");
+        long captureStart=System.nanoTime();
         try(var image=ScreenshotRecorder.takeScreenshot(client.getFramebuffer());var rgb=new NativeImage(256,256,false)) {
             int size=Math.min(image.getWidth(),image.getHeight());
             image.resizeSubRectTo((image.getWidth()-size)/2,(image.getHeight()-size)/2,size,size,rgb);
@@ -17,6 +18,7 @@ public final class FrameCapture {
             var ready=fence.deepCopy();ready.remove("actors");ready.remove("required_chunks");
             ready.add("camera_pose",CameraMod.pose);ready.addProperty("interpolation",0);
             ready.addProperty("capture_duration_ns",System.nanoTime()-ClientFence.received);
+            ready.addProperty("readback_encode_ns",System.nanoTime()-captureStart);
             ready.addProperty("captured_ns",System.nanoTime());
             ready.addProperty("source_width",image.getWidth());ready.addProperty("source_height",image.getHeight());
             Files.writeString(folder.resolve(id+".json.part"),ready.toString());

@@ -80,7 +80,7 @@
         "minimum": 1
       },
       "resource_pack_id": {
-        "const": "vanilla"
+        "enum": ["vanilla", "training"]
       }
     },
     "required": [

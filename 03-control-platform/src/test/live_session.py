@@ -11,7 +11,7 @@ class LiveWorld:
         self.client, self.trace, self.leases = Client(), [], []
         self.path = Path(f"fan-out/{evidence}.json")
         instance = json.loads(Path(f"02-minecraft-runtime/data/{name}/instance.json").read_text())
-        self.world = self.client.wait_world(instance["world_uuid"],instance["incarnation"])
+        self.world = self.client.wait_world(instance["world_uuid"],instance["incarnation"],timeout=180)
         acquired = self.client.call(self.world, "AcquireEnvironment", {"job_id": evidence, "mode": "TRAINING"})
         self.env = acquired["env_session_id"]
         self.world.update(acquired["observation"])

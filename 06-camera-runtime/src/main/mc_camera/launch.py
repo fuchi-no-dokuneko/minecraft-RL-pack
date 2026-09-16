@@ -19,6 +19,8 @@ options=runtime/"options.txt"
 if not options.exists():
     options.write_text("onboardAccessibility:false\nlang:en_us\nnarrator:0\ntutorialStep:none\npauseOnLostFocus:false\nmaxFps:60\nguiScale:2\nresourcePacks:[]\n")
 lines=[line for line in options.read_text().splitlines() if not line.startswith(("fullscreen:","gamma:"))]
+if context=='train':
+    lines=[line for line in lines if not line.startswith('enableVsync:')]+['enableVsync:false']
 options.write_text("\n".join(lines)+f"\nfullscreen:{'true' if context=='uat' else 'false'}\ngamma:1.0\n")
 env = dict(os.environ)
 import psutil

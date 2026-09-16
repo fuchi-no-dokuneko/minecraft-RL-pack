@@ -16,7 +16,8 @@ public final class SceneEdits {
             for(String k:List.of("x","y","z")) {
                 double n=b.get(k).getAsDouble();if(!Double.isFinite(n)||n%1!=0||Math.abs(n)>256)bad();
             }
-            if(b.get("y").getAsInt()<58||!Registries.BLOCK.containsId(Identifier.of(b.get("block").getAsString())))bad();
+            if(b.get("y").getAsInt()<58)bad();
+            SceneBlockState.read(b);
         }
     }
     static void bad(){throw new IllegalArgumentException("CONFIG_INVALID");}
@@ -28,7 +29,7 @@ public final class SceneEdits {
         for(var item:c.rules.data.getAsJsonArray("scene_blocks")) {
             var b=item.getAsJsonObject();var p=new BlockPos(b.get("x").getAsInt(),b.get("y").getAsInt(),b.get("z").getAsInt());
             previous.putIfAbsent(p,w.getBlockState(p));
-            w.setBlockState(p,Registries.BLOCK.get(Identifier.of(b.get("block").getAsString())).getDefaultState(),3);
+            w.setBlockState(p,SceneBlockState.read(b),3);
         }
     }
 }

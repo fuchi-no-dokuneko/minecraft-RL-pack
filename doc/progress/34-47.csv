@@ -5,7 +5,7 @@ requirement,new_status,evidence,remaining
 37,PARTIAL,fan-out/region-native.json,complete custom module state and full internal adapter matrix
 38,PARTIAL,fan-out/map-web-uat.json;fan-out/map-6fa5-current.png,dynamic historical-trail cases and full terrain material rendering
 39,PARTIAL,fan-out/camera-tracking-views.json;fan-out/camera-revival-views.json;fan-out/mcp-camera-tools.json,observer parity and native free-view input
-40,PARTIAL,fan-out/rgb-model.json,1000 frame projection and texture isolation
+40,PARTIAL,fan-out/pixel-target-summary.json;fan-out/resource-isolation-results.json;fan-out/rgb-model.json;fan-out/rgb-timeout.json,corrupt installed asset and extended scene image cases
 41,PARTIAL,07-webui/doc/README.md,complete pages settings and SSE recovery UAT
 42,PARTIAL,fan-out/gym-current.log,environment handoff and failure lifecycle matrix
 43,PARTIAL,fan-out/multiworld-native.log;fan-out/job-isolation.json,full RGB model and transport recovery matrix; short DQN smoke is update-only

@@ -18,20 +18,23 @@ public final class ClientFence {
         ClientPlayNetworking.registerGlobalReceiver(FencePayload.ID,(payload,context)->{
             var f=JsonParser.parseString(payload.json()).getAsJsonObject();
             if(!f.get("camera_id").getAsString().equals(System.getProperty("camera.id","uat")))return;
-            if(!f.get("resource_pack_id").getAsString().equals("vanilla"))return;
             hiddenEntity=FirstPersonTarget.hidden(f);
             pending=f;applied=false;received=System.nanoTime();CameraMod.pose=CameraPose.from(f);
+            ChunkBarrier.begin(context.client(),f);
         });
     }
     public static boolean apply(MinecraftClient c) {
         applied=false;
         if(pending==null||c.world==null||c.currentScreen!=null||c.getOverlay()!=null)return false;
-        if(c.options.resourcePacks.stream().anyMatch(p->!java.util.Set.of("vanilla","fabric").contains(p)))return false;
+        if(!ResourcePacks.ready(c,pending.get("resource_pack_id").getAsString())) {
+            if(!ResourcePacks.failure.isEmpty())FrameFailure.write(ResourcePacks.failure);
+            return false;
+        }
         for(var item:pending.getAsJsonArray("required_chunks")) {
             var p=item.getAsJsonArray();if(!c.world.getChunkManager().isChunkLoaded(p.get(0).getAsInt(),p.get(1).getAsInt()))return false;
         }
         if(!EntityReplica.apply(c,pending))return false;
-        if(!pending.has("resource_ready_ns"))pending.addProperty("resource_ready_ns",System.nanoTime());
+        pending.addProperty("resource_ready_ns",ResourcePacks.readyNs);
         applied=true;return true;
     }
 }
