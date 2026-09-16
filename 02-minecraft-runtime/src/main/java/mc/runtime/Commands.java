@@ -28,6 +28,8 @@ public final class Commands {
             if(!p.getIdentity().getEpisodeId().equals(core.episode))throw new IllegalArgumentException("STALE_EPISODE");
             var args=JsonParser.parseString(p.getBodyJson()).getAsJsonObject().getAsJsonObject("args");
             switch(p.getOperation()) {
+                case "GetRegionSnapshot" -> reply(p,core.regions.read(core,args));
+                case "ReplaceMaterials" -> reply(p,MaterialReplace.apply(core,args));
                 case "GetStorage" -> reply(p,core.storage.pages.read(core,args));
                 case "GetOccupancy","DistanceBetween","NearestSpeciesToPoint" -> reply(p,MetricQuery.read(core,p.getOperation(),args));
                 case "Observe","GetEvents" -> reply(p,Queries.read(core,p,args));

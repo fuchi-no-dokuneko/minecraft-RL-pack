@@ -2,7 +2,7 @@ requirement,new_status,evidence,remaining
 34,PARTIAL,fan-out/live-revive.json,weapon snapshots and full source region matrix
 35,PARTIAL,fan-out/metrics-native.json,complete dimension and tie cases
 36,PARTIAL,fan-out/metrics-native.json,full death revisit and reset cases
-37,NOT_IMPLEMENTED,,complete region fields and immutable pagination
+37,PARTIAL,fan-out/region-native.json,complete custom module state and full internal adapter matrix
 38,PARTIAL,07-webui/src/main/map.ts,terrain outline species layers and scale invariance
 39,PARTIAL,fan-out/rgb-summary.json,continuous tracking revival and observer parity
 40,PARTIAL,fan-out/rgb-model.json,1000 frame projection and texture isolation

@@ -7,3 +7,4 @@
 07-webui: Headful browser selected both real worlds and saved screenshots / 有視窗瀏覽器切換兩個真實世界並保存截圖；地形圖及完整頁面未完成。
 02 storage: Native atomic competition, components, switches, 10000 record pages and normal restart passed / 原生競爭交易、元件、開關、萬筆分頁及正常重啟通過；完整背包持久化未完成。
 02 items/TNT: Native crafting, equip, preserved components, living pass-through, sweep, range, cooldown and self/friendly damage passed / 原生合成裝備、元件、穿越、掃掠、射程冷卻及自傷友傷通過；完整使用者操作未驗收。
+02 region: Native container/fluid schedule/entity pages stayed at tick5 while PLAY reached29; two material mappings and Reset passed / 容器排程實體分頁保持tick5、世界至29；兩組材料及重置通過，自訂狀態缺口明示。

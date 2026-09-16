@@ -1,0 +1,31 @@
+package mc.runtime;
+
+import com.google.gson.*;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.entity.*;
+import net.minecraft.registry.Registries;
+
+public final class EntityRecords {
+    public static void add(Core c,Region region,JsonArray rows) {
+        c.server.getOverworld().iterateEntities().forEach(e->{
+            if(e.isRemoved()||!region.contains(e.getX(),e.getY(),e.getZ()))return;
+            var nbt=new NbtCompound();e.writeNbt(nbt);
+            var row=Events.fields("kind","entity","entity_uuid",e.getUuidAsString(),
+                "entity_type",Registries.ENTITY_TYPE.getId(e.getType()).toString(),
+                "position",new double[]{e.getX(),e.getY(),e.getZ()},"nbt",NbtJson.encode(nbt));
+            var actor=c.actors.find(e);if(actor!=null)row.add("actor",actor.json());
+            if(e instanceof LivingEntity living) {
+                var equipment=new JsonObject();
+                for(var slot:EquipmentSlot.values()) {
+                    var item=living.getEquippedStack(slot);
+                    if(!item.isEmpty())equipment.add(slot.getName(),ItemData.encode(c,item));
+                }
+                row.add("equipment",equipment);
+            }
+            if(e instanceof ItemEntity item)row.add("item",ItemData.encode(c,item.getStack()));
+            if(e instanceof SoulOrb soul)row.addProperty("soul_count",soul.count);
+            if(e instanceof TntShot shot)row.add("projectile",shot.json());
+            rows.add(row);
+        });
+    }
+}
