@@ -12,6 +12,7 @@ try:
         human_s_uuid=t.actor("human_s")["actor_uuid"],waypoints=spec["waypoints"],
         dwell_ticks=spec["dwell_ticks"],loop=True)))])
     (root/"06-camera-runtime/data/uat/camera.json").write_text(json.dumps(spec["camera"]))
+    t.call("SetCamera",dict(camera_id="uat",mode="fixed",pose=spec["camera"],actor_uuid=t.actor("human_s")["actor_uuid"]))
 finally:
     t.heartbeat.close()
     for lease in t.leases:t.call("ReleaseActor",dict(lease,next_mode="EXTERNAL_WAIT"))

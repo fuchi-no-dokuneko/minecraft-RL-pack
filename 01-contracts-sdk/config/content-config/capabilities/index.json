@@ -11,5 +11,7 @@
   "economy.reproduce.json",
   "economy.purchase.json",
   "economy.storage.json",
-  "camera.observe.json"
+  "camera.observe.json",
+  "camera.configure.json",
+  "camera.list.json"
 ]

@@ -35,6 +35,7 @@ public final class Core {
     public final SpawnManager spawns=new SpawnManager(this);
     public final Economy economy=new Economy(this);
     public final SharedStorage storage=new SharedStorage(this);
+    public final CameraService cameras=new CameraService(this);
     public final Driver driver;
     public final Commands commands;
     public final Queue<WorldPacket> inbox = new ConcurrentLinkedQueue<>();
@@ -50,10 +51,7 @@ public final class Core {
         boundary=new Boundary(this);
     }
     public void start() {
-        spawns.reset();
-        StoragePersistence.load(storage);
-        Scene.build(server.getOverworld());
-        cycle.reset();
+        Readiness.begin(this);
     }
     public void before() {
         if(!ready) {
@@ -68,6 +66,7 @@ public final class Core {
         if(!ready)return;
         if (server.getTickManager().shouldTick()) Simulation.finish(this);
         boundary.simulating=false;
+        cameras.tick();
     }
     public JsonObject snapshot() {
         return Snapshot.build(this);

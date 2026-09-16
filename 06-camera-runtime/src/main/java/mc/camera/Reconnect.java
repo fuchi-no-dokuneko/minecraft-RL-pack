@@ -17,6 +17,7 @@ public final class Reconnect {
         }
         if(connected) {
             connected=false;ClientFence.pending=null;ClientFence.applied=false;ClientFence.hiddenEntity="";
+            LiveView.clear();
         }
         if(!(client.currentScreen instanceof DisconnectedScreen)||System.nanoTime()<nextAttempt)return;
         nextAttempt=System.nanoTime()+5_000_000_000L;

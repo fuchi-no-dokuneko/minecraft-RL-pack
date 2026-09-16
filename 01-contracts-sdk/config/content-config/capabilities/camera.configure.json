@@ -1,0 +1,100 @@
+{
+  "capability_id": "camera.configure",
+  "module": "camera",
+  "handler": "SetCamera",
+  "actor_kinds": [],
+  "requires_camera": true,
+  "description": "Configure a native viewer independently of simulation control; follow logical actor identity.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "camera_id": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]{1,32}$"
+      },
+      "mode": {
+        "enum": [
+          "fixed",
+          "first_person",
+          "third_person",
+          "tracking",
+          "top_down",
+          "free"
+        ]
+      },
+      "actor_uuid": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "pose": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          },
+          "yaw": {
+            "type": "number"
+          },
+          "pitch": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "fov": {
+            "type": "number",
+            "minimum": 1,
+            "exclusiveMaximum": 179
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "fov"
+        ],
+        "additionalProperties": false
+      },
+      "offset": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+      },
+      "fov": {
+        "type": "number",
+        "minimum": 1,
+        "exclusiveMaximum": 179
+      },
+      "sample_interval_ticks": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "resource_pack_id": {
+        "const": "vanilla"
+      }
+    },
+    "required": [
+      "camera_id",
+      "mode"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "preconditions": [
+    "full composition",
+    "target exists for actor camera",
+    "native RenderWorker for display"
+  ]
+}

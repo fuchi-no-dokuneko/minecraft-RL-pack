@@ -5,10 +5,12 @@ import java.util.*;
 
 public final class Locations {
     public static boolean legal(Core c,Vec3d p) {
+        return clear(c,p,.6,1.99)&&!c.server.getOverworld().getBlockState(BlockPos.ofFloored(p.add(0,-.01,0))).isAir();
+    }
+    public static boolean clear(Core c,Vec3d p,double width,double height) {
         if(p.x< -15.7||p.x>15.7||p.z< -15.7||p.z>15.7)return false;
-        var w=c.server.getOverworld();var box=new Box(p.x-.3,p.y,p.z-.3,p.x+.3,p.y+1.99,p.z+.3);
-        if(!w.getBlockCollisions(null,box).iterator().hasNext()&&
-            !w.getBlockState(BlockPos.ofFloored(p.add(0,-.01,0))).isAir()) {
+        var w=c.server.getOverworld();var box=new Box(p.x-width/2,p.y,p.z-width/2,p.x+width/2,p.y+height,p.z+width/2);
+        if(!w.getBlockCollisions(null,box).iterator().hasNext()) {
             return w.getOtherEntities(null,box,e->e.isAlive()&&e instanceof net.minecraft.entity.LivingEntity).isEmpty();
         }
         return false;

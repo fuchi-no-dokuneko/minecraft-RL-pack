@@ -28,6 +28,9 @@ public final class ActorLayout {
             if(a.has("souls")) {
                 double n=a.get("souls").getAsDouble();if(n<0||n>1000000||n%1!=0)bad();
             }
+            for(String k:List.of("yaw","pitch"))if(a.has(k)) {
+                double n=a.get(k).getAsDouble();if(!Double.isFinite(n)||(k.equals("pitch")&&Math.abs(n)>90))bad();
+            }
             if(a.has("dead")&&!a.getAsJsonPrimitive("dead").isBoolean())bad();
         }
     }

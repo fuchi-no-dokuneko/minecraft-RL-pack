@@ -1,0 +1,18 @@
+{
+  "capability_id": "camera.list",
+  "module": "camera",
+  "handler": "GetCameras",
+  "actor_kinds": [],
+  "requires_camera": true,
+  "description": "Read native camera configurations and resolved poses at the current world tick.",
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "preconditions": [
+    "full composition"
+  ]
+}

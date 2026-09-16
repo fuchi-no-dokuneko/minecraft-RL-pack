@@ -4,6 +4,7 @@ from pydantic import WithJsonSchema
 from jsonschema import Draft202012Validator, ValidationError
 from mc_contracts.catalog import catalog
 from mc_contracts.models import ActionFrame, Step
+from .camera_tools import camera_tool
 
 
 def action_tool(client, capability):
@@ -31,6 +32,8 @@ def action_tool(client, capability):
 
 def register(mcp,client):
     for entry in catalog():
+        if entry['handler'] in {'SetCamera','GetCameras'}:
+            mcp.add_tool(camera_tool(client,entry),name=entry['capability_id'].replace('.','_'),description=entry['description'])
         if entry["handler"]=="ActorAction":
             mcp.add_tool(action_tool(client,entry),name=entry["capability_id"].replace(".","_"),
                          description=entry["description"]+" Holds world and actor sessions; uses shared Step.")

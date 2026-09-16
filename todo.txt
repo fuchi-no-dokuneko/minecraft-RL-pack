@@ -4,6 +4,6 @@ PARTIAL IMPLEMENTATION / 部分實作；尚未完成整份47項驗收。
 03: Two worlds/TLS tested; request history and bounded caches implemented with unit tests. Native reconnect, storage activation and dual-world broadcasts tested; full restart recovery/activation incomplete / 雙世界與TLS已測；請求持久紀錄及保留上限已實作並通過單元測試；原生重連、儲物激活及雙世界廣播已測；完整重啟復原與功能激活未完成。
 04: Gym/SB3 checks, 1000 real steps, DQN update and 100 loaded actions passed on the initial fixture; 100000-transition DQN loaded policy passed 20/20; PPO/custom updates passed; multiworld sampling remains incomplete / 舊夾具之環境檢查、千次步進、DQN更新及載入百次動作通過；十萬筆DQN載入策略20/20、PPO與自訂更新通過；多世界採樣未完成。
 05: Real MCP move and actor handoff passed; twelve generated actor tools tested; full capability generation and gameplay coverage incomplete / MCP實機移動及角色交接通過；十二項產生工具已測，完整能力工具及玩法未完成。
-06: Native FrameFence, six static poses, 256 RGB and CNN update tested. Projection accuracy, moving/respawn tracking, texture isolation and observer parity incomplete / 原生同步取圖、六種靜態視角、256 RGB及CNN更新已測；投影精度、移動復活追蹤、材質隔離及觀察端一致性未完成。
+06: Native RGB, six modes for three actors, movement/death/revival tracking and MCP camera controls tested. Projection accuracy, texture isolation, free-view input and observer parity incomplete / 原生RGB、三角色六視角、移動死亡復活追蹤及MCP鏡頭已測；投影、材質隔離、自由視角輸入及觀察端一致性未完成。
 07: World selector with real API tested. Terrain/species layers tested; full monitoring/settings pages and SSE recovery incomplete / 世界切換已測；地形物種圖層已測；完整頁面、設定及事件復原未完成。
 Capacity: only 1–2 worlds authorized for this workstation test; no 20–30 world or LAN claim / 此機測試一至兩服，未驗證二十至三十服及跨機容量。

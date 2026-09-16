@@ -24,7 +24,7 @@ public final class LifeService {
         var a=core.actors.require(d.actor);String code="OK";
         if(!d.status.equals("DEAD"))code="ALREADY_REVIVED";
         else if(!core.rules.strings("enabled_species").contains(a.species))code="SPECIES_DISABLED";
-        else if(!Locations.legal(core,d.position))code="BLOCKED_POSITION";
+        else if(!Locations.clear(core,d.position,a.entity.getWidth(),a.entity.getHeight()))code="BLOCKED_POSITION";
         if(!code.equals("OK")){SpawnRecords.record(core,"REVIVE",a.species,d.position,code,a.id);return Events.fields("death_id",d.id,"code",code);}
         var old=a.entity;
         a.entity=ActorFactory.create(core,a.id,a.species,d.position.x,d.position.z).entity;

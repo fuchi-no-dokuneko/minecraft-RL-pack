@@ -14,6 +14,8 @@ public final class ActorSetup {
             var spec=item.getAsJsonObject();String species=spec.get("species").getAsString();
             String id=UUID.nameUUIDFromBytes((c.worldId+":"+spec.get("key").getAsString()).getBytes()).toString();
             var a=ActorFactory.create(c,id,species,spec.get("x").getAsDouble(),spec.get("z").getAsDouble());
+            if(spec.has("yaw"))a.entity.setYaw(spec.get("yaw").getAsFloat());
+            if(spec.has("pitch"))a.entity.setPitch(spec.get("pitch").getAsFloat());
             Arrays.fill(a.skills.potions,c.scene.equals("castle_smoke")?0:c.rules.integer("initial_potions"));
             a.skills.refill=c.rules.ticks("refill_minutes");
             a.skills.souls=spec.has("souls")?spec.get("souls").getAsInt():0;

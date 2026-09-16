@@ -4,7 +4,7 @@ requirement,new_status,evidence,remaining
 36,PARTIAL,fan-out/metrics-native.json,full death revisit and reset cases
 37,PARTIAL,fan-out/region-native.json,complete custom module state and full internal adapter matrix
 38,PARTIAL,fan-out/map-web-uat.json;fan-out/map-6fa5-current.png,dynamic historical-trail cases and full terrain material rendering
-39,PARTIAL,fan-out/rgb-summary.json,continuous tracking revival and observer parity
+39,PARTIAL,fan-out/camera-tracking-views.json;fan-out/camera-revival-views.json;fan-out/mcp-camera-tools.json,observer parity and native free-view input
 40,PARTIAL,fan-out/rgb-model.json,1000 frame projection and texture isolation
 41,PARTIAL,07-webui/doc/README.md,complete pages settings and SSE recovery UAT
 42,PARTIAL,fan-out/gym-current.log,environment handoff and failure lifecycle matrix

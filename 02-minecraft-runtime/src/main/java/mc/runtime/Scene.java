@@ -13,6 +13,7 @@ public final class Scene {
         for (int x=-1;x<=0;x++) for(int z=-1;z<=0;z++) world.setChunkForced(x,z,true);
         world.getGameRules().get(GameRules.DO_MOB_SPAWNING).set(false,world.getServer());
         world.getGameRules().get(GameRules.DO_DAYLIGHT_CYCLE).set(false,world.getServer());
+        SceneWeather.reset(world);
         world.setSpawnPos(new BlockPos(0,64,-15),0);
         world.getWorldBorder().setCenter(0,0); world.getWorldBorder().setSize(32);
         structure.clear();structure.addAll(CastleTemplate.blocks());

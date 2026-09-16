@@ -37,7 +37,7 @@ public final class Commands {
                 case "GetOccupancy","DistanceBetween","NearestSpeciesToPoint" -> reply(p,MetricQuery.read(core,p.getOperation(),args));
                 case "Observe","GetEvents" -> reply(p,Queries.read(core,p,args));
                 case "Step" -> StepCommand.run(core,p,args);
-                case "SetConfig","SetFeature" -> reply(p,FeatureCommands.apply(core,p.getOperation(),args));
+                case "SetConfig","SetFeature","SetCamera","GetCameras" -> reply(p,FeatureCommands.apply(core,p.getOperation(),args));
                 case "Reset" -> {Reset.apply(core,args);reply(p,ok());}
                 default -> { Ownership.apply(core,p.getOperation(),args);reply(p,ok()); }
             }

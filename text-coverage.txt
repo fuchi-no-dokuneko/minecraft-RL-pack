@@ -3,5 +3,5 @@
 03-control-platform: Sixteen contracts/platform unit cases use in-memory services; two real worlds, TLS, request history, SSE cursor and frame routing exercised / 十六個單元案例使用記憶體服務；雙世界TLS、請求紀錄、事件游標及影格路由已測。
 04-rl-toolkit: Real Gym/SB3 checks, 1000 steps, 100000-transition DQN and loaded 20/20 policy; PPO/custom updates tested; multiworld sampling incomplete / 真實環境千步、十萬筆DQN及載入20/20通過；PPO自訂更新已測，多世界採樣未完成。
 05-mcp-gateway: Real HTTPS MCP movement, handoff and old-session rejection passed; full gameplay tool coverage incomplete / 真實MCP移動交接與舊會話拒絕通過，完整玩法工具未驗收。
-06-camera-runtime: Real OpenGL FrameFence, six static poses, frozen 256 RGB and CNN update tested; full projection/tracking/texture parity incomplete / 原生同步影格、六靜態視角、凍結RGB及CNN已測；完整投影追蹤材質對照未完成。
+06-camera-runtime: Native OpenGL RGB, three actors/six modes, rendered poses, movement/death/revival and MCP camera controls tested; full projection/texture/parity pending / 原生RGB、三角色六視角、實際姿態、移動復活及MCP鏡頭已測；投影材質一致性未完成。
 07-webui: Headful browser tested two native worlds, terrain/species layers and 1024/2048 score invariance; full pages/SSE recovery incomplete / 有視窗瀏覽器已測雙世界、地形物種與兩解析度分數不變；完整頁面事件復原未完成。
