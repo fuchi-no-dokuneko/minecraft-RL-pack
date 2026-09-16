@@ -9,6 +9,7 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("name", nargs="?", default="a")
     parser.add_argument("--port", type=int, default=25565)
+    parser.add_argument("--composition",choices=["full","control"],default="full")
     parser.add_argument("--stop", action="store_true")
     parser.add_argument("--status", action="store_true")
     args = parser.parse_args()
@@ -18,7 +19,7 @@ def main():
     elif args.status:
         result = manager.status(args.name)
     else:
-        result = manager.start(args.name, args.port)
+        result = manager.start(args.name, args.port,args.composition)
     print(json.dumps(result))
 
 

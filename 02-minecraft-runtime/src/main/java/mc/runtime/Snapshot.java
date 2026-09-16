@@ -11,6 +11,8 @@ public final class Snapshot {
             "visited_cells",c.metrics.visited(),"castle_blocks",Scene.structure.size(),"day_cycle",c.cycle.json(),
             "effective_config",c.rules.data,"ground_souls",c.souls.groundTotal(),"damage_ledger",c.damage.json());
         s.addProperty("command_seq",c.commands.sequence);
+        s.add("modules",Capabilities.modules());s.add("capabilities",Capabilities.available(c,true));
+        s.addProperty("composition",Capabilities.full()?"full":"control");
         s.add("transactions",c.economy.json());
         s.add("shared_storage",c.storage.summary());
         s.add("tnt_projectiles",TntCannon.snapshot(c));

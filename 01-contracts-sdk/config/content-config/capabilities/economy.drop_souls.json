@@ -1,0 +1,36 @@
+{
+  "capability_id": "economy.drop_souls",
+  "module": "economy",
+  "handler": "ActorAction",
+  "action_type": "drop_souls",
+  "actor_kinds": [
+    "witch_r",
+    "human_r"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "amount": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "required": [
+      "amount"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "code",
+      "actual_ticks"
+    ]
+  },
+  "preconditions": [
+    "valid environment and actor sessions",
+    "live actor except native respawn",
+    "native distance cooldown and resource checks"
+  ],
+  "description": "Drop soul stones into the world."
+}

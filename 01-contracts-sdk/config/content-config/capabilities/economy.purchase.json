@@ -1,0 +1,44 @@
+{
+  "capability_id": "economy.purchase",
+  "module": "economy",
+  "handler": "ActorAction",
+  "action_type": "purchase",
+  "actor_kinds": [
+    "human_r"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "block_pos": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "minItems": 3,
+        "maxItems": 3
+      },
+      "soul_amount": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "required": [
+      "block_pos",
+      "soul_amount"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "code",
+      "actual_ticks"
+    ]
+  },
+  "preconditions": [
+    "valid environment and actor sessions",
+    "live actor except native respawn",
+    "native distance cooldown and resource checks"
+  ],
+  "description": "Buy equipment from the amount-selected bucket."
+}

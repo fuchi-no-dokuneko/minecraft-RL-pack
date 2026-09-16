@@ -1,0 +1,39 @@
+{
+  "capability_id": "economy.reproduce",
+  "module": "economy",
+  "handler": "ActorAction",
+  "action_type": "reproduce",
+  "actor_kinds": [
+    "human_r"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "block_pos": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "minItems": 3,
+        "maxItems": 3
+      }
+    },
+    "required": [
+      "block_pos"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "code",
+      "actual_ticks"
+    ]
+  },
+  "preconditions": [
+    "valid environment and actor sessions",
+    "live actor except native respawn",
+    "native distance cooldown and resource checks"
+  ],
+  "description": "Pay the configured birth cost at a birth block."
+}

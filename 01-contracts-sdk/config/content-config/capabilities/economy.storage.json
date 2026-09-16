@@ -1,0 +1,63 @@
+{
+  "capability_id": "economy.storage",
+  "module": "economy",
+  "handler": "ActorAction",
+  "action_type": "storage",
+  "actor_kinds": [
+    "human_r"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "enum": [
+          "deposit",
+          "withdraw"
+        ]
+      },
+      "human_r_uuid": {
+        "type": "string"
+      },
+      "item": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "components": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "item_id",
+          "count"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "operation",
+      "human_r_uuid",
+      "item"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "code",
+      "actual_ticks"
+    ]
+  },
+  "preconditions": [
+    "valid environment and actor sessions",
+    "live actor except native respawn",
+    "native distance cooldown and resource checks"
+  ],
+  "description": "Transfer items atomically through shared storage.",
+  "enabled_by": "shared_storage_enabled"
+}

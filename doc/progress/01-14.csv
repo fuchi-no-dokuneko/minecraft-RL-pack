@@ -1,12 +1,12 @@
 requirement,new_status,evidence,remaining
 01,PARTIAL,fan-out/core-tests.log,UAT baseline comparison
-02,PARTIAL,README.md,ten responsibility adapters and activation
+02,PARTIAL,fan-out/capabilities-native.json,eight-module control profile verified; full profile cross-world activation and packaging acceptance incomplete
 03,PARTIAL,fan-out/live-revive.json,all identity and persistence cases
 04,PARTIAL,fan-out/human-prototype.json,attach provision restart isolation acceptance
-05,NOT_IMPLEMENTED,,activation broadcasts and job isolation
+05,PARTIAL,fan-out/capabilities-native.json,storage activation verified; broadcasts other feature activation and job isolation incomplete
 06,PARTIAL,fan-out/stream-limit-result.json,LAN and full routing acceptance
 07,PARTIAL,fan-out/mcp-handoff.json,neutral physics and environment handoff matrix
-08,PARTIAL,fan-out/mcp-handoff.json,six controller sources and full capabilities
+08,PARTIAL,fan-out/mcp-generated-capabilities.json,six controller sources full capability/config schemas and world-specific runtime switches incomplete
 09,PARTIAL,fan-out/tick-boundary-parity.json,full Driver responsibility acceptance
 10,PARTIAL,fan-out/clock-sprint-wake.log,complete Reset and 100 reset equivalence
 11,PARTIAL,fan-out/live-game-time.json,full PLAY versus SPRINT comparison

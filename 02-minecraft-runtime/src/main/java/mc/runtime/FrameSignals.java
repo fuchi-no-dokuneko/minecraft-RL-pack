@@ -10,6 +10,7 @@ public final class FrameSignals {
     public static void validate(Core c,JsonObject args) {
         if(!args.has("observation"))return;
         var o=args.getAsJsonObject("observation");if(!o.has("rgb")||!o.get("rgb").getAsBoolean())return;
+        if(!Capabilities.full())throw new IllegalArgumentException("FEATURE_DISABLED");
         if(!o.has("camera_id")||!o.get("camera_id").getAsString().matches("[a-z0-9_-]{1,32}"))bad();
         if(o.has("actor_uuid"))c.actors.require(o.get("actor_uuid").getAsString());
         if(o.has("mode")&&!Set.of("fixed","first_person","third_person","tracking","top_down","free").contains(o.get("mode").getAsString()))bad();

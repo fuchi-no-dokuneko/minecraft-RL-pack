@@ -1,0 +1,59 @@
+{
+  "capability_id": "actor.cast_potion",
+  "module": "actors",
+  "handler": "ActorAction",
+  "action_type": "cast_potion",
+  "actor_kinds": [
+    "witch_r"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "potion_kind": {
+        "enum": [
+          "COMMAND",
+          "REVIVE",
+          "SUMMON"
+        ]
+      },
+      "launch_direction": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "z"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "potion_kind",
+      "launch_direction"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "code",
+      "actual_ticks"
+    ]
+  },
+  "preconditions": [
+    "valid environment and actor sessions",
+    "live actor except native respawn",
+    "native distance cooldown and resource checks"
+  ],
+  "description": "Throw one training potion through the shared ability service."
+}

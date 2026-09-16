@@ -1,0 +1,40 @@
+{
+  "capability_id": "economy.trade_souls",
+  "module": "economy",
+  "handler": "ActorAction",
+  "action_type": "trade_souls",
+  "actor_kinds": [
+    "witch_r",
+    "human_r"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "recipient_actor_uuid": {
+        "type": "string"
+      },
+      "amount": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "required": [
+      "recipient_actor_uuid",
+      "amount"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "code",
+      "actual_ticks"
+    ]
+  },
+  "preconditions": [
+    "valid environment and actor sessions",
+    "live actor except native respawn",
+    "native distance cooldown and resource checks"
+  ],
+  "description": "Transfer whole soul stones between actors."
+}

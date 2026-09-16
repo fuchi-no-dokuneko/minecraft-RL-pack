@@ -1,0 +1,41 @@
+{
+  "capability_id": "actor.look",
+  "module": "actors",
+  "handler": "ActorAction",
+  "action_type": "look",
+  "actor_kinds": [
+    "witch_r",
+    "human_r"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "yaw": {
+        "type": "number"
+      },
+      "pitch": {
+        "type": "number",
+        "minimum": -90,
+        "maximum": 90
+      }
+    },
+    "required": [
+      "yaw",
+      "pitch"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "code",
+      "actual_ticks"
+    ]
+  },
+  "preconditions": [
+    "valid environment and actor sessions",
+    "live actor except native respawn",
+    "native distance cooldown and resource checks"
+  ],
+  "description": "Set actor orientation."
+}

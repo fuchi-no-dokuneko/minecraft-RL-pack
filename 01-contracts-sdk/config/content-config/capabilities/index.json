@@ -1,0 +1,15 @@
+[
+  "actor.move.json",
+  "actor.look.json",
+  "actor.attack.json",
+  "actor.cast_potion.json",
+  "actor.player_interact.json",
+  "actor.set_patrol.json",
+  "actor.fire_tnt.json",
+  "economy.trade_souls.json",
+  "economy.drop_souls.json",
+  "economy.reproduce.json",
+  "economy.purchase.json",
+  "economy.storage.json",
+  "camera.observe.json"
+]

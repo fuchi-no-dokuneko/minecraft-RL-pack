@@ -1,0 +1,41 @@
+{
+  "capability_id": "camera.observe",
+  "module": "camera",
+  "handler": "Observe",
+  "actor_kinds": [],
+  "requires_camera": true,
+  "description": "Request a frozen native RGB frame using the observation field.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "camera_id": {
+        "type": "string"
+      },
+      "rgb": {
+        "const": true
+      },
+      "mode": {
+        "enum": [
+          "fixed",
+          "first_person",
+          "third_person",
+          "tracking",
+          "top_down",
+          "free"
+        ]
+      }
+    },
+    "required": [
+      "camera_id",
+      "rgb"
+    ]
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "preconditions": [
+    "full composition",
+    "registered RenderWorker",
+    "completed snapshot"
+  ]
+}

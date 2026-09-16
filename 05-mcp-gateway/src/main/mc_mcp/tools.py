@@ -45,4 +45,6 @@ def create():
         return await asyncio.to_thread(client.call, world, "Step", args, env_session_id, request_id)
     from .operations import register
     register(mcp, client)
+    from .capabilities import register as capabilities
+    capabilities(mcp,client)
     return mcp

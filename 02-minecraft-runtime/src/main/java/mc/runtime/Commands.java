@@ -28,6 +28,7 @@ public final class Commands {
             if(!p.getIdentity().getEpisodeId().equals(core.episode))throw new IllegalArgumentException("STALE_EPISODE");
             var args=JsonParser.parseString(p.getBodyJson()).getAsJsonObject().getAsJsonObject("args");
             switch(p.getOperation()) {
+                case "GetCapabilities" -> reply(p,Capabilities.read(core));
                 case "GetAdvancements" -> reply(p,AdvancementQuery.read(core,args));
                 case "GetSpawnConfig","SetSpawnConfig","AddSpawnEffect" -> reply(p,SpawnCommands.run(core,p,args));
                 case "GetRegionSnapshot" -> reply(p,core.regions.read(core,args));
@@ -36,7 +37,7 @@ public final class Commands {
                 case "GetOccupancy","DistanceBetween","NearestSpeciesToPoint" -> reply(p,MetricQuery.read(core,p.getOperation(),args));
                 case "Observe","GetEvents" -> reply(p,Queries.read(core,p,args));
                 case "Step" -> StepCommand.run(core,p,args);
-                case "SetConfig" -> {ModeConfig.apply(core,args);var result=ok();result.addProperty("applied_tick",core.clock.tick);reply(p,result);}
+                case "SetConfig","SetFeature" -> reply(p,FeatureCommands.apply(core,p.getOperation(),args));
                 case "Reset" -> {Reset.apply(core,args);reply(p,ok());}
                 default -> { Ownership.apply(core,p.getOperation(),args);reply(p,ok()); }
             }

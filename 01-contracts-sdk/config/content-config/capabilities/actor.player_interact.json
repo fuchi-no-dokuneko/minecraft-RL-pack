@@ -1,0 +1,45 @@
+{
+  "capability_id": "actor.player_interact",
+  "module": "actors",
+  "handler": "ActorAction",
+  "action_type": "player_interact",
+  "actor_kinds": [
+    "human_r"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "operation_id": {
+        "enum": [
+          "select_slot",
+          "drop",
+          "use_item",
+          "stop_use",
+          "close_container",
+          "interact_block",
+          "break_start",
+          "break_stop",
+          "break_abort",
+          "slot_click",
+          "respawn"
+        ]
+      }
+    },
+    "required": [
+      "operation_id"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "code",
+      "actual_ticks"
+    ]
+  },
+  "preconditions": [
+    "valid environment and actor sessions",
+    "live actor except native respawn",
+    "native distance cooldown and resource checks"
+  ],
+  "description": "Use native player inventory, blocks or respawn operations."
+}

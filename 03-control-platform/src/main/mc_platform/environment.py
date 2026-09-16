@@ -5,7 +5,7 @@ from .tasks import TaskEvaluator
 
 async def environment(service, request, operation, world):
     wid=world.world_uuid
-    read=operation in {"Observe","GetEvents","GetOccupancy","DistanceBetween","NearestSpeciesToPoint","GetStorage","GetRegionSnapshot","GetSpawnConfig","GetAdvancements"}
+    read=operation in {"Observe","GetEvents","GetOccupancy","DistanceBetween","NearestSpeciesToPoint","GetStorage","GetRegionSnapshot","GetSpawnConfig","GetAdvancements","GetCapabilities"}
     rgb=request.args.get("observation",{}).get("rgb")
     if read and not rgb:
         return await service.router.invoke(request,operation)
