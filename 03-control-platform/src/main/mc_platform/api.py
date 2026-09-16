@@ -56,4 +56,6 @@ def application(registry, control, manager=None):
     if manager:
         from .instance_api import install
         install(app, manager)
+    from .broadcasts import install as broadcasts
+    broadcasts(app,control)
     return app

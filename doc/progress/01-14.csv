@@ -3,7 +3,7 @@ requirement,new_status,evidence,remaining
 02,PARTIAL,fan-out/capabilities-native.json;fan-out/camera-reconnect.json,eight/ten module profiles registered on two worlds; all feature switches and packaging acceptance incomplete
 03,PARTIAL,fan-out/live-revive.json,all identity and persistence cases
 04,PARTIAL,fan-out/human-prototype.json;fan-out/camera-reconnect.json,A restart plus B ten Steps passed; remote lifecycle and full recovery incomplete
-05,PARTIAL,fan-out/capabilities-native.json,storage activation verified; broadcasts other feature activation and job isolation incomplete
+05,PARTIAL,fan-out/capabilities-native.json;fan-out/broadcast-native.json,storage activation and dual-world broadcasts verified; other feature activation and full job isolation incomplete
 06,PARTIAL,fan-out/stream-limit-result.json,LAN and full routing acceptance
 07,PARTIAL,fan-out/mcp-handoff.json,neutral physics and environment handoff matrix
 08,PARTIAL,fan-out/mcp-generated-capabilities.json,six controller sources full capability/config schemas and world-specific runtime switches incomplete
