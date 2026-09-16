@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"mc_camera","version":"dev","name":"Minecraft Camera","environment":"client","entrypoints":{"client":["mc.camera.CameraMod"]},"mixins":["mc-camera.mixins.json"],"depends":{"fabricloader":">=0.16.14","minecraft":"1.21.1","fabric-api":"*"}}

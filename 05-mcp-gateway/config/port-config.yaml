@@ -1,0 +1,6 @@
+ports:
+  - port: 8444
+    purpose: MCP HTTPS
+    policy: public
+    enable_whitelist: false
+    whitelist: ''
