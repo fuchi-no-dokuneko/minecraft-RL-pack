@@ -54,6 +54,7 @@ public final class Core {
         Readiness.begin(this);
     }
     public void before() {
+        ResetCommand.tick(this);
         if(!ready) {
             if(Readiness.complete(this)) {actors.reset();metrics.reset();ready=true;driver.start();}
             return;

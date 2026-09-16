@@ -25,7 +25,8 @@ public final class RegionBuilder {
         if(RegionFields.entities(fields))EntityRecords.add(c,r,rows);
         if(fields.contains("scheduled_updates"))ScheduledRecords.add(c,r,rows);
         var state=c.snapshot();if(fields.contains("module_state"))rows.add(Events.fields("kind","module_state","state",state));
-        var coverage=RegionFields.coverage(fields,w.getChunkManager().getLightingProvider().hasUpdates());
+        var light=w.getChunkManager().getLightingProvider();
+        var coverage=RegionFields.coverage(fields,LightingWork.of(light).pending(light));
         var meta=Events.fields("region",r.json(),"coverage",coverage,"total_records",rows.size(),
             "gaps",new String[]{"Full custom state and persistence adapters remain incomplete"},"native_time",w.getTime());
         for(String key:new String[]{"world_uuid","incarnation","episode_id","tick","snapshot_id"})meta.add(key,state.get(key));

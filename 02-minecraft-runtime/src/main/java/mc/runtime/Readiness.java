@@ -10,6 +10,8 @@ public final class Readiness {
         Scene.build(c.server.getOverworld());c.cycle.reset();
     }
     public static boolean complete(Core core) {
+        var light=core.server.getOverworld().getChunkManager().getLightingProvider();
+        if(LightingWork.of(light).pending(light))return false;
         var manager=((WorldEntities)core.server.getOverworld()).entities();
         for(int x=-1;x<=0;x++)for(int z=-1;z<=0;z++)
             if(!manager.isLoaded(ChunkPos.toLong(x,z)))return false;

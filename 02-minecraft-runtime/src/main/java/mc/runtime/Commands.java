@@ -8,7 +8,7 @@ public final class Commands {
     final Core core;
     private final Map<String,JsonObject> results=new LinkedHashMap<>();
     public long sequence;
-    public Commands(Core core) { this.core=core; }
+    public Commands(Core c){core=c;}
     public JsonObject ok() {
         var j=new JsonObject();j.addProperty("code","OK");j.add("observation",core.snapshot());return j;
     }
@@ -18,9 +18,10 @@ public final class Commands {
         core.driver.send("result",p.getOperation(),result,p.getIdentity().getRequestId());
     }
     public void accept(WorldPacket p) {
-        String id=p.getIdentity().getRequestId();
+        var id=p.getIdentity().getRequestId();
         if(results.containsKey(id)){reply(p,results.get(id));return;}
         try {
+            if(ResetCommand.busy())throw new IllegalArgumentException("BUSY");
             if(p.getIdentity().getCommandSeq()<=sequence)throw new IllegalArgumentException("STALE_REQUEST");
             sequence=p.getIdentity().getCommandSeq();
             if(!p.getIdentity().getWorldUuid().equals(core.worldId)||p.getIdentity().getIncarnation()!=core.incarnation)
@@ -39,12 +40,12 @@ public final class Commands {
                 case "Step" -> StepCommand.run(core,p,args);
                 case "Act" -> reply(p,PlayActions.submit(core,p,args));
                 case "SetConfig","SetFeature","SetCamera","GetCameras" -> reply(p,FeatureCommands.apply(core,p.getOperation(),args));
-                case "Reset" -> {Reset.apply(core,args);reply(p,ok());}
+                case "Reset" -> ResetCommand.run(core,p,args);
                 default -> { Ownership.apply(core,p.getOperation(),args);reply(p,ok()); }
             }
         } catch(Exception error) {
-            var j=new JsonObject();j.addProperty("code",error instanceof IllegalArgumentException?
-                error.getMessage():"CONFIG_INVALID");j.addProperty("actual_ticks",0);reply(p,j);
+            var j=Events.fields("code",error instanceof IllegalArgumentException?
+                error.getMessage():"CONFIG_INVALID","actual_ticks",0);reply(p,j);
         }
     }
 }

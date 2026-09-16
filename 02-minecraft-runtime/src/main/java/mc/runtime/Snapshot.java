@@ -6,7 +6,7 @@ import java.util.*;
 public final class Snapshot {
     public static JsonObject build(Core c) {
         var s=Events.fields("world_uuid",c.worldId,"incarnation",c.incarnation,"episode_id",c.episode,
-            "tick",c.clock.tick,"snapshot_id",UUID.randomUUID().toString(),"ready",c.ready,"mode",c.clock.mode,
+            "tick",c.clock.tick,"snapshot_id",UUID.randomUUID().toString(),"ready",c.ready&&!ResetCommand.busy(),"mode",c.clock.mode,
             "required_chunks",Readiness.chunks(),"ready_chunks",Readiness.chunks(),"actors",c.actors.snapshot(),
             "visited_cells",c.metrics.visited(),"castle_blocks",Scene.structure.size(),"day_cycle",c.cycle.json(),
             "effective_config",c.rules.data,"ground_souls",c.souls.groundTotal(),"damage_ledger",c.damage.json());

@@ -2,7 +2,7 @@ requirement,new_status,evidence,remaining
 34,PARTIAL,fan-out/live-revive.json,weapon snapshots and full source region matrix
 35,PARTIAL,fan-out/metrics-native.json,complete dimension and tie cases
 36,PARTIAL,fan-out/metrics-native.json,full death revisit and reset cases
-37,PARTIAL,fan-out/region-native.json,complete custom module state and full internal adapter matrix
+37,PARTIAL,fan-out/reset-cycles-result.json,native light fences tested; full custom state and internal adapters pending
 38,PARTIAL,fan-out/map-web-uat.json;fan-out/map-6fa5-current.png,dynamic historical-trail cases and full terrain material rendering
 39,PARTIAL,fan-out/camera-tracking-views.json;fan-out/camera-revival-views.json;fan-out/mcp-camera-tools.json,observer parity and native free-view input
 40,PARTIAL,fan-out/pixel-target-summary.json;fan-out/resource-isolation-results.json;fan-out/rgb-model.json;fan-out/rgb-timeout.json,corrupt installed asset and extended scene image cases
