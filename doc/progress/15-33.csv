@@ -12,7 +12,7 @@ requirement,new_status,evidence,remaining
 25,PARTIAL,fan-out/live-game-time.json,all CD and potion race cases
 26,IMPLEMENTED_UNVERIFIED,,sun lava bonus stage and damage source cases
 27,PARTIAL,fan-out/human-prototype.json,full vanilla player capability matrix
-28,NOT_IMPLEMENTED,,patrol combat return and weapon eligibility
+28,PARTIAL,fan-out/patrol-native.json;fan-out/patrol-combat.json;fan-out/patrol-revenge.json,village anger parity ranged AI swimming baseline persistence and full equipment controls incomplete
 29,PARTIAL,fan-out/human-prototype.json,runtime switch and vanilla hunger comparison
 30,PARTIAL,fan-out/storage-native.json;fan-out/storage-pages.json;fan-out/storage-restart.json,manual UI and full inventory persistence; pagination tested 10000 component records of one item ID
 31,PARTIAL,fan-out/advancements-native.json,native root and custom trade progress handoff respawn Reset passed; full persistence baseline and condition coverage incomplete

@@ -9,7 +9,7 @@ public final class Simulation {
         core.storage.apply();
         for(var actor:List.copyOf(core.actors.all.values()))Operations.run(core,actor);
         core.spawns.tick();
-        Hunger.apply(core);core.actors.inputs();core.actors.simulateHumans();
+        Hunger.apply(core);core.actors.inputs();PatrolSystem.tick(core);core.actors.simulateHumans();
     }
     public static void finish(Core core) {
         TntCannon.advance(core);Hunger.apply(core);core.life.capture();core.metrics.update();core.clock.finish();

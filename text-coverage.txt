@@ -1,13 +1,7 @@
-01-contracts-sdk: Input rejection cases passed; Java/Python/TypeScript bindings generated / 輸入拒絕案例通過；三種語言綁定已產生，TS尚待接入頁面。
-02-minecraft-runtime: Native stepping, player quota, 20/20 routes, summon/revive, soul transfer and day/refill tests passed / 原生步進、玩家配額、二十回合路線、召喚復活、資源及日夜補給通過；完整玩家能力未驗收。
-03-control-platform: Sixteen contracts/platform unit cases; two real worlds and frame routing exercised / 合約及平台十六個單元案例，兩個真實世界與影格路由已測。
-04-rl-toolkit: Gym/SB3 checks, 1000 real steps, DQN update and 100 loaded actions passed / 環境檢查、千次步進、DQN更新及載入百次動作通過；DQN十萬筆訓練及載入20/20通過；PPO與自訂策略成功率未驗收。
-05-mcp-gateway: Real HTTPS MCP move, handoff and old-session rejection passed / 真實MCP移動、交接與舊會話拒絕通過；投藥未验收。
-06-camera-runtime: Real OpenGL FrameFence, six static poses and frozen RGB Observe passed; first-person self mask verified visually / 原生同步取圖、六種靜態視角及凍結RGB觀測通過，自身模型排除已檢視；完整視覺驗收未完成。
-07-webui: Headful browser selected both real worlds and saved screenshots / 有視窗瀏覽器切換兩個真實世界並保存截圖；地形圖及完整頁面未完成。
-02 storage: Native atomic competition, components, switches, 10000 record pages and normal restart passed / 原生競爭交易、元件、開關、萬筆分頁及正常重啟通過；完整背包持久化未完成。
-02 items/TNT: Native crafting, equip, preserved components, living pass-through, sweep, range, cooldown and self/friendly damage passed / 原生合成裝備、元件、穿越、掃掠、射程冷卻及自傷友傷通過；完整使用者操作未驗收。
-02 region: Native container/fluid schedule/entity pages stayed at tick5 while PLAY reached29; two material mappings and Reset passed / 容器排程實體分頁保持tick5、世界至29；兩組材料及重置通過，自訂狀態缺口明示。
-07 map: Headful two-world layer changes and 1024/2048 score invariance passed using native snapshots / 有視窗雙世界圖層切換與兩種解析度分數不變通過；動態歷史軌跡仍待驗收。
-02 spawns: Native 120 attempts/31 successes, caps, effects, item use and shared summon/revive ledger passed / 原生120次嘗試31成功、上限效果物品與召喚復活帳本通過；完整生成對照未完成。
-02 advancements: Native individual criteria, trade reward, handoff, respawn and Reset passed / 原版個體成就、交易獎勵、交接重生及重置通過；跨程序持久化未完成。
+01-contracts-sdk: Native readiness/input cases and generated Java/Python/TS bindings checked; TS consumer coverage incomplete / 就緒輸入案例及三語綁定已測；TS使用覆蓋未齊。
+02-minecraft-runtime: Real Minecraft, no game mock: stepping, routes, potions, economy, storage, items/TNT, snapshots, spawning, advancements and patrol tested; full parity/reset/persistence incomplete / 真實遊戲步進路線、技能經濟、TNT快照、生成成就巡邏已測；完整對照重置持久化未完成。
+03-control-platform: Sixteen contracts/platform unit cases use in-memory services; two real worlds, TLS, request history, SSE cursor and frame routing exercised / 十六個單元案例使用記憶體服務；雙世界TLS、請求紀錄、事件游標及影格路由已測。
+04-rl-toolkit: Real Gym/SB3 checks, 1000 steps, 100000-transition DQN and loaded 20/20 policy; PPO/custom updates tested; multiworld sampling incomplete / 真實環境千步、十萬筆DQN及載入20/20通過；PPO自訂更新已測，多世界採樣未完成。
+05-mcp-gateway: Real HTTPS MCP movement, handoff and old-session rejection passed; full gameplay tool coverage incomplete / 真實MCP移動交接與舊會話拒絕通過，完整玩法工具未驗收。
+06-camera-runtime: Real OpenGL FrameFence, six static poses, frozen 256 RGB and CNN update tested; full projection/tracking/texture parity incomplete / 原生同步影格、六靜態視角、凍結RGB及CNN已測；完整投影追蹤材質對照未完成。
+07-webui: Headful browser tested two native worlds, terrain/species layers and 1024/2048 score invariance; full pages/SSE recovery incomplete / 有視窗瀏覽器已測雙世界、地形物種與兩解析度分數不變；完整頁面事件復原未完成。

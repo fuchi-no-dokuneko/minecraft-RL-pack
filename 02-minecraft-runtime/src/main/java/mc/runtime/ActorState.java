@@ -12,6 +12,7 @@ public final class ActorState {
     public boolean jump,sprint,sneak;
     public final SkillState skills=new SkillState();
     public final AchievementJournal achievements=new AchievementJournal();
+    public PatrolState patrol=new PatrolState();
     public ActorState(String id,String species,LivingEntity entity) {
         this.id=id;this.species=species;this.entity=entity;
     }
@@ -25,6 +26,7 @@ public final class ActorState {
         j.addProperty("actor_session_id",session);
         j.addProperty("yaw",entity.getYaw());j.addProperty("pitch",entity.getPitch());
         if(entity instanceof HumanPlayer player) {
+            j.add("patrol",patrol.json(RuntimeMod.active));
             j.add("inventory",ItemData.inventory(RuntimeMod.active,player));
             j.add("player_screen",PlayerView.read(RuntimeMod.active,player));
             j.addProperty("attack_damage",player.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.GENERIC_ATTACK_DAMAGE));
