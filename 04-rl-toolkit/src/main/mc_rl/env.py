@@ -1,22 +1,18 @@
 import gymnasium as gym
-import numpy as np
 from mc_contracts.client import Client
 from mc_contracts.heartbeat import Heartbeat
-from .observations import castle
+from .observations import castle, castle_space
 
 
 class CastleEnv(gym.Env):
-    metadata = {"render_modes": []}
-    def __init__(self, world_uuid, url="https://127.0.0.1:8443"):
+    def __init__(self, world_uuid, url="https://127.0.0.1:8443", job_id="gym"):
         self.client = Client(url)
         self.world = next(w for w in self.client.worlds() if w["world_uuid"] == world_uuid)
-        self.session = self._call("AcquireEnvironment", {"job_id": "gym", "mode": "TRAINING"})["env_session_id"]
+        self.session = self._call("AcquireEnvironment", {"job_id": job_id, "mode": "TRAINING"})["env_session_id"]
         self.leases = []
         self.heartbeat = Heartbeat(self.world, self.session, self.leases, url)
         self.action_space = gym.spaces.Discrete(5)
-        self.observation_space = gym.spaces.Box(
-            np.array([0]*3+[-np.inf]*3+[-1]*3, dtype=np.float32),
-            np.array([1]*3+[np.inf]*3+[1]*3, dtype=np.float32))
+        self.observation_space = castle_space()
 
     def _call(self, method, args=None):
         result = self.client.call(self.world, method, args, getattr(self, "session", ""))
@@ -32,7 +28,9 @@ class CastleEnv(gym.Env):
 
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
-        self._call("Reset", {"seed": 11 if seed is None else seed, "scene": "castle_smoke"})
+        value = int(self.np_random.integers(0, 2**63-1)) if seed is None else seed
+        self.reset_seed = value
+        self._call("Reset", {"seed": value, "scene": "castle_smoke"})
         self.actor = self.world["actors"][0]["actor_uuid"]
         if not self.leases:
             lease = self._call("AcquireActor", {"actor_uuid": self.actor, "controller_id": "gym"})
@@ -47,6 +45,7 @@ class CastleEnv(gym.Env):
         result = self._call("Step", dict(expected_tick=self.world["tick"], n_ticks=10, actions=[frame],
                             observation=getattr(self,"observation_spec",{})))
         self.last_transition = result
+        result["episode_seed"] = self.reset_seed
         info = {key:result[key] for key in ("world_uuid", "tick_start", "tick_end",
                  "actual_ticks", "end_reason", "reward_terms", "new_cells")}
         return self.observation(), result["reward"], result["terminated"], result["truncated"], info

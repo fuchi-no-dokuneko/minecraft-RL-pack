@@ -3,7 +3,7 @@ from pathlib import Path
 from gymnasium.utils.env_checker import check_env
 from mc_rl.env import CastleEnv
 
-world = json.loads(Path("02-minecraft-runtime/data/a/instance.json").read_text())["world_uuid"]
+world = json.loads(Path("02-minecraft-runtime/data/b/instance.json").read_text())["world_uuid"]
 env = CastleEnv(world)
 trace = Path("fan-out/gym-transitions.jsonl").open("w")
 try:

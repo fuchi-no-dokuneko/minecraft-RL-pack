@@ -1,4 +1,10 @@
 import numpy as np
+from gymnasium.spaces import Box
+
+
+def castle_space():
+    return Box(np.array([0]*3+[-np.inf]*3+[-1]*3, dtype=np.float32),
+               np.array([1]*3+[np.inf]*3+[1]*3, dtype=np.float32))
 
 
 def castle(actor):

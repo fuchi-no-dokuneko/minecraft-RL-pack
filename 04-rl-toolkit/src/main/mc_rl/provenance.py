@@ -24,12 +24,14 @@ class ProvenanceCallback(BaseCallback):
     def _on_step(self):
         transitions = self.training_env.get_attr("last_transition")
         rows = []
-        for info, raw in zip(self.locals["infos"], transitions, strict=True):
+        for index, (info, raw) in enumerate(zip(self.locals["infos"], transitions, strict=True)):
             identity = dict(job_id=self.job_id, world_uuid=raw["world_uuid"],
                 episode_id=raw["observation"]["episode_id"],
                 tick_start=raw["tick_start"], tick_end=raw["tick_end"])
             info["provenance"] = identity
-            rows.append(identity)
+            rows.append(dict(identity, seed=raw.get("episode_seed"),
+                action=np.asarray(self.locals["actions"][index]).tolist(),
+                reward=float(self.locals["rewards"][index]),end_reason=raw["end_reason"]))
         if self.path:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             with self.path.open("a") as stream:
