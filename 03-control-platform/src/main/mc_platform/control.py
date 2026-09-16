@@ -4,18 +4,21 @@ from mc_contracts.models import Step
 from .ownership import ownership
 from .tasks import TaskEvaluator
 from pydantic import ValidationError
+from .history import History
+from .request_log import recorded
+from .environment import environment
+from .frames import Frames
 
 
 class Control:
-    def __init__(self, registry, router, sessions):
+    def __init__(self, registry, router, sessions, history=None):
         self.registry, self.router, self.sessions = registry, router, sessions
         self.requests, self.evaluators = {}, {}
+        self.history = history or History()
+        self.busy,self.frames=set(),Frames()
 
     async def call(self, request, operation):
-        key = request.world_uuid, request.incarnation, request.request_id
-        if key not in self.requests:
-            self.requests[key] = asyncio.create_task(self.execute(request, operation))
-        return await asyncio.shield(self.requests[key])
+        return await recorded(self, request, operation)
 
     async def execute(self, request, operation):
         try:
@@ -25,6 +28,8 @@ class Control:
             if request.episode_id != w.info.get("episode_id"):
                 raise DomainError("STALE_EPISODE")
             if operation.startswith(("Acquire", "Release", "Transfer")):
+                if w.world_uuid in self.busy:
+                    raise DomainError("BUSY",actual_ticks=0)
                 result = await ownership(self, request, operation)
             elif operation == "Heartbeat":
                 self.sessions.environment(w.world_uuid, request.env_session_id)
@@ -32,24 +37,7 @@ class Control:
                     self.sessions.actor(w.world_uuid, a["actor_uuid"], a["actor_session_id"])
                 result = {"code": "OK"}
             else:
-                if operation != "Observe":
-                    self.sessions.environment(w.world_uuid, request.env_session_id)
-                if operation == "Step":
-                    step = Step.model_validate(request.args)
-                    for a in step.actions:
-                        self.sessions.actor(w.world_uuid, a.actor_uuid, a.actor_session_id)
-                    request.args = step.model_dump(exclude_none=True)
-                    if w.world_uuid not in self.evaluators:
-                        task = TaskEvaluator()
-                        task.reset(w.info)
-                        self.evaluators[w.world_uuid] = task
-                result = await self.router.invoke(request, operation)
-                if result["code"] == "OK" and operation in {"Step", "Reset"}:
-                    evaluator = self.evaluators.setdefault(w.world_uuid, TaskEvaluator())
-                    if operation == "Reset":
-                        evaluator.reset(result["observation"])
-                    else:
-                        result = evaluator.evaluate(result)
+                result = await environment(self,request,operation,w)
             return dict(result, request_id=request.request_id, world_uuid=w.world_uuid)
         except DomainError as error:
             return dict(error.result(), request_id=request.request_id)

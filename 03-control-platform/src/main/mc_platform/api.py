@@ -17,6 +17,13 @@ def application(registry, control, manager=None):
     async def worlds():
         return {"worlds": registry.listing()}
 
+    @app.post("/api/frames")
+    async def frame_ready(frame: dict):
+        world=registry.get(frame.get("world_uuid"))
+        if frame.get("incarnation")!=world.incarnation or frame.get("episode_id")!=world.info.get("episode_id") or frame.get("tick",-1)<world.info.get("tick",0):
+            raise DomainError("OBSERVATION_UNAVAILABLE",reason="stale frame")
+        return await control.frames.receive(frame)
+
     @app.post("/api/worlds/{world_uuid}/{operation}")
     async def operate(world_uuid: str, operation: str, request: Request):
         if world_uuid != request.world_uuid:
@@ -37,21 +44,14 @@ def application(registry, control, manager=None):
             if task.cancelled() or task.exception():
                 return {"status": "OUTCOME_UNKNOWN"}
             return {"status": "COMPLETED", "result": task.result()}
-        return control.router.operation(world_uuid, request_id)
+        return control.history.lookup(world_uuid, request_id)
 
     @app.get("/api/events")
     async def events(request: HttpRequest, cursor: int = 0):
         cursor = int(request.headers.get("last-event-id", cursor))
 
-        async def stream():
-            nonlocal cursor
-            while not await request.is_disconnected():
-                for event in registry.events[cursor:]:
-                    cursor += 1
-                    yield f'id: {cursor}\ndata: {json.dumps(event)}\n\n'
-                yield ": heartbeat\n\n"
-                await asyncio.sleep(0.25)
-        return StreamingResponse(stream(), media_type="text/event-stream")
+        from .event_stream import stream
+        return StreamingResponse(stream(registry,request,cursor), media_type="text/event-stream")
 
     if manager:
         from .instance_api import install

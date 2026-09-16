@@ -44,7 +44,8 @@ class CastleEnv(gym.Env):
         dx,dz = [(0,0),(0,-1),(0,1),(1,0),(-1,0)][int(action)]
         frame = dict(actor_uuid=self.actor, actor_session_id=self.actor_session,
                      move=dict(world_dx=dx, world_dz=dz))
-        result = self._call("Step", dict(expected_tick=self.world["tick"], n_ticks=10, actions=[frame]))
+        result = self._call("Step", dict(expected_tick=self.world["tick"], n_ticks=10, actions=[frame],
+                            observation=getattr(self,"observation_spec",{})))
         self.last_transition = result
         info = {key:result[key] for key in ("world_uuid", "tick_start", "tick_end",
                  "actual_ticks", "end_reason", "reward_terms", "new_cells")}

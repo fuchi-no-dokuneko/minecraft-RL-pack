@@ -1,0 +1,36 @@
+from mc_contracts.errors import DomainError
+from mc_contracts.models import Step
+from .tasks import TaskEvaluator
+
+
+async def environment(service, request, operation, world):
+    wid=world.world_uuid
+    read=operation in {"Observe","GetEvents"}
+    rgb=request.args.get("observation",{}).get("rgb")
+    if read and not rgb:
+        return await service.router.invoke(request,operation)
+    if not read:
+        service.sessions.environment(wid,request.env_session_id)
+    if wid in service.busy:
+        raise DomainError("BUSY",actual_ticks=0)
+    if operation=="Step":
+        step=Step.model_validate(request.args)
+        for actor in step.actions:
+            service.sessions.actor(wid,actor.actor_uuid,actor.actor_session_id)
+        request.args=step.model_dump(exclude_none=True)
+    service.busy.add(wid)
+    try:
+        task=service.evaluators.setdefault(wid,TaskEvaluator())
+        if operation=="Step" and not task.initialized:
+            task.reset(world.info)
+        result=await service.router.invoke(request,operation)
+        if result["code"]=="OK":
+            if operation=="Reset":
+                task.reset(result["observation"])
+            elif operation=="Step":
+                result=task.evaluate(result)
+            if rgb:
+                result=await service.frames.attach(result)
+        return result
+    finally:
+        service.busy.discard(wid)

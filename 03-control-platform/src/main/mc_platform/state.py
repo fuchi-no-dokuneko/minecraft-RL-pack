@@ -1,6 +1,7 @@
 import asyncio
 from dataclasses import dataclass, field
 from mc_contracts.errors import DomainError
+from collections import deque
 
 
 @dataclass
@@ -18,13 +19,15 @@ class World:
 class Registry:
     def __init__(self):
         self.worlds = {}
-        self.events = []
+        self.events = deque(maxlen=10000)
+        self.event_counter = 0
 
     def register(self, identity, info):
         old = self.worlds.get(identity.world_uuid)
         if old and old.incarnation >= identity.incarnation and old.connected:
             raise DomainError("CONTROL_CONFLICT", reason="incarnation already linked")
         w = World(identity.world_uuid, identity.incarnation, info)
+        w.sequence = info.get("command_seq", 0)
         self.worlds[w.world_uuid] = w
         self.event(w, "WORLD_REGISTERED", info)
         return w
@@ -36,9 +39,10 @@ class Registry:
         return w
 
     def event(self, w, kind, payload):
-        event = dict(event_id=str(len(self.events) + 1), world_uuid=w.world_uuid,
-                     incarnation=w.incarnation, episode_id=w.info.get("episode_id"),
-                     tick=w.info.get("tick", 0), event_type=kind, payload=payload)
+        self.event_counter += 1
+        event = dict(event_id=str(self.event_counter), world_uuid=w.world_uuid,
+                     incarnation=w.incarnation, episode_id=payload.get("episode_id",w.info.get("episode_id")),
+                     tick=payload.get("tick",w.info.get("tick",0)), event_type=kind, payload=payload)
         self.events.append(event)
         return event
 

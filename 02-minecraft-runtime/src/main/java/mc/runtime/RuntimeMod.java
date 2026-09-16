@@ -8,6 +8,7 @@ public final class RuntimeMod implements ModInitializer {
     public static volatile Core active;
     public void onInitialize() {
         Observers.install();
+        FrameSignals.install();
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             active = new Core(server);
             active.start();

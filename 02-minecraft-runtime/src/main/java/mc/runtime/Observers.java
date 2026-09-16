@@ -7,7 +7,8 @@ import net.minecraft.world.GameRules;
 public final class Observers {
     public static void install() {
         ServerPlayConnectionEvents.JOIN.register((handler,sender,server)->{
-            if(handler.player.getGameProfile().getName().equals("Observer")) {
+            String name=handler.player.getGameProfile().getName();
+            if(name.equals("Observer")||name.equals("Render_train")) {
                 handler.player.changeGameMode(GameMode.SPECTATOR);
                 handler.player.addCommandTag("mc_observer");
                 handler.player.requestTeleport(.5,85,-14.5);

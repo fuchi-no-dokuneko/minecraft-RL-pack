@@ -9,9 +9,12 @@ dependencies {
  modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.17+1.21.1'
 }
 java { toolchain.languageVersion=JavaLanguageVersion.of(21) }
+sourceSets.main.java.srcDir '../01-contracts-sdk/src/main/java'
+def cameraId=project.findProperty('cameraId')?:'uat'
 loom { runs { client {
- runDir '.local-tool-app/runtime'
- vmArg "-Dcamera.data=${project.file('data')}"
- programArgs '--username','Observer','--width','1600','--height','900'
- programArgs '--quickPlayMultiplayer','127.0.0.1:25565'
+ runDir ".local-tool-app/runtime-${cameraId}"
+ vmArg "-Dcamera.data=${project.file('data')}/${cameraId}"
+ vmArg "-Dcamera.id=${cameraId}"
+ programArgs '--username',cameraId=='uat'?'Observer':'Render_train','--width',cameraId=='uat'?'1600':'512','--height',cameraId=='uat'?'900':'512'
+ programArgs '--quickPlayMultiplayer',project.findProperty('serverAddress')?:'127.0.0.1:25565'
 } } }

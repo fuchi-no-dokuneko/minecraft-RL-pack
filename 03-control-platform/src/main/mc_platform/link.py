@@ -1,6 +1,6 @@
 import asyncio
 import grpc
-from mc_contracts.wire import body
+from mc_contracts.wire import body, packet
 from mc_contracts.errors import DomainError
 from mcwire.world_pb2_grpc import WorldLinkServicer
 
@@ -40,7 +40,9 @@ class Link(WorldLinkServicer):
                         item.identity.incarnation != w.incarnation):
                     continue
                 payload = body(item)
-                if item.kind == "result":
+                if item.kind == "heartbeat":
+                    await w.queue.put(packet("heartbeat","",{},world_uuid=w.world_uuid,incarnation=w.incarnation))
+                elif item.kind == "result":
                     future = w.pending.get(item.identity.request_id)
                     if future and not future.done():
                         future.set_result(payload)

@@ -14,6 +14,7 @@ from .link import Link
 from .api import application
 from .instances import InstanceManager
 from .expiry import sweep
+from .history import History
 
 
 async def main():
@@ -21,7 +22,7 @@ async def main():
     data = app / "data"
     registry = Registry()
     router = Router(registry)
-    control = Control(registry, router, Sessions())
+    control = Control(registry, router, Sessions(), History(data / "operations.sqlite3"))
     expiry = asyncio.create_task(sweep(control))
     manager = InstanceManager(app.parent)
     rpc = grpc.aio.server()

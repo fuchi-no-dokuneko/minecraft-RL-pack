@@ -3,12 +3,23 @@ from pathlib import Path
 import subprocess
 import sys
 import yaml
+from .relay import start
 
 app = Path(os.environ["MC_APP"])
 config = yaml.safe_load((app / "config/content-config/camera.yaml").read_text())
+context = os.environ.get("MC_CONTEXT") or "uat"
+data=app/"data"/context
+data.mkdir(parents=True,exist_ok=True)
 import json
 x,y,z = config["position"]
-(app / "data/camera.json").write_text(json.dumps(dict(config,x=x,y=y,z=z)))
+(data / "camera.json").write_text(json.dumps(dict(config,x=x,y=y,z=z)))
+runtime=app/".local-tool-app"/f"runtime-{context}"
+runtime.mkdir(exist_ok=True)
+options=runtime/"options.txt"
+if not options.exists():
+    options.write_text("onboardAccessibility:false\nlang:en_us\nnarrator:0\ntutorialStep:none\npauseOnLostFocus:false\nmaxFps:60\nguiScale:2\nresourcePacks:[]\n")
+lines=[line for line in options.read_text().splitlines() if not line.startswith(("fullscreen:","gamma:"))]
+options.write_text("\n".join(lines)+f"\nfullscreen:{'true' if context=='uat' else 'false'}\ngamma:1.0\n")
 env = dict(os.environ)
 import psutil
 for process in psutil.process_iter(["name", "cmdline", "uids"]):
@@ -17,4 +28,10 @@ for process in psutil.process_iter(["name", "cmdline", "uids"]):
         env.update(DISPLAY=args[1], XAUTHORITY=args[args.index("-auth")+1])
         break
 env.pop("WAYLAND_DISPLAY", None)
-raise SystemExit(subprocess.call([str(app / "build.sh"), "runClient"], env=env))
+stop,thread=start(data/"frames",config.get("control_url","https://127.0.0.1:8443"))
+try:
+    address=config.get("server_address","127.0.0.1:25565")
+    code=subprocess.call([str(app / "build.sh"),"runClient",f"-PcameraId={context}",f"-PserverAddress={address}"],env=env)
+finally:
+    stop.set();thread.join(6)
+raise SystemExit(code)

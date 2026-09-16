@@ -43,9 +43,12 @@ def main():
     parser.add_argument("--stop", action="store_true")
     parser.add_argument("--status", action="store_true")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--context", choices=["uat", "train"], default="")
     args = parser.parse_args()
     data = args.app / "data"
-    data.mkdir(exist_ok=True)
+    if args.context:
+        data /= args.context
+    data.mkdir(parents=True, exist_ok=True)
     state = data / "process.json"
     p = owned(state)
     if args.stop:
@@ -58,7 +61,7 @@ def main():
         return
     from .ports import check_ports
     check_ports(args.app, args.force)
-    env = dict(os.environ, MC_APP=str(args.app))
+    env = dict(os.environ, MC_APP=str(args.app), MC_CONTEXT=args.context)
     with (data / "console.log").open("ab") as log:
         child = subprocess.Popen([sys.executable, "-m", args.module], cwd=args.app,
             env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)

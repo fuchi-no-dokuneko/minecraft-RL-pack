@@ -9,6 +9,10 @@ public final class CameraMod implements ClientModInitializer {
     public static JsonObject pose;
     private long modified=-1;
     public void onInitializeClient() {
+        ClientFence.install();
+        ClientTickEvents.END_CLIENT_TICK.register(client->ClientFence.apply(client));
+        net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.START.register(context->ClientFence.apply(net.minecraft.client.MinecraftClient.getInstance()));
+        net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.END.register(context->FrameCapture.capture(net.minecraft.client.MinecraftClient.getInstance()));
         var path=Path.of(System.getProperty("camera.data"),"camera.json");
         ClientTickEvents.END_CLIENT_TICK.register(client->{
             try {

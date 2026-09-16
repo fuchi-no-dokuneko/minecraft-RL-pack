@@ -19,6 +19,7 @@ dependencies {
  testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
 }
 sourceSets.main.proto.srcDir '../01-contracts-sdk/src/main/proto'
+sourceSets.main.java.srcDir '../01-contracts-sdk/src/main/java'
 protobuf {
  protoc { artifact='com.google.protobuf:protoc:3.25.5' }
  plugins { grpc { artifact='io.grpc:protoc-gen-grpc-java:1.68.1' } }

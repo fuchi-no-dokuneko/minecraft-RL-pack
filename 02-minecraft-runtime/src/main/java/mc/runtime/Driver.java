@@ -15,7 +15,10 @@ public final class Driver implements AutoCloseable {
     private volatile StreamObserver<WorldPacket> outbound;
     private volatile boolean closed;
     public Driver(Core core) { this.core = core; }
-    public void start() { network.execute(this::connect); }
+    public void start() {
+        network.execute(this::connect);
+        network.scheduleAtFixedRate(()->core.server.execute(()->send("heartbeat","",new JsonObject(),"")),1,1,TimeUnit.SECONDS);
+    }
     private void connect() {
         if (closed) return;
         try {
@@ -24,7 +27,7 @@ public final class Driver implements AutoCloseable {
                 Integer.getInteger("mc.port", 8443));
             channel = NettyChannelBuilder.forAddress(address).sslContext(tls).overrideAuthority("localhost").build();
             outbound = WorldLinkGrpc.newStub(channel).connect(new StreamObserver<>() {
-                public void onNext(WorldPacket p) { core.inbox.add(p); }
+                public void onNext(WorldPacket p) { if(p.getKind().equals("command"))core.inbox.add(p); }
                 public void onError(Throwable error) { System.err.println("WORLD_LINK_ERROR "+error);reconnect(); }
                 public void onCompleted() { reconnect(); }
             });

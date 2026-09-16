@@ -37,6 +37,7 @@ public final class Clock {
         result.addProperty("end_reason", reason);
         result.addProperty("terminated", reason.equals("SUCCESS")||reason.equals("ACTOR_DEAD"));
         result.addProperty("truncated", reason.equals("TIME_LIMIT"));
+        FrameSignals.send(core,request,result);
         core.commands.reply(request, result);
     }
 }

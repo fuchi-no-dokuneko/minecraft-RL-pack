@@ -1,6 +1,7 @@
 import asyncio
 from mc_contracts.errors import DomainError
 from mc_contracts.wire import packet
+from .history import prune
 
 
 class Router:
@@ -18,6 +19,7 @@ class Router:
             raise DomainError("STALE_EPISODE")
         task = asyncio.create_task(self.execute(w, request, operation))
         w.operations[request.request_id] = task
+        prune(w.operations)
         return await asyncio.shield(task)
 
     async def execute(self, w, request, operation):

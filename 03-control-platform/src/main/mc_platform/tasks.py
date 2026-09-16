@@ -14,8 +14,10 @@ class TaskEvaluator:
         self.definition = definition or TaskDefinition()
         self.visited = set()
         self.success_paid = False
+        self.initialized = False
 
     def reset(self, observation):
+        self.initialized = True
         self.visited = set(map(tuple, observation.get("visited_cells", [])))
         self.success_paid = False
 
