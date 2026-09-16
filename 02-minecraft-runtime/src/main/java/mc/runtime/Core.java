@@ -31,6 +31,7 @@ public final class Core {
     public final Metrics metrics;
     public final Occupancy occupancy=new Occupancy(this);
     public final SnapshotCache snapshots=new SnapshotCache();
+    public final Economy economy=new Economy(this);
     public final Driver driver;
     public final Commands commands;
     public final Queue<WorldPacket> inbox = new ConcurrentLinkedQueue<>();
@@ -56,18 +57,11 @@ public final class Core {
         }
         WorldPacket packet;
         while ((packet = inbox.poll()) != null) commands.accept(packet);
-        if (server.getTickManager().shouldTick()) {
-            boundary.simulating=true;
-            clock.tick++;cycle.tick();ReviveSchedule.tick(this);potions.refill();
-            for(var actor:List.copyOf(actors.all.values()))Operations.run(this,actor);
-            Hunger.apply(this);actors.inputs();actors.simulateHumans();
-        }
+        if (server.getTickManager().shouldTick()) Simulation.start(this);
     }
     public void after() {
         if(!ready)return;
-        if (server.getTickManager().shouldTick()) {
-            Hunger.apply(this);life.capture();metrics.update();clock.finish();
-        }
+        if (server.getTickManager().shouldTick()) Simulation.finish(this);
         boundary.simulating=false;
     }
     public JsonObject snapshot() {

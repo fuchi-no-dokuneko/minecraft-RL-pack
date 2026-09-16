@@ -17,8 +17,9 @@ public final class Reset {
         core.scene=scene;core.seed=seed;core.rules=rules;core.clock.tick=0;
         core.episode=UUID.randomUUID().toString();core.events.reset();core.randoms.reset();
         core.snapshots.clear();
+        core.economy.reset();
         core.life.deaths.clear();core.souls.ground.clear();core.damage.entries.clear();core.cycle.reset();
-        Scene.build(core.server.getOverworld());core.actors.reset();core.metrics.reset();
+        Scene.build(core.server.getOverworld());EconomyStations.build(core);core.actors.reset();core.metrics.reset();
         core.stops.reset(args);
     }
 }

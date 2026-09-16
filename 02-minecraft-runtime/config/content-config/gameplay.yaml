@@ -16,3 +16,20 @@ pickup_species: [skeleton_r, zombie_r, witch_r, creeper_r, human_r, human_s]
 enabled_species: [skeleton_r, zombie_r, witch_r, creeper_r]
 night_bonus: [5, 1, 1]
 hunger_enabled: true
+birth_soul_cost: 10
+birth_actor_kind: human_s
+birth_attribute_pools:
+  max_health: [{value: 20, weight: 1}, {value: 24, weight: 1}]
+  attack_damage: [{value: 1, weight: 1}, {value: 2, weight: 1}]
+  armor: [{value: 0, weight: 1}, {value: 2, weight: 1}]
+purchase_buckets:
+  - bucket_id: iron
+    min_souls: 10
+    items:
+      - {value: {item_id: 'minecraft:iron_sword', count: 1}, weight: 1}
+      - {value: {item_id: 'minecraft:iron_chestplate', count: 1}, weight: 1}
+  - bucket_id: diamond
+    min_souls: 20
+    items:
+      - {value: {item_id: 'minecraft:diamond_sword', count: 1}, weight: 1}
+      - {value: {item_id: 'minecraft:diamond_chestplate', count: 1}, weight: 1}

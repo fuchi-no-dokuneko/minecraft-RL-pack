@@ -1,0 +1,15 @@
+package mc.runtime;
+
+import java.util.List;
+
+public final class Simulation {
+    public static void start(Core core) {
+        core.boundary.simulating=true;
+        core.clock.tick++;core.cycle.tick();ReviveSchedule.tick(core);core.potions.refill();
+        for(var actor:List.copyOf(core.actors.all.values()))Operations.run(core,actor);
+        Hunger.apply(core);core.actors.inputs();core.actors.simulateHumans();
+    }
+    public static void finish(Core core) {
+        Hunger.apply(core);core.life.capture();core.metrics.update();core.clock.finish();
+    }
+}
