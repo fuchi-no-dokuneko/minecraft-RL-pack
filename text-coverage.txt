@@ -10,3 +10,4 @@
 02 region: Native container/fluid schedule/entity pages stayed at tick5 while PLAY reached29; two material mappings and Reset passed / 容器排程實體分頁保持tick5、世界至29；兩組材料及重置通過，自訂狀態缺口明示。
 07 map: Headful two-world layer changes and 1024/2048 score invariance passed using native snapshots / 有視窗雙世界圖層切換與兩種解析度分數不變通過；動態歷史軌跡仍待驗收。
 02 spawns: Native 120 attempts/31 successes, caps, effects, item use and shared summon/revive ledger passed / 原生120次嘗試31成功、上限效果物品與召喚復活帳本通過；完整生成對照未完成。
+02 advancements: Native individual criteria, trade reward, handoff, respawn and Reset passed / 原版個體成就、交易獎勵、交接重生及重置通過；跨程序持久化未完成。

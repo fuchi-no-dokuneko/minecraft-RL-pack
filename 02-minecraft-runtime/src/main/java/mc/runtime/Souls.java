@@ -29,5 +29,6 @@ public final class Souls {
         if(amount<1||a.skills.souls<amount)throw new IllegalArgumentException("INSUFFICIENT_RESOURCE");
         if(a!=b){int result=Math.addExact(b.skills.souls,amount);a.skills.souls-=amount;b.skills.souls=result;}
         core.events.emit("SOUL_TRADE",Events.fields("from",a.id,"to",b.id,"amount",amount));
+        if(a!=b)AchievementJournal.trade(core,a);
     }
 }

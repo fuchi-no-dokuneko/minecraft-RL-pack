@@ -14,7 +14,7 @@ public final class Actions {
             if(!seen.add(id))throw new IllegalArgumentException("CONFIG_INVALID");
             if(!a.session.equals(f.get("actor_session_id").getAsString())||a.session.isEmpty())
                 throw new IllegalArgumentException("CONTROL_CONFLICT");
-            if(!a.entity.isAlive())throw new IllegalArgumentException("ACTOR_DEAD");
+            if(!a.entity.isAlive()&&!HumanLife.respawnFrame(a,f))throw new IllegalArgumentException("ACTOR_DEAD");
             if(f.has("operation"))Operations.validate(core,a,f.getAsJsonObject("operation"));
             if(f.has("move")) {
                 var m=f.getAsJsonObject("move");double x=m.get("world_dx").getAsDouble(),z=m.get("world_dz").getAsDouble();

@@ -9,7 +9,13 @@ import net.minecraft.network.packet.c2s.common.SyncedClientOptions;
 public final class HumanPlayer extends ServerPlayerEntity {
     public long simulationUpdates;
     public HumanPlayer(MinecraftServer server,ServerWorld world,GameProfile profile) {
-        super(server,world,profile,SyncedClientOptions.createDefault());
+        this(server,world,profile,SyncedClientOptions.createDefault());
+    }
+    public HumanPlayer(MinecraftServer server,ServerWorld world,GameProfile profile,SyncedClientOptions options) {
+        super(server,world,profile,options);
+    }
+    @Override public void onDeath(net.minecraft.entity.damage.DamageSource source) {
+        super.onDeath(source);HumanLife.died(this);
     }
     @Override public boolean isLogicalSideForUpdatingMovement() { return true; }
     @Override public void tick() {

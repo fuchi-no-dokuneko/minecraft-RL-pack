@@ -10,6 +10,7 @@ public final class PlayerItems {
         if(!a.species.equals("human_r"))throw new IllegalArgumentException("ACTOR_KIND_UNSUPPORTED");
         var p=(HumanPlayer)a.entity;
         switch(args.get("operation_id").getAsString()) {
+            case "respawn" -> {if(p.isAlive())throw new IllegalArgumentException("ACTOR_ALIVE");}
             case "select_slot" -> integer(args,"slot",0,8);
             case "drop" -> {if(args.has("all")&&!args.getAsJsonPrimitive("all").isBoolean())bad();}
             case "use_item" -> ItemUse.validate(RuntimeMod.active,a);
@@ -30,6 +31,7 @@ public final class PlayerItems {
     public static void run(Core c,ActorState a,JsonObject args) {
         var p=(HumanPlayer)a.entity;String op=args.get("operation_id").getAsString();String result="SUCCESS";
         switch(op) {
+            case "respawn" -> HumanLife.respawn(c,a);
             case "select_slot" -> p.getInventory().selectedSlot=args.get("slot").getAsInt();
             case "drop" -> p.dropSelectedItem(args.has("all")&&args.get("all").getAsBoolean());
             case "stop_use" -> p.stopUsingItem();

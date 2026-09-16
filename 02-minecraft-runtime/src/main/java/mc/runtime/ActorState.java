@@ -11,6 +11,7 @@ public final class ActorState {
     public double dx,dz;
     public boolean jump,sprint,sneak;
     public final SkillState skills=new SkillState();
+    public final AchievementJournal achievements=new AchievementJournal();
     public ActorState(String id,String species,LivingEntity entity) {
         this.id=id;this.species=species;this.entity=entity;
     }
