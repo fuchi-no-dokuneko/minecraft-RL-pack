@@ -27,9 +27,9 @@ public final class Actions {
     public static void apply(Core core,JsonArray frames,String requestId) {
         core.economy.commit();
         core.storage.commit();
-        core.actors.clearInputs();
         for(var item:frames) {
             var f=item.getAsJsonObject();var a=core.actors.require(f.get("actor_uuid").getAsString());
+            Actors.clear(a);
             if(f.has("look")) {var l=f.getAsJsonObject("look");
                 float yaw=l.get("yaw").getAsFloat();
                 a.entity.setYaw(yaw);a.entity.setHeadYaw(yaw);a.entity.bodyYaw=yaw;

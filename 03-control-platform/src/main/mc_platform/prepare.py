@@ -15,7 +15,8 @@ def prepare(root, name, port):
         if target.exists() and not link.exists():
             link.symlink_to(target, target_is_directory=True)
     (run / "mods").mkdir(exist_ok=True)
-    shutil.copy2(app / "build/libs/minecraft-runtime-dev.jar", run / "mods/runtime.jar")
+    from .runtime_artifact import install
+    install(app / "build/libs/minecraft-runtime-dev.jar", run / "mods/runtime.jar")
     shutil.copy2(tools / "fabric-api.jar", run / "mods/fabric-api.jar")
     (run / "eula.txt").write_text("eula=true\n")
     rules = yaml.safe_load((app / "config/content-config/gameplay.yaml").read_text())

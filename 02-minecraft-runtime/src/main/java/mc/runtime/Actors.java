@@ -21,8 +21,12 @@ public final class Actors {
         if(entity==null)return null;return all.values().stream().filter(a->a.entity==entity).findFirst().orElse(null);
     }
     public void clearInputs() {
-        all.values().forEach(a->{a.dx=0;a.dz=0;a.jump=false;a.sprint=false;a.sneak=false;a.skills.operation=null;
-            a.entity.forwardSpeed=0;a.entity.sidewaysSpeed=0;a.entity.setJumping(false);});
+        all.values().forEach(Actors::clear);
+    }
+    public static void clear(ActorState a) {
+        a.dx=0;a.dz=0;a.jump=false;a.sprint=false;a.sneak=false;a.skills.operation=null;
+        a.entity.forwardSpeed=0;a.entity.sidewaysSpeed=0;a.entity.setJumping(false);
+        if(a.source.equals("EXTERNAL_ACTIVE"))a.source="EXTERNAL_WAIT";
     }
     public void inputs() {
         for(var a:all.values()) if(a.source.startsWith("EXTERNAL"))input(a);

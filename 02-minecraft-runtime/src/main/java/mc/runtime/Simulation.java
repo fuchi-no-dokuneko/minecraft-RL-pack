@@ -8,10 +8,11 @@ public final class Simulation {
         core.clock.tick++;core.cycle.tick();ReviveSchedule.tick(core);core.potions.refill();
         core.storage.apply();
         for(var actor:List.copyOf(core.actors.all.values()))Operations.run(core,actor);
+        PlayActions.applied(core);
         core.spawns.tick();
         Hunger.apply(core);core.actors.inputs();PatrolSystem.tick(core);core.actors.simulateHumans();
     }
     public static void finish(Core core) {
-        TntCannon.advance(core);Hunger.apply(core);core.life.capture();core.metrics.update();core.clock.finish();
+        TntCannon.advance(core);Hunger.apply(core);core.life.capture();core.metrics.update();PlayActions.expire(core);core.clock.finish();
     }
 }

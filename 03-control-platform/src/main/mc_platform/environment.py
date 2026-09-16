@@ -1,5 +1,5 @@
 from mc_contracts.errors import DomainError
-from mc_contracts.models import Step
+from mc_contracts.models import Step, Act
 from .tasks import TaskEvaluator
 
 
@@ -18,6 +18,11 @@ async def environment(service, request, operation, world):
         for actor in step.actions:
             service.sessions.actor(wid,actor.actor_uuid,actor.actor_session_id)
         request.args=step.model_dump(exclude_none=True)
+    if operation=="Act":
+        act=Act.model_validate(request.args)
+        actor=act.frame
+        service.sessions.actor(wid,actor.actor_uuid,actor.actor_session_id)
+        request.args=act.model_dump(exclude_none=True)
     service.busy.add(wid)
     try:
         task=service.evaluators.setdefault(wid,TaskEvaluator())

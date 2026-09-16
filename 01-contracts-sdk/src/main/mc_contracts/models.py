@@ -54,6 +54,11 @@ class Step(Strict):
     observation: dict = Field(default_factory=dict)
 
 
+class Act(Strict):
+    frame: ActionFrame
+    duration_ticks: int = Field(ge=1, le=10000)
+
+
 class Port(Strict):
     port: int = Field(ge=1024, le=65535)
     purpose: str
