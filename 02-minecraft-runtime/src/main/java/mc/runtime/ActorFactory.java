@@ -25,11 +25,12 @@ public final class ActorFactory {
                 case "creeper_r" -> new CreeperEntity(EntityType.CREEPER,world);
                 default -> throw new IllegalArgumentException("ACTOR_KIND_UNSUPPORTED");
             };
-            ((MobEntity)entity).setPersistent();world.spawnEntity(entity);
+            ((MobEntity)entity).setPersistent();
         }
         entity.refreshPositionAndAngles(x,64,z,180,0);
         entity.setHeadYaw(180);entity.bodyYaw=180;
         entity.addCommandTag("mc_actor");
+        if(entity instanceof MobEntity)world.spawnEntity(entity);
         return new ActorState(id,species,entity);
     }
 }

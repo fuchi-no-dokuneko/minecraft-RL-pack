@@ -21,7 +21,8 @@ public final class Actors {
         double[] positions={.5,-3,3,-7,7,10};
         for(int i=0;i<species.length;i++) {
             String id=UUID.nameUUIDFromBytes((core.worldId+":"+species[i]).getBytes()).toString();
-            var state=ActorFactory.create(core,id,species[i],positions[i],-14.5);
+            double[] start=core.scene.equals("castle_smoke")?CastleTemplate.start(core.seed):new double[]{positions[i],-14.5};
+            var state=ActorFactory.create(core,id,species[i],start[0],start[1]);
             if(previous.containsKey(id)) {state.session=previous.get(id).session;
                 state.source=state.session.isEmpty()?"BUILTIN":"EXTERNAL_WAIT";}
             all.put(id,state);

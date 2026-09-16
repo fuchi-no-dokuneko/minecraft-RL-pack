@@ -2,6 +2,7 @@ import gymnasium as gym
 import numpy as np
 from mc_contracts.client import Client
 from mc_contracts.heartbeat import Heartbeat
+from .observations import castle
 
 
 class CastleEnv(gym.Env):
@@ -27,14 +28,11 @@ class CastleEnv(gym.Env):
 
     def observation(self):
         actor = next(a for a in self.world["actors"] if a["actor_uuid"] == self.actor)
-        pos = np.array(actor["position"])
-        scale = np.array([32,32,32])
-        return np.concatenate([(pos-[-16,64,-16])/scale, actor["velocity"],
-            (np.array([.5,65,.5])-pos)/scale]).astype(np.float32)
+        return castle(actor)
 
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
-        self._call("Reset", {"seed": seed or 11})
+        self._call("Reset", {"seed": 11 if seed is None else seed, "scene": "castle_smoke"})
         self.actor = self.world["actors"][0]["actor_uuid"]
         if not self.leases:
             lease = self._call("AcquireActor", {"actor_uuid": self.actor, "controller_id": "gym"})
@@ -47,7 +45,10 @@ class CastleEnv(gym.Env):
         frame = dict(actor_uuid=self.actor, actor_session_id=self.actor_session,
                      move=dict(world_dx=dx, world_dz=dz))
         result = self._call("Step", dict(expected_tick=self.world["tick"], n_ticks=10, actions=[frame]))
-        return self.observation(), result["reward"], result["terminated"], result["truncated"], result
+        self.last_transition = result
+        info = {key:result[key] for key in ("world_uuid", "tick_start", "tick_end",
+                 "actual_ticks", "end_reason", "reward_terms", "new_cells")}
+        return self.observation(), result["reward"], result["terminated"], result["truncated"], info
 
     def close(self):
         self.heartbeat.close()

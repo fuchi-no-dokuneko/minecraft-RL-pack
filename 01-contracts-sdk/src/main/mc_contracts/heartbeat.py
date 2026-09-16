@@ -15,6 +15,8 @@ class Heartbeat:
         try:
             while not self.stop_event.wait(1):
                 result = client.call(self.world, "Heartbeat", {"actors": list(self.actors)}, self.env)
+                if result["code"] == "STALE_EPISODE":
+                    continue
                 if result["code"] != "OK":
                     self.error = result
                     return

@@ -15,6 +15,7 @@ public final class Ownership {
         if(!java.util.Set.of("AcquireActor","TransferActor","ReleaseActor").contains(operation))
             throw new IllegalArgumentException("ACTION_UNSUPPORTED");
         var a=core.actors.require(args.get("actor_uuid").getAsString());
+        if(!Species.controllable(a.species))throw new IllegalArgumentException("ACTOR_KIND_UNSUPPORTED");
         if(operation.equals("AcquireActor")) {
             if(!a.session.isEmpty())throw new IllegalArgumentException("CONTROL_CONFLICT");
             a.session=args.get("actor_session_id").getAsString();a.source="EXTERNAL_WAIT";

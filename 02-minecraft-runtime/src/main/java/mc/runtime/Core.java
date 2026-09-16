@@ -13,6 +13,7 @@ public final class Core {
     public String episode = UUID.randomUUID().toString();
     public String scene="castle_smoke";
     public boolean ready;
+    public long seed=11;
     public final Clock clock;
     public final Actors actors;
     public final Metrics metrics;
@@ -35,7 +36,7 @@ public final class Core {
         }
         WorldPacket packet;
         while ((packet = inbox.poll()) != null) commands.accept(packet);
-        if (clock.permit()) {actors.inputs();actors.simulateHumans();}
+        if (server.getTickManager().shouldTick()) {actors.inputs();actors.simulateHumans();}
     }
     public void after() {
         if(!ready)return;

@@ -7,6 +7,7 @@ import java.net.*;
 
 /** An in-process input endpoint; it never opens a TCP listener. */
 public final class LocalConnection extends ClientConnection {
+    private PacketListener localListener;
     public LocalConnection() { super(NetworkSide.SERVERBOUND); }
     @Override public boolean isOpen() { return true; }
     @Override public boolean isLocal() { return true; }
@@ -15,9 +16,13 @@ public final class LocalConnection extends ClientConnection {
     @Override public void send(Packet<?> packet) { }
     @Override public void send(Packet<?> packet,PacketCallbacks callback) { }
     @Override public void send(Packet<?> packet,PacketCallbacks callback,boolean flush) { }
+    @Override public void flush() { }
+    @Override public void submit(java.util.function.Consumer<ClientConnection> action) { action.accept(this); }
     @Override public <T extends PacketListener> void transitionInbound(NetworkState<T> state,T listener) {
-        setInitialPacketListener(listener);
+        localListener=listener;
     }
+    @Override public void setInitialPacketListener(PacketListener listener) { localListener=listener; }
+    @Override public PacketListener getPacketListener() { return localListener; }
     @Override public void transitionOutbound(NetworkState<?> state) { }
     @Override public void tryDisableAutoRead() { }
 }

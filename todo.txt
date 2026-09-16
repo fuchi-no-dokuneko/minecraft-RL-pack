@@ -1,10 +1,9 @@
-Implementation / 實作狀態: NEW; archived MVP results are not new-module evidence / 舊測試不作新模組證據。
-01 contracts: protocol, bindings, schemas, validation / 合約、綁定、驗證待完成。
-02 runtime: real Fabric Driver, clock, scene, six actors, all gameplay / 真實遊戲驅動、時鐘、場景、角色及玩法待完成。
-03 platform: world routing, ownership, lifecycle, TLS, reset and reward / 世界路由、控制權、生命週期、重置及計分待完成。
-04 RL: Gym, DQN, PPO, custom adapter and castle evaluation / 環境與模型及城堡評估待完成。
-05 MCP: shared capabilities, sessions and real game actions / 共用能力、會話與實際遊戲動作待完成。
-06 camera: native six modes, FrameFence, isolated RGB and textures / 原生六種鏡頭、同步及材質隔離待完成。
-07 WebUI: world facts, SSE, species map, configuration and camera / 世界資料、事件、物種圖及鏡頭待完成。
-Integration: 47 requirements, 141 criteria, GUI evidence and 1–2 world measurements / 完整驗收、圖形證據及一至兩服量測待完成。
-Capacity: 20–30 worlds and LAN require separate measurements; not tested here / 二十至三十服及跨機容量未量測。
+PARTIAL IMPLEMENTATION / 部分實作；尚未完成整份47項驗收。
+01: TypeScript bindings need consumer integration; capability/config coverage incomplete / TS綁定需接入，能力及設定合約未齊。
+02: Real Fabric stepping, castle and witch movement tested. Full reset, redstone parity, daylight, spawns, skills, souls, economy, patrol, TNT and full snapshots remain incomplete / 步進、城堡與女巫移動已測；完整重置、紅石、日夜、生成、技能、靈魂石、經濟、巡邏、TNT及完整快照未完成。
+03: Two worlds and TLS routing exercised. Durable command ordering, module activation, broadcasts, complete recovery and bounded retention remain incomplete / 雙世界與TLS路由已測；持久化順序、功能激活、廣播、完整復原及資料保留未完成。
+04: Gym live checks in progress. Model learning, export/load, multiworld sampling and castle policy threshold unverified / Gym實機測試中；模型訓練、載入、多世界採樣及策略門檻未驗收。
+05: Real MCP connection tested; tools need full capability generation, handoffs and gameplay coverage / MCP連線已測；完整能力工具、交接及玩法未完成。
+06: Native fixed camera works; six modes, framing guarantees, FrameFence, 256 RGB and texture isolation incomplete / 原生固定鏡頭可用；六種模式、構圖保證、同步影格及材質隔離未完成。
+07: World selector with real API tested. Full monitoring/settings pages, SSE recovery and species terrain map incomplete / 世界切換已測；完整頁面、設定、事件復原及地形物種圖未完成。
+Capacity: only 1–2 worlds authorized for this workstation test; no 20–30 world or LAN claim / 此機測試一至兩服，未驗證二十至三十服及跨機容量。
