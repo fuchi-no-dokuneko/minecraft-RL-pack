@@ -1,0 +1,6 @@
+ports:
+  - port: 8443
+    purpose: control HTTPS, gRPC, SSE, WebUI
+    policy: public
+    enable_whitelist: false
+    whitelist: ''

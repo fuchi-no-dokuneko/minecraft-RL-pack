@@ -1,0 +1,46 @@
+import asyncio
+import os
+from pathlib import Path
+import grpc
+import uvicorn
+from mcwire.world_pb2_grpc import add_WorldLinkServicer_to_server
+from mc_contracts.proxy import launch
+from mc_contracts.tls import certificate
+from .state import Registry
+from .router import Router
+from .sessions import Sessions
+from .control import Control
+from .link import Link
+from .api import application
+from .instances import InstanceManager
+from .expiry import sweep
+
+
+async def main():
+    app = Path(os.environ["MC_APP"])
+    data = app / "data"
+    registry = Registry()
+    router = Router(registry)
+    control = Control(registry, router, Sessions())
+    expiry = asyncio.create_task(sweep(control))
+    manager = InstanceManager(app.parent)
+    rpc = grpc.aio.server()
+    add_WorldLinkServicer_to_server(Link(registry), rpc)
+    rpc.add_insecure_port("unix:" + str(data / "grpc.sock"))
+    await rpc.start()
+    cert, key = certificate(data)
+    proxy = launch(app, cert, key)
+    server = uvicorn.Server(uvicorn.Config(application(registry, control, manager),
+        uds=str(data / "http.sock"), log_level="info"))
+    try:
+        await server.serve()
+    finally:
+        expiry.cancel()
+        await asyncio.gather(expiry, return_exceptions=True)
+        proxy.terminate()
+        await asyncio.to_thread(proxy.wait, 5)
+        await rpc.stop(2)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
