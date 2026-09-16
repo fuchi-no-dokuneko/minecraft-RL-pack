@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import grpc
 import uvicorn
+import yaml
 from mcwire.world_pb2_grpc import add_WorldLinkServicer_to_server
 from mc_contracts.proxy import launch
 from mc_contracts.tls import certificate
@@ -22,7 +23,9 @@ async def main():
     data = app / "data"
     registry = Registry(data / "event-cursor.txt")
     router = Router(registry)
-    control = Control(registry, router, Sessions(), History(data / "operations.sqlite3"))
+    config=yaml.safe_load((app / "config/config.yaml").read_text())
+    history=History(data / "operations.sqlite3",config.get("operation_result_retention",256))
+    control = Control(registry, router, Sessions(), history)
     expiry = asyncio.create_task(sweep(control))
     manager = InstanceManager(app.parent)
     rpc = grpc.aio.server()

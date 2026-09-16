@@ -7,5 +7,5 @@ PARTIAL IMPLEMENTATION / 部分實作；尚未完成整份47項驗收。
 06: Native RGB, three actors/six modes, revival tracking and MCP cameras tested. 1000 frames, textures, native controls and inventory crafting/equipment passed; recipe-book widgets, free-view input and observer parity pending / 原生RGB、三角色六視角與復活追蹤、MCP鏡頭、千張投影、材質、鍵鼠及背包合成裝備通過；配方書、自由視角與觀察端一致性未完成。
 07: Native browser monitoring/settings/SSE, resource charts and DQN metrics tested; full pages/settings incomplete / 原生瀏覽器監察設定、事件重連、資源及DQN曲線已測；完整頁面設定未完成。
 Capacity: only 1–2 worlds authorized for this workstation test; no 20–30 world or LAN claim / 此機測試一至兩服，未驗證二十至三十服及跨機容量。
-History: request database reached 1.87 GB; retention must preserve retry safety / 請求庫達1.87GB，保留策略須維持重送安全。
+History: compacted 1.98GB to 3.21MB; native retries passed; IDs still grow / 庫縮至3.21MB，原生重送通過；ID仍增長。
 Witch: moving targets, blocked command paths and other self abilities pending / 女巫移動目標、受阻指揮尋路及其他自身飲用條件待完成。

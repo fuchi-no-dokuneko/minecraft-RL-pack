@@ -1,2 +1,3 @@
 app: 03-control-platform
 data_dir: data
+operation_result_retention: 256
