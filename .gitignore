@@ -1,6 +1,8 @@
 /.local-tool/
 **/.local-tool-app/
 **/data/
+!/02-minecraft-runtime/src/shared/resources/data/
+!/02-minecraft-runtime/src/shared/resources/data/**
 **/.gradle/
 **/build/
 **/__pycache__/
