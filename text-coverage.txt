@@ -1,7 +1,7 @@
 01-contracts-sdk: Native readiness/input cases and generated Java/Python/TS bindings checked; TS consumer coverage incomplete / 就緒輸入案例及三語綁定已測；TS使用覆蓋未齊。
 02-minecraft-runtime: Real Minecraft, no game mock: stepping, routes, potions, economy, storage, items/TNT, snapshots, spawning, advancements patrol and 100 selected-state resets tested; full parity/C4/persistence incomplete / 真實遊戲步進路線、技能經濟、TNT快照、生成成就巡邏及百次選定狀態重置已測；完整對照C4持久化未完成。
 03-control-platform: Nineteen contracts/platform unit cases use in-memory services; two real worlds, TLS, request history, SSE cursor and frame routing exercised / 十九個單元案例使用記憶體服務；雙世界TLS、請求紀錄、事件游標及影格路由已測。
-04-rl-toolkit: Real Gym/SB3 checks, 1000 steps, 100000-transition DQN and loaded 20/20 policy; PPO/custom updates and two-world shared DQN/job isolation tested / 真實環境千步、十萬筆DQN及載入20/20通過；PPO自訂更新、雙世界共用DQN及任務隔離已測。
+04-rl-toolkit: Real Gym/SB3 checks, 1000 steps, 100000-transition DQN and loaded 20/20 policy; PPO/custom updates and two-world shared DQN/job isolation and capacity collector smoke tested / 真實環境千步、十萬筆DQN及載入20/20通過；PPO自訂更新、雙世界共用DQN、任務隔離及容量採集短測完成。
 05-mcp-gateway: Real HTTPS MCP movement, handoff and old-session rejection passed; full gameplay tool coverage incomplete / 真實MCP移動交接與舊會話拒絕通過，完整玩法工具未驗收。
 06-camera-runtime: Native OpenGL RGB, three actors/six modes, rendered poses, movement/death/revival and MCP camera controls tested; 1000 frames/textures and native keyboard/potion/human combat/handoff tested; observer parity pending / 原生RGB、鏡頭追蹤、千張投影、材質隔離及原生鍵鼠已測；觀察端一致性未完成。
 07-webui: Headful browser tested two native worlds, terrain/species layers and 1024/2048 score invariance; monitor panels, settings and SSE reconnect tested; restart cursors tested; full pages incomplete / 瀏覽器已測雙世界地圖、監察、設定與事件重連；重啟游標已測；完整頁面未完成。

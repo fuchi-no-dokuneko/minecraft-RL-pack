@@ -1,0 +1,33 @@
+import json
+from pathlib import Path
+import psutil
+from .gpu_usage import gpu_usage
+
+
+class Resources:
+    def __init__(self,root,names):
+        current=psutil.Process()
+        self.processes={current.pid:current}
+        files=[root/f'02-minecraft-runtime/data/{name}/instance.json' for name in names]
+        files += [root/'03-control-platform/data/process.json',root/'06-camera-runtime/data/uat/process.json']
+        for path in files:
+            if not path.exists():continue
+            info=json.loads(path.read_text())
+            try:
+                p=psutil.Process(info['pid'])
+                for process in [p,*p.children(recursive=True)]:
+                    if process.status()!='zombie':self.processes[process.pid]=process
+            except psutil.NoSuchProcess:pass
+        for p in self.processes.values():p.cpu_percent()
+        psutil.cpu_percent()
+
+    def read(self):
+        memory=psutil.virtual_memory();swap=psutil.swap_memory();processes={}
+        for pid,p in self.processes.items():
+            try:
+                processes[str(pid)]=dict(name=p.name(),rss=p.memory_info().rss,cpu_percent=p.cpu_percent(),created=p.create_time())
+            except psutil.NoSuchProcess:processes[str(pid)]=dict(missing=True)
+        counters=dict(line.split() for line in Path('/proc/vmstat').read_text().splitlines())
+        return dict(cpu_percent=psutil.cpu_percent(),ram_total=memory.total,ram_used=memory.total-memory.available,
+            swap_used=swap.used,swap_written=swap.sout,oom_kill=int(counters['oom_kill']) if 'oom_kill' in counters else None,
+            processes=processes,gpu=gpu_usage(self.processes))

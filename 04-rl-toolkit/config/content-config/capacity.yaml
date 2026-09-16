@@ -1,0 +1,12 @@
+warmup_seconds: 300
+measurement_seconds: 1800
+seed: 11
+step_ticks: 10
+action: 0
+observation: structured
+model: none
+replay_buffer: none
+minimum_transitions_per_second: 10
+maximum_step_p95_ms: 100
+maximum_ram_fraction: 0.9
+maximum_rss_growth: 1.05
