@@ -1,7 +1,7 @@
-01-contracts-sdk: Input rejection unit cases passed; generated Java/Python bindings compiled / 輸入拒絕單元案例通過，Java及Python綁定可用；TypeScript綁定待補。
-02-minecraft-runtime: Real Fabric freeze, Step1/10/100 and witch movement passed / 真實凍結、步進與女巫移動通過；完整玩法未驗收。
+01-contracts-sdk: Input rejection cases passed; Java/Python/TypeScript bindings generated / 輸入拒絕案例通過；三種語言綁定已產生，TS尚待接入頁面。
+02-minecraft-runtime: Real freeze, Step1/10/100, movement and player quota passed / 真實凍結、步進、移動與玩家更新配額通過；完整玩家能力及玩法未驗收。
 03-control-platform: Ten unit cases across contracts/platform; two live worlds registered / 合約與平台共十例通過，兩個世界實際登記；未以替身冒充遊戲。
-04-rl-toolkit: Gym and adapter imports installed; live environment/model tests pending / 環境與介面已安裝，實機環境及模型測試待執行。
-05-mcp-gateway: Real HTTPS MCP initialize, list_tools and list_worlds passed / 真實MCP連線及清單呼叫通過；投藥與交接未驗收。
+04-rl-toolkit: Gym/SB3 checks, 1000 real steps, DQN update and 100 loaded actions passed / 環境檢查、千次步進、DQN更新及載入百次動作通過；策略成功率未驗收。
+05-mcp-gateway: Real HTTPS MCP move, handoff and old-session rejection passed / 真實MCP移動、交接與舊會話拒絕通過；投藥未验收。
 06-camera-runtime: Fabric build and native login passed; FrameFence absent / 建置與原生登入通過；同步影格尚未實作。
 07-webui: Headful browser selected both real worlds and saved screenshots / 有視窗瀏覽器切換兩個真實世界並保存截圖；地形圖及完整頁面未完成。

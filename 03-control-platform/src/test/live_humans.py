@@ -27,9 +27,11 @@ try:
     humans = [a for a in world["actors"] if a["species"].startswith("human_")]
     assert len(humans) == 2
     assert all(a["simulation_updates"] == 0 for a in humans)
+    positions = {a["actor_uuid"]: a["position"] for a in humans}
     time.sleep(2)
     call("Observe")
     assert all(a["simulation_updates"] == 0 for a in world["actors"] if a["species"].startswith("human_"))
+    assert all(a["position"] == positions[a["actor_uuid"]] for a in world["actors"] if a["species"].startswith("human_"))
     call("SetConfig", {"mode": "SPRINT"})
     call("Step", dict(expected_tick=world["tick"], n_ticks=100, actions=[]))
     counts = {a["species"]:a["simulation_updates"] for a in world["actors"] if a["species"].startswith("human_")}

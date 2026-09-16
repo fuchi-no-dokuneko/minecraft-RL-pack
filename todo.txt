@@ -2,8 +2,8 @@ PARTIAL IMPLEMENTATION / 部分實作；尚未完成整份47項驗收。
 01: TypeScript bindings need consumer integration; capability/config coverage incomplete / TS綁定需接入，能力及設定合約未齊。
 02: Real Fabric stepping, castle and witch movement tested. Full reset, redstone parity, daylight, spawns, skills, souls, economy, patrol, TNT and full snapshots remain incomplete / 步進、城堡與女巫移動已測；完整重置、紅石、日夜、生成、技能、靈魂石、經濟、巡邏、TNT及完整快照未完成。
 03: Two worlds and TLS routing exercised. Durable command ordering, module activation, broadcasts, complete recovery and bounded retention remain incomplete / 雙世界與TLS路由已測；持久化順序、功能激活、廣播、完整復原及資料保留未完成。
-04: Gym live checks in progress. Model learning, export/load, multiworld sampling and castle policy threshold unverified / Gym實機測試中；模型訓練、載入、多世界採樣及策略門檻未驗收。
-05: Real MCP connection tested; tools need full capability generation, handoffs and gameplay coverage / MCP連線已測；完整能力工具、交接及玩法未完成。
+04: Gym/SB3 checks, 1000 real steps, DQN update and 100 loaded actions passed on the initial fixture; multiworld sampling and castle policy threshold unverified / 舊夾具之環境檢查、千次步進、DQN更新及載入百次動作通過；多世界採樣及策略門檻未驗收。
+05: Real MCP move and actor handoff passed; full capability generation and gameplay coverage incomplete / MCP實機移動及角色交接通過；完整能力工具及玩法未完成。
 06: Native fixed camera works; six modes, framing guarantees, FrameFence, 256 RGB and texture isolation incomplete / 原生固定鏡頭可用；六種模式、構圖保證、同步影格及材質隔離未完成。
 07: World selector with real API tested. Full monitoring/settings pages, SSE recovery and species terrain map incomplete / 世界切換已測；完整頁面、設定、事件復原及地形物種圖未完成。
 Capacity: only 1–2 worlds authorized for this workstation test; no 20–30 world or LAN claim / 此機測試一至兩服，未驗證二十至三十服及跨機容量。

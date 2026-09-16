@@ -43,4 +43,6 @@ def create():
         args = Step(expected_tick=expected_tick, n_ticks=n_ticks, actions=actions).model_dump(exclude_none=True)
         world = dict(world_uuid=world_uuid, episode_id=episode_id, incarnation=incarnation)
         return await asyncio.to_thread(client.call, world, "Step", args, env_session_id, request_id)
+    from .operations import register
+    register(mcp, client)
     return mcp
