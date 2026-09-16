@@ -1,25 +1,23 @@
-# Minecraft RL laboratory / 實驗室 / 实验室
+# Minecraft RL
 
-Native Ubuntu, Fabric and Python prototypes for twenty technical routes.
-Ubuntu 原生 Fabric 與 Python 二十項技術路線原型。
-Ubuntu 原生 Fabric 与 Python 二十项技术路线原型。
+EN: Seven independent installation units share one control contract. The previous prototype is preserved in `example-mvp` as read-only reference. New work uses Ubuntu native processes and no Docker or sudo.
 
-Prototypes and execution evidence are local. Evaluation and feature acceptance
-are reported separately; full vanilla player parity is outside this MVP.
-原型與實測證據保存在本機；評估結案與功能通過分開列出。
-原型与实测证据保存在本机；评估结案与功能通过分别列出。
+繁體：七個獨立安裝單位共用控制合約。舊原型保存在 `example-mvp`，僅作唯讀參考。新實作使用 Ubuntu 原生程序，不執行 Docker 或 sudo。
 
-Commands / 指令 / 命令: [RUNBOOK](RUNBOOK.md).
-Results / 結果 / 结果: [REPORT](REPORT.md).
+简体：七个独立安装单元共用控制合约。旧原型保存在 `example-mvp`，仅作只读参考。新实现使用 Ubuntu 原生进程，不执行 Docker 或 sudo。
 
-System packages are an administrator task. The agent never runs sudo.
-系統套件由管理員處理；代理不執行 sudo。
-系统软件包由管理员处理；代理不执行 sudo。
+| Directory / 目錄 / 目录 | Responsibility / 責任 / 职责 |
+|---|---|
+| 01-contracts-sdk | Protocol and types / 合約與型別 / 协议与类型 |
+| 02-minecraft-runtime | Fabric simulation / 遊戲模擬 / 游戏模拟 |
+| 03-control-platform | Routing and sessions / 路由與會話 / 路由与会话 |
+| 04-rl-toolkit | Optional learning / 選配訓練 / 可选训练 |
+| 05-mcp-gateway | MCP tools / MCP 工具 / MCP 工具 |
+| 06-camera-runtime | Native rendering / 原生渲染 / 原生渲染 |
+| 07-webui | Monitoring / 監察 / 监控 |
 
-Browser services use project-local self-signed HTTPS certificates.
-瀏覽器服務使用專案內自簽 HTTPS 憑證。
-浏览器服务使用项目内自签 HTTPS 证书。
+EN: `todo.txt` records unfinished work. `text-coverage.txt` distinguishes real integration from test doubles. Local evidence is delivered through `fan-out`; logs and evidence are not committed.
 
-See `spec/`, `evidence/`, `todo.txt` and `text-coverage.txt`.
-詳見上述需求、證據、待辦與測試覆蓋檔。
-详见上述需求、证据、待办与测试覆盖文件。
+繁體：`todo.txt` 記錄未完成項目，`text-coverage.txt` 區分真實整合與測試替身。證據經 `fan-out` 交付，日誌與證據不提交。
+
+简体：`todo.txt` 记录未完成项目，`text-coverage.txt` 区分真实集成与测试替身。证据经 `fan-out` 交付，日志与证据不提交。

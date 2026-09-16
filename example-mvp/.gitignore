@@ -1,0 +1,16 @@
+.local-tool/
+**/.local-tool-app/
+!client-browser/.local-tool-app/
+client-browser/.local-tool-app/*
+!client-browser/.local-tool-app/install-local.sh
+**/.gradle/
+**/build/
+**/__pycache__/
+.pytest_cache/
+runtime/
+fresh-build/
+**/node_modules/
+*.key
+*.p12
+*.pem
+!*.public.pem

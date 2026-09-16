@@ -1,5 +1,0 @@
-{
-  "fixed": {"position": [24, -43, 25], "yaw": 135, "pitch": 35, "fov": 70, "resolution": [640, 480], "sample_ticks": 1},
-  "top": {"position": [7, -30, 7], "yaw": 0, "pitch": 90, "fov": 70, "resolution": [640, 480], "sample_ticks": 1},
-  "follow": {"target": "human", "yaw_offset": 180, "pitch": 0, "fov": 70, "resolution": [640, 480], "sample_ticks": 1}
-}
