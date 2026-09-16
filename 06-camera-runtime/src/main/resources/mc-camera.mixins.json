@@ -1,1 +1,1 @@
-{"required":true,"package":"mc.camera.mixin","compatibilityLevel":"JAVA_21","client":["CameraPoseMixin","FovMixin","FrameInterpolation","FirstPersonMask","RenderChunks","MeshCompletion","MeshState","RenderWindow"],"injectors":{"defaultRequire":1}}
+{"required":true,"package":"mc.camera.mixin","compatibilityLevel":"JAVA_21","client":["CameraPoseMixin","FovMixin","FrameInterpolation","FirstPersonMask","RenderChunks","MeshCompletion","MeshState","RenderWindow","ObserverInput","ObserverInteraction"],"injectors":{"defaultRequire":1}}

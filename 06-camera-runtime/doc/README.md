@@ -19,3 +19,9 @@ EN: Contexts use separate directories. Six static poses, frozen Observe and an R
 繁體：兩種用途使用獨立目錄。六種靜態視角、凍結觀測及圖片模型更新的證據位於 `fan-out`。每張圖記錄來源 framebuffer 尺寸；實測 1920×1080，並非原生 256×256 framebuffer。原生追蹤及材質隔離已測；千張活塞標靶最大偏差 0.84 像素，詳見 frames.md 與 resources.md。觀察端一致性及長時間容量尚未驗收。
 
 简体：两种用途使用独立目录。六种静态视角、冻结观测及图片模型更新的证据位于 `fan-out`。图像记录来源 framebuffer 尺寸；实测 1920×1080，并非原生 256×256 framebuffer。原生追踪及材质隔离已测；千张活塞标靶最大偏差 0.84 像素，详见 frames.md 与 resources.md。观察端一致性及长时间容量尚未验收。
+
+EN: Press F6 in UAT for native actor control. See [controls](controls.md) and [GUI checks](control-tests.md).
+
+繁體：UAT 按 F6 開啟原生角色接管；操作及 GUI 證據見上述文件。
+
+简体：UAT 按 F6 打开原生角色接管；操作及 GUI 证据见上述文件。

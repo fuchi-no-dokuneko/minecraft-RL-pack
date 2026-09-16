@@ -16,15 +16,23 @@ public final class PlayActions {
         int duration=args.get("duration_ticks").getAsInt();
         if(duration<1||duration>10000)throw new IllegalArgumentException("CONFIG_INVALID");
         var frame=args.getAsJsonObject("frame");var frames=new JsonArray();frames.add(frame);
-        Actions.validate(c,frames);Actions.apply(c,frames,p.getIdentity().getRequestId());
+        Actions.validate(c,frames);
         String id=frame.get("actor_uuid").getAsString();
         long first=c.clock.tick+1,last=c.clock.tick+duration;
-        active.put(id,new Input(frame.get("actor_session_id").getAsString(),last));
         queued=Events.fields("request_id",p.getIdentity().getRequestId(),"frame",frame,
             "applied_tick",first,"input_end_tick",last);
         queued.add("env_session_id",JsonParser.parseString(p.getBodyJson()).getAsJsonObject().get("env_session_id"));
         var result=c.commands.ok();result.addProperty("applied_tick",first);result.addProperty("input_end_tick",last);
         return result;
+    }
+    public static void clear(){active.clear();queued=null;}
+    public static void start(Core c) {
+        if(queued==null)return;
+        var f=queued.getAsJsonObject("frame");var a=c.actors.all.get(f.get("actor_uuid").getAsString());
+        if(a==null||!a.session.equals(f.get("actor_session_id").getAsString()))return;
+        var frames=new JsonArray();frames.add(f);
+        Actions.apply(c,frames,queued.get("request_id").getAsString());
+        active.put(a.id,new Input(a.session,queued.get("input_end_tick").getAsLong()));
     }
     public static void applied(Core c) {
         if(queued==null)return;

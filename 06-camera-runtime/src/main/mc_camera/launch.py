@@ -31,9 +31,14 @@ for process in psutil.process_iter(["name", "cmdline", "uids"]):
         break
 env.pop("WAYLAND_DISPLAY", None)
 stop,thread=start(data/"frames",config.get("control_url","https://127.0.0.1:8443"))
+native=None
+if context=='uat':
+    from . import native_input
+    native=native_input.start(data,config.get("control_url","https://127.0.0.1:8443"))
 try:
     address=config.get("server_address","127.0.0.1:25565")
     code=subprocess.call([str(app / "build.sh"),"runClient",f"-PcameraId={context}",f"-PserverAddress={address}"],env=env)
 finally:
     stop.set();thread.join(6)
+    if native:native[0].set();native[1].join(13)
 raise SystemExit(code)

@@ -27,7 +27,9 @@ public final class CameraService {
         return CameraConfig.read(core,merged);
     }
     public void tick() {
-        if(!core.ready||!Capabilities.full()||cameras.isEmpty())return;
+        if(!core.ready||!Capabilities.full())return;
+        if(cameras.isEmpty())configure(Events.fields("camera_id","uat","mode","fixed",
+            "pose",Events.fields("x",.5,"y",69,"z",-15.5,"yaw",0,"pitch",45,"fov",65)));
         var players=core.server.getPlayerManager().getPlayerList().stream().filter(p->
             p.getCommandTags().contains("mc_observer")&&ServerPlayNetworking.canSend(p,ViewPayload.ID)).toList();
         boolean force=lastTick<0||!episode.equals(core.episode)||viewers!=players.size();

@@ -6,7 +6,7 @@ requirement,new_status,evidence,remaining
 05,PARTIAL,fan-out/capabilities-native.json;fan-out/broadcast-native.json,storage activation and dual-world broadcasts verified; other feature activation and full job isolation incomplete
 06,PARTIAL,fan-out/stream-limit-result.json,LAN and full routing acceptance
 07,PARTIAL,fan-out/mcp-handoff.json,neutral physics and environment handoff matrix
-08,PARTIAL,fan-out/mcp-generated-capabilities.json;fan-out/play-actions.json,six controller sources full capability/config schemas and world-specific runtime switches incomplete
+08,PARTIAL,fan-out/mcp-generated-capabilities.json;fan-out/play-actions.json;fan-out/native-keyboard-events.json;fan-out/native-human-handoff.json;fan-out/act-switch-results.json,six controller sources full capability/config schemas and world-specific runtime switches incomplete
 09,PARTIAL,fan-out/tick-boundary-parity.json,full Driver responsibility acceptance
 10,PARTIAL,fan-out/clock-sprint-wake.log,complete Reset and 100 reset equivalence
 11,PARTIAL,fan-out/live-game-time.json,full PLAY versus SPRINT comparison

@@ -5,7 +5,7 @@ import java.util.*;
 
 public final class Reset {
     public static void apply(Core core,JsonObject args) {
-        if(core.clock.pending!=null)throw new IllegalArgumentException("BUSY");
+        if(core.clock.pending!=null||PlayActions.queued!=null)throw new IllegalArgumentException("BUSY");
         String scene=args.has("scene")?args.get("scene").getAsString():core.scene;
         if(!Set.of("castle_smoke","gameplay").contains(scene))throw new IllegalArgumentException("CONFIG_INVALID");
         long seed=args.has("seed")?args.get("seed").getAsLong():core.seed;
@@ -16,7 +16,7 @@ public final class Reset {
         var actors=args.has("actors")?args.getAsJsonArray("actors").deepCopy():args.has("scene")?null:core.initialActors;
         if(actors!=null)ActorLayout.validate(actors);
         if(args.has("stop_spec"))StopRules.validate(args.getAsJsonObject("stop_spec"));
-        core.initialActors=actors;
+        PlayActions.clear();core.initialActors=actors;
         core.scene=scene;core.seed=seed;core.rules=rules;core.resetRules=rules;core.clock.tick=0;
         core.episode=UUID.randomUUID().toString();core.events.reset();core.randoms.reset();
         core.snapshots.clear();core.regions.clear();

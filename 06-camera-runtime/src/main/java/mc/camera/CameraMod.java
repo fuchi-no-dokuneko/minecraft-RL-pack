@@ -13,6 +13,7 @@ public final class CameraMod implements ClientModInitializer {
         ClientFence.install();
         LiveView.install();
         CameraHud.install();
+        NativeControls.install();
         ClientTickEvents.END_CLIENT_TICK.register(DisplaySetup::tick);
         ClientTickEvents.END_CLIENT_TICK.register(Reconnect::tick);
         ClientTickEvents.END_CLIENT_TICK.register(client->ClientFence.apply(client));

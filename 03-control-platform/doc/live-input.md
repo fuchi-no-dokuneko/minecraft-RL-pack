@@ -6,7 +6,7 @@ EN: `AcquireEnvironment(mode=MANUAL)` preserves PLAY or FROZEN. `Act` accepts `f
 
 简体：MANUAL 环境接管保留 PLAY／FROZEN。Act 接收共用 frame 与 duration_ticks，检查世界和角色租约，返回生效及输入结束 tick。到期清除该角色输入；冻结时返回 STEP_REQUIRED，需通过 Step 提交。尚待提交的即时输入返回 BUSY。
 
-EN: Native test passed: independent human/witch movement, four-tick expiry, three events at their applied ticks, revoked lease rejection, FROZEN rejection without mutation, then Step(10). This is endpoint evidence; keyboard/mouse evidence is tracked separately.
+EN: Native test passed: independent human/witch movement, four-tick expiry, three events at their applied ticks, revoked lease rejection, FROZEN rejection without mutation, then Step(10). Keyboard/mouse evidence: `06-camera-runtime/doc/controls.md`. Eight concurrent transaction/handoff cases passed in `fan-out/act-switch-results.json`.
 
 繁體：原生測試通過：人類及女巫獨立移動、四 tick 到期、三筆事件時點、舊租約拒絕、凍結無變更及 Step(10)。鍵鼠操作另列證據。
 

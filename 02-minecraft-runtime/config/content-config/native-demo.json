@@ -1,0 +1,1 @@
+{"actors":[{"key":"director","species":"human_r","x":12,"z":-14},{"key":"patrol","species":"human_s","x":-1.5,"z":-12.5},{"key":"witch","species":"witch_r","x":-14,"z":12,"yaw":180}],"waypoints":[{"x":-1.5,"y":64,"z":-12.5},{"x":2.5,"y":64,"z":-12.5},{"x":0.5,"y":64,"z":-10.5}],"dwell_ticks":40,"camera":{"x":0.5,"y":68.5,"z":-15.5,"yaw":0,"pitch":45,"fov":50}}
