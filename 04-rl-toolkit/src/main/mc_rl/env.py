@@ -1,16 +1,11 @@
 import gymnasium as gym
-from mc_contracts.client import Client
-from mc_contracts.heartbeat import Heartbeat
+from .cleanup import connect
 from .observations import castle, castle_space
 
 
 class CastleEnv(gym.Env):
     def __init__(self, world_uuid, url="https://127.0.0.1:8443", job_id="gym"):
-        self.client = Client(url)
-        self.world = self.client.wait_world(world_uuid)
-        self.session = self._call("AcquireEnvironment", {"job_id": job_id, "mode": "TRAINING"})["env_session_id"]
-        self.leases = []
-        self.heartbeat = Heartbeat(self.world, self.session, self.leases, url)
+        connect(self,world_uuid,url,job_id)
         self.action_space = gym.spaces.Discrete(5)
         self.observation_space = castle_space()
 
@@ -33,10 +28,13 @@ class CastleEnv(gym.Env):
         self._call("Reset", {"seed": value, "scene": "castle_smoke"})
         self.actor = self.world["actors"][0]["actor_uuid"]
         if not self.leases:
-            lease = self._call("AcquireActor", {"actor_uuid": self.actor, "controller_id": "gym"})
+            lease = self._call("AcquireActor", {"actor_uuid": self.actor, "controller_id": "gym:"+self.job_id})
             self.actor_session = lease["actor_session_id"]
             self.leases.append(dict(actor_uuid=self.actor, actor_session_id=self.actor_session))
-        return self.observation(), dict(world_uuid=self.world["world_uuid"], episode_id=self.world["episode_id"])
+        return self.observation(), self.identity()
+
+    def identity(self):
+        return dict(job_id=self.job_id,**{k:self.world[k] for k in ['world_uuid','incarnation','episode_id']})
 
     def step(self, action):
         dx,dz = [(0,0),(0,-1),(0,1),(1,0),(-1,0)][int(action)]
@@ -45,9 +43,11 @@ class CastleEnv(gym.Env):
         result = self._call("Step", dict(expected_tick=self.world["tick"], n_ticks=10, actions=[frame],
                             observation=getattr(self,"observation_spec",{})))
         self.last_transition = result
+        result.update(self.identity())
         result["episode_seed"] = self.reset_seed
-        info = {key:result[key] for key in ("world_uuid", "tick_start", "tick_end",
-                 "actual_ticks", "end_reason", "reward_terms", "new_cells")}
+        info = {k:result[k] for k in ('tick_start','tick_end','actual_ticks','end_reason','reward_terms','new_cells')}
+        info.update(self.identity())
+        info['provenance']=dict(self.identity(),tick_start=result['tick_start'],tick_end=result['tick_end'])
         return self.observation(), result["reward"], result["terminated"], result["truncated"], info
 
     def close(self):

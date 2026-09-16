@@ -25,7 +25,8 @@ class ProvenanceCallback(BaseCallback):
         transitions = self.training_env.get_attr("last_transition")
         rows = []
         for index, (info, raw) in enumerate(zip(self.locals["infos"], transitions, strict=True)):
-            identity = dict(job_id=self.job_id, world_uuid=raw["world_uuid"],
+            identity = dict(job_id=raw.get("job_id",self.job_id), world_uuid=raw["world_uuid"],
+                incarnation=raw["observation"]["incarnation"],
                 episode_id=raw["observation"]["episode_id"],
                 tick_start=raw["tick_start"], tick_end=raw["tick_end"])
             info["provenance"] = identity

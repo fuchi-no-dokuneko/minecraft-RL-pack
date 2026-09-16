@@ -1,2 +1,4 @@
 app: 04-rl-toolkit
 data_dir: data
+world_ready_timeout_ms: 180000
+vector_batch_timeout_ms: 45000

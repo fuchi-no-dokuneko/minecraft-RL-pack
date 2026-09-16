@@ -8,7 +8,7 @@ requirement,new_status,evidence,remaining
 40,PARTIAL,fan-out/rgb-model.json,1000 frame projection and texture isolation
 41,PARTIAL,07-webui/doc/README.md,complete pages settings and SSE recovery UAT
 42,PARTIAL,fan-out/gym-current.log,environment handoff and failure lifecycle matrix
-43,PARTIAL,fan-out/model-adapters.json,multiworld shared model buffer and job isolation acceptance
+43,PARTIAL,fan-out/multiworld-native.log;fan-out/job-isolation.json,full RGB model and transport recovery matrix; short DQN smoke is update-only
 44,PARTIAL,fan-out/castle-learning/result.json,DQN loaded policy 20/20; all species center checks remain
 45,PARTIAL,fan-out/structured-throughput-wake.json,30 minute measurements; LAN and 20-30 worlds outside current hardware scope
 46,NOT_IMPLEMENTED,,complete end-to-end scenarios
