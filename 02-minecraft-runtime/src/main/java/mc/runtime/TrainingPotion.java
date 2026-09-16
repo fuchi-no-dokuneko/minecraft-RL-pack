@@ -13,8 +13,8 @@ public final class TrainingPotion extends PotionEntity {
     final ActorState actor;
     final String kind,requestId;
     final int color;
-    public TrainingPotion(Core core,ActorState actor,String kind) {
-        super(core.server.getOverworld(),actor.entity);this.core=core;this.actor=actor;this.kind=kind;requestId=actor.skills.requestId;
+    public TrainingPotion(Core core,ActorState actor,String kind,String requestId) {
+        super(core.server.getOverworld(),actor.entity);this.core=core;this.actor=actor;this.kind=kind;this.requestId=requestId;
         color=switch(kind){case "COMMAND"->0x287be8;case "REVIVE"->0x38ed78;default->0xb749ee;};
         var stack=new ItemStack(Items.SPLASH_POTION);
         stack.set(DataComponentTypes.POTION_CONTENTS,new PotionContentsComponent(Optional.empty(),Optional.of(color),List.of()));

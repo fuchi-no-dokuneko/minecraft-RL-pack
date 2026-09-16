@@ -25,4 +25,4 @@ EN: Evidence is under `fan-out/`: initial results and failures in `gameplay-refi
 
 简体：脚本重置B世界；原失败、重测与GUI证据分别保存。完整原版能力、受阻寻路、其余饮用、夜间其他伤害及重启持久化待验。
 
-EN: Full vanilla parity, blocked paths, other self abilities/night damage sources and restart persistence remain open. BUILTIN witch training-potion selection is also pending.
+EN: Full vanilla parity, blocked paths, other self abilities/night damage sources and restart persistence remain open. Built-in selection and bounded replay are covered in `02-minecraft-runtime/doc/builtin-witch.md` and `actor-randomness.md`.

@@ -1,5 +1,5 @@
 requirement,new_status,evidence,remaining
-15,PARTIAL,fan-out/monster-attributes-native.json,base overrides passed; full vanilla inheritance matrix pending
+15,PARTIAL,fan-out/monster-attributes-native.json;fan-out/builtin-seeded-regression-20260917/result.json,base overrides and builtin witch selection tested; full vanilla inheritance matrix pending
 16,PARTIAL,fan-out/spawn-native.json;fan-out/spawn-effects.json,full inheritance overlap allocation persistence and PLAY-SPRINT replay; prototype region/rate limits
 17,PARTIAL,fan-out/live-revive.json,all probability and duplicate death cases
 18,PARTIAL,fan-out/soul-boundaries-native.json;fan-out/soul-water-native.json,radius water competition passed; process persistence pending

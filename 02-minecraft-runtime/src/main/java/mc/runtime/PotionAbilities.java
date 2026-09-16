@@ -20,13 +20,16 @@ public final class PotionAbilities {
         var d=args.getAsJsonObject("launch_direction");return new Vec3d(d.get("x").getAsDouble(),d.get("y").getAsDouble(),d.get("z").getAsDouble());
     }
     public void cast(ActorState a,JsonObject args) {
+        cast(a,args,a.skills.requestId);
+    }
+    public void cast(ActorState a,JsonObject args,String requestId) {
         String kind=args.get("potion_kind").getAsString();int index=KINDS.indexOf(kind);
-        var projectile=new TrainingPotion(core,a,kind);var d=direction(args);
+        var projectile=new TrainingPotion(core,a,kind,requestId);var d=direction(args);
         projectile.setVelocity(d.x,d.y,d.z,.75f,0);
         if(!core.server.getOverworld().spawnEntity(projectile))throw new IllegalStateException("SPAWN_FAILED");
         a.skills.potions[index]--;
         core.events.emit("POTION_THROW",Events.fields("actor_uuid",a.id,"potion_kind",kind,
-            "entity_uuid",projectile.getUuidAsString(),"request_id",a.skills.requestId));
+            "entity_uuid",projectile.getUuidAsString(),"request_id",requestId,"controller",a.source));
     }
     public void refill() {
         for(var a:core.actors.all.values())if(a.species.equals("witch_r")&&a.entity.isAlive()&&core.clock.tick>=a.skills.refill) {

@@ -12,4 +12,4 @@ requirement,new_status,evidence,remaining
 11,PARTIAL,fan-out/live-game-time.json,full PLAY versus SPRINT comparison
 12,PARTIAL,fan-out/castle-routes.json;fan-out/materials-native.json,three-world geometry comparison; two substitutions counted and nine wall positions verified
 13,PARTIAL,fan-out/native-demo-metrics-build.json,view-distance resource measurements
-14,PARTIAL,fan-out/tick-boundary-parity.json,redstone parity and full system trajectories
+14,PARTIAL,fan-out/tick-boundary-parity.json;fan-out/builtin-replay-comparison.json,bounded actor/projectile replay passed; redstone and full system trajectories pending

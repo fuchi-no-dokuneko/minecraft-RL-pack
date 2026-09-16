@@ -4,6 +4,11 @@ import json,os,subprocess,time
 from pathlib import Path
 
 CASES={
+    'builtin-witch':('03-control-platform','live_builtin_witch.py'),
+    'builtin-revival':('03-control-platform','live_builtin_eligibility.py'),
+    'revive':('03-control-platform','live_revive.py'),
+    'revive-blocked':('03-control-platform','live_revive_blocked.py'),
+    'potions':('03-control-platform','live_potions.py'),
     'command-group':('03-control-platform','live_command_group.py'),
     'command-override':('03-control-platform','live_command_override.py'),
     'monster-attributes':('03-control-platform','live_monster_attributes.py'),
