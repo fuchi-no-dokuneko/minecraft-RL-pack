@@ -1,6 +1,7 @@
 import json,sys
 from pathlib import Path
 from mc_rl.env import CastleEnv
+from mc_rl.transitions import collect_step
 
 ticket=json.loads(Path(sys.argv[1]).read_text());report={'stages':[]}
 current=ticket
@@ -29,7 +30,7 @@ for controller in ('gym-handoff','deployed-policy'):
             from mc_rl.models import SB3Adapter
             model=SB3Adapter.load('fan-out/castle-policy',env)
             action=int(model.predict(obs))
-        obs,reward,terminated,truncated,result=env.step(action)
+        obs,reward,terminated,truncated,result=collect_step(env,action)
         after=set(map(tuple,env.world['visited_cells']))
         assert before<=after and reward==.01*len(after-before)
         assert not terminated and not truncated and env.world['episode_id']==ticket['episode_id']

@@ -1,6 +1,7 @@
 import argparse
 import json
 from .env import CastleEnv
+from .transitions import collect_step
 
 
 def main():
@@ -13,8 +14,8 @@ def main():
         env.reset(seed=11)
         env.action_space.seed(11)
         for _ in range(args.steps):
-            _, reward, terminated, truncated, info = env.step(env.action_space.sample())
-            print(json.dumps(dict(tick=info["tick_end"], reward=reward,
+            _, reward, terminated, truncated, info = collect_step(env,env.action_space.sample())
+            print(json.dumps(dict(info['provenance'],tick=info["tick_end"], reward=reward,
                                   terminated=terminated, truncated=truncated)))
             if terminated or truncated:
                 env.reset(seed=11)

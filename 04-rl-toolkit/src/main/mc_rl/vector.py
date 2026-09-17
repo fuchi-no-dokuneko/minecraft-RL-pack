@@ -42,7 +42,9 @@ class WorldVectorEnv(SubprocVecEnv):
             for remote in self.remotes:
                 if not remote.poll(max(0,deadline-time.monotonic())):
                     raise TimeoutError('discard vector batch: worker deadline')
-            return super().step_wait()
+            from .transitions import collect_infos
+            observation,rewards,dones,infos=super().step_wait()
+            return observation,rewards,dones,collect_infos(self,infos)
         except (EOFError,BrokenPipeError,ConnectionError,TimeoutError):
             self.waiting=False
             raise

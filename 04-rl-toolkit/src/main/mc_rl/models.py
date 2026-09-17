@@ -19,6 +19,9 @@ class SB3Adapter:
         if algorithm == "DQN":
             from .provenance import TaggedReplayBuffer
             kwargs.setdefault("replay_buffer_class", TaggedReplayBuffer)
+        else:
+            from .tagged_buffers import TaggedRolloutBuffer
+            kwargs.setdefault("rollout_buffer_class", TaggedRolloutBuffer)
         self.model = {"DQN": DQN, "PPO": PPO}[algorithm]("MlpPolicy", env, **kwargs)
 
     def predict(self, observation):
@@ -38,5 +41,7 @@ class SB3Adapter:
         algorithm = json.loads(Path(str(path)+".adapter.json").read_text())["algorithm"]
         instance = cls.__new__(cls)
         instance.algorithm = algorithm
-        instance.model = {"DQN": DQN, "PPO": PPO}[algorithm].load(path, env=env)
+        from .tagged_buffers import TaggedReplayBuffer, TaggedRolloutBuffer
+        buffers = dict(replay_buffer_class=TaggedReplayBuffer) if algorithm == 'DQN' else dict(rollout_buffer_class=TaggedRolloutBuffer)
+        instance.model = {"DQN": DQN, "PPO": PPO}[algorithm].load(path, env=env, **buffers)
         return instance

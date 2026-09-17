@@ -1,19 +1,19 @@
-# Checker gap / 檢查器缺口 / 检查器缺口
+# Checker correction / 檢查器修正 / 检查器修正
 
-EN: Current raw Gymnasium `check_env` is FAIL: it requires identical step info after two resets with the same seed/action. Our required episode IDs and event cursors differ. SB3 interface checking is PASS. Two native 50-tick replays passed exact comparison of observations, rewards, flags and task info; their episode IDs correctly differed.
+EN: MC049 exposed a FAIL in raw Gymnasium `check_env`: step info included a fresh episode UUID and event cursor after each seeded Reset. The original failure remains in `fan-out/gym-handoff-reset-before-metadata.log` and `fan-out/gym-handoff-reset.json`.
 
-繁體：目前原始Gymnasium檢查為FAIL，因同seed重置後的step info包含不同回合ID及事件游標。SB3介面檢查通過；兩次各50tick的原生觀測、獎勵、旗標及任務資料完全相等，回合ID按合約不同。
+繁體：MC049原始Gymnasium檢查FAIL，因同seed重置後step info含新回合ID及事件游標。原失敗日誌及JSON保留於上述路徑。
 
-简体：原始Gymnasium检查为FAIL，step info中的回合ID及游标不同。SB3接口通过；两次50tick的游戏观测、奖励、标志与任务数据相等，回合ID按合同不同。
+简体：MC049检查失败源于重置后的新回合身份与游标；保留原始失败文件。
 
-EN: No nondeterministic flag or checker patch was applied. The [official definition](https://gymnasium.farama.org/api/registry/#gymnasium.register) concerns environment state; it would not establish gameplay determinism. The original failure remains in `fan-out/gym-handoff-reset-before-metadata.log`; classified results and full replay values are in `fan-out/gym-handoff-reset.json`.
+EN: The production Gym interface now returns repeatable game info; collectors retain real provenance separately and attach it to completed training records. Current native Gymnasium and SB3 checkers both PASS. Two 50-tick replays match observations, reward, flags and every info field while their provenance correctly has different episode IDs. No nondeterministic flag or checker patch is applied. This qualifies the selected castle interface, not all Minecraft physics or full C4 Reset.
 
-繁體：未啟用非確定性旗標或修改檢查器。官方定義涉及遊戲狀態，不能用作確定性證據。保留原失敗及完整重放結果，路徑如上。
+繁體：正式Gym介面回傳可重放遊戲資料，採樣器另外保存來源並附於訓練紀錄。目前原生Gymnasium與SB3皆PASS；兩次50tick的觀測、獎勵、旗標及全部info相等，來源回合ID正確不同。未修改檢查器或非確定性旗標；仍不代表全部物理或完整C4已驗收。
 
-简体：没有开启非确定性标志或修改检查器；保留原失败及完整重放记录。
+简体：正式Gym接口及采样器分工后，两种检查器均通过；两次重放相等且真实回合身份不同。完整物理与C4仍待验证。
 
-EN: Reproduce: application Python runs `04-rl-toolkit/src/test/live_handoff_reset.py`. It exits 1 while the raw checker fails, even when SB3 and selected replay pass. Next experiment: evaluate an explicit learning-view wrapper that keeps operational provenance in the collector, and verify every replay-buffer transition retains its real world/episode identity. This design is not implemented or accepted yet. Full C4 and vanilla-system determinism remain open.
+EN: Reproduce from root: `04-rl-toolkit/.local-tool-app/venv/bin/python 04-rl-toolkit/src/test/live_handoff_reset.py`. Results: `fan-out/gym-collector-reset.json` and `.log`. See [transition contract](transitions.md) and [collector results](collector-results.md).
 
-繁體：執行上述案例；原始檢查失敗時退出碼保持1。下一實驗為明確的學習視圖與採樣器來源資料分工，逐筆核對經驗池仍保留真實世界/回合身份；尚未實作或驗收。完整C4及原版系統確定性未完成。
+繁體：根目錄執行上述指令；結果與採樣驗收如連結。
 
-简体：原始检查失败时脚本退出1。下一实验为学习视图与采样器来源数据分工，并逐笔核对经验池身份；尚未实施，完整C4与原版确定性仍未完成。
+简体：在根目录执行上述命令；结果与采样验收见链接。

@@ -1,4 +1,5 @@
 import torch
+from .transitions import collect_step
 
 
 class ReinforceAdapter:
@@ -21,12 +22,12 @@ class ReinforceAdapter:
         for index in range(transitions):
             distribution=torch.distributions.Categorical(logits=self.network(torch.as_tensor(observation)))
             action=distribution.sample()
-            observation,reward,terminated,truncated,_=self.env.step(int(action))
-            batch.append((distribution.log_prob(action),reward,terminated or truncated))
+            observation,reward,terminated,truncated,info=collect_step(self.env,int(action))
+            batch.append((distribution.log_prob(action),reward,terminated or truncated,info['provenance']))
             if terminated or truncated:observation,_=self.env.reset()
             if len(batch)==32 or index+1==transitions:
                 returns=[];value=0
-                for _,reward,done in reversed(batch):
+                for _,reward,done,_ in reversed(batch):
                     value=reward+.99*value*(not done);returns.append(value)
                 advantage=torch.tensor(returns[::-1])
                 advantage=(advantage-advantage.mean())/(advantage.std(unbiased=False)+1e-6)
@@ -36,7 +37,8 @@ class ReinforceAdapter:
                 if not torch.isfinite(loss) or not all(torch.isfinite(g).all() for g in gradients):
                     raise RuntimeError("NON_FINITE_UPDATE")
                 torch.nn.utils.clip_grad_norm_(self.network.parameters(),1)
-                self.optimizer.step();self.updates.append(float(loss.detach()));batch=[]
+                self.optimizer.step();self.updates.append(float(loss.detach()))
+                self.last_batch_provenance=[x[3] for x in batch];batch=[]
         return self.updates
 
     def save(self,path):

@@ -29,8 +29,11 @@ try:
             assert int(adapter.predict(observation))==int(loaded.predict(observation))
             observation,_,terminated,truncated,_=env.step(loaded.predict(observation))
             if terminated or truncated:observation,_=env.reset()
+        loaded.learn(32)
+        tags=loaded.model.rollout_buffer.provenance.flatten() if name=='PPO' else loaded.last_batch_provenance
+        assert len(tags)>0 and all(t['world_uuid']==wid and t['episode_id'] for t in tags)
         results.append(dict(adapter=name,parameter_delta=delta,training_transitions=128,
-                            loaded_actions=100,finite_gradients=True,policy_threshold="NOT_TESTED"))
-    Path("fan-out/model-adapters.json").write_text(json.dumps(results,indent=2))
+                            loaded_actions=100,loaded_training_tags=len(tags),finite_gradients=True,policy_threshold="NOT_TESTED"))
+    Path("fan-out/model-adapters-collector.json").write_text(json.dumps(results,indent=2))
     print("PPO_CUSTOM_ADAPTERS_PASS",results)
 finally:env.close()

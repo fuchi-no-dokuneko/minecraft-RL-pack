@@ -1,6 +1,7 @@
 import json
 import time
 from .env import CastleEnv
+from .transitions import collect_step
 
 
 def worker(instance,config,path,barrier,clock):
@@ -20,7 +21,7 @@ def worker(instance,config,path,barrier,clock):
             barrier.wait(timeout=180)
             warm=config['warmup_seconds'];end=clock[0]+warm+config['measurement_seconds']
             while time.perf_counter()<end:
-                started=time.perf_counter();obs,reward,terminated,truncated,info=env.step(config['action'])
+                started=time.perf_counter();obs,reward,terminated,truncated,info=collect_step(env,config['action'])
                 result=env.last_transition
                 if not env.observation_space.contains(obs) or info['actual_ticks']!=config['step_ticks']:
                     raise RuntimeError('Invalid observation or step quota; transition discarded')
