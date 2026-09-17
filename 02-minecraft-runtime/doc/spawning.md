@@ -12,8 +12,8 @@ EN: Rates are attempts per region per 1,200 ticks. Decimal credits avoid fractio
 
 简体：频率为每区域每1,200tick尝试数，十进制额度避免累积误差。自然生成检查原版条件、地形及碰撞。程序与生成调节物品共用效果；重叠取最高倍率，物品每次消耗一件，可用数据组件指定倍率及tick期限。
 
-EN: Prototype limit: at most 64 regions and 1,200,000 effective attempts/minute per species/region; excess configuration is rejected. Full spawn inheritance, observer parity, persistence, overlap allocation and PLAY/SPRINT replay acceptance remain incomplete. Evidence: `fan-out/spawn-native.json`, `spawn-effects.json`.
+EN: Prototype limit: at most 64 regions and 1,200,000 effective attempts/minute per species/region; excess configuration is rejected. Native rates, caps, ownership and PLAY/SPRINT tests pass: [results](spawn-results.md). Full inheritance and persistence remain separate work.
 
-繁體：原型限制64區域、每物種每區域每分鐘120萬次嘗試，超額設定拒絕。完整原版對照、觀察端一致性、持久化、重疊分配及加速重放仍待驗收。
+繁體：原型限制64區域、每物種每區域每分鐘120萬次嘗試，超額設定拒絕。頻率、上限、歸屬與加速重播通過；完整原版對照及持久化另驗。
 
-简体：原型限制64区域、每物种每区域每分钟120万次尝试，超额设置拒绝。完整原版对照、观察端一致性、持久化、重叠分配及加速重放仍待验收。
+简体：原型限制64区域、每物种每区域每分钟120万次尝试，超额设置拒绝。频率、上限、归属与加速重播通过；完整原版对照及持久化另验。
