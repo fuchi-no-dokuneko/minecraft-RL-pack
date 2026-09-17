@@ -6,6 +6,7 @@ public final class InventoryActions {
     JsonObject pending;
     String waiting="";
     public boolean busy(){return pending!=null||!waiting.isEmpty();}
+    public void queue(JsonObject operation){acknowledge();if(!busy())pending=operation;}
     public void click(JsonObject view,int slot,int button,boolean shift) {
         acknowledge();
         if(busy())return;

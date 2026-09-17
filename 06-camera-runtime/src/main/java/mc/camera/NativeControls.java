@@ -28,7 +28,7 @@ public final class NativeControls {
             c.player.setYaw(a.get("yaw").getAsFloat());c.player.setPitch(a.get("pitch").getAsFloat());lease=current;pending=null;
         }
         ActorInventory.openContainer(c,a);
-        if(c.currentScreen instanceof ActorInventory){while(step.wasPressed()){}return;}
+        if(StorageScreen.open(c,a)||c.currentScreen instanceof ActorInventory){while(step.wasPressed()){}return;}
         boolean usable=c.currentScreen==null&&c.isWindowFocused();
         if(usable){var op=ControlOperations.sample(c);if(op!=null)pending=op;}
         var frame=new JsonObject();frame.add("move",ControlMovement.sample(c,usable));

@@ -24,10 +24,10 @@ public final class ControlScreen extends Screen {
     }
     public boolean shouldPause(){return false;}
     public void render(DrawContext draw,int x,int y,float delta) {
-        renderBackground(draw,x,y,delta);super.render(draw,x,y,delta);
+        super.render(draw,x,y,delta);
         draw.drawCenteredTextWithShadow(textRenderer,title,width/2,20,0xffffff);
         draw.drawCenteredTextWithShadow(textRenderer,"WASD + mouse | Space jump | F7 step (Shift: 10 ticks)",width/2,height-45,0xffffff);
-        draw.drawCenteredTextWithShadow(textRenderer,"Witch: 1/2/3 potion, right click cast, R heal | Human: mouse attack/use, 1-9 slot, E inventory",width/2,height-30,0xffffff);
+        draw.drawCenteredTextWithShadow(textRenderer,"Witch: 1/2/3 potion, right click cast, R heal | Human: mouse, 1-9 slot, E inventory, G storage",width/2,height-30,0xffffff);
         String code=InputChannel.state.has("code")?InputChannel.state.get("code").getAsString():"Connecting";
         draw.drawCenteredTextWithShadow(textRenderer,code,width/2,38,0xffdd77);
     }

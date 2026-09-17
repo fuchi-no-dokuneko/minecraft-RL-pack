@@ -2,17 +2,7 @@ import json
 import threading
 import time
 from .native_session import NativeSession
-
-
-def publish(folder,session):
-    world=session.world or {}
-    value=dict(code=session.code,world_uuid=world.get('world_uuid'),
-        incarnation=world.get('incarnation'),episode_id=world.get('episode_id'),
-        tick=world.get('tick'),mode=world.get('mode'),actors=world.get('actors',[]),
-        lease=session.lease,env_session_id=session.env,feedback=session.feedback,receipt=session.receipt)
-    path=folder/'input-state.json'
-    path.with_suffix('.part').write_text(json.dumps(value))
-    path.with_suffix('.part').replace(path)
+from .native_state import publish, storage_query
 
 
 def run(folder,url,stop):
@@ -44,6 +34,7 @@ def run(folder,url,stop):
                     if op=='acquire':session.acquire(value['actor_uuid'])
                     elif op=='release':session.release()
                     elif op=='input':session.input(value)
+                    elif op=='storage_query':storage_query(session,value)
                     publish(folder,session)
             except (FileNotFoundError,StopIteration):
                 session.code='WAITING_FOR_WORLD';publish(folder,session);stop.wait(.2)

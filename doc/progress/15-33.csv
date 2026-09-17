@@ -14,7 +14,7 @@ requirement,new_status,evidence,remaining
 27,PARTIAL,fan-out/clone-human-native.json;fan-out/mcp-clone-tool.json;fan-out/human-prototype.json,template clone and identity tested; full vanilla player capability matrix pending
 28,PARTIAL,fan-out/patrol-native.json;fan-out/patrol-combat.json;fan-out/patrol-revenge.json,ranged AI swimming persistence and equipment controls incomplete
 29,PARTIAL,fan-out/human-prototype.json,runtime switch and vanilla hunger comparison
-30,PARTIAL,fan-out/storage-native.json;fan-out/storage-pages.json;fan-out/storage-restart.json,manual UI and full inventory persistence; pagination tested 10000 component records of one item ID
+30,PARTIAL,fan-out/storage-native.json;fan-out/storage-pages.json;fan-out/storage-restart.json;fan-out/native-storage-result.json;fan-out/native-storage-play.json;fan-out/native-storage-handoff.json,native FROZEN/PLAY GUI and handoff cancellation passed; full inventory persistence pending; GUI tested 49 IDs and API pagination 10000 component records of one ID
 31,PARTIAL,fan-out/advancements-native.json,root custom trade handoff respawn Reset passed; persistence and condition coverage incomplete
 32,PARTIAL,fan-out/player-items-native.json;fan-out/native-inventory-results.json;fan-out/container-identity-native.json,native crafting equipment stale container passed; full player matrix and recipe-book controls pending
 33,PARTIAL,fan-out/tnt-native.json;fan-out/tnt-boundaries.json;fan-out/tnt-objects.json;fan-out/native-human-events.json,complete object and visual parity; in-flight persistence
