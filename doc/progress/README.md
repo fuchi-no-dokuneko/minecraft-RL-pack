@@ -1,5 +1,11 @@
 # Progress checkpoint / 進度檢查點 / 进度检查点
 
+EN: PASS records execution of that requirement's acceptance cases, with expected values matched and evidence linked.
+
+繁體：PASS表示該需求的驗收案例已執行，實際值符合預期並連結證據。
+
+简体：PASS表示该需求的验收案例已执行，实际值符合预期并链接证据。
+
 EN: The CSV files cover all 47 requirements. They describe current implementation progress, not acceptance completion. PARTIAL means some real cases exist while listed work remains. IMPLEMENTED_UNVERIFIED means code exists without a sufficient native acceptance run. The archived UAT baseline remains ARCHIVED_UNASSESSED for this new plan; its prior results are not counted as new acceptance evidence.
 
 繁體：CSV 涵蓋全部 47 項需求，表示當前實作進度，不代表驗收完成。PARTIAL 表示已有部分實測但仍有缺口；IMPLEMENTED_UNVERIFIED 表示有程式碼但原生验收不足。舊 UAT 對新計畫仍為 ARCHIVED_UNASSESSED，舊結果未當作新驗收證據。
