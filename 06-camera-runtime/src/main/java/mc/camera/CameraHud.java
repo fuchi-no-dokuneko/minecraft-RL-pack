@@ -7,6 +7,7 @@ public final class CameraHud {
     public static void install() {
         HudRenderCallback.EVENT.register((draw,ticks)->{
             if(!System.getProperty("camera.id","uat").equals("uat"))return;
+            if(ViewStatus.draw(draw))return;
             var view=LiveView.shown;if(view==null||MinecraftClient.getInstance().world==null)return;
             String line=view.get("camera_id").getAsString()+" / "+view.getAsJsonObject("camera").get("mode").getAsString();
             String state=view.get("code").getAsString();

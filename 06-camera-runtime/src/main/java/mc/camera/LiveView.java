@@ -5,7 +5,6 @@ import mc.visual.ViewPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.client.MinecraftClient;
-import java.nio.file.*;
 
 public final class LiveView {
     static JsonObject latest,applied,shown;
@@ -18,11 +17,13 @@ public final class LiveView {
             if(view.get("camera_id").getAsString().equals(System.getProperty("camera.id","uat")))latest=view;
         });
     }
-    public static void clear(){latest=null;applied=null;shown=null;written=-1;HumanAppearance.clear();}
+    public static void clear(){latest=null;applied=null;shown=null;written=-1;HumanAppearance.clear();ViewStatus.clear();ViewEpoch.clear();}
     public static void apply(MinecraftClient c) {
         applied=null;
-        if(ClientFence.pending!=null||latest==null||c.world==null||c.currentScreen!=null||c.getOverlay()!=null)return;
-        if(!latest.get("code").getAsString().equals("OK"))return;
+        if(ClientFence.pending!=null||latest==null||c.world==null)return;
+        ViewEpoch.apply(c,latest);
+        if(!latest.get("code").getAsString().equals("OK")){ViewStatus.unavailable(latest);return;}
+        if(c.currentScreen!=null||c.getOverlay()!=null)return;
         if(!ResourcePacks.ready(c,latest.getAsJsonObject("camera").get("resource_pack_id").getAsString()))return;
         for(var item:latest.getAsJsonArray("required_chunks")) {
             var p=item.getAsJsonArray();if(!c.world.getChunkManager().isChunkLoaded(p.get(0).getAsInt(),p.get(1).getAsInt()))return;
@@ -39,11 +40,11 @@ public final class LiveView {
         state.add("rendered_pose",mc.visual.CameraGeometry.pose(p.x,p.y,p.z,camera.getYaw(),camera.getPitch(),CameraMod.pose.get("fov").getAsDouble()));
         state.addProperty("rendered_ns",System.nanoTime());
         state.addProperty("resource_ready_ns",ResourcePacks.readyNs);
-        var file=Path.of(System.getProperty("camera.data"),"view.json");
-        try {
-            Files.writeString(file.resolveSibling("view.json.part"),state.toString());
-            Files.move(file.resolveSibling("view.json.part"),file,StandardCopyOption.REPLACE_EXISTING);
+        state.add("particle_reset",ViewEpoch.reset.deepCopy());
+        state.addProperty("available",true);
+        if(ViewFile.write(state)) {
             written=applied.get("view_seq").getAsLong();
-        }catch(Exception e){System.err.println("CAMERA_VIEW_WRITE_FAILED "+e);}
+            ViewStatus.clear();
+        }
     }
 }

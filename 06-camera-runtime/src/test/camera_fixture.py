@@ -3,6 +3,13 @@ from pathlib import Path
 from live_session import LiveWorld
 
 
+def comparable(view):
+    out={k:view.get(k) for k in ('world_uuid','incarnation','episode_id','tick','camera','camera_pose')}
+    # RPC omits optional null fields; the native payload preserves them.
+    out['actors']=[dict(a,vehicle_uuid=a.get('vehicle_uuid')) for a in view.get('actors',[])]
+    return out
+
+
 class CameraWorld(LiveWorld):
     def control(self, actor):
         result=self.call('AcquireActor',dict(actor_uuid=actor,controller_id='camera-test'))
@@ -22,7 +29,7 @@ class CameraWorld(LiveWorld):
         while time.monotonic()<deadline:
             try:
                 actual=json.loads(path.read_text())
-                if all(actual.get(k)==expected.get(k) for k in ['episode_id','tick','camera','actors','camera_pose']):
+                if actual.get('rendered_ns') and comparable(actual)==comparable(expected):
                     for k,v in actual['camera_pose'].items():
                         assert abs(actual['rendered_pose'][k]-v)<.0001,(k,actual)
                     return actual

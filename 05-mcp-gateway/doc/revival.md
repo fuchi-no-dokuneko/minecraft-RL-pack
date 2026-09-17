@@ -33,12 +33,13 @@ PYTHONPATH=03-control-platform/src/test 06-camera-runtime/.local-tool-app/venv/b
 ```
 
 EN: Evidence: `fan-out/mcp-revive-tool-result.json`, its request trace, and
-`revived-camera-before-cleanup/` (GUI review FAIL; follow-up pending). The blocked-position and potion/schedule race
+`revived-camera-result.json`. Before-fix visual failures remain in
+`revived-camera-before-cleanup/`; corrected portraits were inspected. The blocked-position and potion/schedule race
 cases are in [night-revival.md](../../02-minecraft-runtime/doc/night-revival.md).
 MCP calls are scripted protocol tests; no model inference is claimed.
 
-繁體：上述結果與請求軌跡保存證據，舊GUI未通過；受阻與競合見連結文件。
+繁體：上述結果與請求軌跡保存證據；修正後四張原生截圖已檢視；受阻與競合見連結文件。
 MCP由腳本呼叫真實協定，沒有宣稱模型推論。
 
-简体：上述结果与请求轨迹保存证据，旧GUI未通过；受阻与竞争见链接文件。
+简体：上述结果与请求轨迹保存证据；修正后四张原生截图已检查；受阻与竞争见链接文件。
 MCP由脚本调用真实协议，没有宣称模型推理。
