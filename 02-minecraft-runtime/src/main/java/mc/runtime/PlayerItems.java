@@ -2,7 +2,6 @@ package mc.runtime;
 
 import com.google.gson.JsonObject;
 import net.minecraft.util.Hand;
-import net.minecraft.screen.slot.SlotActionType;
 
 public final class PlayerItems {
     public static void validate(ActorState a,JsonObject args) {
@@ -12,6 +11,7 @@ public final class PlayerItems {
         if(args.has("sync_id")&&args.get("sync_id").getAsInt()!=p.currentScreenHandler.syncId)
             throw new IllegalArgumentException("STALE_SCREEN");
         switch(args.get("operation_id").getAsString()) {
+            case "interact_entity","attack_entity","dismount" -> PlayerEntities.validate(p,args);
             case "fill_recipe" -> PlayerRecipes.validate(p,args);
             case "respawn" -> {if(p.isAlive())throw new IllegalArgumentException("ACTOR_ALIVE");}
             case "select_slot" -> integer(args,"slot",0,8);
@@ -19,11 +19,7 @@ public final class PlayerItems {
             case "use_item" -> ItemUse.validate(RuntimeMod.active,a);
             case "close_container","stop_use" -> {}
             case "interact_block","break_start","break_stop","break_abort" -> InteractionTarget.hit(p,args);
-            case "slot_click" -> {
-                integer(args,"slot",0,p.currentScreenHandler.slots.size()-1);
-                integer(args,"button",0,8);
-                if(!java.util.Set.of("PICKUP","QUICK_MOVE","SWAP","THROW").contains(args.get("slot_action").getAsString()))bad();
-            }
+            case "slot_click" -> PlayerSlots.validate(p,args);
             default -> throw new IllegalArgumentException("ACTION_UNSUPPORTED");
         }
     }
@@ -34,13 +30,14 @@ public final class PlayerItems {
     public static void run(Core c,ActorState a,JsonObject args) {
         var p=(HumanPlayer)a.entity;String op=args.get("operation_id").getAsString();String result="SUCCESS";
         switch(op) {
+            case "interact_entity","attack_entity","dismount" -> result=PlayerEntities.run(p,args);
             case "fill_recipe" -> PlayerRecipes.fill(p,args);
             case "respawn" -> HumanLife.respawn(c,a);
             case "select_slot" -> p.getInventory().selectedSlot=args.get("slot").getAsInt();
             case "drop" -> p.dropSelectedItem(args.has("all")&&args.get("all").getAsBoolean());
             case "stop_use" -> p.stopUsingItem();
             case "close_container" -> p.closeHandledScreen();
-            case "slot_click" -> p.currentScreenHandler.onSlotClick(args.get("slot").getAsInt(),args.get("button").getAsInt(),SlotActionType.valueOf(args.get("slot_action").getAsString()),p);
+            case "slot_click" -> PlayerSlots.click(p,args);
             case "use_item" -> result=ItemUse.run(c,a);
             default -> result=PlayerBlocks.run(p,op,args);
         }

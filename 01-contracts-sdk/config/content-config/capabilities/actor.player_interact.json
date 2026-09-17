@@ -32,7 +32,33 @@
           "break_abort",
           "slot_click",
           "fill_recipe",
-          "respawn"
+          "respawn",
+          "interact_entity",
+          "attack_entity",
+          "dismount"
+        ]
+      },
+      "entity_uuid": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "hit": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "z"
         ]
       }
     },
@@ -53,6 +79,23 @@
             "recipe_id",
             "craft_all",
             "sync_id"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "operation_id": {
+              "enum": [
+                "interact_entity",
+                "attack_entity"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "entity_uuid"
           ]
         }
       }

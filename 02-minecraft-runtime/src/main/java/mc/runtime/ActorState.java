@@ -21,6 +21,7 @@ public final class ActorState {
         j.addProperty("entity_uuid",entity.getUuidAsString());j.addProperty("life_index",life);
         j.addProperty("entity_id",entity.getId());j.addProperty("eye_height",entity.getStandingEyeHeight());
         j.addProperty("entity_age",entity.age);
+        j.addProperty("vehicle_uuid",entity.hasVehicle()?entity.getVehicle().getUuidAsString():null);
         j.add("limb_animation",ActorAnimation.read(entity));
         j.addProperty("life_state",entity.isAlive()?"ALIVE":"DEAD");
         j.addProperty("health",entity.getHealth());j.addProperty("controller",source);
