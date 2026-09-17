@@ -33,13 +33,12 @@ the float near its far bank; the open-water assertion failed and is retained.
 初次小水池落点靠近远岸，开放水域断言失败的证据已保留。
 
 EN: Evidence: `fan-out/player-fishing-result.json`, `player-fishing-trace.json`
-and `player-fishing-shore/`. Fishing replay equivalence, native client-player
-comparison, enchantments, entity hooking and persistence remain pending.
-Vanilla bobber motion also uses UUID/world-time seeded randomness; do not infer
-replay qualification from this single functional case.
+and `player-fishing-shore/`. Seeded motion/loot replay now passes the bounded
+case in [fishing-replay.md](fishing-replay.md). Native client-player comparison,
+enchantments, entity hooking and persistence remain pending.
 
-繁體：上述結果、請求及岸邊失敗證據可重現；釣魚重播、真人玩家對照、附魔、
-勾實體及持久化待驗。原版浮標另使用UUID與世界時間亂數，單次成功不代表重播通過。
+繁體：上述結果、請求及岸邊失敗保存證據；位移與掉落的種子重播已通過限定
+案例，見重播文件。真人玩家對照、附魔、勾實體及持久化待驗。
 
-简体：上述结果、请求及岸边失败证据可重现；钓鱼重播、真人玩家对照、附魔、
-钩实体及持久化待验。原版浮标另使用UUID与世界时间随机数，单次成功不代表重播通过。
+简体：上述结果、请求及岸边失败保存证据；位移与掉落的种子重播已通过限定
+案例，见重播文件。真人玩家对照、附魔、钩实体及持久化待验。

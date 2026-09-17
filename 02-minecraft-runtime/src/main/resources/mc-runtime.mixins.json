@@ -45,7 +45,8 @@
     "RecipeInputsAccess",
     "ActorBoatAuthority",
     "ActorBoatPaddles",
-    "FishingState"
+    "FishingState",
+    "ActorFishingRandom"
   ],
   "injectors": {
     "defaultRequire": 1
