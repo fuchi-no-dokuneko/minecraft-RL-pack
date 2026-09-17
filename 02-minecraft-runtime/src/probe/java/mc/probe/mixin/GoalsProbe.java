@@ -1,0 +1,12 @@
+package mc.probe.mixin;
+
+import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.ai.goal.GoalSelector;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.gen.Accessor;
+
+@Mixin(MobEntity.class)
+public interface GoalsProbe {
+    @Accessor("goalSelector") GoalSelector goals();
+    @Accessor("targetSelector") GoalSelector targets();
+}

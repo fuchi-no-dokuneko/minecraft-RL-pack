@@ -32,7 +32,15 @@
     "EffectTick",
     "EffectApplied",
     "PotionEffectOrigin",
-    "ArrowEffectOrigin"
+    "ArrowEffectOrigin",
+    "ActorLootRandom",
+    "ItemSpawnRandom",
+    "ExplosionRandom",
+    "ItemMotionPhase",
+    "BlockLootRandom",
+    "ExperienceRandom",
+    "PathBorder",
+    "PathCacheReset"
   ],
   "injectors": {
     "defaultRequire": 1

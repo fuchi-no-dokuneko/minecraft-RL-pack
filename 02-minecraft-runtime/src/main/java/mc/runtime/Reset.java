@@ -21,6 +21,7 @@ public final class Reset {
         core.initialActors=actors;
         core.scene=scene;core.seed=seed;core.rules=rules;core.resetRules=rules;core.clock.tick=0;
         core.episode=UUID.randomUUID().toString();core.events.reset();core.randoms.reset();
+        core.server.getOverworld().random.setSeed(seed);
         core.snapshots.clear();core.regions.clear();
         core.economy.reset();core.spawns.reset();
         core.storage.reset(stock);

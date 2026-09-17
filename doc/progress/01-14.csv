@@ -12,4 +12,4 @@ requirement,new_status,evidence,remaining
 11,PARTIAL,fan-out/live-game-time.json,full PLAY versus SPRINT comparison
 12,PARTIAL,fan-out/castle-routes.json;fan-out/materials-native.json,three-world geometry comparison; two substitutions counted and nine wall positions verified
 13,PARTIAL,fan-out/native-demo-metrics-build.json,view-distance resource measurements
-14,PARTIAL,fan-out/redstone-result.json;fan-out/human-age-quota-result.json,six circuits reference/PLAY/SPRINT three replays passed; full 1000-tick system trajectories pending
+14,PARTIAL,fan-out/redstone-result.json;fan-out/human-age-quota-result.json;fan-out/system-replay/result.json;fan-out/native-loot-replay-result.json,redstone and loot replay pass; 1000-tick system FAIL at navigation tick99 and position tick277
