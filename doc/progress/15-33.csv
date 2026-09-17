@@ -8,7 +8,7 @@ requirement,new_status,evidence,remaining
 21,PASS,02-minecraft-runtime/doc/potion-refill.md,21.1-21.3 native refill/cap/death/revival and three-potion retries passed
 22,PARTIAL,fan-out/command-path-retest-20260917/result.json,four-species target explosion precedence expiry passed; blocked paths and combat parity pending
 23,PASS,05-mcp-gateway/doc/revival.md,23.1-23.3 four-species MCP revival identity position and schedule race passed
-24,PARTIAL,fan-out/summon-weights-biased.json;fan-out/summon-weights-replay.json,weighted seed replay enabled filtering and empty candidates passed; space shortage pending
+24,PASS,02-minecraft-runtime/doc/summon-atomic.md,24.1-24.3 native space/candidate failures one-shot retries and seed replay passed
 25,PASS,02-minecraft-runtime/doc/night-revival.md,25.1-25.3 native CD night wait potion race and blocked/disabled retry passed
 26,PARTIAL,fan-out/night-attributes-result.json;fan-out/night-melee-night.json;fan-out/lava-damage-native.json,sun lava stages health ratios melee passed; arrow potion explosion sources pending
 27,PARTIAL,02-minecraft-runtime/doc/player-environment.md;fan-out/human-age-quota-result.json,native player cases passed; full player matrix pending
