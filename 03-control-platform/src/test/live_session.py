@@ -40,9 +40,19 @@ class LiveWorld:
     def step(self, ticks, frames=None, **kwargs):
         return self.call("Step", dict(expected_tick=self.world["tick"], n_ticks=ticks, actions=frames or []), **kwargs)
 
+    def release_actors(self):
+        self.heartbeat.close()
+        try:
+            for lease in self.leases:
+                self.call("ReleaseActor", dict(lease, next_mode="EXTERNAL_WAIT"))
+            self.leases.clear()
+        finally:
+            self.heartbeat = Heartbeat(self.world, self.env, self.leases)
+
     def close(self):
         self.heartbeat.close()
-        for lease in self.leases:
-            self.call("ReleaseActor", dict(lease, next_mode="EXTERNAL_WAIT"))
-        self.call("ReleaseEnvironment", {"mode": "FROZEN"})
-        self.client.close()
+        try:
+            for lease in self.leases:
+                self.call("ReleaseActor", dict(lease, next_mode="EXTERNAL_WAIT"))
+            self.call("ReleaseEnvironment", {"mode": "FROZEN"})
+        finally:self.client.close()

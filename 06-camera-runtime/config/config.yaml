@@ -1,2 +1,4 @@
 app: 06-camera-runtime
 data_dir: data
+server_address: 127.0.0.1:25565
+control_url: https://127.0.0.1:8443

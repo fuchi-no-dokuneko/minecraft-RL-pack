@@ -4,7 +4,7 @@ requirement,new_status,evidence,remaining
 36,PARTIAL,fan-out/metrics-native.json,full death revisit and reset cases
 37,PARTIAL,fan-out/reset-cycles-result.json,native light fences tested; full custom state and internal adapters pending
 38,PARTIAL,fan-out/map-web-uat.json;fan-out/map-6fa5-current.png,dynamic historical-trail cases and full terrain material rendering
-39,PARTIAL,fan-out/camera-tracking-views.json;fan-out/camera-revival-views.json;fan-out/mcp-camera-tools.json,observer parity and native free-view input
+39,PARTIAL,fan-out/camera-tracking-views.json;fan-out/camera-revival-views.json;fan-out/mcp-camera-tools.json;fan-out/observer-parity-result.json,600-tick observer parity passed; full sleep/dimension/despawn and native free-view input pending
 40,PARTIAL,fan-out/pixel-target-summary.json;fan-out/resource-isolation-results.json;fan-out/rgb-model.json;fan-out/rgb-timeout.json;fan-out/human-appearance-final.json;fan-out/border-clock.json;fan-out/rgb-collector-timeout.json,human skin/limb and clear border/sky reset RGB exact; corrupt installed asset and extended scene image cases
 41,PARTIAL,fan-out/monitor-uat.json;fan-out/metrics-monitor-uat.json,settings SSE reconnect/restart and native resource/training charts tested; full pages and settings pending
 42,PARTIAL,fan-out/mcp-gym-handoff.json;fan-out/gym-collector-reset.json;fan-out/collector-result.json,MCP Gym loaded-policy handoff and Gym/SB3/1000 steps passed; tagged native collectors and MCP RGB handoff passed; interrupted transfer/restart recovery pending

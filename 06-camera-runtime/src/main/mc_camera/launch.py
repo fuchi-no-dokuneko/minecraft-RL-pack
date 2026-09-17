@@ -7,6 +7,8 @@ from .relay import start
 
 app = Path(os.environ["MC_APP"])
 config = yaml.safe_load((app / "config/content-config/camera.yaml").read_text())
+startup = yaml.safe_load((app / "config/config.yaml").read_text())
+control_url = startup.get("control_url", "https://127.0.0.1:8443")
 context = os.environ.get("MC_CONTEXT") or "uat"
 data=app/"data"/context
 data.mkdir(parents=True,exist_ok=True)
@@ -30,13 +32,13 @@ for process in psutil.process_iter(["name", "cmdline", "uids"]):
         env.update(DISPLAY=args[1], XAUTHORITY=args[args.index("-auth")+1])
         break
 env.pop("WAYLAND_DISPLAY", None)
-stop,thread=start(data/"frames",config.get("control_url","https://127.0.0.1:8443"))
+stop,thread=start(data/"frames",control_url)
 native=None
 if context=='uat':
     from . import native_input
-    native=native_input.start(data,config.get("control_url","https://127.0.0.1:8443"))
+    native=native_input.start(data,control_url)
 try:
-    address=config.get("server_address","127.0.0.1:25565")
+    address=os.environ.get("MC_SERVER_ADDRESS") or startup.get("server_address","127.0.0.1:25565")
     code=subprocess.call([str(app / "build.sh"),"runClient",f"-PcameraId={context}",f"-PserverAddress={address}"],env=env)
 finally:
     stop.set();thread.join(6)
