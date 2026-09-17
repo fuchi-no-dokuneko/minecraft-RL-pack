@@ -29,6 +29,7 @@ public final class FrameSignals {
         result.add("frame_fence",fence.deepCopy());fence.add("camera",camera);fence.add("actors",s.get("actors"));
         fence.add("render_state",s.get("render_state"));
         VehicleViews.attach(c,fence);
+        SoulViews.attach(c,fence);
         fence.add("camera_pose",CameraViews.build(c,camera).get("camera_pose"));
         fence.add("required_chunks",Readiness.chunks());
         FrameChunks.flush(c);
