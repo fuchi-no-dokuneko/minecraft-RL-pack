@@ -39,6 +39,7 @@ public final class LifeService {
         }
         a.life++;a.skills.deathId="";a.skills.refill=core.clock.tick+core.rules.ticks("refill_minutes");
         NightBonus.apply(core,a);a.entity.setHealth(a.entity.getMaxHealth());
+        old.discard();
         d.status="REVIVED";d.schedule="COMPLETED";
         var result=Events.fields("code","OK","death_id",d.id,"actor_uuid",a.id,"life_index",a.life,
             "entity_uuid",a.entity.getUuidAsString(),"equipment_restored",false);
