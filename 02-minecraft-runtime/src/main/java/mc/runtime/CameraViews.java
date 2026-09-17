@@ -20,6 +20,12 @@ public final class CameraViews {
         var border=c.server.getOverworld().getWorldBorder();var bounds=new JsonArray();
         for(double n:new double[]{border.getBoundWest(),border.getBoundNorth(),border.getBoundEast(),border.getBoundSouth()})bounds.add(n);
         out.add("actors",actors);out.add("required_chunks",Readiness.chunks());
+        var appearance=new JsonArray();
+        for(var a:c.actors.all.values())if(a.entity instanceof HumanPlayer)
+            appearance.add(Events.fields("actor_uuid",a.id,"entity_uuid",a.entity.getUuidAsString(),
+                "entity_id",a.entity.getId(),"entity_age",a.entity.age,"species",a.species,
+                "limb_animation",ActorAnimation.read(a.entity)));
+        out.add("appearance_actors",appearance);
         out.add("camera_pose",CameraGeometry.resolve(camera,target,bounds));return out;
     }
 }

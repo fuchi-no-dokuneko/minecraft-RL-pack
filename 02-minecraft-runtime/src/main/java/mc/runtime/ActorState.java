@@ -20,6 +20,8 @@ public final class ActorState {
         var j=new JsonObject(); j.addProperty("actor_uuid",id);j.addProperty("species",species);
         j.addProperty("entity_uuid",entity.getUuidAsString());j.addProperty("life_index",life);
         j.addProperty("entity_id",entity.getId());j.addProperty("eye_height",entity.getStandingEyeHeight());
+        j.addProperty("entity_age",entity.age);
+        j.add("limb_animation",ActorAnimation.read(entity));
         j.addProperty("life_state",entity.isAlive()?"ALIVE":"DEAD");
         j.addProperty("health",entity.getHealth());j.addProperty("controller",source);
         j.addProperty("max_health",entity.getMaxHealth());j.add("skills",skills.json());

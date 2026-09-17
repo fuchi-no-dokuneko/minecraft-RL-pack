@@ -4,7 +4,7 @@ PARTIAL IMPLEMENTATION / 部分實作；尚未完成整份47項驗收。
 03: Two worlds/TLS tested; request history and bounded caches implemented with unit tests. Native reconnect, storage activation and dual-world broadcasts tested; full restart recovery/activation incomplete / 雙世界與TLS已測；請求持久紀錄及保留上限已實作並通過單元測試；原生重連、儲物激活及雙世界廣播已測；完整重啟復原與功能激活未完成。
 04: DQN 100000-transition loaded policy 20/20; PPO/custom and multiworld tests passed. MCP/Gym/policy handoff, SB3 and selected replay passed; raw Gym checker FAIL on episode metadata; RGB handoff/recovery pending / DQN十萬筆策略20/20、PPO自訂與多世界已測；MCP/Gym/策略交接、SB3及局部重放通過；Gym原始檢查因回合資料FAIL，RGB交接復原待完成。
 05: Real MCP move and actor handoff passed; generated actor tools tested; full capability generation and gameplay coverage incomplete / MCP實機移動及角色交接通過；產生工具已測，完整能力工具及玩法未完成。
-06: Native RGB, three actors/six modes, revival tracking and MCP cameras tested. 1000 frames, textures, native controls and inventory/storage GUI passed; recipe-book widgets, free-view input and observer parity pending / 原生RGB、三角色六視角與復活追蹤、MCP鏡頭、千張投影、材質、鍵鼠背包及儲物介面通過；配方書、自由視角與觀察端一致性未完成。
+06: Native RGB, three actors/six modes, revival tracking and MCP cameras tested. 1000 frames, textures, native controls, storage GUI and human reset RGB passed; recipe-book widgets, free-view input and observer parity pending / 原生RGB、三角色六視角與復活追蹤、MCP鏡頭、千張投影、材質、鍵鼠儲物及人類重置RGB通過；配方書、自由視角與觀察端一致性未完成。
 07: Native browser monitoring/settings/SSE, resource charts and DQN metrics tested; full pages/settings incomplete / 原生瀏覽器監察設定、事件重連、資源及DQN曲線已測；完整頁面設定未完成。
 Capacity: only 1–2 worlds authorized for this workstation test; no 20–30 world or LAN claim / 此機測試一至兩服，未驗證二十至三十服及跨機容量。
 History: compacted 1.98GB to 3.21MB; native retries passed; IDs still grow / 庫縮至3.21MB，原生重送通過；ID仍增長。

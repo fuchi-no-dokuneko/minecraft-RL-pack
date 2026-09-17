@@ -18,7 +18,7 @@ public final class LiveView {
             if(view.get("camera_id").getAsString().equals(System.getProperty("camera.id","uat")))latest=view;
         });
     }
-    public static void clear(){latest=null;applied=null;shown=null;written=-1;}
+    public static void clear(){latest=null;applied=null;shown=null;written=-1;HumanAppearance.clear();}
     public static void apply(MinecraftClient c) {
         applied=null;
         if(ClientFence.pending!=null||latest==null||c.world==null||c.currentScreen!=null||c.getOverlay()!=null)return;
@@ -34,6 +34,7 @@ public final class LiveView {
         if(applied==null||ClientFence.pending!=null||!c.worldRenderer.isTerrainRenderComplete()||written==applied.get("view_seq").getAsLong())return;
         shown=applied;
         var state=applied.deepCopy();state.remove("required_chunks");
+        state.add("human_appearance",HumanAppearance.read(c,applied));
         var camera=c.gameRenderer.getCamera();var p=camera.getPos();
         state.add("rendered_pose",mc.visual.CameraGeometry.pose(p.x,p.y,p.z,camera.getYaw(),camera.getPitch(),CameraMod.pose.get("fov").getAsDouble()));
         state.addProperty("rendered_ns",System.nanoTime());

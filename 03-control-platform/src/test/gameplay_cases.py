@@ -1,4 +1,5 @@
 CASES={
+    'human-age':('03-control-platform','live_human_age.py'),
     'damage-melee':('03-control-platform','live_damage_melee.py'),
     'damage-arrow':('03-control-platform','live_damage_arrow.py'),
     'damage-potion':('03-control-platform','live_damage_potion.py'),
