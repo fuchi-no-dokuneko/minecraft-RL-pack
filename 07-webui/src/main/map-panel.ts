@@ -11,7 +11,7 @@ layers.onchange=render;
 export async function updateMap(world:World,force=false){
  if(selected!==world.world_uuid){selected=world.world_uuid;sequence++;pending=false;data=undefined;last=0;canvas.getContext('2d')!.clearRect(0,0,canvas.width,canvas.height);}
  if(pending||!force&&Date.now()-last<3000)return;
- const generation=sequence;pending=true;status.textContent='讀取地形與物種快照…';
+ const generation=sequence;pending=true;if(!data)status.textContent='讀取地形與物種快照…';
  try{
   const result=await mapSnapshot(world);if(generation!==sequence)return;
   data=result;status.textContent=`世界 ${data.world_uuid} · 回合 ${data.episode_id} · tick ${data.tick}`;

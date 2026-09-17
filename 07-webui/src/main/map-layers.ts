@@ -1,5 +1,6 @@
 import type { World,Layer } from './types';
-export const colors:Record<string,string>={witch_r:'#9b4ede',skeleton_r:'#54616d',zombie_r:'#24773b',creeper_r:'#84b72e',human_r:'#2057b7',human_s:'#dd7922'};
+import palette from '../../config/content-config/map-colors.json';
+export const colors:Record<string,string>=palette;
 export function cells(world:World,layer:Layer){
  const out=new Map<string,Set<string>>();
  function add(p:number[],species:string){const key=p.join(',');const set=out.get(key)??new Set<string>();set.add(species);out.set(key,set);}

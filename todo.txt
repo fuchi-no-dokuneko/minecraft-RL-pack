@@ -5,7 +5,7 @@ PARTIAL IMPLEMENTATION / 部分實作；尚未完成整份47項驗收。
 04: DQN 100000-transition loaded policy 20/20; PPO/custom and multiworld tests passed. MCP/Gym/policy handoff, Gym/SB3, 1000 steps and native tagged DQN/PPO collectors passed; RGB handoff passed; interrupted transfer/restart recovery pending / DQN十萬筆策略20/20、PPO自訂與多世界已測；MCP/Gym/策略交接、Gym/SB3、千次Step及原生DQN/PPO採樣身份通過；RGB交接通過；中斷交接與重啟復原待完成。
 05: Real MCP move and actor handoff passed; generated actor tools tested; full capability generation and gameplay coverage incomplete / MCP實機移動及角色交接通過；產生工具已測，完整能力工具及玩法未完成。
 06: Native RGB, three actors/six modes, revival tracking and MCP cameras tested. 1000 frames, textures, native controls, storage GUI and human reset RGB passed; 600-tick observer parity passed; recipe-book/free-view and full observer matrix pending / 原生RGB、三角色六視角與復活追蹤、MCP鏡頭、千張投影、材質、鍵鼠儲物及人類重置RGB通過；觀察端600tick對照通過；配方書、自由視角及完整觀察矩陣未完成。
-07: Native browser monitoring/settings/SSE, resource charts and DQN metrics tested; full pages/settings incomplete / 原生瀏覽器監察設定、事件重連、資源及DQN曲線已測；完整頁面設定未完成。
+07: Native browser monitoring/settings/SSE, resource/DQN charts and dynamic maps tested; full pages/settings incomplete / 原生瀏覽器監察設定、事件重連、資源DQN曲線及動態地圖已測；完整頁面設定未完成。
 Capacity: only 1–2 worlds authorized for this workstation test; no 20–30 world or LAN claim / 此機測試一至兩服，未驗證二十至三十服及跨機容量。
 History: compacted 1.98GB to 3.21MB; native retries passed; IDs still grow / 庫縮至3.21MB，原生重送通過；ID仍增長。
 Witch: moving targets, blocked command paths and other self abilities pending / 女巫移動目標、受阻指揮尋路及其他自身飲用條件待完成。

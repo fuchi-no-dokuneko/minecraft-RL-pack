@@ -3,7 +3,7 @@ requirement,new_status,evidence,remaining
 35,PARTIAL,fan-out/metrics-native.json;fan-out/distance-matrix-result.json,native 3D motion/ties/snapshot/error matrix passed; actual cross-dimension actor transfer untested
 36,PASS,fan-out/occupancy-matrix-result.json;fan-out/occupancy-matrix-trace.json,36.1-36.3 native counts/new cells/revisit/death/reset passed; camera and complete C4 tracked separately
 37,PARTIAL,fan-out/reset-cycles-result.json,native light fences tested; full custom state and internal adapters pending
-38,PARTIAL,fan-out/map-web-uat.json;fan-out/map-6fa5-current.png,dynamic historical-trail cases and full terrain material rendering
+38,PASS,fan-out/map-dynamic-result.json;fan-out/map-dynamic-gui.png,38.1-38.3 native snapshots and 18 PNGs passed; 116 pixel checks; scale-invariant scores
 39,PARTIAL,fan-out/camera-tracking-views.json;fan-out/camera-revival-views.json;fan-out/mcp-camera-tools.json;fan-out/observer-parity-result.json,600-tick observer parity passed; full sleep/dimension/despawn and native free-view input pending
 40,PARTIAL,fan-out/pixel-target-summary.json;fan-out/resource-isolation-results.json;fan-out/rgb-model.json;fan-out/rgb-timeout.json;fan-out/human-appearance-final.json;fan-out/border-clock.json;fan-out/rgb-collector-timeout.json,human skin/limb and clear border/sky reset RGB exact; corrupt installed asset and extended scene image cases
 41,PARTIAL,fan-out/monitor-uat.json;fan-out/metrics-monitor-uat.json,settings SSE reconnect/restart and native resource/training charts tested; full pages and settings pending
