@@ -23,7 +23,10 @@
     "WitchAttack",
     "ActorAiPhase",
     "ActorProjectileRandom",
-    "ProjectileEvidence"
+    "ProjectileEvidence",
+    "LivingCheckpoint",
+    "PlayerCheckpoint",
+    "LimbCheckpoint"
   ],
   "injectors": {
     "defaultRequire": 1

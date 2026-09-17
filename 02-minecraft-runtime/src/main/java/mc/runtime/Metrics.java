@@ -22,6 +22,9 @@ public final class Metrics {
             for(String v:c.split(","))a.add(Integer.parseInt(v));out.add(a);}
         return out;
     }
+    public void restore(JsonArray saved) {
+        cells.clear();saved.forEach(v->{var p=v.getAsJsonArray();cells.add(p.get(0).getAsInt()+","+p.get(1).getAsInt());});
+    }
     public boolean success() {
         return core.actors.all.values().stream().anyMatch(a -> Species.MONSTERS.contains(a.species)&&a.entity.isAlive() &&
             a.entity.getX()>=0&&a.entity.getX()<1&&a.entity.getZ()>=0&&a.entity.getZ()<1&&

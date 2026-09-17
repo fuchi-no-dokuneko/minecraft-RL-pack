@@ -6,10 +6,11 @@ import net.minecraft.util.math.Vec3d;
 
 public final class TntShot extends TntEntity {
     final Core core;
-    final String actorId,requestId;
-    final JsonObject weapon,origin;
-    final Vec3d direction;
-    final double speed;
+    final String actorId;
+    String requestId;
+    JsonObject weapon,origin;
+    Vec3d direction;
+    double speed;
     double travelled;
     public TntShot(Core c,ActorState a) {
         super(c.server.getOverworld(),a.entity.getX(),a.entity.getEyeY(),a.entity.getZ(),a.entity);

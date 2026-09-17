@@ -15,6 +15,9 @@ public final class Core {
     public boolean ready;
     public long seed=11;
     public JsonArray initialActors;
+    public RuntimeState savedState;
+    public net.minecraft.nbt.NbtCompound pendingRestore;
+    public String loadKind="NEW_WORLD";
     public final Rules baseline;
     public Rules rules,resetRules;
     public final Events events;
@@ -54,14 +57,7 @@ public final class Core {
         Readiness.begin(this);
     }
     public void before() {
-        ResetCommand.tick(this);
-        if(!ready) {
-            if(Readiness.complete(this)) {actors.reset();metrics.reset();ready=true;driver.start();}
-            return;
-        }
-        WorldPacket packet;
-        while ((packet = inbox.poll()) != null) commands.accept(packet);
-        if (server.getTickManager().shouldTick()) Simulation.start(this);
+        RuntimeLoop.before(this);
     }
     public void after() {
         if(!ready)return;
@@ -72,5 +68,5 @@ public final class Core {
     public JsonObject snapshot() {
         return Snapshot.build(this);
     }
-    public void close() { driver.close(); }
+    public void close() { try{RuntimeCheckpoint.save(this);}finally{driver.close();} }
 }

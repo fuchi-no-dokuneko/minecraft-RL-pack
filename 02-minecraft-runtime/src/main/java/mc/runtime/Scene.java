@@ -11,7 +11,7 @@ public final class Scene {
     private static void add(int x, int y, int z) { structure.add(new BlockPos(x,y,z)); }
     public static void build(ServerWorld world) {
         SceneUpdates.clear(world);
-        for (int x=-1;x<=0;x++) for(int z=-1;z<=0;z++) world.setChunkForced(x,z,true);
+        Readiness.baseline(world);
         world.getGameRules().get(GameRules.DO_MOB_SPAWNING).set(false,world.getServer());
         world.getGameRules().get(GameRules.DO_DAYLIGHT_CYCLE).set(false,world.getServer());
         SceneWeather.reset(world);

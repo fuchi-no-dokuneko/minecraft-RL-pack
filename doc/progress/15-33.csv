@@ -1,10 +1,10 @@
 requirement,new_status,evidence,remaining
 15,PARTIAL,fan-out/monster-attributes-native.json;fan-out/builtin-seeded-regression-20260917/result.json,base overrides and builtin witch selection tested; full vanilla inheritance matrix pending
-16,PARTIAL,fan-out/spawn-native.json;fan-out/spawn-effects.json,full inheritance overlap allocation persistence and PLAY-SPRINT replay; prototype region/rate limits
+16,PARTIAL,fan-out/spawn-native.json;fan-out/spawn-effects.json,overlap allocation persistence and PLAY-SPRINT replay; region/rate limits
 17,PARTIAL,fan-out/live-revive.json,all probability and duplicate death cases
-18,PARTIAL,fan-out/soul-boundaries-native.json;fan-out/soul-water-native.json,radius water competition passed; process persistence pending
-19,PARTIAL,fan-out/birth-native.json,manual interaction and full template acceptance; batch and blocked tests in economy-atomic.json
-20,PARTIAL,fan-out/purchase-native.json,config component validation and user interaction
+18,PARTIAL,fan-out/soul-boundaries-native.json;fan-out/soul-water-native.json;fan-out/checkpoint-result.json,soul count reload passed; full physics persistence pending
+19,PARTIAL,fan-out/birth-native.json,manual/full template pending; atomic cases in economy-atomic.json
+20,PARTIAL,fan-out/purchase-native.json,component validation and user input
 21,PARTIAL,fan-out/live-potions.json,death refill and full PLAY versus SPRINT comparison
 22,PARTIAL,fan-out/command-path-retest-20260917/result.json,four-species target explosion precedence expiry passed; blocked paths and combat parity pending
 23,PARTIAL,fan-out/live-revive.json,blocked positions and potion scheduling race
@@ -12,9 +12,9 @@ requirement,new_status,evidence,remaining
 25,PARTIAL,fan-out/live-game-time.json,all CD and potion race cases
 26,PARTIAL,fan-out/night-attributes-result.json;fan-out/night-melee-night.json;fan-out/lava-damage-native.json,sun lava stages health ratios melee passed; arrow potion explosion sources pending
 27,PARTIAL,fan-out/clone-human-native.json;fan-out/mcp-clone-tool.json;fan-out/human-prototype.json;fan-out/human-age-quota-result.json,template clone identity and frozen age quota tested; full vanilla player capability matrix pending
-28,PARTIAL,fan-out/patrol-native.json;fan-out/patrol-combat.json;fan-out/patrol-revenge.json,ranged AI swimming persistence and equipment controls incomplete
+28,PARTIAL,fan-out/patrol-native.json;fan-out/patrol-combat.json;fan-out/patrol-revenge.json;fan-out/checkpoint-result.json,patrol reload passed; ranged AI and swimming pending
 29,PARTIAL,fan-out/human-prototype.json,runtime switch and vanilla hunger comparison
-30,PARTIAL,fan-out/storage-native.json;fan-out/storage-pages.json;fan-out/storage-restart.json;fan-out/native-storage-result.json;fan-out/native-storage-play.json;fan-out/native-storage-handoff.json,native FROZEN/PLAY GUI and handoff cancellation passed; full inventory persistence pending; GUI tested 49 IDs and API pagination 10000 component records of one ID
-31,PARTIAL,fan-out/advancements-native.json,root custom trade handoff respawn Reset passed; persistence and condition coverage incomplete
+30,PARTIAL,fan-out/storage-native.json;fan-out/storage-pages.json;fan-out/storage-restart.json;fan-out/native-storage-result.json;fan-out/native-storage-play.json;fan-out/native-storage-handoff.json;fan-out/checkpoint-result.json,native GUI and inventory reload passed; full player matrix pending; 49 IDs and 10000 component records tested
+31,PARTIAL,fan-out/advancements-native.json;fan-out/checkpoint-result.json,root/trade reload passed; full condition coverage pending
 32,PARTIAL,fan-out/player-items-native.json;fan-out/native-inventory-results.json;fan-out/container-identity-native.json,native crafting equipment stale container passed; full player matrix and recipe-book controls pending
-33,PARTIAL,fan-out/tnt-native.json;fan-out/tnt-boundaries.json;fan-out/tnt-objects.json;fan-out/native-human-events.json,complete object and visual parity; in-flight persistence
+33,PARTIAL,fan-out/tnt-native.json;fan-out/tnt-boundaries.json;fan-out/tnt-objects.json;fan-out/native-human-events.json;fan-out/checkpoint-flight-result.json,in-flight reload passed; full object/visual parity pending
