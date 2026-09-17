@@ -7,14 +7,14 @@ requirement,new_status,evidence,remaining
 20,PARTIAL,fan-out/purchase-native.json,component validation and user input
 21,PASS,02-minecraft-runtime/doc/potion-refill.md,21.1-21.3 native refill/cap/death/revival and three-potion retries passed
 22,PARTIAL,fan-out/command-path-retest-20260917/result.json,four-species target explosion precedence expiry passed; blocked paths and combat parity pending
-23,PARTIAL,fan-out/live-revive.json,blocked positions and potion scheduling race
+23,PARTIAL,fan-out/live-revive.json,blocked positions and potion/schedule race passed; four-species MCP case pending
 24,PARTIAL,fan-out/summon-weights-biased.json;fan-out/summon-weights-replay.json,weighted seed replay enabled filtering and empty candidates passed; space shortage pending
-25,PARTIAL,fan-out/live-game-time.json,all CD and potion race cases
+25,PASS,02-minecraft-runtime/doc/night-revival.md,25.1-25.3 native CD night wait potion race and blocked/disabled retry passed
 26,PARTIAL,fan-out/night-attributes-result.json;fan-out/night-melee-night.json;fan-out/lava-damage-native.json,sun lava stages health ratios melee passed; arrow potion explosion sources pending
-27,PARTIAL,02-minecraft-runtime/doc/player-environment.md;fan-out/human-age-quota-result.json,clone quota hunger boat fall/swim/drowning/fishing and native GUI tested; full player matrix pending
-28,PARTIAL,fan-out/patrol-native.json;fan-out/patrol-combat.json;fan-out/patrol-revenge.json;fan-out/checkpoint-result.json,patrol reload passed; ranged AI and swimming pending
+27,PARTIAL,02-minecraft-runtime/doc/player-environment.md;fan-out/human-age-quota-result.json,native player cases passed; full player matrix pending
+28,PARTIAL,fan-out/patrol-native.json;fan-out/patrol-combat.json;fan-out/patrol-revenge.json;fan-out/checkpoint-result.json,reload passed; ranged AI/swimming pending
 29,PASS,03-control-platform/doc/hunger.md,native reference and 1000 disabled ticks; full player matrix remains 27
-30,PARTIAL,fan-out/storage-native.json;fan-out/storage-pages.json;fan-out/storage-restart.json;fan-out/native-storage-result.json;fan-out/native-storage-play.json;fan-out/native-storage-handoff.json;fan-out/checkpoint-result.json,native GUI and inventory reload passed; full player matrix pending; 49 IDs and 10000 component records tested
+30,PARTIAL,fan-out/storage-native.json;fan-out/storage-pages.json;fan-out/storage-restart.json;fan-out/native-storage-result.json;fan-out/native-storage-play.json;fan-out/native-storage-handoff.json;fan-out/checkpoint-result.json,GUI/reload passed; 49 IDs/10000 component records tested; full player matrix pending
 31,PARTIAL,fan-out/advancements-native.json;fan-out/checkpoint-result.json,root/trade reload passed; full condition coverage pending
 32,PARTIAL,02-minecraft-runtime/doc/recipes.md;fan-out/native-recipes-result.json,native items and recipe-grid GUI passed; full player matrix and recipe book search/categories pending
 33,PARTIAL,fan-out/tnt-native.json;fan-out/tnt-boundaries.json;fan-out/tnt-objects.json;fan-out/native-human-events.json;fan-out/checkpoint-flight-result.json,in-flight reload passed; full object/visual parity pending
