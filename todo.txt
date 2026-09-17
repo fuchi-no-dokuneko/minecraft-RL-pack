@@ -8,4 +8,4 @@ PARTIAL IMPLEMENTATION / 部分實作；尚未完成整份47項驗收。
 07: Native browser monitoring/settings/SSE, resource/DQN charts and dynamic maps tested; full pages/settings incomplete / 原生瀏覽器監察設定、事件重連、資源DQN曲線及動態地圖已測；完整頁面設定未完成。
 Capacity: only 1–2 worlds authorized for this workstation test; no 20–30 world or LAN claim / 此機測試一至兩服，未驗證二十至三十服及跨機容量。
 History: compacted 1.98GB to 3.21MB; native retries passed; IDs still grow / 庫縮至3.21MB，原生重送通過；ID仍增長。
-Witch: moving targets, blocked command paths and other self abilities pending / 女巫移動目標、受阻指揮尋路及其他自身飲用條件待完成。
+Witch: moving targets and other self abilities pending / 女巫移動目標及其他自身飲用條件待完成。
