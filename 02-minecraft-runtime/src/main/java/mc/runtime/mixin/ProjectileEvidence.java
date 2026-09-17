@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.minecraft.nbt.NbtCompound;
 import com.google.gson.JsonParser;
 
-@Mixin(ProjectileEntity.class)
+@Mixin({ProjectileEntity.class,net.minecraft.entity.AreaEffectCloudEntity.class})
 public abstract class ProjectileEvidence implements LaunchEvidence {
     @Unique private JsonObject mc$origin;
     public JsonObject mc$launch(){return mc$origin;}

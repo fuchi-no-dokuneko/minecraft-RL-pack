@@ -26,7 +26,13 @@
     "ProjectileEvidence",
     "LivingCheckpoint",
     "PlayerCheckpoint",
-    "LimbCheckpoint"
+    "LimbCheckpoint",
+    "EffectIdentity",
+    "EffectPersistence",
+    "EffectTick",
+    "EffectApplied",
+    "PotionEffectOrigin",
+    "ArrowEffectOrigin"
   ],
   "injectors": {
     "defaultRequire": 1

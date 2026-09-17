@@ -1,10 +1,10 @@
 # Native damage results / 原生傷害結果 / 原生伤害结果
 
-EN: PASS for six native ledger cases and the existing potion regression. This is partial requirement 34 coverage; damage-over-time attribution and persistence remain pending.
+EN: PASS for six native ledger cases and the existing potion regression. Requirement 34 remains partial; newer status-effect results are in [effect-results.md](effect-results.md).
 
-繁體：六個原生帳本案例與既有藥水回歸通過。第34項仍為部分覆蓋；持續效果來源及持久化待驗收。
+繁體：六個原生帳本案例與既有藥水回歸通過。第34項仍為部分覆蓋；新增持續效果結果見effect-results.md。
 
-简体：六个原生账本案例与药水回归通过；第34项仍为部分覆盖，持续效果来源及持久化待验收。
+简体：六个原生账本案例与药水回归通过；第34项仍为部分覆盖，新增持续效果结果见effect-results.md。
 
 | Case / 案例 | Actual / 實際 / 实际 |
 |---|---|

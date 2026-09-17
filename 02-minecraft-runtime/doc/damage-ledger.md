@@ -6,11 +6,11 @@ EN: Damage is the actual health loss, clamped at zero. Absorption loss is separa
 
 简体：伤害取实际扣血，护盾单独记录；保存受击前位置、维度、身份生命次数、生命、死亡、来源、出手tick及武器资料，空手或环境武器为null。
 
-EN: Native projectile spawn captures its weapon and owner; later equipment changes cannot alter that record. The native arrow weapon accessor and thrown item stack supply item components. TNT records the cannon when fired. Projectile evidence is written to NBT, but unload/reload and process persistence still need native acceptance. Sources without available launch evidence are PENDING. Poison, wither and lingering fire attribution remains UNRESOLVED_EFFECT/PENDING.
+EN: Native projectile spawn captures its weapon and owner; later equipment changes cannot alter that record. The native arrow weapon accessor and thrown item stack supply item components. TNT records the cannon when fired. Projectile evidence is written to NBT, but unload/reload and process persistence still need native acceptance. Sources without available launch evidence are PENDING. Status-effect provenance is implemented; see [effect-provenance.md](effect-provenance.md). Fire attribution remains PENDING.
 
-繁體：投射物生成時保存武器與來源，換裝不改舊紀錄；箭矢、投擲物及TNT使用出手資料。資料寫入NBT，但卸載及重啟持久化仍待原生驗收；缺發射紀錄、毒、凋零及持續燃燒來源保留PENDING。
+繁體：投射物生成時保存武器與來源，換裝不改舊紀錄；箭矢、投擲物及TNT使用出手資料。資料寫入NBT，但卸載及重啟持久化仍待原生驗收；效果來源見effect-provenance.md；缺發射紀錄與持續燃燒來源保留PENDING。
 
-简体：投射物记录出手武器与来源，换装不影响；NBT卸载及重启仍待原生验收。缺发射记录与持续效果来源保留PENDING。
+简体：投射物记录出手武器与来源，换装不影响；NBT卸载及重启仍待原生验收。效果来源见effect-provenance.md；缺发射记录与燃烧来源保留PENDING。
 
 EN: `GetDamageLedger` accepts `snapshot_id`, `region_id` (score or a spawn region), or an explicit `region`, plus `after` and `page_size` (1–100). Return fields include events, cumulative total, count, source tick and next_cursor. Reuse snapshot_id and send next_cursor as after. `ledger_cursor` is the episode event boundary; the platform's event_cursor belongs to SSE. Retained snapshot pages exclude later damage. Reset clears the ledger and old snapshots.
 
