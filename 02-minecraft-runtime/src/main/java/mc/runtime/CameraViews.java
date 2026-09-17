@@ -27,6 +27,7 @@ public final class CameraViews {
                 "limb_animation",ActorAnimation.read(a.entity)));
         out.add("appearance_actors",appearance);
         out.add("render_state",RenderState.read(c));
+        VehicleViews.attach(c,out);
         out.add("camera_pose",CameraGeometry.resolve(camera,target,bounds));return out;
     }
 }

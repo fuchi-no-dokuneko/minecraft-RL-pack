@@ -11,7 +11,7 @@ public final class EntityRecords {
             if(e.isRemoved()||!region.contains(e.getX(),e.getY(),e.getZ()))return;
             var nbt=new NbtCompound();e.writeNbt(nbt);
             var row=Events.fields("kind","entity","entity_uuid",e.getUuidAsString(),
-                "entity_type",Registries.ENTITY_TYPE.getId(e.getType()).toString(),
+                "entity_type",Registries.ENTITY_TYPE.getId(e.getType()).toString(),"entity_age",e.age,
                 "position",new double[]{e.getX(),e.getY(),e.getZ()},"nbt",NbtJson.encode(nbt));
             var actor=c.actors.find(e);if(actor!=null)row.add("actor",actor.json());
             if(e instanceof LivingEntity living) {

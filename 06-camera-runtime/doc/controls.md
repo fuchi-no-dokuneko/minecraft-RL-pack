@@ -8,7 +8,7 @@ EN: In the UAT Minecraft window, F6 opens the native actor menu. Select witch_r 
 
 | Input / 輸入 / 输入 | Effect / 效果 / 效果 |
 |---|---|
-| F7 / Shift+F7 | FROZEN: Step 1 / 10 ticks |
+| F7 / F9 | FROZEN: Step 1 / 10 ticks |
 | Witch 1 / 2 / 3 | COMMAND / REVIVE / SUMMON |
 | Witch right click / 女巫右鍵 / 女巫右键 | Cast selected potion / 投藥 / 投药 |
 | Human left / right click | Attack or block action / use item |

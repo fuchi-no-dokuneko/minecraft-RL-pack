@@ -50,7 +50,7 @@ public final class ActorInventory extends Screen {
     }
     public boolean keyPressed(int key,int scan,int mods) {
         if(key==GLFW.GLFW_KEY_E){close();return true;}
-        if(key==GLFW.GLFW_KEY_F7){actions.send(hasShiftDown()?10:1);return true;}
+        if(TickKeys.screen(key,hasShiftDown(),actions))return true;
         return super.keyPressed(key,scan,mods);
     }
     public void close(){NativeControls.pending=ControlAim.player("close_container");super.close();}

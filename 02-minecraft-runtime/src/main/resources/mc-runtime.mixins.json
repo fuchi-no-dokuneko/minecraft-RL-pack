@@ -42,7 +42,9 @@
     "PathBorder",
     "PathCacheReset",
     "SpawnRandomScope",
-    "RecipeInputsAccess"
+    "RecipeInputsAccess",
+    "ActorBoatAuthority",
+    "ActorBoatPaddles"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -9,7 +9,7 @@ public final class ControlHud {
             var c=MinecraftClient.getInstance();if(c.world==null)return;
             var a=InputChannel.actor();String line="F6: Actor control | F8: Free camera";
             if(a!=null) {
-                line=a.get("species").getAsString()+" | WASD + mouse | F6 release | F7 step";
+                line=a.get("species").getAsString()+" | WASD + mouse | F6 release | F7: 1 / F9: 10 ticks";
                 if(a.get("species").getAsString().equals("witch_r"))line+=" | "+new String[]{"1 COMMAND","2 REVIVE","3 SUMMON"}[ControlOperations.potion]+" | R heal";
                 else line+=" | E inventory | G storage";
                 int x=draw.getScaledWindowWidth()/2,y=draw.getScaledWindowHeight()/2;

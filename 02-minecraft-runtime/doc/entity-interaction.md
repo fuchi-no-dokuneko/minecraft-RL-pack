@@ -35,12 +35,12 @@ Existing craft/equip tests also pass after extracting slot handling.
 盔甲架装卸胸甲保留耐久损耗4；槽位抽离后既有合成装备测试仍通过。
 
 EN: Evidence: `fan-out/player-entities-result.json`, `armor-interaction-result.json`
-and their request traces. Boat steering, other mounts, villagers and mounted
-reload remain unqualified. Early test assumptions about omitted null fields
-and sword cooldown are preserved in the corresponding evidence subdirectories.
+and request traces. See [boats](boats.md) for steering. Other mounts, villagers
+and mounted reload remain pending. Early null-field and cooldown test failures
+are preserved with the evidence.
 
-繁體：證據含結果與請求軌跡；船駕駛、其他乘具、村民及騎乘重載另驗。
+繁體：證據含結果與請求軌跡；船駕駛見另頁，其他乘具、村民及騎乘重載另驗。
 早期空欄位及劍冷卻的測試假設失敗已保留。
 
-简体：证据含结果与请求轨迹；船驾驶、其他乘具、村民及骑乘重载另验。
+简体：证据含结果与请求轨迹；船驾驶见另页，其他乘具、村民及骑乘重载另验。
 早期空字段及剑冷却的测试假设失败已保留。

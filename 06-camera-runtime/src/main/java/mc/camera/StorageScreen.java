@@ -47,7 +47,7 @@ public final class StorageScreen extends Screen {
     }
     public boolean keyPressed(int key,int scan,int mods) {
         if(key==GLFW.GLFW_KEY_G){ControlOperations.held[key]=true;close();return true;}
-        if(key==GLFW.GLFW_KEY_F7){actions.send(hasShiftDown()?10:1);return true;}
+        if(TickKeys.screen(key,hasShiftDown(),actions))return true;
         return super.keyPressed(key,scan,mods);
     }
     public void removed(){StorageDiagnostics.write(this,false);}
