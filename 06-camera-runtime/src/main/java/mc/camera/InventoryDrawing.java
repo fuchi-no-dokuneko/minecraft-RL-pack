@@ -44,4 +44,11 @@ public final class InventoryDrawing {
         if(cursor.isEmpty()&&hovered!=null&&!hovered.item.isEmpty())d.drawItemTooltip(text,hovered.item,mouseX,mouseY);
         if(!cursor.isEmpty()){d.drawItem(cursor,mouseX-8,mouseY-8);d.drawItemInSlot(text,cursor,mouseX-8,mouseY-8);}
     }
+    public void heading(DrawContext d,net.minecraft.text.Text title,int width,int top,boolean busy) {
+        var font=MinecraftClient.getInstance().textRenderer;
+        d.drawCenteredTextWithShadow(font,title,width/2,top-22,0xffffff);
+        String hint=busy?"Queued | F7 step":"Click: move/split | Shift: quick move | Esc: close";
+        d.drawCenteredTextWithShadow(font,hint,width/2,top+Math.max(height,220)+6,0xffffff);
+    }
+
 }

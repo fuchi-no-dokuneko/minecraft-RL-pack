@@ -14,15 +14,16 @@ class RecipeProbe(InventoryProbe):
         while view['view']!=self.screen(before) and time.monotonic()<end:
             time.sleep(.1);view=self.inventory()
         assert view['view']==self.screen(before),'Recipe view is stale'
-        index=next(i for i,r in enumerate(view['view']['recipes']) if r['recipe_id']==recipe_id)
+        index=view['recipe_panel']['recipe_ids'].index(recipe_id)
+        self.page=view['recipe_panel']['page']
         target=index//25
         while self.page!=target:
             forward=self.page<target
-            self.point(view,view['left']-148+(120 if forward else 12),view['top']+152)
+            self.point(view,view['left']-148+(120 if forward else 12),view['top']+206)
             self.page+=1 if forward else -1;time.sleep(.15)
         index%=25
         if all:self.keys.key('Shift_L',True)
-        self.point(view,view['left']-148+16+(index%5)*24,view['top']+26+(index//5)*24)
+        self.point(view,view['left']-148+16+(index%5)*24,view['top']+80+(index//5)*24)
         self.keys.key('Shift_L',False);time.sleep(.2)
         assert self.read()['tick']==before['tick'],'Recipe click advanced frozen world'
         self.step()

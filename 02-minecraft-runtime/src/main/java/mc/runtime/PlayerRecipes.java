@@ -21,7 +21,7 @@ public final class PlayerRecipes {
             .filter(r->p.getRecipeBook().contains(r)&&r.value().fits(h.getCraftingWidth(),h.getCraftingHeight()))
             .sorted(java.util.Comparator.comparing(r->r.id().toString())).forEach(r->{
                 var item=r.value().getResult(c.server.getRegistryManager());
-                if(!item.isEmpty())out.add(Events.fields("recipe_id",r.id().toString(),"craftable",m.match(r.value(),null),"stack",ItemData.encode(c,item)));
+                if(!item.isEmpty())out.add(Events.fields("recipe_id",r.id().toString(),"category",r.value().getCategory().asString(),"craftable",m.match(r.value(),null),"stack",ItemData.encode(c,item)));
             });
         return out;
     }

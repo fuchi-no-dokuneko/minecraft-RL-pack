@@ -13,6 +13,7 @@ public final class InventoryDiagnostics {
         value.addProperty("screen_height",c.getWindow().getScaledHeight());
         value.addProperty("window_width",c.getWindow().getWidth());
         value.addProperty("window_height",c.getWindow().getHeight());
+        if(open)value.add("recipe_panel",RecipePanel.state);
         value.add("view",view);String text=value.toString();if(text.equals(previous))return;previous=text;
         try {
             Path file=InputChannel.folder.resolve("inventory-view.json"),part=InputChannel.folder.resolve("inventory-view.part");

@@ -35,12 +35,10 @@ public final class ActorInventory extends Screen {
         var a=InputChannel.actor();if(a==null||!a.has("player_screen"))return;
         var view=a.getAsJsonObject("player_screen");
         drawing.update(view);left=(width-drawing.width+148)/2;top=(height-drawing.height)/2;
-        InventoryDiagnostics.write(true,left,top,view);
         drawing.draw(draw,left,top,x,y);
         recipes.draw(draw,view,left,top,x,y);
-        draw.drawCenteredTextWithShadow(textRenderer,title,width/2,top-22,0xffffff);
-        String hint=actions.busy()?"Queued | F7 step":"Click: move/split | Shift: quick move | E/Esc: close";
-        draw.drawCenteredTextWithShadow(textRenderer,hint,width/2,top+drawing.height+6,0xffffff);
+        drawing.heading(draw,title,width,top,actions.busy());
+        InventoryDiagnostics.write(true,left,top,view);
     }
     public boolean mouseClicked(double x,double y,int button) {
         if(button==0&&recipes.click(x,y,hasShiftDown(),InputChannel.actor().getAsJsonObject("player_screen"),actions))return true;
@@ -49,10 +47,12 @@ public final class ActorInventory extends Screen {
         return super.mouseClicked(x,y,button);
     }
     public boolean keyPressed(int key,int scan,int mods) {
+        if(recipes.filters.key(key,scan,mods))return true;
         if(key==GLFW.GLFW_KEY_E){close();return true;}
         if(TickKeys.screen(key,hasShiftDown(),actions))return true;
         return super.keyPressed(key,scan,mods);
     }
+    public boolean charTyped(char c,int mods){return recipes.filters.search.charTyped(c,mods)||super.charTyped(c,mods);}
     public void close(){NativeControls.pending=ControlAim.player("close_container");super.close();}
     public void removed(){InventoryDiagnostics.write(false,left,top,new JsonObject());}
 }

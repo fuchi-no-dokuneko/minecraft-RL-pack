@@ -24,6 +24,7 @@ public final class NativeControls {
         while(menu.wasPressed())c.setScreen(new ControlScreen());
         if(FreeView.tick(c)){lease="";pending=null;TickKeys.drain();return;}
         var a=InputChannel.actor();if(a==null){lease="";pending=null;return;}
+        if(c.currentScreen instanceof net.minecraft.client.gui.screen.ingame.InventoryScreen&&a.get("species").getAsString().equals("human_r"))c.setScreen(new ActorInventory());
         String current=InputChannel.state.getAsJsonObject("lease").get("actor_session_id").getAsString();
         if(!current.equals(lease)) {
             c.player.setYaw(a.get("yaw").getAsFloat());c.player.setPitch(a.get("pitch").getAsFloat());lease=current;pending=null;
