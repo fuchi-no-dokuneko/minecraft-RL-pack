@@ -6,6 +6,7 @@ from .settings import timeouts
 
 
 def connect(env,world_uuid,url,job_id):
+    env.closed=False
     env.job_id=job_id
     env.client=Client(url)
     try:
@@ -19,6 +20,7 @@ def connect(env,world_uuid,url,job_id):
 
 
 def release(env):
+    if env.closed:return
     env.heartbeat.close()
     operations=[("ReleaseActor",dict(a,next_mode="EXTERNAL_WAIT")) for a in env.leases]
     operations.append(("ReleaseEnvironment",{"mode":"FROZEN"}))
@@ -31,4 +33,4 @@ def release(env):
             except httpx.HTTPError as error:
                 warnings.warn(f"{method} cleanup transport: {error}")
     finally:
-        env.client.close()
+        env.client.close();env.closed=True

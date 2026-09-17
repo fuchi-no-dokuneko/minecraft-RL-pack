@@ -7,7 +7,7 @@ requirement,new_status,evidence,remaining
 39,PARTIAL,fan-out/camera-tracking-views.json;fan-out/camera-revival-views.json;fan-out/mcp-camera-tools.json,observer parity and native free-view input
 40,PARTIAL,fan-out/pixel-target-summary.json;fan-out/resource-isolation-results.json;fan-out/rgb-model.json;fan-out/rgb-timeout.json,corrupt installed asset and extended scene image cases
 41,PARTIAL,fan-out/monitor-uat.json;fan-out/metrics-monitor-uat.json,settings SSE reconnect/restart and native resource/training charts tested; full pages and settings pending
-42,PARTIAL,fan-out/gym-current.log,environment handoff and failure lifecycle matrix
+42,PARTIAL,fan-out/mcp-gym-handoff.json;fan-out/gym-handoff-reset.json,MCP Gym loaded-policy handoff and SB3/replay passed; raw Gymnasium checker FAIL on varying episode metadata; RGB handoff and recovery pending
 43,PARTIAL,fan-out/multiworld-native.log;fan-out/job-isolation.json,full RGB model and transport recovery matrix; short DQN smoke is update-only
 44,PARTIAL,fan-out/castle-learning/result.json,DQN loaded policy 20/20; all species center checks remain
 45,PARTIAL,fan-out/capacity-two-structured-20260917/result.json;fan-out/capacity-one-structured-20260917/result.json,two-world structured PASS; single-world FAIL from swap writes despite throughput/latency PASS; model/replay RGB pending; LAN and 20-30 outside scope

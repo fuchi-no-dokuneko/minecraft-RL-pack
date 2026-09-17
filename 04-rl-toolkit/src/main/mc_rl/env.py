@@ -45,7 +45,7 @@ class CastleEnv(gym.Env):
         self.last_transition = result
         result.update(self.identity())
         result["episode_seed"] = self.reset_seed
-        info = {k:result[k] for k in ('tick_start','tick_end','actual_ticks','end_reason','reward_terms','new_cells')}
+        info = {k:result[k] for k in ('tick_start','tick_end','actual_ticks','end_reason','reward_terms','new_cells','event_cursor')}
         info.update(self.identity())
         info['provenance']=dict(self.identity(),tick_start=result['tick_start'],tick_end=result['tick_end'])
         return self.observation(), result["reward"], result["terminated"], result["truncated"], info
@@ -53,3 +53,11 @@ class CastleEnv(gym.Env):
     def close(self):
         from .cleanup import release
         release(self)
+
+    def resume_episode(self,actor_uuid,actor_session_id,*,episode_id,seed=None):
+        from .handoff import resume
+        return resume(self,actor_uuid,actor_session_id,episode_id,seed)
+
+    def handoff(self,controller_id):
+        from .handoff import transfer
+        return transfer(self,controller_id)
