@@ -5,6 +5,10 @@ import com.google.gson.*;
 public final class InventoryActions {
     JsonObject pending;
     String waiting="";
+    public static boolean owns(String actor,String lease) {
+        return InputChannel.active()&&InputChannel.actor().get("actor_uuid").getAsString().equals(actor)&&
+            InputChannel.state.getAsJsonObject("lease").get("actor_session_id").getAsString().equals(lease);
+    }
     public boolean busy(){return pending!=null||!waiting.isEmpty();}
     public void queue(JsonObject operation){acknowledge();if(!busy())pending=operation;}
     public void click(JsonObject view,int slot,int button,boolean shift) {

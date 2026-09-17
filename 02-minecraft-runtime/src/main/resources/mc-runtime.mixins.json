@@ -41,7 +41,8 @@
     "ExperienceRandom",
     "PathBorder",
     "PathCacheReset",
-    "SpawnRandomScope"
+    "SpawnRandomScope",
+    "RecipeInputsAccess"
   ],
   "injectors": {
     "defaultRequire": 1

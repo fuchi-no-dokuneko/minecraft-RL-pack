@@ -11,7 +11,7 @@ public final class PlayerView {
             if(!stack.isEmpty())slots.add(Events.fields("slot",i,"stack",ItemData.encode(c,stack)));
         }
         return Events.fields("sync_id",handler.syncId,"selected_slot",p.getInventory().selectedSlot,
-            "slot_count",handler.slots.size(),"slots",slots,"layout",layout,
+            "slot_count",handler.slots.size(),"slots",slots,"layout",layout,"recipes",PlayerRecipes.read(c,p),
             "type",handler instanceof net.minecraft.screen.PlayerScreenHandler?"player":net.minecraft.registry.Registries.SCREEN_HANDLER.getId(handler.getType()).toString(),
             "cursor",handler.getCursorStack().isEmpty()?null:ItemData.encode(c,handler.getCursorStack()));
     }

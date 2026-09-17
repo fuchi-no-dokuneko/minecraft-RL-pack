@@ -3,7 +3,6 @@ package mc.runtime;
 import com.google.gson.JsonObject;
 import net.minecraft.util.Hand;
 import net.minecraft.screen.slot.SlotActionType;
-import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket.Action;
 
 public final class PlayerItems {
     public static void validate(ActorState a,JsonObject args) {
@@ -13,6 +12,7 @@ public final class PlayerItems {
         if(args.has("sync_id")&&args.get("sync_id").getAsInt()!=p.currentScreenHandler.syncId)
             throw new IllegalArgumentException("STALE_SCREEN");
         switch(args.get("operation_id").getAsString()) {
+            case "fill_recipe" -> PlayerRecipes.validate(p,args);
             case "respawn" -> {if(p.isAlive())throw new IllegalArgumentException("ACTOR_ALIVE");}
             case "select_slot" -> integer(args,"slot",0,8);
             case "drop" -> {if(args.has("all")&&!args.getAsJsonPrimitive("all").isBoolean())bad();}
@@ -34,6 +34,7 @@ public final class PlayerItems {
     public static void run(Core c,ActorState a,JsonObject args) {
         var p=(HumanPlayer)a.entity;String op=args.get("operation_id").getAsString();String result="SUCCESS";
         switch(op) {
+            case "fill_recipe" -> PlayerRecipes.fill(p,args);
             case "respawn" -> HumanLife.respawn(c,a);
             case "select_slot" -> p.getInventory().selectedSlot=args.get("slot").getAsInt();
             case "drop" -> p.dropSelectedItem(args.has("all")&&args.get("all").getAsBoolean());

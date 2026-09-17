@@ -9,7 +9,16 @@
   "input_schema": {
     "type": "object",
     "properties": {
-      "sync_id": {"type": "integer", "minimum": 0},
+      "sync_id": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "recipe_id": {
+        "type": "string"
+      },
+      "craft_all": {
+        "type": "boolean"
+      },
       "operation_id": {
         "enum": [
           "select_slot",
@@ -22,12 +31,31 @@
           "break_stop",
           "break_abort",
           "slot_click",
+          "fill_recipe",
           "respawn"
         ]
       }
     },
     "required": [
       "operation_id"
+    ],
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "operation_id": {
+              "const": "fill_recipe"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "recipe_id",
+            "craft_all",
+            "sync_id"
+          ]
+        }
+      }
     ]
   },
   "output_schema": {

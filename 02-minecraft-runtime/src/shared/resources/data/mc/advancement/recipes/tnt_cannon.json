@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_materials": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": "minecraft:crossbow"}, {"items": "minecraft:tnt"}]}
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {"recipe": "mc:tnt_cannon"}
+    }
+  },
+  "requirements": [["has_materials", "has_recipe"]],
+  "rewards": {"recipes": ["mc:tnt_cannon"]}
+}
