@@ -1,4 +1,4 @@
-import json
+import argparse,json
 from pathlib import Path
 import torch
 from stable_baselines3 import DQN
@@ -6,7 +6,9 @@ from mc_rl.env import CastleEnv
 from mc_rl.evaluate import evaluate
 
 torch.set_num_threads(1)
-instance=json.loads(Path("02-minecraft-runtime/data/a/instance.json").read_text())
+parser=argparse.ArgumentParser();parser.add_argument('--instance',choices=('a','b'),default='b')
+args=parser.parse_args()
+instance=json.loads(Path(f"02-minecraft-runtime/data/{args.instance}/instance.json").read_text())
 env=CastleEnv(instance["world_uuid"],job_id="loaded-policy-current-runtime")
 try:
     env._call("SetConfig",{"mode":"SPRINT"})

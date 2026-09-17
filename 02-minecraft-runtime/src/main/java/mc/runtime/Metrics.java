@@ -26,8 +26,7 @@ public final class Metrics {
         cells.clear();saved.forEach(v->{var p=v.getAsJsonArray();cells.add(p.get(0).getAsInt()+","+p.get(1).getAsInt());});
     }
     public boolean success() {
-        return core.actors.all.values().stream().anyMatch(a -> Species.MONSTERS.contains(a.species)&&a.entity.isAlive() &&
-            a.entity.getX()>=0&&a.entity.getX()<1&&a.entity.getZ()>=0&&a.entity.getZ()<1&&
-            a.entity.getY()>=64&&a.entity.getY()<66);
+        return core.actors.all.values().stream().anyMatch(a -> CastleGoal.eligible(core.rules,a.species)&&a.entity.isAlive() &&
+            CastleGoal.contains(a.entity.getX(),a.entity.getY(),a.entity.getZ()));
     }
 }

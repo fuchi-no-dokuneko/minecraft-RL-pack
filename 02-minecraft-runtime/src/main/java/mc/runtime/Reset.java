@@ -16,6 +16,7 @@ public final class Reset {
         var actors=args.has("actors")?args.getAsJsonArray("actors").deepCopy():args.has("scene")?null:core.initialActors;
         if(actors!=null)ActorLayout.validate(actors);
         if(args.has("stop_spec"))StopRules.validate(args.getAsJsonObject("stop_spec"));
+        InitialStop.validate(core,scene,rules,actors,args);
         PlayActions.clear();core.clock.mode="FROZEN";
         core.server.getTickManager().setFrozen(true);core.server.getTickManager().step();
         core.initialActors=actors;
