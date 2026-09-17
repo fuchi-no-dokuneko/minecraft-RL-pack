@@ -17,11 +17,12 @@ public final class NativeControls {
         if(!System.getProperty("camera.id","uat").equals("uat"))return;
         menu=KeyBindingHelper.registerKeyBinding(new KeyBinding("Actor control (F6)",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_F6,"World actors"));
         step=KeyBindingHelper.registerKeyBinding(new KeyBinding("Step world (F7)",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_F7,"World actors"));
-        ClientTickEvents.END_CLIENT_TICK.register(NativeControls::tick);ControlHud.install();
+        FreeView.install();ClientTickEvents.END_CLIENT_TICK.register(NativeControls::tick);ControlHud.install();
     }
     static void tick(MinecraftClient c) {
         InputChannel.refresh();if(c.player==null)return;
         while(menu.wasPressed())c.setScreen(new ControlScreen());
+        if(FreeView.tick(c)){lease="";pending=null;while(step.wasPressed()){}return;}
         var a=InputChannel.actor();if(a==null){lease="";pending=null;return;}
         String current=InputChannel.state.getAsJsonObject("lease").get("actor_session_id").getAsString();
         if(!current.equals(lease)) {

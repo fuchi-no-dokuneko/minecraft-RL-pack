@@ -15,7 +15,7 @@ public final class ControlScreen extends Screen {
             if(!species.equals("witch_r")&&!species.equals("human_r"))continue;
             String id=actor.get("actor_uuid").getAsString();
             addDrawableChild(ButtonWidget.builder(Text.literal("Control "+species+" / "+id.substring(0,8)),button->{
-                var v=new JsonObject();v.addProperty("actor_uuid",id);InputChannel.send("acquire",v);close();
+                FreeView.active=false;var v=new JsonObject();v.addProperty("actor_uuid",id);InputChannel.send("acquire",v);close();
             }).dimensions(width/2-135,y,270,20).build());y+=25;
         }
         addDrawableChild(ButtonWidget.builder(Text.literal("Release control"),b->{InputChannel.send("release",new JsonObject());close();})

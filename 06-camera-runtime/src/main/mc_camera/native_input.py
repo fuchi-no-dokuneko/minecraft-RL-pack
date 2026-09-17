@@ -3,6 +3,7 @@ import threading
 import time
 from .native_session import NativeSession
 from .native_state import publish, storage_query
+from .native_camera import configure
 
 
 def run(folder,url,stop):
@@ -35,6 +36,7 @@ def run(folder,url,stop):
                     elif op=='release':session.release()
                     elif op=='input':session.input(value)
                     elif op=='storage_query':storage_query(session,value)
+                    elif op=='camera':configure(session,value)
                     publish(folder,session)
             except (FileNotFoundError,StopIteration):
                 session.code='WAITING_FOR_WORLD';publish(folder,session);stop.wait(.2)

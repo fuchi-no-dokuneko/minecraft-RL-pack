@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ObserverInput extends Input {
     @Inject(method="tick",at=@At("TAIL"))
     private void neutralObserver(boolean slow,float factor,CallbackInfo ci) {
-        if(!InputChannel.active())return;
+        if(!InputChannel.active()&&!mc.camera.FreeView.active)return;
         movementForward=movementSideways=0;jumping=sneaking=false;
         pressingForward=pressingBack=pressingLeft=pressingRight=false;
     }

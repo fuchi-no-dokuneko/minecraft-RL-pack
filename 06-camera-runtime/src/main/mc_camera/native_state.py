@@ -7,7 +7,8 @@ def publish(folder,session):
         incarnation=world.get('incarnation'),episode_id=world.get('episode_id'),
         tick=world.get('tick'),mode=world.get('mode'),actors=world.get('actors',[]),
         lease=session.lease,env_session_id=session.env,feedback=session.feedback,
-        receipt=session.receipt,storage=getattr(session,'storage',{}))
+        receipt=session.receipt,storage=getattr(session,'storage',{}),
+        camera_receipt=getattr(session,'camera_receipt',{}))
     path=folder/'input-state.json'
     path.with_suffix('.part').write_text(json.dumps(value))
     path.with_suffix('.part').replace(path)

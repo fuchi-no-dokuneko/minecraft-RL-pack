@@ -7,7 +7,7 @@ public final class ControlHud {
     public static void install() {
         HudRenderCallback.EVENT.register((draw,ticks)->{
             var c=MinecraftClient.getInstance();if(c.world==null)return;
-            var a=InputChannel.actor();String line="F6: Actor control";
+            var a=InputChannel.actor();String line="F6: Actor control | F8: Free camera";
             if(a!=null) {
                 line=a.get("species").getAsString()+" | WASD + mouse | F6 release | F7 step";
                 if(a.get("species").getAsString().equals("witch_r"))line+=" | "+new String[]{"1 COMMAND","2 REVIVE","3 SUMMON"}[ControlOperations.potion]+" | R heal";
@@ -15,6 +15,7 @@ public final class ControlHud {
                 int x=draw.getScaledWindowWidth()/2,y=draw.getScaledWindowHeight()/2;
                 draw.fill(x-4,y,x+5,y+1,0xffffffff);draw.fill(x,y-4,x+1,y+5,0xffffffff);
             }
+            if(FreeView.active)line="FREE CAMERA | WASD + mouse | Space up / Shift down | Ctrl fast | F8 return";
             String code=InputChannel.state.has("code")?InputChannel.state.get("code").getAsString():"Connecting";
             if(InputChannel.state.has("feedback"))code+=" | "+InputChannel.state.get("feedback").getAsString();
             if(a!=null) {
