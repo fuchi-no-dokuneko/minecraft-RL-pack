@@ -1,4 +1,5 @@
 from mc_contracts.client import Client
+from .native_receipt import record_receipt
 
 
 class NativeSession:
@@ -41,15 +42,13 @@ class NativeSession:
             result=self.call('Step',dict(expected_tick=self.world['tick'],
                 n_ticks=value['step_ticks'],actions=[frame]))
         else:return
-        if 'operation' in frame:
-            self.feedback=frame['operation']['action_type']+': '+result['code']
-            self.receipt=dict(input_id=value.get('input_id'),code=result['code'],
-                applied_tick=result.get('tick_end',result.get('applied_tick',self.world['tick'])))
+        record_receipt(self,value,frame,result)
         if result['code'] in {'CONTROL_CONFLICT','STALE_EPISODE','WORLD_UNAVAILABLE'}:
             self.lease=None;self.actor=None
 
     def release(self):
         self.feedback=''
+        self.receipt={}
         if self.lease:
             self.call('ReleaseActor',dict(self.lease,next_mode='EXTERNAL_WAIT'))
         self.lease=None;self.actor=None

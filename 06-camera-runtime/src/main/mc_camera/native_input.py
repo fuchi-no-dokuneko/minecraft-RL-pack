@@ -23,6 +23,7 @@ def run(folder,url,stop):
                     if session.world and (world['incarnation'],world['episode_id'])!=(session.world['incarnation'],session.world['episode_id']):
                         session.env='';session.lease=None;session.actor=None
                         session.feedback=''
+                        session.receipt={}
                     session.world=world
                     session.call('Observe');refreshed=now;publish(folder,session)
                 if now-heartbeat>1:
