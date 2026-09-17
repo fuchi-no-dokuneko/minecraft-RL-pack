@@ -6,6 +6,7 @@ import net.minecraft.entity.LivingEntity;
 
 public final class EntityReplica {
     public static boolean apply(MinecraftClient c,JsonObject fence) {
+        RenderEnvironment.apply(c,fence);
         HumanAppearance.bind(c,fence);
         var camera=fence.getAsJsonObject("camera");boolean first=camera.has("mode")&&camera.get("mode").getAsString().equals("first_person");
         c.setCameraEntity(c.player);boolean focused=false;

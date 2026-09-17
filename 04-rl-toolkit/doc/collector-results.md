@@ -20,8 +20,8 @@ EN: DQN/PPO parameters changed. This short collector test makes no policy succes
 
 简体：参数更新不代表策略或容量通过；使用对应应用Python重现，双服需运行且无控制占用。
 
-EN: Evidence under root `fan-out/`: `gym-collector-reset.json`, `gym-collector-1000.log`, `collector-result.json`, `collector-DQN.json`, `collector-PPO.json`, `collector-native-final.log`, `collector-fault.json` and `mcp-gym-collector-handoff.log`. Full C4, RGB handoff and transport/restart recovery remain open.
+EN: Evidence under root `fan-out/`: `gym-collector-reset.json`, `gym-collector-1000.log`, `collector-result.json`, `collector-DQN.json`, `collector-PPO.json`, `collector-native-final.log`, `collector-fault.json` and `mcp-gym-collector-handoff.log`. RGB handoff is covered separately by the camera report. Full C4 and transport/restart recovery remain open.
 
-繁體：證據如上，保留原失敗。完整C4、圖片交接及傳輸／重啟復原仍未完成。
+繁體：證據如上，保留原失敗。圖片交接另見相機報告；完整C4及傳輸／重啟復原仍未完成。
 
-简体：证据如上，完整C4、图像交接和传输／重启恢复仍待完成。
+简体：证据如上，图像交接另见相机报告；完整C4和传输／重启恢复仍待完成。

@@ -3,7 +3,7 @@ from uuid import uuid4
 
 
 class Bridge:
-    def __init__(self,session,trace):self.session,self.trace=session,trace
+    def __init__(self,session,trace,look=None):self.session,self.trace,self.look=session,trace,look
     async def call(self,name,args,code='OK'):
         reply=await self.session.call_tool(name,args);assert not reply.isError
         result=json.loads(reply.content[0].text)
@@ -11,9 +11,11 @@ class Bridge:
         assert result.get('code','OK')==code,result
         return result
     async def step(self,world,env,actor,lease,tick):
+        frame=dict(actor_uuid=actor,actor_session_id=lease,move=dict(world_dx=0,world_dz=1))
+        if self.look is not None:frame['look']=self.look
         return await self.call('step_world',dict(world_uuid=world['world_uuid'],incarnation=world['incarnation'],
             episode_id=world['episode_id'],env_session_id=env,request_id=str(uuid4()),expected_tick=tick,
-            n_ticks=10,actions=[dict(actor_uuid=actor,actor_session_id=lease,move=dict(world_dx=0,world_dz=1))]))
+            n_ticks=10,actions=[frame]))
     async def prepare(self,wid):
         env=(await self.call('acquire_environment',dict(world_uuid=wid,job_id='mcp-handoff')))['env_session_id']
         base=dict(world_uuid=wid,env_session_id=env)

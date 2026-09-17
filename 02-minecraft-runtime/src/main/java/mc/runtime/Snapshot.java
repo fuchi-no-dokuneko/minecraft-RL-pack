@@ -11,6 +11,7 @@ public final class Snapshot {
             "visited_cells",c.metrics.visited(),"castle_blocks",Scene.structure.size(),"day_cycle",c.cycle.json(),
             "effective_config",c.rules.data,"ground_souls",c.souls.groundTotal(),"damage_ledger",c.damage.json());
         s.addProperty("command_seq",c.commands.sequence);
+        s.add("render_state",RenderState.read(c));
         s.add("weather",SceneWeather.read(c.server.getOverworld()));
         s.add("modules",Capabilities.modules());s.add("capabilities",Capabilities.available(c,true));
         s.addProperty("composition",Capabilities.full()?"full":"control");

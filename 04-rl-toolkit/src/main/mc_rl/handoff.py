@@ -1,8 +1,6 @@
 def resume(env,actor_uuid,actor_session_id,episode_id,seed):
     if env.closed or env.leases:
         raise RuntimeError('Resume requires an open environment without an attached actor')
-    if getattr(env,'observation_spec',None):
-        raise NotImplementedError('RGB episode handoff is not yet qualified')
     env._call('Observe')
     if env.world['episode_id']!=episode_id:
         raise RuntimeError('STALE_EPISODE')
@@ -14,6 +12,7 @@ def resume(env,actor_uuid,actor_session_id,episode_id,seed):
     env._call('Heartbeat',dict(actors=[lease]))
     env.actor,env.actor_session,env.reset_seed=actor_uuid,actor_session_id,seed
     env.leases.append(lease)
+    if getattr(env,'observation_spec',None):env.synchronize()
     observation=env.observation()
     if not env.observation_space.contains(observation):
         raise RuntimeError('OBSERVATION_UNAVAILABLE')

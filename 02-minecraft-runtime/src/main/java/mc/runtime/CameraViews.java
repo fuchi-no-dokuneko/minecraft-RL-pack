@@ -26,6 +26,7 @@ public final class CameraViews {
                 "entity_id",a.entity.getId(),"entity_age",a.entity.age,"species",a.species,
                 "limb_animation",ActorAnimation.read(a.entity)));
         out.add("appearance_actors",appearance);
+        out.add("render_state",RenderState.read(c));
         out.add("camera_pose",CameraGeometry.resolve(camera,target,bounds));return out;
     }
 }
