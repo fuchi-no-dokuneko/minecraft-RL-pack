@@ -1,10 +1,10 @@
 # Tick replay / Tick重播 / Tick重放
 
-EN: An isolated native probe runs one PLAY and two SPRINT episodes, 1000 ticks each, using the same seed and fixture. Fixed inputs enter the shared action validator at the server boundary. RPC and rendering have separate tests.
+EN: Three seeded native runs: PLAY, SPRINT1000 and four SPRINT250 batches. Inputs use the shared validator; RPC/rendering are separate.
 
-繁體：獨立原生探針使用相同種子及夾具，執行一輪PLAY、兩輪SPRINT，每輪1000tick。固定動作在伺服器邊界交給共用驗證器；本案例測模擬時間，RPC及鏡頭另測。
+繁體：獨立原生探針使用相同種子及夾具，執行一輪PLAY、兩輪SPRINT，每輪1000tick；SPRINT分別為單段1000及四段250tick。固定動作在伺服器邊界交給共用驗證器；本案例測模擬時間，RPC及鏡頭另測。
 
-简体：原生探针以同一种子夹具运行一轮PLAY、两轮SPRINT，各1000tick；固定动作进入共用验证器，RPC与镜头另测。
+简体：原生探针以同一种子夹具运行一轮PLAY、两轮SPRINT，各1000tick，SPRINT分别为单段1000及四段250tick；固定动作进入共用验证器，RPC与镜头另测。
 
 EN: The fixture includes six species, water-carried souls, human birth, three witch potions, vertical TNT, dead skeleton/zombie revival, day/night and refill. Witch health is explicitly 200 to keep the scheduled caster alive during combat. `system-fixture.json`, `SystemFixture.java` and `SystemInputs.java` define all settings and inputs in the probe source set.
 

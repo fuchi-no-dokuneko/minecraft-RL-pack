@@ -9,7 +9,8 @@ from system_compare import compare
 
 root=Path.cwd();manager=InstanceManager(root);previous=manager.status('b');manager.stop('b')
 folder=root/'fan-out/system-replay';folder.mkdir(exist_ok=True)
-for name in ('result.json','difference.json'):(folder/name).unlink(missing_ok=True)
+for pattern in ('*.json','*.jsonl'):
+    for path in folder.glob(pattern):path.unlink()
 process=None
 try:
     app=root/'02-minecraft-runtime';run=prepare(root,'system-probe',25566)
@@ -17,7 +18,7 @@ try:
     saved=dict(world_uuid=saved.get('world_uuid',str(uuid4())),incarnation=saved.get('incarnation',0)+1)
     state.write_text(json.dumps(saved))
     shutil.copy2(app/'build/libs/minecraft-runtime-dev-probe.jar',run/'mods/probe.jar')
-    names=['system-result.json']+[f'system-trace-{i}.jsonl' for i in range(3)]
+    names=['system-result.json']+[f'{kind}-{i}.jsonl' for kind in ('system-trace','path-search') for i in range(3)]
     for name in names:(run/name).unlink(missing_ok=True)
     command=[str(root/'.local-tool/jdk/bin/java'),'-Djava.net.preferIPv4Stack=true','-Xms128m','-Xmx1024m',
         '-Dmc.probe.system=true',f'-Dmc.world={saved["world_uuid"]}',f'-Dmc.incarnation={saved["incarnation"]}','-Dmc.composition=control',
@@ -42,4 +43,4 @@ finally:
         process.wait()
         for name in names:
             if (run/name).exists():shutil.copy2(run/name,folder/name)
-    if previous.get('running'):print('B_RESTORED',manager.start('b',25566,'control'),flush=True)
+    if previous.get('running'):print('B_RESTORED',manager.start('b',25566,previous.get('composition','control')),flush=True)

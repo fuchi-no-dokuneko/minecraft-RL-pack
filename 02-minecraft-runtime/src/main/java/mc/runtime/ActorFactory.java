@@ -33,7 +33,7 @@ public final class ActorFactory {
         entity.refreshPositionAndAngles(p.x,p.y,p.z,180,0);
         entity.setHeadYaw(180);entity.bodyYaw=180;
         entity.getRandom().setSeed(core.seed^id.hashCode());
-        if(entity instanceof MobEntity mob)mob.initialize(world,world.getLocalDifficulty(entity.getBlockPos()),reason,null);
+        if(entity instanceof MobEntity mob)ActorSpawn.initialize(core,id,mob,reason);
         entity.addCommandTag("mc_actor");
         if(entity instanceof MobEntity)world.spawnEntity(entity);
         var actor=new ActorState(id,species,entity);MonsterAttributes.apply(core,actor);return actor;

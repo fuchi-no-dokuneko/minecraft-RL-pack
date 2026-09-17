@@ -40,7 +40,8 @@
     "BlockLootRandom",
     "ExperienceRandom",
     "PathBorder",
-    "PathCacheReset"
+    "PathCacheReset",
+    "SpawnRandomScope"
   ],
   "injectors": {
     "defaultRequire": 1

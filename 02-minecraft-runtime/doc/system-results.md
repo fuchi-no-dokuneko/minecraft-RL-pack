@@ -1,25 +1,19 @@
 # Replay result / 重播結果 / 重放结果
 
-EN: MC058 remains FAIL. Three 1000-tick episodes completed. PLAY versus the first SPRINT differs at tick99 in navigation nodes and tick277 in actor position. Clearing the path cache did not remove this drift. Whole-system equivalence failed.
+EN: MC064 passes three native1000-tick runs: PLAY, one1000-tick SPRINT batch and four250-tick SPRINT batches. All1001 selected-state records per run match, including paths, AI inputs, follow range, items, motion and domain events. Position/velocity tolerance is0.000001 block.
 
-繁體：MC058仍為FAIL。三輪原生1000tick完成；PLAY與首輪SPRINT於tick99尋路節點、tick277角色位置不同。清空尋路快取未消除差異，未通過全系統一致性。
+繁體：MC064三輪原生1000tick通過：PLAY、單段1000tick及四段250tick SPRINT。每輪1001筆狀態相等，包括尋路、AI輸入、索敵距離、物品、運動與事件；位置速度容差百萬分之一格。
 
-简体：MC058仍为FAIL。三轮原生1000tick完成；PLAY与首轮SPRINT在tick99路径节点、tick277角色位置不同。清空缓存未消除差异，全系统一致性未通过。
+简体：MC064三轮原生1000tick通过：PLAY、单段1000tick及四段250tick SPRINT。每轮1001笔状态相等，包括寻路、AI输入、索敌距离、物品、运动与事件；位置速度容差百万分之一格。
 
-EN: Reproduce with [system-replay.md](system-replay.md). `fan-out/system-replay/` contains launch, console, three tick traces, timings, `result.json`, `difference.json` and `diagnosis.json`. Expected: equal selected state and events, position tolerance 0.000001. Actual: differing path lengths, later positions and combat events. Earlier failures remain in `system-replay-before-*`.
+EN: Each run has172 damage events, seven deaths, five revivals, three potion throws/hits, eight refills, one birth and one100-block TNT flight. Expected phase/refill/revival/birth ticks and human update quotas pass. PLAY took48.895s; SPRINT took22.180s and21.696s. These short diagnostics are not capacity acceptance.
 
-繁體：依重播文件執行；證據目錄含啟動、日誌、三輪軌跡、耗時及差異。預期狀態事件相同、位置容差百萬分之一；實際路徑長度、後續位置及戰鬥事件不同。先前失敗保留。
+繁體：每輪172筆傷害、七次死亡、五次復活、三次投藥命中、八次補給、一次出生及100格TNT飛行。指定事件tick及人類更新配額通過。耗時48.895、22.180、21.696秒；不作容量驗收。
 
-简体：按重放文档运行；证据目录含启动、日志、三轮轨迹、耗时及差异。预期状态事件相同、位置容差百万分之一；实际路径长度、位置及战斗事件不同。保留旧失败。
+简体：每轮172笔伤害、七次死亡、五次复活、三次投药命中、八次补给、一次出生与100格TNT飞行。指定事件tick与人类更新配额通过；耗时48.895、22.180、21.696秒，不作容量验收。
 
-EN: Independent native loot regression passed at ticks0/10/100 across three resets: five stacks, counts, components and motion match (`fan-out/native-loot-replay-result.json`). All three long runs passed scripted timing checks and kept navigation nodes inside the border. PLAY took 48.433s; SPRINT took 22.044s and 20.580s. These short diagnostic timings are not capacity acceptance.
+EN: Reproduce via [system-replay.md](system-replay.md). Evidence: fan-out/system-replay contains result, launch, console, three traces and matching search diagnostics; step-input-native.log exits0. Earlier failures remain in system-replay-world-random and system-replay-step-input-clearing. Fixes isolate native spawn RNG and preserve built-in input at Step boundaries. Complete C4, native RNG persistence and full player parity remain open.
 
-繁體：獨立掉落回歸三輪在tick0/10/100通過，五堆物品、數量、元件及運動相等。長測三輪指定事件時間及尋路邊界檢查通過。耗時48.433、22.044、20.580秒；短測不作容量驗收。
+繁體：重現見連結；fan-out/system-replay含結果、啟動、日誌、三輪軌跡及搜尋對照，執行日誌退出碼零。原失敗保留於上述兩目錄。修正隔離生成亂數並保留內建AI跨Step輸入；完整C4、亂數持久化與玩家對照待完成。
 
-简体：独立掉落回归三轮在tick0/10/100通过，五堆物品、数量、组件及运动相等。长测指定事件时间及路径边界检查通过。耗时48.433、22.044、20.580秒，不作为容量验收。
-
-EN: Next experiment: record native path-search target candidates, costs and iteration order around tick99, then replay unchanged inputs. Owners: world Reset and actors navigation. Full C4, native RNG persistence and player parity remain open.
-
-繁體：下一實驗記錄tick99附近原生尋路候選、成本及迭代順序，以相同輸入重播；責任為world重置及actors尋路。完整C4、亂數持久化及玩家對照待完成。
-
-简体：下一实验记录tick99附近寻路候选、成本与迭代顺序，以相同输入重放；由world重置及actors寻路负责。完整C4、随机持久化及玩家对照待完成。
+简体：重现见链接；证据含结果、启动、日志、三轮轨迹与搜索对照，运行日志退出码零。旧失败保留于两个目录。修正隔离生成随机数并保留内建AI跨Step输入；完整C4、随机持久化与玩家对照待完成。

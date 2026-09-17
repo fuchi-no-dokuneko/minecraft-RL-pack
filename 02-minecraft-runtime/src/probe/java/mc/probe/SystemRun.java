@@ -31,18 +31,21 @@ public final class SystemRun {
                 SystemTrace.row(c);started=System.nanoTime();worldStart=s.getOverworld().getTime();armed=true;
                 if(cycle==0){c.clock.mode="PLAY";s.getTickManager().setFrozen(false);}
                 else {
-                    c.clock.accelerated=true;c.clock.step(WorldPacket.newBuilder().setOperation("Step").setBodyJson("{\"args\":{}}")
-                        .setIdentity(Identity.newBuilder().setRequestId(UUID.randomUUID().toString())).build(),1000);
+                    sprint(c);
                 }
                 return;
             }
             if(!frame)return;
             if(s.getOverworld().getTime()-worldStart!=c.clock.tick)throw new IllegalStateException("SYSTEM_TICK_MISMATCH");
-            SystemTrace.row(c);if(c.clock.tick!=1000)return;
+            SystemTrace.row(c);if(c.clock.tick!=1000){if(cycle==2&&c.clock.pending==null)sprint(c);return;}
             c.clock.mode="FROZEN";s.getTickManager().setFrozen(true);
-            results.add(Map.of("cycle",cycle,"mode",cycle==0?"PLAY":"SPRINT","ticks",1000,"seconds",(System.nanoTime()-started)/1e9));
+            results.add(Map.of("cycle",cycle,"mode",cycle==0?"PLAY":"SPRINT","step_ticks",cycle==2?250:1000,"ticks",1000,"seconds",(System.nanoTime()-started)/1e9));
             built=false;armed=false;cycle++;
             if(cycle==3){done=true;Trace.write("system-result.json",Trace.gson.toJson(results),false);}
         });
+    }
+    static void sprint(Core c) {
+        c.clock.accelerated=true;c.clock.step(WorldPacket.newBuilder().setOperation("Step").setBodyJson("{\"args\":{}}")
+            .setIdentity(Identity.newBuilder().setRequestId(UUID.randomUUID().toString())).build(),cycle==2?250:1000);
     }
 }

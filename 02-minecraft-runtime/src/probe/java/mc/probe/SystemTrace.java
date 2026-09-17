@@ -6,7 +6,7 @@ import java.util.*;
 
 public final class SystemTrace {
     static String file;static long cursor;
-    public static void open(int cycle){file="system-trace-"+cycle+".jsonl";cursor=0;Trace.write(file,"",false);}
+    public static void open(int cycle){file="system-trace-"+cycle+".jsonl";cursor=0;Trace.write(file,"",false);PathSearch.open(cycle);}
     public static void row(Core c) {
         var actors=new JsonArray();
         c.actors.all.values().stream().sorted(Comparator.comparing(a->a.id)).forEach(a->{

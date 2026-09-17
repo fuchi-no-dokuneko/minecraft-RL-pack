@@ -18,6 +18,7 @@ public final class SystemBrains {
             var target=c.actors.find(m.getTarget());
             rows.add(Events.fields("actor_uuid",a.id,"target",target==null?"":target.id,
                 "yaw",m.getYaw(),"head_yaw",m.headYaw,"body_yaw",m.bodyYaw,"age",m.age,
+                "follow_range",m.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.GENERIC_FOLLOW_RANGE),"left_handed",m.isLeftHanded(),
                 "forward",m.forwardSpeed,"sideways",m.sidewaysSpeed,"speed",m.getMovementSpeed(),
                 "moving",control.isMoving(),"move_target",List.of(control.getTargetX(),control.getTargetY(),control.getTargetZ()),
                 "nodes",nodes,"node_index",p==null?-1:p.getCurrentNodeIndex(),

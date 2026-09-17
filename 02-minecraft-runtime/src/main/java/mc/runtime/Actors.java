@@ -21,7 +21,7 @@ public final class Actors {
         if(entity==null)return null;return all.values().stream().filter(a->a.entity==entity).findFirst().orElse(null);
     }
     public void clearInputs() {
-        all.values().forEach(Actors::clear);
+        all.values().stream().filter(a->a.source.startsWith("EXTERNAL")).forEach(Actors::clear);
     }
     public static void clear(ActorState a) {
         a.dx=0;a.dz=0;a.jump=false;a.sprint=false;a.sneak=false;a.skills.operation=null;
