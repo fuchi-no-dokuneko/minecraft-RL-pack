@@ -37,6 +37,7 @@ public final class ActorState {
             j.addProperty("armor",player.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.GENERIC_ARMOR));
             j.addProperty("simulation_updates",player.simulationUpdates);
             j.addProperty("food",player.getHungerManager().getFoodLevel());
+            j.addProperty("saturation",player.getHungerManager().getSaturationLevel());
             j.addProperty("exhaustion",player.getHungerManager().getExhaustion());
         }
         var p=new JsonArray();p.add(entity.getX());p.add(entity.getY());p.add(entity.getZ());j.add("position",p);
