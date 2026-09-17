@@ -24,6 +24,7 @@ public final class ControlHud {
                     var body=a.getAsJsonObject("body");
                     code+=" | Air "+body.get("air")+"/"+body.get("max_air");
                     if(body.get("swimming").getAsBoolean())code+=" | Swimming";
+                    if(body.has("fishing"))code+=body.getAsJsonObject("fishing").get("bite").getAsBoolean()?" | Fish: BITE":" | Fish: waiting";
                     if(!body.get("on_ground").getAsBoolean())code+=" | Airborne";
                 }
                 if(a.has("self_ability")&&a.getAsJsonObject("self_ability").get("drinking").getAsBoolean())

@@ -1,0 +1,12 @@
+package mc.camera;
+
+import com.google.gson.JsonObject;
+import net.minecraft.client.MinecraftClient;
+
+public final class ReplicaReport {
+    public static void attach(MinecraftClient c,JsonObject output,JsonObject view) {
+        output.add("human_appearance",HumanAppearance.read(c,view));
+        output.add("vehicles_applied",VehicleReplica.read(c,view));
+        output.add("fishing_applied",FishingReplica.read(c,view));
+    }
+}

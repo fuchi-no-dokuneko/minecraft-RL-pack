@@ -13,6 +13,7 @@ public final class EntityReplica {
         c.setCameraEntity(c.player);boolean focused=false;
         for(var item:fence.getAsJsonArray("actors")) {
             var a=item.getAsJsonObject();if(!a.get("life_state").getAsString().equals("ALIVE"))continue;
+            if(!FishingReplica.apply(c,a))return false;
             var e=c.world.getEntityById(a.get("entity_id").getAsInt());
             if(e==null||!e.getUuidAsString().equals(a.get("entity_uuid").getAsString()))return false;
             ReplicaPose.apply(e,a);

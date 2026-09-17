@@ -16,8 +16,7 @@ public final class FrameCapture {
             image.resizeSubRectTo((image.getWidth()-size)/2,(image.getHeight()-size)/2,size,size,rgb);
             Files.createDirectories(folder);rgb.writeTo(folder.resolve(id+".png"));
             var ready=fence.deepCopy();ready.remove("actors");ready.remove("required_chunks");
-            ready.add("human_appearance",HumanAppearance.read(client,fence));
-            ready.add("vehicles_applied",VehicleReplica.read(client,fence));
+            ReplicaReport.attach(client,ready,fence);
             ready.add("render_state_applied",RenderEnvironment.read(client));
             ready.add("camera_pose",CameraMod.pose);ready.addProperty("interpolation",0);
             ready.addProperty("capture_duration_ns",System.nanoTime()-ClientFence.received);
