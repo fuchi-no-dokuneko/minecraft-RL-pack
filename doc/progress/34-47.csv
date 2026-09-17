@@ -1,6 +1,6 @@
 requirement,new_status,evidence,remaining
 34,PARTIAL,fan-out/damage-ledger-final-20260917/result.json;fan-out/effect-sources-result.json;fan-out/effect-priority-result.json;fan-out/effect-reload-result.json,status-effect attribution and clean reload passed; fire and full source matrix pending
-35,PARTIAL,fan-out/metrics-native.json,complete dimension and tie cases
+35,PARTIAL,fan-out/metrics-native.json;fan-out/distance-matrix-result.json,native 3D motion/ties/snapshot/error matrix passed; actual cross-dimension actor transfer untested
 36,PARTIAL,fan-out/metrics-native.json,full death revisit and reset cases
 37,PARTIAL,fan-out/reset-cycles-result.json,native light fences tested; full custom state and internal adapters pending
 38,PARTIAL,fan-out/map-web-uat.json;fan-out/map-6fa5-current.png,dynamic historical-trail cases and full terrain material rendering
