@@ -20,6 +20,12 @@ public final class ControlHud {
             if(InputChannel.state.has("feedback"))code+=" | "+InputChannel.state.get("feedback").getAsString();
             if(a!=null) {
                 code+=" | HP "+a.get("health")+"/"+a.get("max_health");
+                if(a.has("body")) {
+                    var body=a.getAsJsonObject("body");
+                    code+=" | Air "+body.get("air")+"/"+body.get("max_air");
+                    if(body.get("swimming").getAsBoolean())code+=" | Swimming";
+                    if(!body.get("on_ground").getAsBoolean())code+=" | Airborne";
+                }
                 if(a.has("self_ability")&&a.getAsJsonObject("self_ability").get("drinking").getAsBoolean())
                     code+=" | Drinking: "+a.getAsJsonObject("self_ability").get("remaining_ticks")+" ticks";
             }

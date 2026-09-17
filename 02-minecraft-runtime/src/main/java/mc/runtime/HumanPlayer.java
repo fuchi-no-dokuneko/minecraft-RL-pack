@@ -18,6 +18,10 @@ public final class HumanPlayer extends ServerPlayerEntity {
         super.onDeath(source);HumanLife.died(this);
     }
     @Override public boolean isLogicalSideForUpdatingMovement() { return true; }
+    @Override public void move(net.minecraft.entity.MovementType type,net.minecraft.util.math.Vec3d movement) {
+        var before=getPos();super.move(type,movement);var delta=getPos().subtract(before);
+        handleFall(delta.x,delta.y,delta.z,isOnGround());tickFallStartPos();
+    }
     @Override public void tick() {
         var core=RuntimeMod.active;
         if(core!=null&&!core.server.getTickManager().shouldTick())return;

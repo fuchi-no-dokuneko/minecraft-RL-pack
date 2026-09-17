@@ -26,6 +26,7 @@ try:
         t.step(20,[dict(f,look=dict(yaw=270,pitch=0),move=dict(world_dx=0,world_dz=1))]);rows.append(state(t,boat))
         assert abs(rows[-1]['boat']['rotation'][0]-yaw)>5,rows[-1]
         t.step(10);rows.append(state(t,boat));time.sleep(.7);assert equal(state(t,boat),rows[-1])
+        assert all(r['actor']['health']==20 for r in rows),rows
         cycles.append(dict(mode=mode,rows=rows))
         t.release_actors()
     assert equal(cycles[0]['rows'],cycles[1]['rows']) and equal(cycles[0]['rows'],cycles[2]['rows'])

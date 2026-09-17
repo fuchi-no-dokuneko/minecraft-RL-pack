@@ -31,6 +31,7 @@ public final class ActorState {
         j.addProperty("actor_session_id",session);
         j.addProperty("yaw",entity.getYaw());j.addProperty("pitch",entity.getPitch());
         if(entity instanceof HumanPlayer player) {
+            j.add("body",PlayerVitals.read(player));
             j.add("patrol",patrol.json(RuntimeMod.active));
             j.add("inventory",ItemData.inventory(RuntimeMod.active,player));
             j.add("player_screen",PlayerView.read(RuntimeMod.active,player));

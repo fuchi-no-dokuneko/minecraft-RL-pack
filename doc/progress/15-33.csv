@@ -11,7 +11,7 @@ requirement,new_status,evidence,remaining
 24,PARTIAL,fan-out/summon-weights-biased.json;fan-out/summon-weights-replay.json,weighted seed replay enabled filtering and empty candidates passed; space shortage pending
 25,PARTIAL,fan-out/live-game-time.json,all CD and potion race cases
 26,PARTIAL,fan-out/night-attributes-result.json;fan-out/night-melee-night.json;fan-out/lava-damage-native.json,sun lava stages health ratios melee passed; arrow potion explosion sources pending
-27,PARTIAL,02-minecraft-runtime/doc/entity-interaction.md;fan-out/human-age-quota-result.json,clone quota hunger interactions and boat steering/RGB tested; full player matrix pending
+27,PARTIAL,02-minecraft-runtime/doc/player-environment.md;fan-out/human-age-quota-result.json,clone quota hunger boat fall/swim/drowning and native GUI tested; full player matrix pending
 28,PARTIAL,fan-out/patrol-native.json;fan-out/patrol-combat.json;fan-out/patrol-revenge.json;fan-out/checkpoint-result.json,patrol reload passed; ranged AI and swimming pending
 29,PASS,03-control-platform/doc/hunger.md,native reference and 1000 disabled ticks; full player matrix remains 27
 30,PARTIAL,fan-out/storage-native.json;fan-out/storage-pages.json;fan-out/storage-restart.json;fan-out/native-storage-result.json;fan-out/native-storage-play.json;fan-out/native-storage-handoff.json;fan-out/checkpoint-result.json,native GUI and inventory reload passed; full player matrix pending; 49 IDs and 10000 component records tested

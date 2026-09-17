@@ -3,7 +3,7 @@ def state(t,boat):
     actor=t.actor('human_r');assert actor['vehicle_uuid']==boat
     return dict(tick=t.world['tick'],boat=dict(position=entity['position'],motion=entity['nbt']['Motion'],
         rotation=entity['nbt']['Rotation'],age=entity['entity_age']),actor={k:actor[k] for k in
-        ('position','velocity','yaw','entity_age','simulation_updates','food','exhaustion')})
+        ('position','velocity','yaw','entity_age','simulation_updates','food','exhaustion','health')})
 
 
 def equal(a,b):
