@@ -17,6 +17,8 @@ def boundaries(t):
         for _ in range(3):t.step(1)
         drops=events(t,'DROP_DECISION');deaths=events(t,'DEATH')
         assert len(drops)==len(deaths)==4
+        assert {e['payload']['species'] for e in deaths}=={a['species'] for a in actors}
+        assert all(e['payload']['life_index']==1 and e['payload']['death_tick']==0 for e in deaths)
         assert {e['payload']['death_id'] for e in drops}==ids
         assert all(e['payload']['count']==probability for e in drops)
         assert t.world['ground_souls']==4*probability

@@ -17,6 +17,7 @@ public final class Reset {
         if(actors!=null)ActorLayout.validate(actors);
         if(args.has("stop_spec"))StopRules.validate(args.getAsJsonObject("stop_spec"));
         InitialStop.validate(core,scene,rules,actors,args);
+        ActorRemoval.recordReset(core);
         PlayActions.clear();core.clock.mode="FROZEN";
         core.server.getTickManager().setFrozen(true);core.server.getTickManager().step();
         core.initialActors=actors;

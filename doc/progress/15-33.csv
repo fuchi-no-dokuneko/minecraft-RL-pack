@@ -1,7 +1,7 @@
 requirement,new_status,evidence,remaining
 15,PARTIAL,fan-out/monster-attributes-native.json;fan-out/builtin-seeded-regression-20260917/result.json,base overrides and builtin witch selection tested; full vanilla inheritance matrix pending
 16,PASS,02-minecraft-runtime/doc/spawn-results.md,16.1-16.3 caps rates effects overlap summon overflow and PLAY-SPRINT native replay passed
-17,PARTIAL,fan-out/death-drops-result.json,death callback replay and explosion/admin removal cases
+17,PASS,02-minecraft-runtime/doc/death-results.md,17.1-17.3 native species drop boundaries two lives retries explosion and admin reset passed
 18,PARTIAL,fan-out/soul-boundaries-native.json;fan-out/soul-water-native.json;fan-out/checkpoint-result.json,soul count reload passed; full physics persistence pending
 19,PARTIAL,fan-out/birth-native.json,manual/full template pending; atomic cases in economy-atomic.json
 20,PARTIAL,fan-out/purchase-native.json,component validation and user input

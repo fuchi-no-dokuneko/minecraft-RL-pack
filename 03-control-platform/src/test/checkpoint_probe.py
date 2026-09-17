@@ -18,7 +18,8 @@ class CheckpointProbe(AdvancementWorld):
     def restart(self,name):
         self.heartbeat.close();self.client.close()
         manager=InstanceManager(Path.cwd())
-        manager.stop('b');state=manager.start('b',25566,'control')
+        composition=manager.status('b').get('composition','control')
+        manager.stop('b');state=manager.start('b',25566,composition)
         print('RESTART',state['incarnation'],flush=True)
         return CheckpointProbe('b',name)
 
