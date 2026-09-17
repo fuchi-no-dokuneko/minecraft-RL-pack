@@ -60,3 +60,4 @@ jar {
  exclude 'META-INF/*.SF','META-INF/*.RSA','META-INF/*.DSA'
 }
 test { useJUnitPlatform() }
+apply from: 'gradle/redstone-probe.gradle'

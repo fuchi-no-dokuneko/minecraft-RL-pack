@@ -1,0 +1,19 @@
+sourceSets {
+ probe {
+  compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+  runtimeClasspath += compileClasspath
+ }
+}
+tasks.named('compileProbeJava') { dependsOn classes }
+tasks.register('probeJar', Jar) {
+ dependsOn probeClasses
+ archiveClassifier='probe-dev'
+ from sourceSets.probe.output
+}
+tasks.register('remapProbeJar', tasks.remapJar.class.superclass) {
+ dependsOn probeJar
+ inputFile=tasks.probeJar.archiveFile
+ archiveClassifier='probe'
+ classpath.from(sourceSets.probe.compileClasspath)
+ addNestedDependencies=false
+}

@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"mc_redstone_probe","version":"dev","name":"Native Redstone Trace Probe","environment":"server","entrypoints":{"main":["mc.probe.RedstoneProbe"]},"mixins":["mc-probe.mixins.json"],"depends":{"fabricloader":">=0.16.14","minecraft":"1.21.1","java":">=21","fabric-api":"*"}}
