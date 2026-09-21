@@ -1,8 +1,10 @@
 import type { World,MapData,Tile } from './types';
+import type { Identity } from '../../../01-contracts-sdk/.local-tool-app/generated-typescript/mcwire/world';
 export async function call(world:World,operation:string,args:Record<string,unknown>={},env_session_id?:string){
  const request_id=crypto.randomUUID();
+ const identity:Omit<Identity,'command_seq'>={request_id,world_uuid:world.world_uuid,incarnation:world.incarnation,episode_id:world.episode_id};
  const response=await fetch(`/api/worlds/${world.world_uuid}/${operation}`,{method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({request_id,world_uuid:world.world_uuid,incarnation:world.incarnation,episode_id:world.episode_id,args,env_session_id})});
+  body:JSON.stringify({...identity,args,env_session_id})});
  let result=await response.json();const deadline=Date.now()+30000;
  while(result.code==='RUNNING'&&Date.now()<deadline){
   await new Promise(resolve=>setTimeout(resolve,100));

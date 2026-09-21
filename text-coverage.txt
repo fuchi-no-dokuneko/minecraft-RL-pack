@@ -1,4 +1,4 @@
-01-contracts-sdk: Generated Java/Python/TS, contracts and process controls checked; TS consumer coverage pending / 三語綁定合約與程序控制已測；TS使用覆蓋待完成。
+01-contracts-sdk: Native Java/Python/TS action exchange and generated WebUI identity tested; contracts and process controls checked / 三語動作交換與WebUI產生型別身份經原生驗證，合約及程序控制已測。
 02-minecraft-runtime: Native gameplay, redstone, identities, players, economy, metrics, selected Reset and replay tested without game mocks; full player/C4 pending / 原生玩法紅石身份玩家經濟計分重置重播已測；完整玩家及C4待完成。
 03-control-platform: 70 SDK/platform checks include in-memory and SQLite cases; native Registry, sessions, routing, snapshots and frames tested / 70項含記憶體及SQLite案例；登記會話路由快照影格以原生遊戲驗證。
 04-rl-toolkit: Native Gym/SB3, DQN/PPO/custom updates, loaded policy 20/20, handoffs and capacity measured; RGB capacity failed swap criterion / 原生環境模型更新策略20/20交接容量已測；RGB容量因swap未過。

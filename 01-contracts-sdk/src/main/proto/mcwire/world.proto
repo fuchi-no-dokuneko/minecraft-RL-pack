@@ -11,6 +11,15 @@ message Identity {
   uint64 command_seq = 5;
 }
 message Vec3 { double x = 1; double y = 2; double z = 3; }
+message MoveInput {
+  double world_dx = 1;
+  double world_dz = 2;
+  bool jump = 3;
+  bool sprint = 4;
+  bool sneak = 5;
+}
+message LookInput { double yaw = 1; double pitch = 2; }
+message ActorOperation { string action_type = 1; string args_json = 2; }
 message ActorAction {
   string actor_uuid = 1;
   string actor_session_id = 2;
@@ -20,9 +29,9 @@ message ActorAction {
 message ActionFrame {
   string actor_uuid = 1;
   string actor_session_id = 2;
-  optional Vec3 move = 3;
-  optional Vec3 look = 4;
-  optional ActorAction operation = 5;
+  optional MoveInput move = 3;
+  optional LookInput look = 4;
+  optional ActorOperation operation = 5;
 }
 message StepRequest {
   Identity identity = 1;
