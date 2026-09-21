@@ -19,6 +19,7 @@
       "craft_all": {
         "type": "boolean"
       },
+      "trade_index": {"type": "integer", "minimum": 0},
       "operation_id": {
         "enum": [
           "select_slot",
@@ -33,6 +34,7 @@
           "slot_click",
           "screen_button",
           "wake_up",
+          "select_trade",
           "fill_recipe",
           "respawn",
           "interact_entity",
@@ -69,6 +71,8 @@
       "operation_id"
     ],
     "allOf": [
+      {"if": {"properties": {"operation_id": {"const": "select_trade"}}},
+       "then": {"required": ["sync_id", "trade_index"]}},
       {"if": {"properties": {"operation_id": {"const": "screen_button"}}},
        "then": {"required": ["sync_id", "button"], "properties": {"button": {"maximum": 2}}}},
       {

@@ -42,7 +42,7 @@ public final class ActorInventory extends Screen {
     }
     public boolean mouseClicked(double x,double y,int button) {
         var view=InputChannel.actor().getAsJsonObject("player_screen");
-        if(EnchantDrawing.click(x-left,y-top,button,view,actions))return true;
+        if(ContainerDrawing.click(x-left,y-top,button,view,actions))return true;
         if(button==0&&recipes.click(x,y,hasShiftDown(),view,actions))return true;
         var slot=drawing.at(x-left,y-top);
         if(slot!=null&&button<=1){actions.click(view,slot.id(),button,hasShiftDown());return true;}

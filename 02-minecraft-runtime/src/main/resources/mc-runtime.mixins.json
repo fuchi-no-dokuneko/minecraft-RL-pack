@@ -47,6 +47,7 @@
     "ExperienceRandom",
     "BottleExperienceRandom",
     "EnchantSeedRandom",
+    "MerchantAccess",
     "PathBorder",
     "PathCacheReset",
     "SpawnRandomScope",

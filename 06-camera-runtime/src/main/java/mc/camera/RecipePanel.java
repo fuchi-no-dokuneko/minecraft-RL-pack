@@ -11,7 +11,7 @@ public final class RecipePanel {
     int page,left,top;
     static final int PAGE=25;
     public RecipePanel(){filters.search.setChangedListener(s->page=0);}
-    public int width(JsonObject view){return EnchantDrawing.data(view)==null&&BrewingDrawing.data(view)==null?148:0;}
+    public int width(JsonObject view){return ContainerDrawing.special(view)?0:148;}
     public void draw(DrawContext d,JsonObject view,int x,int y,int mouseX,int mouseY) {
         if(width(view)==0){state=new JsonObject();return;}
         filters.configure(view);
