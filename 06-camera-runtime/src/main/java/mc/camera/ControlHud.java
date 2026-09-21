@@ -11,7 +11,7 @@ public final class ControlHud {
             if(a!=null) {
                 line=a.get("species").getAsString()+" | WASD + mouse | F6 release | F7: 1 / F9: 10 ticks";
                 if(a.get("species").getAsString().equals("witch_r"))line+=" | "+new String[]{"1 COMMAND","2 REVIVE","3 SUMMON"}[ControlOperations.potion]+" | R heal";
-                else line+=" | E inventory | G storage";
+                else line+=" | Space jump/glide | E inventory | G storage";
                 int x=draw.getScaledWindowWidth()/2,y=draw.getScaledWindowHeight()/2;
                 draw.fill(x-4,y,x+5,y+1,0xffffffff);draw.fill(x,y-4,x+1,y+5,0xffffffff);
             }
@@ -24,6 +24,7 @@ public final class ControlHud {
                     var body=a.getAsJsonObject("body");
                     code+=" | Air "+body.get("air")+"/"+body.get("max_air");
                     if(body.get("swimming").getAsBoolean())code+=" | Swimming";
+                    if(body.get("gliding").getAsBoolean())code+=" | Gliding";
                     boolean asleep=body.has("sleep")&&body.getAsJsonObject("sleep").get("sleeping").getAsBoolean();
                     if(asleep)code+=" | Sleeping: Shift leave bed";
                     if(body.has("fishing"))code+=body.getAsJsonObject("fishing").get("bite").getAsBoolean()?" | Fish: BITE":" | Fish: waiting";

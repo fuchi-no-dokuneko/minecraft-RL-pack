@@ -10,6 +10,7 @@ public final class PlayerVitals {
             "horizontal_collision",p.horizontalCollision,"vertical_collision",p.verticalCollision);
         var abilities=p.getAbilities();
         out.add("sleep",PlayerSleep.read(p));
+        out.addProperty("can_glide",PlayerFlight.ready(p));
         out.add("experience",Events.fields("level",p.experienceLevel,"progress",p.experienceProgress,
             "total",p.totalExperience,"enchanting_seed",p.getEnchantmentTableSeed()));
         out.add("player_abilities",Events.fields("game_mode",p.interactionManager.getGameMode().asString(),

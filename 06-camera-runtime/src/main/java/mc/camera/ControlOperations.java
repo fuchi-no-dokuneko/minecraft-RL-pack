@@ -16,6 +16,10 @@ public final class ControlOperations {
     public static JsonObject sample(MinecraftClient c) {
         long win=c.getWindow().getHandle();var a=InputChannel.actor();if(a==null)return null;
         boolean witch=a.get("species").getAsString().equals("witch_r");JsonObject result=null;
+        if(edge(win,GLFW.GLFW_KEY_SPACE)&&!witch) {
+            var body=a.getAsJsonObject("body");
+            if(body.has("can_glide")&&body.get("can_glide").getAsBoolean())result=ControlAim.player("start_gliding");
+        }
         if(edge(win,GLFW.GLFW_KEY_LEFT_SHIFT)&&!witch) {
             var body=a.getAsJsonObject("body");
             if(body.has("sleep")&&body.getAsJsonObject("sleep").get("sleeping").getAsBoolean())result=ControlAim.player("wake_up");

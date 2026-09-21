@@ -35,6 +35,7 @@
           "screen_button",
           "wake_up",
           "select_trade",
+          "start_gliding",
           "fill_recipe",
           "respawn",
           "interact_entity",

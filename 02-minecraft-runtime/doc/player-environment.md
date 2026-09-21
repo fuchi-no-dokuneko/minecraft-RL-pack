@@ -24,18 +24,18 @@ tick 100; drowning removes two health at ticks 320 and 340. Human R swims,
 surfaces with jump input and restores air to 300. Selected states match in
 20-TPS stepping and two SPRINT replays; frozen waits change no physiology.
 `body` exposes air, maximum air, fall distance, grounding, submersion, swimming
-and gliding state. Full client-player parity, gliding and other abilities remain
-pending; these cases do not qualify the entire player matrix.
+and gliding state. [Gliding](gliding.md) now has separate evidence. Full client-player
+parity and other abilities remain pending; these cases do not qualify the entire matrix.
 
 繁體：R/S原生五格墜落各扣兩點生命。水下tick100氧氣200，tick320及340各扣
 兩點溺水傷害。R可游泳、跳躍上浮並回復氧氣300。一般20TPS步進與兩次SPRINT
 選定狀態相等，凍結等待不變。`body`提供氧氣、墜落距離、著地、浸水、游泳及
-滑翔狀態；完整真人玩家對照、滑翔及其他能力仍待驗。
+滑翔狀態；滑翔另有證據，完整真人玩家對照及其他能力仍待驗。
 
 简体：R/S原生五格坠落各扣两点生命。水下tick100氧气200，tick320及340各扣
 两点溺水伤害。R可游泳、跳跃上浮并恢复氧气300。普通20TPS步进与两次SPRINT
 选定状态相等，冻结等待不变。`body`提供氧气、坠落距离、着地、浸水、游泳及
-滑翔状态；完整真人玩家对照、滑翔及其他能力仍待验。
+滑翔状态；滑翔另有证据，完整真人玩家对照及其他能力仍待验。
 
 EN: Results: `fan-out/player-fall-result.json`, `player-water-result.json` and
 their request traces. Initial failure: `fan-out/player-fall-missing-settlement/`.
