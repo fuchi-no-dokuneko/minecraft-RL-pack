@@ -1,25 +1,25 @@
 # Enchanting / 附魔 / 附魔
 
-EN: human_r player_interact adds screen_button with sync_id and button 0–2 for the native enchanting table. Native EnchantmentScreenHandler owns offers, randomness, item changes, lapis and level costs. Validation rejects stale screens, invalid buttons, unsuitable items, range and resource failures before advancing a tick. Player body exposes experience; player_screen.enchanting exposes the three offers and eligibility.
+EN: human_r uses player_interact screen_button with sync_id and button 0–2. Native EnchantmentScreenHandler owns offers, items, lapis and level costs. Validation rejects stale screens, invalid buttons, unsuitable items, range and resources before advancing. Snapshots expose experience and three offers; MCP and native mouse controls use the same handler.
 
-繁體：人類R增加原生附魔桌screen_button，參數為sync_id及0至2的button。原生處理器持有選項、抽樣、物品與成本；舊視窗、非法按鈕、物品、距離及資源錯誤在推進前拒絕。快照提供經驗、選項及資格。
+繁體：人類R以screen_button、sync_id及0至2按鈕使用原生附魔桌。原生處理器持有選項、物品與成本；錯誤在推進前拒絕。快照提供經驗與選項，MCP及鍵鼠共用處理器。
 
-简体：人类R以screen_button操作原生附魔桌；原生处理器负责抽样、物品及成本，校验失败不推进tick。快照提供经验与三组选项。
+简体：人类R使用原生附魔桌；快照含经验与选项，MCP及键鼠共用处理器，前置失败不推进。
 
-EN: Native world A tests gain 48 XP from eight thrown bottles, reach level four, then spend one level and one of three lapis. The iron sword receives Knockback I and Unbreaking I. Repeating one request three times commits once. Paced Step at 20 TPS and SPRINT reproduce XP and the item. Insufficient XP/lapis, invalid button and stale-screen cases preserve state. Clean restart while the table is open returns its items to inventory and retains XP, enchantments, episode and tick.
+EN: MC103 fixes a replay failure: shared world randomness yielded 57 versus 48 XP. Actor bottle amounts and post-enchantment seeds now use separate episode streams, preserving vanilla formulas. Ordinary players retain vanilla randomness. Three native SPRINT/paced/SPRINT resets now yield 55 XP, level five, then consume one level and one lapis. XP, next seed and Knockback I/Unbreaking I sword agree. Original failure: fan-out/mc102-enchant-before/.
 
-繁體：A世界八瓶經驗取得48點、達四級；附魔扣一級及一粒青金石，鐵劍取得擊退I與耐久I。三次重送只提交一次，20TPS步進與加速結果相等。拒絕案例不改狀態；開啟桌面時正常重啟，物品回背包並保留經驗、附魔與回合時點。
+繁體：MC103修正共用亂數令經驗重放57／48的問題；Actor經驗瓶及附魔種子使用獨立回合序列，保留原版公式。三次加速／步進／加速均55點、五級，扣一級及一粒青金石；種子及擊退I／耐久I鐵劍相等。原失敗已保留。
 
-简体：原生经验、扣量、重送及两种步进结果通过；拒绝不改状态。打开桌面时重启保留物品、经验、附魔及回合时点。
+简体：Actor经验瓶与附魔种子改用独立回合序列；三次重放经验、成本、种子及物品相等，保留原版公式。
 
-EN: MCP shares schema, costs and retries. Native GUI right-click opens the table; Shift-click inserts ingredients; selection waits for F7 in FROZEN. Offers show required level and cost. Item retrieval and close pass. Full player acceptance remains requirement 27.
+EN: Three retries commit once. Invalid, stale and insufficient-resource cases preserve state. Earlier clean restart retains XP/items and returns table contents to inventory. Native right-click, Shift-click, selection, frozen F7, retrieval and close were tested with inspected images. Full player requirement 27 remains partial.
 
-繁體：MCP共用schema與成本；原生GUI右鍵開桌、Shift點擊放入材料，點選附魔等待F7步進，顯示等級及成本。完整玩家矩陣仍屬27。
+繁體：重送只提交一次，拒絕不改狀態；既有重啟保留經驗物品。原生右鍵、材料移入、選項、凍結F7及取物關閉通過，圖像已檢視。第27項仍未全通過。
 
-简体：MCP与原生键鼠共用操作，冻结时等待F7，显示等级及成本。完整玩家矩阵仍待第27项。
+简体：重送、拒绝、重启及原生键鼠已有证据；第27项完整矩阵仍待验收。
 
-EN: Evidence under root fan-out: enchanting-result.json, enchant-reload-result.json, mcp-enchant-result.json and native-enchanting-result.json. Reproduce module 03 live_enchanting.py/live_enchant_reload.py; module 05 live_enchant_tool.py; module 06 native_enchant_fixture.py then live_native_enchanting.py. Use each module's Python and test import paths. The GUI result links full desktop captures.
+EN: Reproduce module 03 live_enchanting.py/live_enchant_reload.py, module 05 live_enchant_tool.py, and module 06 native_enchant_fixture.py then live_native_enchanting.py. Use module Python/test paths. Root fan-out contains enchanting-result.json, enchant-reload-result.json, mcp-enchant-result.json, native-enchanting-result.json and mc103-validation.json.
 
-繁體：證據、重現程式及模組Python如上；GUI結果連結完整桌面截圖。
+繁體：上述模組Python及程式重現；根目錄fan-out保存結果與圖像路徑。
 
-简体：证据及复现程序如上，使用所属Python与测试路径；GUI结果链接完整截图。
+简体：使用上述模块Python与测试路径；根目录fan-out保存结果和图像路径。

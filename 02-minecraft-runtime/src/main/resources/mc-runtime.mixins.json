@@ -45,6 +45,8 @@
     "ItemMotionPhase",
     "BlockLootRandom",
     "ExperienceRandom",
+    "BottleExperienceRandom",
+    "EnchantSeedRandom",
     "PathBorder",
     "PathCacheReset",
     "SpawnRandomScope",

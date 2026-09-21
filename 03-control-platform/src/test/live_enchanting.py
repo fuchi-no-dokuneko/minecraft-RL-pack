@@ -13,7 +13,7 @@ def rejected(frame,code):
 
 
 try:
-    for mode in ('SPRINT','FROZEN'):
+    for mode in ('SPRINT','FROZEN','SPRINT'):
         before=t.setup(mode);screen=before['player_screen'];menu=screen['enchanting']
         assert menu['options'][0]['available']
         rejected(t.use('screen_button',button=3),'CONFIG_INVALID')
@@ -29,8 +29,10 @@ try:
         rejected(t.use('screen_button',button=0),'ACTION_UNSUPPORTED')
         stale=t.use('screen_button',button=0);t.step(1,[t.use('close_container')]);rejected(stale,'STALE_SCREEN')
         out['cases'].append(dict(mode=mode,before=before,after=after,item=item,event=events[0]))
-    assert out['cases'][0]['item']==out['cases'][1]['item']
-    assert out['cases'][0]['before']['body']['experience']==out['cases'][1]['before']['body']['experience']
+    for case in out['cases'][1:]:
+        assert out['cases'][0]['item']==case['item']
+        for phase in ('before','after'):
+            assert out['cases'][0][phase]['body']['experience']==case[phase]['body']['experience']
     for xp,lapis in ((False,True),(True,False)):
         t.setup(experience=xp,lapis=lapis);rejected(t.use('screen_button',button=0),'INSUFFICIENT_RESOURCE')
     t.call('Reset');assert t.actor('human_r')['body']['experience']['level']==0
