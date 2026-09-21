@@ -19,7 +19,8 @@ def options(blocked):
     actors=[dict(key='caster',species='witch_r',x=-4.5,z=-14,yaw=270,pitch=math.degrees(math.asin(.6))),
         dict(key='dead',species='witch_r',x=.5,z=-12.5,dead=True)]
     if blocked:actors.append(dict(key='blocker',species='human_r',x=.5,z=-12.5))
-    return dict(actors=actors,config=dict(pickup_species=[],initial_potions=1))
+    actors.append(dict(key='enemy',species='human_r',x=.5,z=-14))
+    return dict(actors=actors,config=dict(pickup_species=[],initial_potions=1,command_radius=1))
 
 
 def prepare(blocked,label):

@@ -1,45 +1,46 @@
 # Shared revival / 共用復活 / 共用复活
 
-EN: Requirement02.2 passes for native keyboard, generated MCP potion tool and
-ActorEnv. The common occupied-position rule in Locations/LifeService is used by
-all three. The clear and occupied fixtures produce identical codes, event ticks,
-life indices, health and impact positions. No game or controller is mocked.
+EN: Native keyboard, Gym, MCP, direct API, loaded-policy deployment and built-in
+witch AI all passed the same successful REVIVE fixture. Health26, life1→2,
+logical identity, new entity identity, one potion spent and one throw/hit/revival
+match across all six sources. Built-in AI selects its own timing and trajectory.
 
-繁體：02.2以原生鍵鼠、產生的MCP藥水工具及ActorEnv通過。三者共用
-Locations及LifeService的位置規則；空位與受阻案例的結果碼、事件tick、
-生命次數、生命值及命中位置相等，未模擬遊戲或控制端。
+繁體：原生鍵鼠、Gym、MCP、直接API、載入策略部署及女巫內建AI均通過
+相同復活案例。生命26、次數1→2、邏輯身份、新實體身份、一瓶消耗及
+各一次投擲／命中／復活相等。內建AI自行選擇時點與軌跡。
 
-简体：02.2以原生键鼠、生成的MCP药水工具及ActorEnv通过。三者共用
-Locations及LifeService的位置规则；空位与受阻案例的结果码、事件tick、
-生命次数、生命值及命中位置相等，未模拟游戏或控制端。
+简体：原生键鼠、Gym、MCP、直接API、加载策略部署及女巫内建AI均通过
+相同复活案例。生命26、次数1→2、逻辑身份、新实体身份、一瓶消耗及
+投掷／命中／复活次数相等。内建AI自行选择时点与轨迹。
 
-| Case / 案例 | Result / 結果 / 结果 |
+| External case / 外部案例 / 外部案例 | Result / 結果 / 结果 |
 |---|---|
 | Occupied / 受阻 | BLOCKED_POSITION; life1; health0; no revival |
 | Clear / 空位 | OK; life2; health26; revival tick4 |
-| Both / 兩者 / 两者 | throw tick1; hit tick4; observation tick21 |
-| Position difference / 位置差 | Native/Gym/MCP: 0 blocks |
+| Five sources / 五來源 / 五来源 | throw tick1; hit tick4; observation tick21 |
+| Impact difference / 命中差異 / 命中差异 | 0 blocks |
 
-EN: Start world B with the full composition and visible UAT client. Run in order
-from repository root; Gym/MCP replay the actual native ActionFrame vector.
-This preserves Minecraft's sine-table aiming instead of approximating it.
+EN: Five external adapters replay the actual native ActionFrame. Built-in AI
+calls the same gameplay service, with its own decision timing. The deployment
+fixture exports/loads a constant-action DQN to test that adapter; this is not
+learned skill evidence. Castle learning has a separate policy evaluation.
+
+繁體：五個外部適配器重放原生實際ActionFrame；內建AI使用共用玩法服務。
+部署夾具匯出再載入固定動作DQN，僅驗證適配器；城堡學習另有策略評估。
+
+简体：五个外部适配器重放原生实际ActionFrame；内建AI使用共用玩法服务。
+部署夹具导出再加载固定动作DQN，仅验证适配器；城堡学习另有策略评估。
+
+EN / 繁 / 简: With full world B and visible UAT / 使用完整世界B及可見UAT /
+使用完整世界B及可见UAT:
 
 ```sh
-PYTHONPATH=03-control-platform/src/test 06-camera-runtime/.local-tool-app/venv/bin/python 06-camera-runtime/src/test/live_native_revive_parity.py
-04-rl-toolkit/.local-tool-app/venv/bin/python 04-rl-toolkit/src/test/live_revive_parity.py
-05-mcp-gateway/.local-tool-app/venv/bin/python 05-mcp-gateway/src/test/live_revive_parity.py
-03-control-platform/.local-tool-app/venv/bin/python 03-control-platform/src/test/compare_revive_parity.py
+03-control-platform/.local-tool-app/venv/bin/python 03-control-platform/src/test/run_source_parity.py
 ```
 
-繁體：使用完整組合世界B與可見UAT客戶端，依序執行；重放原生實際向量。
-简体：使用完整组合世界B与可见UAT客户端，依序执行；重放原生实际向量。
-
-EN: Evidence: `fan-out/revive-source-parity-result.json` and the three
-`*-revive-parity-result.json` files. Inspected native screenshots are
-`fan-out/mc131-native-revive-parity-True.png` and `-False.png`.
-The fixed camera is inside the border at z=-15.5, above the actors at y71;
-pitch62/FOV52 keeps its view forward of the nearby border. Earlier obstructed
-captures remain in `fan-out/mc131-initial-views/`.
-
-繁體：鏡頭位於邊界內及角色上方，視錐朝向場內；已檢視清楚畫面。
-简体：镜头位于边界内及角色上方，视锥朝向场内；已检查清楚画面。
+EN / 繁 / 简: Evidence / 證據 / 证据:
+`fan-out/six-source-run/run.json`, `fan-out/six-source-revive-result.json`,
+`fan-out/revive-source-parity-result.json` and per-source traces.
+Inspected screenshots / 已檢視截圖 / 已检查截图:
+`fan-out/mc140-native-revive-True.png` and `-False.png`.
+Camera / 鏡頭 / 镜头: x−2,y71,z−15.5,pitch62,FOV52,1920×1080.

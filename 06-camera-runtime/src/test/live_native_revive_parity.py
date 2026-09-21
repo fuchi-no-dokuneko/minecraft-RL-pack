@@ -22,7 +22,7 @@ try:
         throw=next(e for e in events if e['event_type']=='POTION_THROW')
         assert throw['payload']['request_id']==receipt['request_id']
         wait_view(episode_id=world['episode_id'],tick=21)
-        capture='/mnt/agnet/AI-agent-media/process-cache/minecraft/mc131-'+label+'.png'
+        capture='/mnt/agnet/AI-agent-media/process-cache/minecraft/'+label+'.png'
         subprocess.run(['06-camera-runtime/capture.sh',capture],check=True)
         out['cases'].append(dict(summary=summary,before=before,after=world,events=events,
             receipt=receipt,capture=capture))

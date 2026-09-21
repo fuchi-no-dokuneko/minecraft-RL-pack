@@ -1,8 +1,8 @@
-import json,math
+import json,math,sys
 from pathlib import Path
 
 data={source:json.loads(Path('fan-out/'+source+'-revive-parity-result.json').read_text())
-    for source in ('native','gym','mcp')}
+    for source in (sys.argv[1:] or ['native','gym','mcp'])}
 out=dict(cases=[])
 for source,value in data.items():assert value['status']=='PASS',source
 for index in range(2):
@@ -18,4 +18,4 @@ for index in range(2):
             for e in data['native']['cases'][index]['events'] if e['event_type']=='ACTOR_ACTION')
     out['cases'].append(dict(expected=expected,position_errors=errors))
 out['status']='PASS';Path('fan-out/revive-source-parity-result.json').write_text(json.dumps(out,indent=2))
-print('THREE_NATIVE_CONTROL_SOURCES_REVIVE_PARITY_PASS')
+print(len(data),'NATIVE_CONTROL_SOURCES_REVIVE_PARITY_PASS')

@@ -6,7 +6,7 @@ requirement,new_status,evidence,remaining
 05,PASS,03-control-platform/doc/registry-isolation.md;03-control-platform/doc/registration-results.md,05.1-05.3 native registration ownership broadcast and paused-job ten-query/ten-action isolation passed
 06,BLOCKED,03-control-platform/doc/transport-results.md;fan-out/stream-limit-result.json,06.1 and 06.3 native ports/TLS WorldLink HTTPS/MCP/SSE routing passed; 06.2 LAN awaits second configured host
 07,PASS,05-mcp-gateway/doc/control-results.md,07.1-07.3 real MCP move/revival session events RL handoff old-lease rejection and 100-tick neutral physics passed
-08,BLOCKED,fan-out/actor-ownership-result.json;02-minecraft-runtime/doc/revival-sources.md,08.2-08.3 native denied kinds and lease races pass; full six-source matrix pending
+08,PASS,02-minecraft-runtime/doc/revival-sources.md;fan-out/six-source-revive-result.json,08.1-08.3 six-source revival effects and five-source blocked/clear replay passed; unsupported roles and competing leases passed
 09,PASS,02-minecraft-runtime/doc/driver-events.md,09.1-09.3 game-thread move correlation five-second freeze Step10 and two-world interleaved snapshots passed
 10,BLOCKED,02-minecraft-runtime/doc/dimension-reset.md;fan-out/reset-baseline-result.json,Nether runtime/reload terrain Reset and latest100runtime/1rebuild pass; full C4 schedules/unloaded state pending
 11,PASS,02-minecraft-runtime/doc/clock-results.md,11.1-11.3 four night lengths PLAY-SPRINT phase/refill/revival parity and six invalid configs passed
