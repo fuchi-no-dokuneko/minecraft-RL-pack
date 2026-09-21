@@ -10,8 +10,8 @@ EN: Tests in `03-control-platform/src/test`: `live_patrol.py`, `live_patrol_comb
 
 EN: Bow fired/hit at 246/250; crossbow 287/289; each consumed one arrow. Water route completed at 101. Three 1000-tick PLAY/SPRINT traces matched. `06-camera-runtime/src/test/live_patrol_archery_view.py` captured aiming/hits; `patrol-archery-view.json` links inspected images. Failures remain in `mc111-{ranged,water,water-planner,camera}-before`.
 
-繁體：弓246/250、弩287/289發射命中，各耗一箭；水路101完成；三次千tick重播一致。原生GUI已檢視，原失敗保留。完整鐵巨人選敵對照及自動選甲未驗收，需求28維持部分完成。
+繁體：弓246/250、弩287/289發射命中，各耗一箭；水路101完成；三次千tick重播一致。原生GUI已檢視，原失敗保留。十二項選敵及裝甲另見patrol-targets.md；村民聲望與憤怒未驗收。
 
-简体：弓246/250、弩287/289发射命中，各耗一箭；水路101完成；三次千tick重播一致。原生GUI已检查，原失败保留。完整铁傀儡选敌对照及自动选甲未验收，需求28维持部分完成。
+简体：弓246/250、弩287/289发射命中，各耗一箭；水路101完成；三次千tick重播一致。原生GUI已检查，原失败保留。十二项选敌及装甲另见patrol-targets.md；村民声望及愤怒未验收。
 
-EN: Requirement 28 remains PARTIAL: full iron-golem target-selection parity and automatic armor selection are unverified.
+EN: Requirement 28 remains PARTIAL: village reputation and universal anger remain unqualified. Twelve target cases and native armor passed; see [targets](patrol-targets.md).
