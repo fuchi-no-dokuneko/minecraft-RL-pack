@@ -12,11 +12,11 @@ EN: WORLD_REGISTERED events copy their payload. Native SSE replay retained the o
 
 简体：注册事件复制内容；接管女巫并步进后，SSE仍返回原来BUILTIN角色及tick0。修复共享字典造成历史变动。
 
-EN: Control/full worlds exposed eight/ten modules and 15/18 capabilities matching the shared schemas and native effective settings. Disabling storage removed its capability, rejected withdrawal without state changes, and preserved stock. Re-enabling allowed one withdrawal; the other world remained unchanged. Other runtime feature switches and three-source revival parity remain separate acceptance work.
+EN: Control/full worlds exposed eight/ten modules and 15/18 capabilities matching the shared schemas and native effective settings. Disabling storage removed its capability, rejected withdrawal without state changes, and preserved stock. Re-enabling allowed one withdrawal; the other world remained unchanged. MC131 repeated the assembly cases and passed Gym/MCP/native revival parity; see ../../02-minecraft-runtime/doc/revival-sources.md. Other feature switches remain unqualified.
 
-繁體：控制及完整組合分別登記八／十模組、15／18能力，schema及有效設定相符。停用儲物拒絕交易且保留物品，恢復後取物一次；另一世界不變。其他功能開關及三來源復活仍另驗。
+繁體：控制及完整組合分別登記八／十模組、15／18能力，schema及有效設定相符。停用儲物拒絕交易且保留物品，恢復後取物一次；另一世界不變。MC131重測組合及通過三來源復活；其他功能開關尚未驗證。
 
-简体：控制及完整组合分别登记八／十模块、15／18能力，schema和有效设置相符。停用储物拒绝交易并保留物品，恢复后取物一次；另一世界不变。其他功能开关及三来源复活仍另验。
+简体：控制及完整组合分别登记八／十模块、15／18能力，schema和有效设置相符。停用储物拒绝交易并保留物品，恢复后取物一次；另一世界不变。MC131重测组合及通过三来源复活；其他功能开关尚未验证。
 
 ```bash
 PYTHONPATH=03-control-platform/src/test \

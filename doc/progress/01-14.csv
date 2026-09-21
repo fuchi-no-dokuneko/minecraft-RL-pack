@@ -1,6 +1,6 @@
 requirement,new_status,evidence,remaining
 01,PARTIAL,fan-out/core-tests.log,UAT baseline comparison
-02,PARTIAL,fan-out/capabilities-native.json;fan-out/camera-reconnect.json;03-control-platform/doc/registration-results.md,eight/ten module profiles registered on two worlds; all feature switches and packaging acceptance incomplete
+02,PASS,03-control-platform/doc/registration-results.md;02-minecraft-runtime/doc/revival-sources.md,02.1-02.3 native eight/ten module registration selected feature settings and Gym/MCP/keyboard revival parity passed
 03,PASS,02-minecraft-runtime/doc/identity-results.md,03.1-03.3 revival lives unique human births and six-species native type mappings passed
 04,PASS,fan-out/checkpoint-crash-result.json;fan-out/checkpoint-world-a-isolation.json;03-control-platform/doc/reconnect.md;03-control-platform/doc/lifecycle.md,04.1-04.3 two READY worlds attach third logical provision concurrent CLI/API start stop/restart and B isolation passed within two-JVM scope
 05,PASS,03-control-platform/doc/registry-isolation.md;03-control-platform/doc/registration-results.md,05.1-05.3 native registration ownership broadcast and paused-job ten-query/ten-action isolation passed

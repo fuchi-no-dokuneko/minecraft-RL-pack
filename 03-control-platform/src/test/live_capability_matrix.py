@@ -21,6 +21,9 @@ def check(t,full,storage):
 
 try:
     worlds=[LiveWorld(name,'capability-matrix-'+name) for name in ('a','b')];a,b=worlds
+    for t in worlds:
+        t.call('Reset',dict(scene='gameplay',config=dict(shared_storage_enabled=True,
+            initial_stock=[dict(item_id='minecraft:iron_sword',count=1)])))
     out['before']=[check(a,False,True),check(b,True,True)]
     a.call('SetCamera',dict(camera_id='uat',mode='top_down',actor_uuid=a.actor()['actor_uuid']),code='FEATURE_DISABLED')
     frame=a.acquire('human_r');a.call('Observe');tick=a.world['tick']

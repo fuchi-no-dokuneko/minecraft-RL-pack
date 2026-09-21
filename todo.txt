@@ -1,4 +1,4 @@
-PARTIAL / 部分完成：36/47 requirements PASS; full acceptance is unfinished / 36項通過，整份驗收未完成。
+PARTIAL / 部分完成：37/47 requirements PASS; full acceptance is unfinished / 37項通過，整份驗收未完成。
 01 contracts-sdk: Native Java/Python/TS actions and WebUI generated identities passed; complete capability/config schemas pending / 三語原生動作及WebUI產生身份通過；完整能力及設定schema待完成。
 02 minecraft-runtime: Native gameplay, selected Reset/reload/replay and player abilities passed; complete C4, dimensional terrain Reset, player/monster parity and golem reputation/anger pending / 原生玩法及選定重置重載重播玩家能力通過；完整C4、維度地形重置、玩家怪物對照及鐵巨人聲望憤怒待完成。
 02 dimensions: Native Nether souls and TNT flight/collision/reload passed; dimensional potions and complete terrain Reset pending / 原生地獄靈魂石及TNT飛行碰撞重載通過；維度藥水及完整地形重置待完成。
