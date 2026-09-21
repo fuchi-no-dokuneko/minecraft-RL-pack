@@ -7,6 +7,11 @@ public final class PlayerVitals {
         var out=Events.fields("air",p.getAir(),"max_air",p.getMaxAir(),"fall_distance",p.fallDistance,
             "on_ground",p.isOnGround(),"submerged",p.isSubmergedInWater(),
             "swimming",p.isSwimming(),"gliding",p.isFallFlying());
+        var abilities=p.getAbilities();
+        out.add("player_abilities",Events.fields("game_mode",p.interactionManager.getGameMode().asString(),
+            "invulnerable",abilities.invulnerable,"flying",abilities.flying,"allow_flying",abilities.allowFlying,
+            "creative",abilities.creativeMode,"allow_modify_world",abilities.allowModifyWorld,
+            "walk_speed",abilities.getWalkSpeed(),"fly_speed",abilities.getFlySpeed()));
         if(p.fishHook!=null&&!p.fishHook.isRemoved())out.add("fishing",FishingView.read(p.fishHook));
         return out;
     }

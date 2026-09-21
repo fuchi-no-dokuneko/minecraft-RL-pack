@@ -15,6 +15,7 @@
     "SprintWake",
     "ScheduledAccess",
     "AdvancementAudit",
+    "AdvancementRecords",
     "HumanRespawn",
     "FrameBlockUpdates",
     "LightingQueue",

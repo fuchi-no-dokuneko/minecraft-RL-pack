@@ -28,6 +28,7 @@ public final class BirthService {
         child.entity.getAttributeInstance(EntityAttributes.GENERIC_ARMOR).setBaseValue(attributes.get("armor").getAsDouble());
         child.entity.setHealth(child.entity.getMaxHealth());c.actors.all.put(child.id,child);
         int cost=plan.get("cost").getAsInt();actor.skills.souls-=cost;
-        return Events.fields("resource_delta",-cost,"actor_delta",child.json(),"item_delta",new JsonArray());
+        return Events.fields("resource_delta",-cost,"actor_delta",child.json(),"item_delta",new JsonArray(),
+            "initial_advancements",PlayerProgress.read((HumanPlayer)child.entity));
     }
 }
