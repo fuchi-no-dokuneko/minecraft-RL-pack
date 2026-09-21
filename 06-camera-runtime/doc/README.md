@@ -1,27 +1,28 @@
-# 06-camera-runtime
+# Native camera / 原生鏡頭 / 原生镜头
 
-EN: Fabric clients render real Minecraft frames. Each capture waits for loaded chunks/entities and terrain meshes, applies the completed snapshot pose, uses interpolation zero, and returns a 256×256 RGB crop/resample. FrameFence identity is checked by the platform. First-person views exclude the controlled actor's own model.
+EN: Fabric clients render Minecraft through OpenGL. Each capture waits for chunks, entities and terrain meshes, applies the completed snapshot with interpolation zero, and returns 256×256 uint8 RGB. The platform validates FrameFence identity. First-person views exclude the target's own model.
 
-繁體：Fabric 客戶端輸出真實遊戲畫面；等待區塊、實體與地形網格，套用完成快照與零插值，再裁切縮放為 256×256 RGB。平台核對 FrameFence 身份；第一人稱排除自身模型。
+繁體：Fabric客戶端以OpenGL繪製遊戲，等待區塊、實體及網格，套用完成快照與零插值，再交付256×256 RGB。平台核對影格身份；第一人稱排除目標自身模型。
 
-简体：Fabric 客户端输出真实游戏画面；等待区块、实体与地形网格，应用完成快照与零插值，再裁切缩放为 256×256 RGB。平台核对 FrameFence 身份；第一人称排除自身模型。
+简体：Fabric客户端以OpenGL绘制游戏，等待区块、实体及网格，应用完成快照和零插值，再交付256×256 RGB。平台核对帧身份；第一人称排除目标自身模型。
 
 ```bash
-06-camera-runtime/start.sh --context train
-06-camera-runtime/start.sh --context uat
-06-camera-runtime/start.sh --context train --status
-06-camera-runtime/start.sh --context train --stop
-PYTHONPATH=03-control-platform/src/test 06-camera-runtime/.local-tool-app/venv/bin/python 06-camera-runtime/src/test/live_rgb.py
+MC_SERVER_ADDRESS=127.0.0.1:25566 06-camera-runtime/start.sh --context train-b
+MC_SERVER_ADDRESS=127.0.0.1:25566 06-camera-runtime/start.sh
+06-camera-runtime/start.sh --context train-b --status
+06-camera-runtime/start.sh --context train-b --stop
 ```
 
-EN: Contexts use separate directories. Six static poses, frozen Observe and an RGB model update have real evidence in `fan-out`. Captures record the source framebuffer size; observed 1920×1080 is not a native 256×256 framebuffer. Native tracking and texture isolation are tested. The 1000-frame piston target passed with maximum error 0.84 pixels; see frames.md and resources.md. Observer parity and long capacity tests remain unverified.
+EN: Training contexts use native 256×256 framebuffers and raw RGB transport. UAT uses the large visible window and a separate directory, camera and resource context. Press F6 for native Actor controls. Per-frame metadata records actual framebuffer size, camera pose and resource pack.
 
-繁體：兩種用途使用獨立目錄。六種靜態視角、凍結觀測及圖片模型更新的證據位於 `fan-out`。每張圖記錄來源 framebuffer 尺寸；實測 1920×1080，並非原生 256×256 framebuffer。原生追蹤及材質隔離已測；千張活塞標靶最大偏差 0.84 像素，詳見 frames.md 與 resources.md。觀察端一致性及長時間容量尚未驗收。
+繁體：訓練端使用原生256×256 framebuffer及原始RGB傳輸；UAT使用大型可見視窗，目錄、鏡頭與材質上下文分離。F6開啟角色控制。每張圖記錄實際尺寸、鏡頭及資源包。
 
-简体：两种用途使用独立目录。六种静态视角、冻结观测及图片模型更新的证据位于 `fan-out`。图像记录来源 framebuffer 尺寸；实测 1920×1080，并非原生 256×256 framebuffer。原生追踪及材质隔离已测；千张活塞标靶最大偏差 0.84 像素，详见 frames.md 与 resources.md。观察端一致性及长时间容量尚未验收。
+简体：训练端使用原生256×256 framebuffer和原始RGB传输；UAT使用大型可见窗口，目录、镜头及材质上下文分离。F6打开角色控制；每帧记录实际尺寸、镜头和资源包。
 
-EN: Press F6 in UAT for native actor control. See [controls](controls.md) and [GUI checks](control-tests.md).
+EN: Native six-mode controls, tracking through revival, texture isolation and observer lifecycle parity passed. MC122's 1,000-frame raw-RGB regression had maximum projection error 0.8375 pixels. Capacity is reported separately, including the failed two-world swap criterion.
 
-繁體：UAT 按 F6 開啟原生角色接管；操作及 GUI 證據見上述文件。
+繁體：六模式、復活追蹤、材質隔離及觀察端生命週期對照通過。MC122千張原始RGB最大投影誤差0.8375像素。容量另列實測，雙世界swap門檻失敗。
 
-简体：UAT 按 F6 打开原生角色接管；操作及 GUI 证据见上述文件。
+简体：六模式、复活追踪、材质隔离及观察端生命周期对照通过。MC122千张原始RGB最大投影误差0.8375像素。容量另列实测，双世界swap门槛失败。
+
+[Controls / 操作](controls.md) · [GUI](control-tests.md) · [Observer / 觀察端 / 观察端](observer-lifecycle.md) · [RGB](rgb-results.md) · [Capacity / 容量](../../04-rl-toolkit/doc/capacity-rgb-results.md)

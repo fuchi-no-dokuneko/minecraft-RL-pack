@@ -10,6 +10,6 @@ requirement,new_status,evidence,remaining
 42,PASS,04-rl-toolkit/doc/gym-acceptance.md;04-rl-toolkit/doc/handoff-recovery.md,42.1-42.3 Gym/SB3 1000 valid steps same-episode structured/RGB handoff native outcomes discard and interrupted recovery passed
 43,PASS,04-rl-toolkit/doc/model-results.md,43.1-43.3 tagged two-world updates DQN/PPO/custom loads and independent-job sampling passed; policy and capacity separate
 44,PASS,04-rl-toolkit/doc/castle-evaluation.md,44.1-44.3 routes 20/20 four-species gates reward and current loaded policy 20/20 passed
-45,PARTIAL,04-rl-toolkit/doc/capacity-rgb-results.md;fan-out/capacity-two-structured-20260917/result.json,two-world structured PASS; single structured and two RGB FAIL from swap writes; RGB 27996 frames zero mismatch; corrected-camera/single RGB pending; LAN unverified; scope amended to 1-2 worlds
+45,PARTIAL,04-rl-toolkit/doc/capacity-rgb-results.md;fan-out/capacity-two-structured-20260917/result.json,two-world structured PASS; single structured and two RGB FAIL from swap writes; RGB 27996 frames zero mismatch; single corrected-camera RGB 24271 frames at 13.48/s also FAIL swap; corrected two-world RGB pending; LAN unverified; scope amended to 1-2 worlds
 46,PARTIAL,fan-out/native-economy-result.json;fan-out/mcp-gym-handoff.json,individual native GUI and control handoff flows passed; complete G1-G20 integration pending
 47,PARTIAL,doc/progress,141 acceptance records and all technical gates
