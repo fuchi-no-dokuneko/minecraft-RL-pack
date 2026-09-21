@@ -17,6 +17,7 @@ public final class SystemFixture {
         blocks.add(Events.fields("x",-1,"y",64,"z",-12,"block","minecraft:stone"));
         blocks.add(Events.fields("x",0,"y",64,"z",-12,"block","minecraft:water"));
         args.getAsJsonObject("config").add("scene_blocks",blocks);Reset.apply(c,args);
+        WeaponRestriction.check(c);
         c.driver.send("snapshot","",c.snapshot(),"");
         Trace.write("system-control.json",c.snapshot().toString(),false);
     }

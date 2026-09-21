@@ -1,7 +1,7 @@
 [
   {"id":"G15","description":"TNT sweep range damage and native input / TNT掃掠射程傷害及原生輸入",
    "commands":[["03","live_tnt.py"],["03","live_tnt_boundaries.py"],["03","live_weapon_program.py"],["06","native_weapon_fixture.py"],["06","live_native_weapon.py"]],
-   "artifacts":["tnt-native.json","tnt-boundaries.json","weapon-program-result.json","native-weapon-fixture.json","native-weapon-result.json"]},
+   "artifacts":["tnt-native.json","tnt-boundaries.json","weapon-program-result.json","native-weapon-fixture.json","native-weapon-result.json","process:native-weapon-*.png"]},
   {"id":"G16","description":"Occupancy exploration and lethal damage / 佔領探索及致死傷害",
    "commands":[["03","live_occupancy_matrix.py"],["03","live_damage_lives.py"]],
    "artifacts":["occupancy-matrix-*.json","damage-lives-native.json"]},

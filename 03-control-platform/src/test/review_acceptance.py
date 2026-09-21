@@ -3,9 +3,11 @@ import argparse,json
 from collections import Counter
 from datetime import datetime,timezone
 from pathlib import Path
+from review_identity import identity_examples
 
 p=argparse.ArgumentParser();p.add_argument('--reviews',required=True);p.add_argument('--output',required=True);a=p.parse_args()
 root=Path.cwd();out=Path(a.output);out.mkdir(parents=True,exist_ok=True);records=[]
+(out/'summary.json').unlink(missing_ok=True)
 for number in range(1,48):
     source=Path(a.reviews)/f'{number:02}.json';review=json.loads(source.read_text())
     assert review['requirement']==f'{number:02}' and len(review['criteria'])==3,source
@@ -18,9 +20,12 @@ for number in range(1,48):
         assert row['status'] in {'PASS','FAIL','BLOCKED'},row
         assert row['evidence'],row
         row['evidence_files']=[]
+        row['identity_examples']=[]
         for name in row['evidence']:
             path=root/name;assert path.is_file(),(source,name)
             row['evidence_files'].append(dict(path=name,bytes=path.stat().st_size))
+            row['identity_examples'].extend(identity_examples(name))
+        row['identity_scope']='Previews only; complete identities and event cursors remain in linked evidence.'
         if row['status']!='PASS':assert row.get('missing_condition') and row.get('next_experiment'),row
         records.append(row)
         (out/(row['criterion']+'.json')).write_text(json.dumps(row,ensure_ascii=False,indent=2))

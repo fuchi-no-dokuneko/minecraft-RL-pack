@@ -19,7 +19,7 @@ try:
     saved=dict(world_uuid=saved.get('world_uuid',str(uuid4())),incarnation=saved.get('incarnation',0)+1)
     state.write_text(json.dumps(saved))
     shutil.copy2(app/'build/libs/minecraft-runtime-dev-probe.jar',run/'mods/probe.jar')
-    names=['system-result.json','system-control.json','system-authorized.json']+[f'{kind}-{i}.jsonl' for kind in ('system-trace','path-search') for i in range(3)]
+    names=['system-result.json','system-control.json','system-authorized.json','system-weapon-restriction.json']+[f'{kind}-{i}.jsonl' for kind in ('system-trace','path-search') for i in range(3)]
     for name in names:(run/name).unlink(missing_ok=True)
     command=[str(root/'.local-tool/jdk/bin/java'),'-Djava.net.preferIPv4Stack=true','-Xms128m','-Xmx1024m',
         '-Dmc.probe.system=true',f'-Dmc.world={saved["world_uuid"]}',f'-Dmc.incarnation={saved["incarnation"]}','-Dmc.composition=control',
