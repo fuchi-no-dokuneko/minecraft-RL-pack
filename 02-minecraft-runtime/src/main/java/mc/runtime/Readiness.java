@@ -26,7 +26,11 @@ public final class Readiness {
         }
     }
     public static void baseline(ServerWorld world) {
-        for(var p:required)if(p.x< -1||p.x>0||p.z< -1||p.z>0)world.setChunkForced(p.x,p.z,false);
+        // Persisted scene tickets can outlive the in-memory required set after reload.
+        for(long packed:world.getForcedChunks().toLongArray()) {
+            var p=new ChunkPos(packed);
+            if(p.x< -1||p.x>0||p.z< -1||p.z>0)world.setChunkForced(p.x,p.z,false);
+        }
         required.clear();for(int x=-1;x<=0;x++)for(int z=-1;z<=0;z++)include(world,new ChunkPos(x,z));
     }
     static void include(ServerWorld world,ChunkPos pos) {
