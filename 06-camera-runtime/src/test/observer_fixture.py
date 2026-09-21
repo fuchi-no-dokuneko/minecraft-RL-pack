@@ -31,6 +31,6 @@ def facts(world):
 
 def normalize(value):
     if isinstance(value,dict):
-        return {k:normalize(v) for k,v in value.items() if k not in ('request_id','snapshot_id')}
+        return {k:normalize(v) for k,v in value.items() if k not in ('request_id','snapshot_id','env_session_id')}
     if isinstance(value,list):return [normalize(v) for v in value]
     return value

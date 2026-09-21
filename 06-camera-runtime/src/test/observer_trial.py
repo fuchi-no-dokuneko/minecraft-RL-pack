@@ -4,6 +4,7 @@ from PIL import Image
 from frame_trace import FrameWorld
 from observer_fixture import fixture,facts,normalize
 from system_compare import canonical
+from observer_readiness import ready,presence
 
 
 class ObserverTrial(FrameWorld):
@@ -27,16 +28,9 @@ class ObserverTrial(FrameWorld):
         self.release_actors();self.call('Reset',fixture());self.call('SetConfig',dict(mode='SPRINT'))
         witch=self.acquire('witch_r');self.acquire('human_r');frames=[]
         if render:
-            self.call('SetCamera',dict(camera_id='train',mode='top_down',actor_uuid=witch['actor_uuid']))
-            end=time.monotonic()+180;path=Path('06-camera-runtime/data/train/view.json')
-            while time.monotonic()<end:
-                try:
-                    value=json.loads(path.read_text())
-                    if value.get('world_uuid')==self.world['world_uuid'] and value.get('episode_id')==self.world['episode_id']:break
-                except (FileNotFoundError,json.JSONDecodeError):pass
-                time.sleep(.2)
-            else:raise AssertionError('OBSERVER_NOT_READY')
+            ready(self,witch['actor_uuid'],getattr(self,'contexts',('train',)))
             frames.append(self.capture('start'))
+        self.native_observers=presence(self)
         rows=[facts(self.world)]
         for i in range(60):
             action=dict(witch)

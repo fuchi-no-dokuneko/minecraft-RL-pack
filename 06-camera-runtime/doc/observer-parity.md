@@ -22,8 +22,8 @@ PYTHONPATH=03-control-platform/src/test:06-camera-runtime/src/test \
 06-camera-runtime/.local-tool-app/venv/bin/python 06-camera-runtime/src/test/live_observer_parity.py
 ```
 
-EN: Evidence uses `fan-out/observer-*`. The test stops its train worker and leaves B frozen. Full sleep, dimension and despawn matrices remain separate requirements; the completed case is recorded in [observer-results.md](observer-results.md).
+EN: Evidence uses `fan-out/observer-*`. The test stops its train worker and leaves B frozen. The extended sleep, corpse-removal and dimension comparison is recorded in [observer-lifecycle.md](observer-lifecycle.md).
 
-繁體：證據在fan-out/observer-*；測試停止訓練觀察端並凍結B。完整睡眠、維度及消失矩陣另驗；完成案例見observer-results.md。
+繁體：證據在fan-out/observer-*；測試停止訓練觀察端並凍結B。延伸睡眠、屍體移除及維度對照見observer-lifecycle.md。
 
-简体：证据在fan-out/observer-*；结束后停止训练观察端并冻结B。完整睡眠、维度与消失矩阵另验，完成案例见observer-results.md。
+简体：证据在fan-out/observer-*；结束后停止训练观察端并冻结B。延伸睡眠、尸体移除及维度对照见observer-lifecycle.md。

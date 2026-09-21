@@ -18,8 +18,8 @@ PYTHONPATH=03-control-platform/src/test:06-camera-runtime/src/test \
 06-camera-runtime/src/test/live_camera_dimensions.py
 ```
 
-EN: Requires full world B and both native contexts. Evidence: `fan-out/portal-camera-result.json`, `camera-dimensions-result.json`, matching traces and PNGs. Tested: Nether RGB at tick100, simultaneous Overworld train view, fixed-world switching, native portal return at tick223, and filtered human replicas. Loading and earlier failures remain under `fan-out/mc114-*`. Full observer sleep/despawn parity remains pending under requirement39.
+EN: Requires full world B and both native contexts. Evidence: `fan-out/portal-camera-result.json`, `camera-dimensions-result.json`, matching traces and PNGs. Tested: Nether RGB at tick100, simultaneous Overworld train view, fixed-world switching, native portal return at tick223, and filtered human replicas. Loading and earlier failures remain under `fan-out/mc114-*`. Observer sleep/removal parity is recorded in observer-lifecycle.md.
 
-繁體：需要完整世界B及兩個原生觀察端。上述證據涵蓋tick100地獄RGB、同時主世界訓練畫面、固定維度切換、tick223返回及人類副本隔離。原失敗保留；需求39的完整睡眠與消失對照仍待驗。
+繁體：需要完整世界B及兩個原生觀察端。上述證據涵蓋tick100地獄RGB、同時主世界訓練畫面、固定維度切換、tick223返回及人類副本隔離。原失敗保留；需求39的睡眠及移除對照見observer-lifecycle.md。
 
-简体：需要完整世界B及两个原生观察端。上述证据覆盖tick100地狱RGB、同时主世界训练画面、固定维度切换、tick223返回及人类副本隔离。原失败保留；需求39的完整睡眠与消失对照仍待验。
+简体：需要完整世界B及两个原生观察端。上述证据覆盖tick100地狱RGB、同时主世界训练画面、固定维度切换、tick223返回及人类副本隔离。原失败保留；需求39的睡眠及移除对照见observer-lifecycle.md。
