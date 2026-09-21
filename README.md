@@ -16,8 +16,8 @@ EN: Seven independent installation units share one control contract. The previou
 | 06-camera-runtime | Native rendering / 原生渲染 / 原生渲染 |
 | 07-webui | Monitoring / 監察 / 监控 |
 
-EN: `todo.txt` records unfinished work. `doc/progress` covers all 47 requirements without claiming complete acceptance. `text-coverage.txt` distinguishes real integration from test doubles. Local evidence is delivered through `fan-out`; logs and evidence are not committed.
+EN: `todo.txt` records unfinished work. `doc/progress` covers all 47 requirements; 141 criteria are assessed and functional gaps remain. `text-coverage.txt` distinguishes real integration from test doubles. Local evidence is delivered through `fan-out`; logs and evidence are not committed.
 
-繁體：`todo.txt` 記錄未完成項目，`doc/progress` 涵蓋 47 項實作進度，不代表驗收完成。`text-coverage.txt` 區分真實整合與測試替身。證據經 `fan-out` 交付，日誌與證據不提交。
+繁體：`todo.txt` 記錄未完成項目，`doc/progress` 涵蓋47項需求，141條已評估，功能仍有缺口。`text-coverage.txt` 區分真實整合與測試替身。證據經 `fan-out` 交付，日誌與證據不提交。
 
-简体：`todo.txt` 记录未完成项目，`doc/progress` 覆盖 47 项实现进度，不代表验收完成。`text-coverage.txt` 区分真实集成与测试替身。证据经 `fan-out` 交付，日志与证据不提交。
+简体：`todo.txt` 记录未完成项目，`doc/progress` 覆盖47项需求，141条已评估，功能仍有缺口。`text-coverage.txt` 区分真实集成与测试替身。证据经 `fan-out` 交付，日志与证据不提交。

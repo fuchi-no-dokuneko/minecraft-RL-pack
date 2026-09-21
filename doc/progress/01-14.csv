@@ -1,5 +1,5 @@
 requirement,new_status,evidence,remaining
-01,BLOCKED,fan-out/core-tests.log,UAT baseline comparison
+01,PASS,01-contracts-sdk/doc/uat-comparison.md;fan-out/uat-continuity-result.json,Recorded archived startup/native input baseline compared with executed new cases; seven shared inputs pass; archive not rerun
 02,PASS,03-control-platform/doc/registration-results.md;02-minecraft-runtime/doc/revival-sources.md,02.1-02.3 native eight/ten module registration selected feature settings and Gym/MCP/keyboard revival parity passed
 03,PASS,02-minecraft-runtime/doc/identity-results.md,03.1-03.3 revival lives unique human births and six-species native type mappings passed
 04,PASS,fan-out/checkpoint-crash-result.json;fan-out/checkpoint-world-a-isolation.json;03-control-platform/doc/reconnect.md;03-control-platform/doc/lifecycle.md,04.1-04.3 two READY worlds attach third logical provision concurrent CLI/API start stop/restart and B isolation passed within two-JVM scope

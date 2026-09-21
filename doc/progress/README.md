@@ -6,11 +6,11 @@ EN: PASS records execution of that requirement's acceptance cases, with expected
 
 简体：PASS表示该需求的验收案例已执行，实际值符合预期并链接证据。
 
-EN: The CSV files cover all 47 requirements: 39 PASS and eight BLOCKED. The 141 reviewed criteria have 132 PASS and nine BLOCKED. Assessment is complete; functionality is incomplete. BLOCKED identifies the remaining condition and next experiment. Archived UAT evidence remains separate from new module acceptance.
+EN: The CSV files cover all 47 requirements: 40 PASS and seven BLOCKED. The 141 reviewed criteria have 133 PASS and eight BLOCKED. Assessment is complete; functionality is incomplete. BLOCKED identifies the remaining condition and next experiment. Archived UAT evidence remains separate from new module acceptance.
 
-繁體：47項需求為39項PASS、8項BLOCKED；141條驗收為132條PASS、9條BLOCKED。評估已完成，功能尚未全通過；缺口記錄缺失條件及下一實驗。舊UAT與新模組驗收分開。
+繁體：47項需求為40項PASS、7項BLOCKED；141條驗收為133條PASS、8條BLOCKED。評估已完成，功能尚未全通過；缺口記錄缺失條件及下一實驗。舊UAT與新模組驗收分開。
 
-简体：47项需求为39项PASS、8项BLOCKED；141条验收为132条PASS、9条BLOCKED。评估已完成，功能尚未全通过；缺口记录缺失条件及下一实验。旧UAT与新模块验收分开。
+简体：47项需求为40项PASS、7项BLOCKED；141条验收为133条PASS、8条BLOCKED。评估已完成，功能尚未全通过；缺口记录缺失条件及下一实验。旧UAT与新模块验收分开。
 
 EN: Evidence paths are relative to the project root. `fan-out` and module `data` are local untracked evidence directories. The criterion records and CSV are in `fan-out/acceptance-20260921/review/`. Missing evidence is not a PASS. Read long training and capacity conclusions from completed runs; the new sustained fault run is still in progress.
 
