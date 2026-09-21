@@ -12,11 +12,11 @@ EN: Hunger and shared-storage switches acquire a MANUAL environment session, app
 
 简体：开关通过共用会话和设置接口执行，占用时返回冲突，回复包含生效 tick 与请求标识，并保留世界模式。
 
-EN: SSE retains the last cursor locally. Offline closes the stream; online resumes it. An expired cursor replaces the event view with current world snapshots. The live buffer retains 256 events and displays the selected world's latest 100. Platform restart cursors passed; active lease recovery remains open. Resource charts, training charts, all configuration fields and dedicated transaction detail views remain incomplete.
+EN: SSE retains the last cursor locally. Offline closes the stream; online resumes it. An expired cursor replaces the event view with current world snapshots. The live buffer retains 256 events and displays the selected world's latest 100. Platform restart cursors passed. Native resource/training charts, controller/settings operations and event-ID correlations are documented in acceptance.md.
 
-繁體：事件游標保存在本機，離線關閉串流，恢復後接續；過期游標改用世界快照。緩衝保留256筆，顯示所選世界最近100筆。平台重啟游標已測；會話恢復、資源與訓練圖表、完整設定與交易詳頁仍未完成。
+繁體：事件游標保存在本機，離線關閉串流，恢復後接續；過期游標改用世界快照。緩衝保留256筆，顯示所選世界最近100筆。平台重啟游標已測；資源訓練圖表、控制設定及事件ID關聯驗收見acceptance.md。
 
-简体：事件游标本地保存，离线关闭，恢复接续；过期时使用世界快照。会话恢复、资源与训练图表、完整设置及交易详情仍未完成。
+简体：事件游标本地保存，离线关闭，恢复接续；过期时使用世界快照。资源训练图表、控制设置及事件ID关联验收见acceptance.md。
 
 EN / 繁 / 简: GUI evidence / 證據 / 证据: `fan-out/monitor-uat.json`, `monitor-native.log`, `monitor-web-uat.png`, `monitor-viewport-uat.png`. Two worlds, actor queries, pagination, setting rejection/change and four offline events passed. 過期游標案例需平台事件窗口已越過游標0。过期游标案例需要事件窗口已超过游标0。The expired-cursor case requires cursor 0 outside retention.
 
