@@ -16,7 +16,7 @@ def selection(t):
     errors=[]
     cases=[('NearestSpeciesToPoint',dict(query,species='witch_r'),'EMPTY_SET'),
         ('NearestSpeciesToPoint',dict(query,region=dict(region,ymax=64,ymin=63)),'EMPTY_SET'),
-        ('NearestSpeciesToPoint',dict(query,region=dict(region,dimension_id='minecraft:the_nether')),'DIMENSION_MISMATCH'),
+        ('NearestSpeciesToPoint',dict(query,region=dict(region,dimension_id='minecraft:the_nether')),'EMPTY_SET'),
         ('DistanceBetween',dict(snapshot_id=snapshot,actor_a_uuid=left['actor_uuid'],actor_b_uuid=dead['actor_uuid']),'ACTOR_DEAD'),
         ('DistanceBetween',dict(snapshot_id=snapshot,actor_a_uuid=left['actor_uuid'],actor_b_uuid=right['actor_uuid'],dimension_id='minecraft:the_nether'),'DIMENSION_MISMATCH')]
     for operation,args,code in cases:

@@ -18,6 +18,21 @@ public final class HumanPlayer extends ServerPlayerEntity {
         super.onDeath(source);HumanLife.died(this);
     }
     @Override public boolean isLogicalSideForUpdatingMovement() { return true; }
+    @Override public net.minecraft.entity.Entity teleportTo(net.minecraft.world.TeleportTarget target) {
+        var before=getServerWorld();var moved=super.teleportTo(target);
+        if(moved==this) {
+            // The in-process player has no client movement packet to acknowledge arrival.
+            onTeleportationDone();
+            var c=RuntimeMod.active;var a=c==null?null:c.actors.find(this);
+            if(a!=null&&before!=getServerWorld()) {
+                a.patrol.path=null;
+                c.events.emit("ACTOR_DIMENSION_CHANGED",Events.fields("actor_uuid",a.id,
+                    "entity_uuid",getUuidAsString(),"from_dimension",before.getRegistryKey().getValue().toString(),
+                    "dimension_id",getServerWorld().getRegistryKey().getValue().toString(),"life_index",a.life));
+            }
+        }
+        return moved;
+    }
     @Override public void move(net.minecraft.entity.MovementType type,net.minecraft.util.math.Vec3d movement) {
         var before=getPos();super.move(type,movement);var delta=getPos().subtract(before);
         handleFall(delta.x,delta.y,delta.z,isOnGround());tickFallStartPos();

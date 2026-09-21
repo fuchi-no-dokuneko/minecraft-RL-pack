@@ -16,8 +16,8 @@ EN: Two live zombies at distance3 tie; the lower logical UUID wins. A target poi
 03-control-platform/.local-tool-app/venv/bin/python 03-control-platform/src/test/live_distance_matrix.py
 ```
 
-EN: Evidence: `fan-out/distance-matrix-result.json`, `distance-matrix-trace.json`, `distance-matrix-run.log` (exit0). The first fixture expected a jump after one settling tick and failed; it remains in `distance-initial-contact/`. Runtime gameplay code was unchanged. Actual actor transfers between dimensions and full player parity remain untested.
+EN: Evidence: `fan-out/distance-matrix-result.json`, `distance-matrix-trace.json`, `distance-matrix-run.log` (exit0). The first fixture expected a jump after one settling tick and failed; it remains in `distance-initial-contact/`. MC112 adds actual Nether travel, reload and return; see `02-minecraft-runtime/doc/dimensions.md`. Full player parity remains separate.
 
-繁體：結果、請求及退出碼0日誌存於fan-out。首個夾具只等待一tick便預期跳起而失敗，保存在distance-initial-contact；未修改玩法程式。實際角色跨維度轉移及完整玩家對照待驗。
+繁體：結果、請求及退出碼0日誌存於fan-out。首個夾具只等待一tick便預期跳起而失敗，保存在distance-initial-contact；MC112已補實際地獄轉移、重載及返回，詳見維度文件；完整玩家對照另列。
 
-简体：结果、请求及退出码0日志保存在fan-out。首个夹具仅等待一tick就预期跳起而失败，已保留；未修改玩法代码。实际角色跨维度转移及完整玩家对照待验。
+简体：结果、请求及退出码0日志保存在fan-out。首个夹具仅等待一tick就预期跳起而失败，已保留；MC112已补实际地狱转移、重载及返回，详见维度文件；完整玩家对照另列。

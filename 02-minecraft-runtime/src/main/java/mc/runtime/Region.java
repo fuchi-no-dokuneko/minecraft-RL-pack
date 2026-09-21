@@ -9,6 +9,9 @@ public record Region(int xmin,int ymin,int zmin,int xmax,int ymax,int zmax) {
         var j=args.getAsJsonObject("region");
         if(!j.get("dimension_id").getAsString().equals("minecraft:overworld"))
             throw new IllegalArgumentException("DIMENSION_MISMATCH");
+        return bounds(j);
+    }
+    public static Region bounds(JsonObject j) {
         int[] v=new int[6];String[] names={"xmin","ymin","zmin","xmax","ymax","zmax"};
         for(int i=0;i<6;i++) {
             double n=j.get(names[i]).getAsDouble();
