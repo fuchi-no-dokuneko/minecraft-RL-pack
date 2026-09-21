@@ -9,7 +9,7 @@ public final class LaunchCapture {
     public static void install() {
         ServerEntityEvents.ENTITY_LOAD.register((entity,world)->{
             var c=RuntimeMod.active;
-            if(c==null||!c.ready||!(entity instanceof ProjectileEntity p))return;
+            if(c==null||!c.ready||entity.isRemoved()||!(entity instanceof ProjectileEntity p))return;
             if(((LaunchEvidence)p).mc$launch()!=null)return;
             ItemStack weapon=ItemStack.EMPTY;
             if(p instanceof PersistentProjectileEntity arrow)weapon=arrow.getWeaponStack();

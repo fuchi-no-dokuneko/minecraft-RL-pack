@@ -11,7 +11,7 @@ public final class RuntimeLoop {
                 if(!RuntimeCheckpoint.restore(c)) {
                     c.actors.reset();c.metrics.reset();c.stops.reset(new JsonObject());
                 }
-                c.ready=true;c.driver.start();
+                EntityEpisodes.ready(c);c.ready=true;c.driver.start();
             }
             return;
         }

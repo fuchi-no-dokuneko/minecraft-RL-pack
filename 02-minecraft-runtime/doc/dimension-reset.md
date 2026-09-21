@@ -17,8 +17,10 @@ EN: The tests use a real portal, survival placement, region queries and Reset. T
 
 简体：测试使用真实传送门、生存放置及区域查询；重启案例先确认方块持久化，再验证Reset还原。视线拒绝保留原生结果，证据及原始失败目录如上。
 
-EN: This does not qualify every C4 field. Unloaded entities, exact pre-existing scheduled updates, unattended container-only changes and crash-durable terrain rollback remain separate work. Changes predating journal installation are not retroactively recovered.
+EN: This does not qualify every C4 field. Exact pre-existing scheduled updates, unattended container-only changes and crash-durable terrain rollback remain separate work. Changes predating journal installation are not retroactively recovered.
 
-繁體：尚未覆蓋全部C4；卸載實體、原有精確排程、無交互容器變更及崩潰還原仍待驗證。安裝前修改無法追溯復原。
+繁體：尚未覆蓋全部C4；原有精確排程、無交互容器變更及崩潰還原仍待驗證。安裝前修改無法追溯復原。
 
-简体：尚未覆盖全部C4；卸载实体、原有精确排程、无交互容器变化及崩溃还原仍待验证。安装前修改无法追溯复原。
+简体：尚未覆盖全部C4；原有精确排程、无交互容器变化及崩溃还原仍待验证。安装前修改无法追溯复原。
+
+EN / 繁 / 简: Unloaded entity fix / 卸載實體修正 / 卸载实体修正: [entity-reset](entity-reset.md).

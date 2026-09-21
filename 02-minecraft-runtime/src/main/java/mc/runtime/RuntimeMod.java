@@ -9,6 +9,7 @@ public final class RuntimeMod implements ModInitializer {
     public void onInitialize() {
         Observers.install();
         FrameSignals.install();
+        EntityEpisodes.install();
         LaunchCapture.install();
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             active = new Core(server);

@@ -24,6 +24,7 @@
     "HumanRespawn",
     "FrameBlockUpdates",
     "TerrainChanges",
+    "EntityEpisode",
     "LightingQueue",
     "CreeperEvents",
     "WitchDrinking",
