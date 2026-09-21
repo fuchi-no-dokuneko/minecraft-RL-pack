@@ -15,13 +15,16 @@ public final class InteractionTarget {
         var face=args.has("face")?net.minecraft.util.math.Direction.valueOf(args.get("face").getAsString()):net.minecraft.util.math.Direction.UP;
         var shape=player.getWorld().getBlockState(pos).getOutlineShape(player.getWorld(),pos);
         if(shape.isEmpty())throw new IllegalArgumentException("OUT_OF_RANGE");
-        var box=shape.getBoundingBox().offset(pos);var eye=player.getEyePos();
-        var target=box.getCenter().add(face.getOffsetX()*(box.getLengthX()/2-1e-6),
-            face.getOffsetY()*(box.getLengthY()/2-1e-6),face.getOffsetZ()*(box.getLengthZ()/2-1e-6));
-        if(eye.distanceTo(target)>player.getBlockInteractionRange())throw new IllegalArgumentException("OUT_OF_RANGE");
-        var hit=player.getWorld().raycast(new RaycastContext(eye,target,RaycastContext.ShapeType.OUTLINE,
-            RaycastContext.FluidHandling.NONE,player));
-        if(hit.getType()!=HitResult.Type.BLOCK||!hit.getBlockPos().equals(pos))throw new IllegalArgumentException("OUT_OF_RANGE");
-        return hit;
+        var eye=player.getEyePos();
+        for(var part:shape.getBoundingBoxes()) {
+            var box=part.offset(pos);
+            var target=box.getCenter().add(face.getOffsetX()*(box.getLengthX()/2-1e-6),
+                face.getOffsetY()*(box.getLengthY()/2-1e-6),face.getOffsetZ()*(box.getLengthZ()/2-1e-6));
+            if(eye.distanceTo(target)>player.getBlockInteractionRange())continue;
+            var hit=player.getWorld().raycast(new RaycastContext(eye,target,RaycastContext.ShapeType.OUTLINE,
+                RaycastContext.FluidHandling.NONE,player));
+            if(hit.getType()==HitResult.Type.BLOCK&&hit.getBlockPos().equals(pos))return hit;
+        }
+        throw new IllegalArgumentException("OUT_OF_RANGE");
     }
 }
