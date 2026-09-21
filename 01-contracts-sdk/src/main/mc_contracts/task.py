@@ -1,6 +1,7 @@
 from uuid import UUID
 from pydantic import Field
 from .models import Strict
+from .environment import EnvironmentDefinition
 
 
 class StopSpec(Strict):
@@ -13,3 +14,4 @@ class TaskDefinition(Strict):
     exploration: float = Field(default=.01,strict=True)
     success: float = Field(default=20,strict=True)
     stop_spec: StopSpec = Field(default_factory=StopSpec)
+    environment: EnvironmentDefinition | None = None

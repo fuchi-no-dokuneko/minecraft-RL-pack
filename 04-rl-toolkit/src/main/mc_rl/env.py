@@ -35,18 +35,13 @@ class CastleEnv(gym.Env):
         return dict(job_id=self.job_id,**{k:self.world[k] for k in ['world_uuid','incarnation','episode_id']})
 
     def step(self, action):
-        self.last_transition = None
-        available(self)
+        self.last_transition=None
+        if not self.action_space.contains(action):raise ValueError('Action outside declared space')
         dx,dz = [(0,0),(0,-1),(0,1),(1,0),(-1,0)][int(action)]
         frame = dict(actor_uuid=self.actor, actor_session_id=self.actor_session,
                      move=dict(world_dx=dx, world_dz=dz))
-        result = self._call("Step", dict(expected_tick=self.world["tick"], n_ticks=10, actions=[frame],
-                            observation=getattr(self,"observation_spec",{})))
-        self.last_transition = result
-        result.update(self.identity())
-        result["episode_seed"] = self.reset_seed
-        info = {k:result[k] for k in ('tick_start','tick_end','actual_ticks','end_reason','reward_terms','new_cells')}
-        return self.observation(), result["reward"], result["terminated"], result["truncated"], info
+        from .steps import advance
+        return advance(self,frame,10)
 
     def transition_metadata(self):
         from .transitions import metadata

@@ -8,7 +8,8 @@ torch.set_num_threads(2)
 torch.manual_seed(11)
 name=sys.argv[1] if len(sys.argv)>1 else 'a'
 wid=json.loads(Path(f"02-minecraft-runtime/data/{name}/instance.json").read_text())["world_uuid"]
-env=RgbEnv(wid)
+camera=sys.argv[2] if len(sys.argv)>2 else 'train'
+env=RgbEnv(wid,camera_id=camera)
 model=torch.nn.Sequential(torch.nn.Conv2d(3,8,5,stride=4),torch.nn.ReLU(),
     torch.nn.Conv2d(8,16,3,stride=4),torch.nn.ReLU(),torch.nn.AdaptiveAvgPool2d(4),
     torch.nn.Flatten(),torch.nn.Linear(256,5))

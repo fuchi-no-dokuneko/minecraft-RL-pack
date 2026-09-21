@@ -12,7 +12,8 @@ public final class TaskConfig {
         var value=args.has("task_definition")?args.getAsJsonObject("task_definition").deepCopy():
             args.has("scene")?new JsonObject():c.taskDefinition.deepCopy();
         defaults(value);
-        if(!Set.of("exploration","success","stop_spec").containsAll(value.keySet()))bad();
+        if(!Set.of("exploration","success","stop_spec","environment").containsAll(value.keySet()))bad();
+        if(value.has("environment")&&!value.get("environment").isJsonObject())bad();
         for(String key:Set.of("exploration","success")) {
             var field=value.get(key);
             if(!field.isJsonPrimitive()||!field.getAsJsonPrimitive().isNumber()||!Double.isFinite(field.getAsDouble()))bad();

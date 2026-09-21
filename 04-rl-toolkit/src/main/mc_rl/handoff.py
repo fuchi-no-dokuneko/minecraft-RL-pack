@@ -5,7 +5,10 @@ def resume(env,actor_uuid,actor_session_id,episode_id,seed):
     if env.world['episode_id']!=episode_id:
         raise RuntimeError('STALE_EPISODE')
     actor=next((a for a in env.world['actors'] if a['actor_uuid']==actor_uuid),None)
-    if actor is None or actor['species']!='witch_r':
+    plan=getattr(env,'plan',None)
+    if plan and env.world['task_definition'].get('environment')!=plan.model_dump(mode='json',exclude_none=True):
+        raise RuntimeError('CONFIG_INVALID: task environment mismatch')
+    if actor is None or actor['species']!=(plan.actor_kind if plan else 'witch_r'):
         raise RuntimeError('ACTOR_KIND_UNSUPPORTED')
     if actor['life_state']!='ALIVE':raise RuntimeError('ACTOR_DEAD')
     lease=dict(actor_uuid=actor_uuid,actor_session_id=actor_session_id)

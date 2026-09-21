@@ -6,11 +6,11 @@ EN: Reset accepts `task_definition` with finite `exploration` and `success` rewa
 
 简体：Reset 接受奖励系数与结构化停止条件。平台计算奖励，Driver 判断停止；默认系数为 0.01 与 20。未知字段、错误 tick 及冲突设置在变更前拒绝。
 
-EN: Seed-only and ordinary resets retain the task; selecting a scene restores defaults unless a task is supplied. Native checkpoints preserve it. Gym `reset(options=...)` accepts the same task, retaining successful options for automatic resets; `options={}` clears them. MCP `reset_world` exposes the same typed object. Observation and action spaces still use the castle adapter.
+EN: Ordinary resets retain the task; selecting a scene restores defaults unless a task is supplied. Checkpoints preserve it. CastleEnv retains successful reset options; `options={}` clears them. MCP exposes the same typed object. Optional `environment` declares actor kind, scene, ticks, observation fields and ActionFrame templates for ActorEnv.
 
-繁體：一般及只改 seed 的重置保留任務，明確選場景則恢復預設；存檔亦保存。Gym 保留成功的 options 供自動重置，空物件清除；MCP 使用同一型別。觀測與動作空間仍採城堡適配器。
+繁體：一般重置保留任務，明確選場景則恢復預設；存檔亦保存。城堡環境保留成功的options，空物件清除。MCP共用型別；environment另宣告角色、場景、tick、觀測及動作模板。
 
-简体：一般及只改 seed 的重置保留任务，明确选场景则恢复默认；存档亦保存。Gym 保留成功的 options 供自动重置，空对象清除；MCP 使用同一类型。观测与动作空间仍采用城堡适配器。
+简体：一般重置保留任务，明确选场景则恢复默认；存档亦保存。城堡环境保留成功的options，空对象清除。MCP共用类型；environment另声明角色、场景、tick、观测及动作模板。
 
 EN: Native evidence is in `fan-out/task-definition-result.json`, `task-reload-result.json`, `gym-task-options-result.json` and `mcp-task-definition-result.json`. Run the corresponding `src/test/live_task*.py` with each module's environment, on worlds A/B. Before-fix evidence records an ignored seven-tick limit producing ten ticks.
 
