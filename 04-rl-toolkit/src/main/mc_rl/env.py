@@ -1,6 +1,7 @@
 import gymnasium as gym
 from .cleanup import connect
 from .observations import castle, castle_space
+from .reset_options import reset
 
 
 class CastleEnv(gym.Env):
@@ -25,7 +26,7 @@ class CastleEnv(gym.Env):
         super().reset(seed=seed)
         value = int(self.np_random.integers(0, 2**63-1)) if seed is None else seed
         self.reset_seed = value
-        self._call("Reset", {"seed": value, "scene": "castle_smoke"})
+        reset(self,value,options)
         self.actor = self.world["actors"][0]["actor_uuid"]
         if not self.leases:
             lease = self._call("AcquireActor", {"actor_uuid": self.actor, "controller_id": "gym:"+self.job_id})

@@ -18,10 +18,12 @@ public final class Reset {
         if(actors!=null)ActorLayout.validate(actors);
         if(args.has("stop_spec"))StopRules.validate(args.getAsJsonObject("stop_spec"));
         InitialStop.validate(core,scene,rules,actors,args);
+        var task=TaskConfig.prepare(core,args);
         ActorRemoval.recordReset(core);
         PlayActions.clear();core.clock.mode="FROZEN";
         core.server.getTickManager().setFrozen(true);core.server.getTickManager().step();
         core.initialActors=actors;
+        core.taskDefinition=task;
         core.scene=scene;core.seed=seed;core.rules=rules;core.resetRules=rules;core.clock.tick=0;
         core.episode=UUID.randomUUID().toString();core.events.reset();core.randoms.reset();
         core.server.getOverworld().random.setSeed(seed);

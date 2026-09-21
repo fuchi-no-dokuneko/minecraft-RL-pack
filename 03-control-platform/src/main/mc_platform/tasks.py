@@ -1,11 +1,4 @@
-from dataclasses import dataclass
-
-
-@dataclass
-class TaskDefinition:
-    exploration: float = 0.01
-    success: float = 20.0
-    tick_limit: int = 2000
+from mc_contracts.task import TaskDefinition
 
 
 class TaskEvaluator:
@@ -15,11 +8,19 @@ class TaskEvaluator:
         self.visited = set()
         self.success_paid = False
         self.initialized = False
+        self.episode = None
 
     def reset(self, observation):
+        if 'task_definition' in observation:
+            self.definition=TaskDefinition.model_validate(observation['task_definition'])
+        self.episode=tuple(observation.get(k) for k in ('world_uuid','incarnation','episode_id'))
         self.initialized = True
         self.visited = set(map(tuple, observation.get("visited_cells", [])))
         self.success_paid = False
+
+    def synchronize(self,observation):
+        key=tuple(observation.get(k) for k in ('world_uuid','incarnation','episode_id'))
+        if not self.initialized or self.episode!=key:self.reset(observation)
 
     def evaluate(self, result):
         obs = result["observation"]

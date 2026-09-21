@@ -1,5 +1,6 @@
 import asyncio
 from typing import Literal
+from mc_contracts.task import TaskDefinition
 
 
 def register(mcp, client):
@@ -10,9 +11,12 @@ def register(mcp, client):
 
     @mcp.tool()
     async def reset_world(world_uuid: str, env_session_id: str, seed: int = 11,
-                          scene: Literal["castle_smoke", "gameplay"] = "castle_smoke") -> dict:
+                          scene: Literal["castle_smoke", "gameplay"] = "castle_smoke",
+                          task_definition: TaskDefinition | None = None) -> dict:
         """Restore a scene baseline and create a new episode."""
-        return await invoke(world_uuid, "Reset", dict(seed=seed, scene=scene), env_session_id)
+        args=dict(seed=seed,scene=scene)
+        if task_definition is not None:args['task_definition']=task_definition.model_dump(mode='json',exclude_none=True)
+        return await invoke(world_uuid, "Reset", args, env_session_id)
 
     @mcp.tool()
     async def transfer_actor(world_uuid: str, env_session_id: str, actor_uuid: str,

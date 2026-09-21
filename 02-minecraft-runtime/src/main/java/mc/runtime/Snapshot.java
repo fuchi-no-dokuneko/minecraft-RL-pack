@@ -12,6 +12,7 @@ public final class Snapshot {
             "effective_config",c.rules.data,"ground_souls",c.souls.groundTotal(),"damage_ledger",c.damage.json());
         s.addProperty("command_seq",c.commands.sequence);
         s.addProperty("load_kind",c.loadKind);
+        s.addProperty("scene",c.scene);s.add("task_definition",TaskConfig.view(c));
         s.add("render_state",RenderState.read(c));
         s.add("weather",SceneWeather.read(c.server.getOverworld()));
         s.add("modules",Capabilities.modules());s.add("capabilities",Capabilities.available(c,true));

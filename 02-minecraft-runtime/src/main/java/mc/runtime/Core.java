@@ -15,6 +15,7 @@ public final class Core {
     public boolean ready;
     public long seed=11;
     public JsonArray initialActors;
+    public JsonObject taskDefinition=new JsonObject();
     public RuntimeState savedState;
     public net.minecraft.nbt.NbtCompound pendingRestore;
     public String loadKind="NEW_WORLD";
