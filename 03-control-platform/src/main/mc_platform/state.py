@@ -15,6 +15,7 @@ class World:
     operations: dict = field(default_factory=dict)
     sequence: int = 0
     connected: bool = True
+    reconciled: bool = True
 
 
 class Registry:
@@ -26,8 +27,14 @@ class Registry:
 
     def register(self, identity, info):
         old = self.worlds.get(identity.world_uuid)
-        if old and old.incarnation >= identity.incarnation and old.connected:
+        if old and (old.incarnation>identity.incarnation or old.incarnation==identity.incarnation and old.connected):
             raise DomainError("CONTROL_CONFLICT", reason="incarnation already linked")
+        if old:
+            old.connected=False
+            for future in old.pending.values():
+                if not future.done():future.set_exception(DomainError('OUTCOME_UNKNOWN'))
+            while not old.queue.empty():old.queue.get_nowait()
+            old.queue.put_nowait(None)
         w = World(identity.world_uuid, identity.incarnation, info)
         w.sequence = info.get("command_seq", 0)
         self.worlds[w.world_uuid] = w
@@ -50,4 +57,5 @@ class Registry:
 
     def listing(self):
         return [dict(w.info, world_uuid=w.world_uuid, incarnation=w.incarnation,
-                     connected=w.connected) for w in self.worlds.values()]
+                     connected=w.connected,ready=bool(w.info.get('ready')) and w.reconciled)
+                for w in self.worlds.values()]

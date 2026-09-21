@@ -2,7 +2,7 @@ requirement,new_status,evidence,remaining
 01,PARTIAL,fan-out/core-tests.log,UAT baseline comparison
 02,PARTIAL,fan-out/capabilities-native.json;fan-out/camera-reconnect.json,eight/ten module profiles registered on two worlds; all feature switches and packaging acceptance incomplete
 03,PARTIAL,fan-out/live-revive.json;fan-out/checkpoint-result.json,clean identity reload passed; full identity matrix pending
-04,PARTIAL,fan-out/checkpoint-crash-result.json;fan-out/checkpoint-world-a-isolation.json,native reload/crash baseline passed; remote lifecycle and full task recovery pending
+04,PARTIAL,fan-out/checkpoint-crash-result.json;fan-out/checkpoint-world-a-isolation.json;03-control-platform/doc/reconnect.md,native clean/crash reload and platform/link recovery pass; provision lifecycle matrix pending
 05,PARTIAL,fan-out/capabilities-native.json;fan-out/broadcast-native.json,storage activation and dual-world broadcasts verified; other feature activation and full job isolation incomplete
 06,PARTIAL,fan-out/stream-limit-result.json,LAN and full routing acceptance
 07,PARTIAL,fan-out/mcp-handoff.json;fan-out/mcp-neutral-results.json,100-tick neutral physics damage and refill passed; full control matrix pending

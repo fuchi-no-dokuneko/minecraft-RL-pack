@@ -29,7 +29,7 @@ async def main():
     expiry = asyncio.create_task(sweep(control))
     manager = InstanceManager(app.parent)
     rpc = grpc.aio.server()
-    add_WorldLinkServicer_to_server(Link(registry), rpc)
+    add_WorldLinkServicer_to_server(Link(registry,control), rpc)
     rpc.add_insecure_port("unix:" + str(data / "grpc.sock"))
     await rpc.start()
     cert, key = certificate(data)

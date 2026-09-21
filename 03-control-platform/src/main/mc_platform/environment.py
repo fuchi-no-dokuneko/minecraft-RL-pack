@@ -33,6 +33,8 @@ async def environment(service, request, operation, world):
         if result["code"]=="OK":
             if operation=="Reset":
                 task.reset(result["observation"])
+                from .lease_recovery import retain
+                retain(service.sessions,world,expiry=False)
             elif operation=="Step":
                 result=task.evaluate(result)
             if rgb:

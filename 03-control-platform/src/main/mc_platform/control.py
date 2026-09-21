@@ -23,6 +23,7 @@ class Control:
     async def execute(self, request, operation):
         try:
             w = self.registry.get(request.world_uuid)
+            if not w.reconciled:raise DomainError('BUSY',actual_ticks=0,reason='World ownership reconciliation')
             if request.incarnation != w.incarnation:
                 raise DomainError("WORLD_UNAVAILABLE")
             if request.episode_id != w.info.get("episode_id"):

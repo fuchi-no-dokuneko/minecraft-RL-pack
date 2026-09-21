@@ -6,18 +6,24 @@ from mcwire.world_pb2_grpc import WorldLinkServicer
 
 
 class Link(WorldLinkServicer):
-    def __init__(self, registry):
-        self.registry = registry
+    def __init__(self, registry,control=None):
+        self.registry,self.control = registry,control
 
     async def Connect(self, messages, context):
         first = await anext(messages)
         if first.kind != "register":
             await context.abort(grpc.StatusCode.INVALID_ARGUMENT, "register first")
         try:
+            previous=self.registry.worlds.get(first.identity.world_uuid)
             w = self.registry.register(first.identity, body(first))
         except DomainError as error:
             await context.abort(grpc.StatusCode.ALREADY_EXISTS, error.code)
         reader = asyncio.create_task(self.consume(w, messages))
+        recovery=None
+        if self.control:
+            from .reconnect import reconcile
+            w.reconciled=False
+            recovery=asyncio.create_task(reconcile(self.control,w,previous))
         try:
             while True:
                 item = await w.queue.get()
@@ -27,6 +33,9 @@ class Link(WorldLinkServicer):
         finally:
             reader.cancel()
             await asyncio.gather(reader, return_exceptions=True)
+            if recovery:
+                recovery.cancel()
+                await asyncio.gather(recovery,return_exceptions=True)
             w.connected = False
             for future in w.pending.values():
                 if not future.done():
