@@ -6,20 +6,20 @@ book controls unlocks. The TNT cannon unlocks after acquiring its materials.
 `player_interact` with `operation_id=fill_recipe`, `recipe_id`, `craft_all`
 and current `sync_id` fills the real 2×2 or crafting-table grid. Taking the
 output remains a native slot action. Unknown, locked, missing-material and
-full-return-capacity requests fail before stepping. Furnace recipes and the
-complete vanilla recipe-book widget are outside this adapter's coverage.
+full-return-capacity requests fail before stepping. [Furnace recipes](furnaces.md)
+also use native handlers; the complete vanilla recipe-book widget remains open.
 
 繁體：`player_screen.recipes`列出人類R已解鎖的合成配方；原版背包與格子比對
 決定材料是否足夠，解鎖由原版配方書持有。取得材料後解鎖TNT炮。
 `fill_recipe`使用配方ID、全量旗標及目前容器識別填入真實2×2或工作台格子；
 取出成品仍用原版槽位動作。未知、未解鎖、缺料及材料回存容量不足在步進前拒絕。
-此適配器未涵蓋熔爐配方及完整原版配方書元件。
+熔爐配方亦使用原生處理器；完整原版配方書元件尚未完成。
 
 简体：`player_screen.recipes`列出人类R已解锁的合成配方；原版背包与格子匹配
 决定材料是否足够，解锁由原版配方书持有。取得材料后解锁TNT炮。
 `fill_recipe`使用配方ID、全量标志及当前容器标识填入真实2×2或工作台格子；
 取出成品仍用原版槽位动作。未知、未解锁、缺料及材料回存容量不足在步进前拒绝。
-此适配器未覆盖熔炉配方及完整原版配方书组件。
+熔炉配方亦使用原生处理器；完整原版配方书组件尚未完成。
 
 ```bash
 03-control-platform/.local-tool-app/venv/bin/python 03-control-platform/src/test/live_recipes.py

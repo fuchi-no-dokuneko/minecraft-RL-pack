@@ -43,6 +43,7 @@
     "PathCacheReset",
     "SpawnRandomScope",
     "RecipeInputsAccess",
+    "FurnaceProperties",
     "ActorBoatAuthority",
     "ActorBoatPaddles",
     "FishingState",

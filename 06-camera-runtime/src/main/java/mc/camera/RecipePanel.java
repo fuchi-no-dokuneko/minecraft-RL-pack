@@ -12,6 +12,7 @@ public final class RecipePanel {
     static final int PAGE=25;
     public RecipePanel(){filters.search.setChangedListener(s->page=0);}
     public void draw(DrawContext d,JsonObject view,int x,int y,int mouseX,int mouseY) {
+        filters.configure(view);
         recipes=filters.apply(view.has("recipes")?view.getAsJsonArray("recipes"):new JsonArray());
         page=Math.min(page,Math.max(0,(recipes.size()-1)/PAGE));left=x-148;top=y;
         var text=MinecraftClient.getInstance().textRenderer;
@@ -21,7 +22,7 @@ public final class RecipePanel {
         d.drawText(text,"<",left+8,top+202,0x303030,false);d.drawText(text,">",left+116,top+202,0x303030,false);
         d.drawCenteredTextWithShadow(text,(page+1)+" / "+Math.max(1,(recipes.size()+24)/25),left+68,top+202,0xffffff);
         state=new JsonObject();state.addProperty("query",filters.search.getText());
-        state.addProperty("category",RecipeFilters.CATEGORIES[filters.category]);state.addProperty("craftable_only",filters.craftable);
+        state.addProperty("category",filters.categories[filters.category]);state.addProperty("craftable_only",filters.craftable);
         state.addProperty("page",page);var ids=new JsonArray();recipes.forEach(r->ids.add(r.getAsJsonObject().get("recipe_id")));state.add("recipe_ids",ids);
     }
     public boolean click(double x,double y,boolean all,JsonObject view,InventoryActions actions) {

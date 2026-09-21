@@ -16,5 +16,5 @@ requirement,new_status,evidence,remaining
 29,PASS,03-control-platform/doc/hunger.md,native reference and 1000 disabled ticks; full player matrix remains 27
 30,PARTIAL,fan-out/storage-native.json;fan-out/storage-pages.json;fan-out/storage-restart.json;fan-out/native-storage-result.json;fan-out/native-storage-play.json;fan-out/native-storage-handoff.json;fan-out/checkpoint-result.json,GUI/reload passed; 49 IDs/10000 component records tested; full player matrix pending
 31,PARTIAL,fan-out/advancements-native.json;fan-out/checkpoint-result.json,root/trade reload passed; full condition coverage pending
-32,PARTIAL,02-minecraft-runtime/doc/recipes.md;fan-out/native-recipes-result.json,native recipe GUI with search/categories passed; full player matrix and furnace recipes pending
+32,PARTIAL,02-minecraft-runtime/doc/recipes.md;02-minecraft-runtime/doc/furnaces.md,native crafting and furnace GUI passed; furnace smoker blast recipes and tick boundaries passed; full player matrix pending
 33,PARTIAL,fan-out/tnt-native.json;fan-out/tnt-boundaries.json;fan-out/tnt-objects.json;fan-out/native-human-events.json;fan-out/checkpoint-flight-result.json,in-flight reload passed; full object/visual parity pending
