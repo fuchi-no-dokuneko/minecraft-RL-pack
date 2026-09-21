@@ -2,7 +2,7 @@ requirement,new_status,evidence,remaining
 01,PARTIAL,fan-out/core-tests.log,UAT baseline comparison
 02,PARTIAL,fan-out/capabilities-native.json;fan-out/camera-reconnect.json,eight/ten module profiles registered on two worlds; all feature switches and packaging acceptance incomplete
 03,PASS,02-minecraft-runtime/doc/identity-results.md,03.1-03.3 revival lives unique human births and six-species native type mappings passed
-04,PARTIAL,fan-out/checkpoint-crash-result.json;fan-out/checkpoint-world-a-isolation.json;03-control-platform/doc/reconnect.md,native clean/crash reload and platform/link recovery pass; provision lifecycle matrix pending
+04,PASS,fan-out/checkpoint-crash-result.json;fan-out/checkpoint-world-a-isolation.json;03-control-platform/doc/reconnect.md;03-control-platform/doc/lifecycle.md,04.1-04.3 two READY worlds attach third logical provision concurrent CLI/API start stop/restart and B isolation passed within two-JVM scope
 05,PARTIAL,fan-out/capabilities-native.json;fan-out/broadcast-native.json,storage activation and dual-world broadcasts verified; other feature activation and full job isolation incomplete
 06,PARTIAL,fan-out/stream-limit-result.json,LAN and full routing acceptance
 07,PASS,05-mcp-gateway/doc/control-results.md,07.1-07.3 real MCP move/revival session events RL handoff old-lease rejection and 100-tick neutral physics passed

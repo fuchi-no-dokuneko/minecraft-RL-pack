@@ -2,6 +2,7 @@ import psutil
 import socket
 import yaml
 from .models import Port
+from .process_exit import terminate
 
 
 def check_ports(app, force):
@@ -21,10 +22,4 @@ def check_ports(app, force):
         if not force or None in owners or not owners:
             raise SystemExit(f"PORT_IN_USE port={config.port} owners={names}; use --force explicitly")
         for pid in owners:
-            p = psutil.Process(pid)
-            p.terminate()
-            try:
-                p.wait(5)
-            except psutil.TimeoutExpired:
-                p.kill()
-                p.wait(5)
+            terminate(psutil.Process(pid))

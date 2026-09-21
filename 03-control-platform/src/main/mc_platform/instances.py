@@ -1,12 +1,13 @@
 import json
 import re
-import socket
 from uuid import uuid4
 from mc_contracts.process import owned, stop
 from mc_contracts.errors import DomainError
 from .prepare import prepare
 from .instance_settings import validate
 from .instance_launch import launch
+from .instance_lock import serialized
+from .instance_ports import require_port
 
 
 class InstanceManager:
@@ -18,7 +19,8 @@ class InstanceManager:
             raise DomainError("CONFIG_INVALID", field="instance_name")
         return self.root / "02-minecraft-runtime/data" / name
 
-    def start(self, name, port, composition="full",settings=None):
+    @serialized
+    def start(self, name, port, composition="full",settings=None,force=False):
         if composition not in {"full","control"}:raise DomainError("CONFIG_INVALID",field="composition")
         run = self.path(name)
         state = run / "instance.json"
@@ -30,17 +32,13 @@ class InstanceManager:
             return self.status(name)
         if not 1024 <= port <= 65535:
             raise DomainError("CONFIG_INVALID", field="port")
-        with socket.socket(socket.AF_INET) as test:
-            test.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-            try:
-                test.bind(("0.0.0.0", port))
-            except OSError:
-                raise DomainError("PORT_IN_USE", port=port)
+        require_port(self.root,port,force)
         world = previous.get("world_uuid", str(uuid4()))
         incarnation = previous.get("incarnation", 0) + 1
         run = prepare(self.root, name, port,options)
         return launch(self.root,run,name,world,incarnation,port,composition,options)
 
+    @serialized
     def stop(self, name):
         state = self.path(name) / "instance.json"
         stop(owned(state))
