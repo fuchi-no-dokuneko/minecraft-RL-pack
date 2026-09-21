@@ -4,7 +4,7 @@ PARTIAL / 部分完成：41/47 requirements PASS; full acceptance is unfinished 
 02 dimensions: Native Nether souls and TNT flight/collision/reload passed; dimensional potions and full C4 Reset pending / 原生地獄靈魂石及TNT飛行碰撞重載通過；維度藥水及完整C4重置待完成。
 03 control-platform: Native Registry, broadcasts, sessions, restart, routing and independent jobs tested; full feature activation/recovery coverage incomplete / 原生登記廣播會話重啟路由及任務隔離已測；完整功能激活及復原覆蓋未齊。
 04 rl-toolkit: DQN100000 transitions, policy20/20, PPO/custom, actor/castle Gym/SB3 and handoffs passed; capacity excludes model/replay memory / 十萬筆DQN、策略20/20、PPO自訂、角色城堡環境及交接通過；容量尚不含模型與經驗池。
-05 mcp-gateway: Real HTTPS MCP, generated player tools, healing and four-species revival tested; six-source revival parity passed; MCP image response pending / 真實MCP、產生玩家工具、治療與四物種復活已測；六來源復活對照通過；MCP回圖待完成。
+05 mcp-gateway: Real HTTPS MCP, generated player tools, healing and four-species revival tested; six-source revival parity passed; native MCP PNG delivery passed / 真實MCP、產生玩家工具、治療與四物種復活已測；六來源復活對照通過；原生MCP回圖通過。
 06 camera-runtime: Native six modes, tracking,1000-frame projection, texture isolation, input and observer parity passed; remaining visual/player matrix unqualified / 原生六模式追蹤千張投影材質隔離輸入及觀察對照通過；其餘視覺玩家矩陣未齊。
 07 webui: Native monitoring fields/events/settings/maps/cameras and SSE recovery passed; history is bounded in memory / 原生監察欄位事件設定地圖鏡頭及SSE恢復通過；歷史為有界記憶體資料。
 Integration: G1–G20 fixtures PASS;141 criteria reviewed,135 PASS/6 BLOCKED / 二十流程通過，141條已評估，135通過及6受阻。

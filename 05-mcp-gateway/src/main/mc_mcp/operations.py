@@ -4,6 +4,8 @@ from mc_contracts.task import TaskDefinition
 
 
 def register(mcp, client):
+    from .image_tools import register as images
+    images(mcp,client)
     async def invoke(world_uuid, operation, args, env_session_id):
         worlds = await asyncio.to_thread(client.worlds)
         world = next(w for w in worlds if w["world_uuid"] == world_uuid)
