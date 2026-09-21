@@ -7,13 +7,22 @@ public final class StopRules {
     public boolean castle;
     public long limit;
     public String actor="",completed="";
+    public JsonObject baseline=new JsonObject();
     public StopRules(Core c){core=c;castle=true;limit=2000;}
     public static void validate(JsonObject j) {
-        if(j.has("tick_limit")&&(j.get("tick_limit").getAsDouble()%1!=0||j.get("tick_limit").getAsLong()<1))
-            throw new IllegalArgumentException("CONFIG_INVALID");
+        if(j.has("tick_limit"))try {
+            if(!j.getAsJsonPrimitive("tick_limit").isNumber()||j.get("tick_limit").getAsBigDecimal().longValueExact()<1)
+                throw new IllegalArgumentException();
+        } catch(RuntimeException e){throw new IllegalArgumentException("CONFIG_INVALID");}
         if(j.has("castle_success")&&!j.getAsJsonPrimitive("castle_success").isBoolean())throw new IllegalArgumentException("CONFIG_INVALID");
     }
+    public JsonObject resetArgs(JsonObject args) {
+        var result=args.deepCopy();
+        if(!result.has("stop_spec"))result.add("stop_spec",args.has("scene")?new JsonObject():baseline.deepCopy());
+        return result;
+    }
     public void reset(JsonObject args) {
+        baseline=args.has("stop_spec")?args.getAsJsonObject("stop_spec").deepCopy():new JsonObject();
         castle=core.scene.equals("castle_smoke");limit=castle?2000:Long.MAX_VALUE;actor="";completed="";
         if(args.has("stop_spec")) {
             var s=args.getAsJsonObject("stop_spec");

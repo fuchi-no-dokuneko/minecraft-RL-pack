@@ -1,6 +1,6 @@
 PARTIAL IMPLEMENTATION / 部分實作；尚未完成整份47項驗收。
 01: TypeScript bindings need consumer integration; capability/config coverage incomplete / TS綁定需接入，能力及設定合約未齊。
-02: Native gameplay, selected Reset/rebuild, checkpoints, redstone, replay, hunger boats fall/water and fishing replay summon/spawn/death/soul boundaries passed; full C4/player matrix/persistence pending / 原生玩法、選定重置、重載、紅石、重播、飢餓船駕駛墜落水域釣魚重播召喚、生成、死亡及靈魂石邊界通過；完整C4玩家矩陣及持久化待完成。
+02: Native gameplay, Reset/rebuild/StopSpec, checkpoints, redstone, replay, hunger boats fall/water and fishing replay summon/spawn/death/soul boundaries passed; full C4/player matrix/persistence pending / 原生玩法、選定重置、重載、紅石、重播、飢餓船駕駛墜落水域釣魚重播召喚、生成、死亡及靈魂石邊界通過；完整C4玩家矩陣及持久化待完成。
 03: Two worlds/TLS tested; request history and bounded caches implemented with unit tests. Native reconnect, storage activation and dual-world broadcasts tested; full restart recovery/activation incomplete / 雙世界與TLS已測；請求持久紀錄及保留上限已實作並通過單元測試；原生重連、儲物激活及雙世界廣播已測；完整重啟復原與功能激活未完成。
 04: DQN 100000-transition loaded policy 20/20; PPO/custom and multiworld tests passed. MCP/Gym/policy handoff, Gym/SB3, 1000 steps and native tagged DQN/PPO collectors passed; RGB handoff passed; interrupted transfer/restart recovery pending / DQN十萬筆策略20/20、PPO自訂與多世界已測；MCP/Gym/策略交接、Gym/SB3、千次Step及原生DQN/PPO採樣身份通過；RGB交接通過；中斷交接與重啟復原待完成。
 05: Real MCP move and actor handoff passed; generated actor and native boat/recipe tools and four-species revival tested; full capability generation and gameplay coverage incomplete / MCP實機移動及角色交接通過；產生工具及原生船配方與四物種復活已測，完整能力工具及玩法未完成。

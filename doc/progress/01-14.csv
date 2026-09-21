@@ -8,7 +8,7 @@ requirement,new_status,evidence,remaining
 07,PARTIAL,fan-out/mcp-handoff.json;fan-out/mcp-neutral-results.json,100-tick neutral physics damage and refill passed; full control matrix pending
 08,PARTIAL,fan-out/mcp-generated-capabilities.json;fan-out/play-actions.json;fan-out/native-keyboard-events.json;fan-out/native-human-handoff.json;fan-out/act-switch-results.json,six controller sources full capability/config schemas and world-specific runtime switches incomplete
 09,PARTIAL,fan-out/tick-boundary-parity.json,full Driver responsibility acceptance
-10,PARTIAL,fan-out/reset-cycles-result.json;fan-out/reset-baseline-result.json,100 dirty runtime and three rebuild resets pass; full C4 and retained StopSpec pending
+10,PARTIAL,fan-out/reset-baseline-result.json;fan-out/stop-baseline-result.json,100 dirty runtime and three rebuild resets plus retained StopSpec pass; full C4 pending
 11,PARTIAL,fan-out/live-game-time.json,full PLAY versus SPRINT comparison
 12,PARTIAL,fan-out/castle-routes.json;fan-out/materials-native.json,three-world geometry comparison; two substitutions counted and nine wall positions verified
 13,PARTIAL,fan-out/native-demo-metrics-build.json,view-distance resource measurements

@@ -8,6 +8,7 @@ public final class CheckpointConfig {
         n.putString("episode",c.episode);n.putString("scene",c.scene);n.putLong("seed",c.seed);n.putLong("tick",c.clock.tick);
         StateJson.put(n,"rules",c.rules.data);StateJson.put(n,"reset_rules",c.resetRules.data);
         StateJson.put(n,"initial_actors",c.initialActors);
+        StateJson.put(n,"reset_stop",c.stops.baseline);
         StateJson.put(n,"cycle",c.cycle.json());
         StateJson.put(n,"stop",Events.fields("castle",c.stops.castle,"limit",c.stops.limit,"actor",c.stops.actor,"completed",c.stops.completed));
     }
@@ -22,6 +23,8 @@ public final class CheckpointConfig {
         var stop=StateJson.get(n,"stop").getAsJsonObject();
         c.stops.castle=stop.get("castle").getAsBoolean();c.stops.limit=stop.get("limit").getAsLong();
         c.stops.actor=stop.get("actor").getAsString();c.stops.completed=stop.get("completed").getAsString();
+        c.stops.baseline=n.contains("reset_stop")?StateJson.get(n,"reset_stop").getAsJsonObject():
+            Events.fields("castle_success",c.stops.castle,"tick_limit",c.stops.limit,"actor_uuid",c.stops.actor);
         c.spawns.reload();
     }
 }
