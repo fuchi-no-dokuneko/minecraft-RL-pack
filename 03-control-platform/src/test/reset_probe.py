@@ -9,7 +9,7 @@ class ResetProbe(LiveWorld):
     def call(self,op,args=None,code='OK',request_id=None):
         key=request_id or str(uuid4());start=time.perf_counter()
         result=self.client.call(self.world,op,args,self.env,key)
-        with Path('fan-out/reset-cycles.jsonl').open('a') as f:
+        with self.path.with_suffix('.jsonl').open('a') as f:
             f.write(json.dumps(dict(operation=op,args=args,request_id=key,result=result,duration=time.perf_counter()-start))+'\n')
         assert result['code']==code,result
         if 'observation' in result:self.world.update(result['observation'])

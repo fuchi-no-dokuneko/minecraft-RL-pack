@@ -12,10 +12,10 @@ EN: Regressions cover water scheduled at tick 5 after Step(2)/Reset, a survival-
 
 简体：原生案例覆盖水流排程、生存石塔及百次脏状态重置；比较世界回复与197笔区域资料，包含光照，排除运行身份及绝对排程计数。PLAY 重置后维持 tick0，三次重送沿用结果。
 
-EN: Full C4 remains PARTIAL: all vanilla internals, dimensions, persistence and process-rebuild equivalence are not qualified. Cold-start background lighting may make a regional read unavailable; the preserved first run records this separately from the 100 consecutive warmed-fixture resets.
+EN: Full C4 remains PARTIAL: all vanilla internals, dimensions and persistence are not qualified. Selected runtime/rebuild equivalence is recorded in [scene containers](scene-containers.md). Cold-start lighting can delay complete regional reads; first-run evidence is preserved.
 
-繁體：完整 C4 仍未通過；所有原版內部狀態、維度、持久化與程序重建對照未驗完。冷啟動背景光照可能使查詢未就緒，首次紀錄與暖機後百次結果分開保存。
+繁體：完整 C4 仍未通過；原版內部、維度及持久化未驗完。選定狀態的程序重建對照見容器文件。冷啟動光照可延遲完整查詢；首次紀錄保留。
 
-简体：完整 C4 仍未通过；原版内部、维度、持久化与程序重建未验完。冷启动未就绪记录与暖机后百次结果分开保存。
+简体：完整 C4 仍未通过；原版内部、维度及持久化未验完。选定状态的程序重建对照见容器文件；冷启动未就绪记录保留。
 
 EN / 繁 / 简: Run / 執行 / 执行: `03-control-platform/.local-tool-app/venv/bin/python 03-control-platform/src/test/live_reset_cycles.py` (world B). Evidence / 證據 / 证据: `fan-out/reset-cycles-result.json`, `reset-cycles.jsonl`, `reset-boundary-result.json`, `reset-schedule-comparison.json`, `reset-tower-result.json`, `reset-cycle-light-before-fix.json`, `reset-light-initial-pending.log`.

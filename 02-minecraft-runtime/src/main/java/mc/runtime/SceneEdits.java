@@ -9,8 +9,9 @@ import java.util.*;
 
 public final class SceneEdits {
     static final Map<BlockPos,BlockState> previous=new LinkedHashMap<>();
-    public static void validate(JsonArray blocks) {
+    public static void validate(Core c,JsonArray blocks) {
         if(blocks.size()>4096)throw new IllegalArgumentException("CONFIG_INVALID");
+        var positions=new HashSet<BlockPos>();
         for(var item:blocks) {
             var b=item.getAsJsonObject();
             for(String k:List.of("x","y","z")) {
@@ -18,6 +19,8 @@ public final class SceneEdits {
             }
             if(b.get("y").getAsInt()<58)bad();
             SceneBlockState.read(b);
+            if(!positions.add(new BlockPos(b.get("x").getAsInt(),b.get("y").getAsInt(),b.get("z").getAsInt())))bad();
+            SceneContainers.validate(c,b);
         }
     }
     static void bad(){throw new IllegalArgumentException("CONFIG_INVALID");}
@@ -31,5 +34,6 @@ public final class SceneEdits {
             previous.putIfAbsent(p,w.getBlockState(p));
             w.setBlockState(p,SceneBlockState.read(b),3);
         }
+        c.rules.data.getAsJsonArray("scene_blocks").forEach(b->SceneContainers.apply(c,b.getAsJsonObject()));
     }
 }

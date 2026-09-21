@@ -12,7 +12,7 @@ public final class Reset {
         var base=args.has("scene")?core.baseline:core.resetRules;
         var rules=args.has("config")?base.with(args.getAsJsonObject("config")):base;
         var stock=Stock.read(core,rules.data.getAsJsonArray("initial_stock"));
-        SceneEdits.validate(rules.data.getAsJsonArray("scene_blocks"));
+        SceneEdits.validate(core,rules.data.getAsJsonArray("scene_blocks"));
         var actors=args.has("actors")?args.getAsJsonArray("actors").deepCopy():args.has("scene")?null:core.initialActors;
         if(actors!=null)ActorLayout.validate(actors);
         if(args.has("stop_spec"))StopRules.validate(args.getAsJsonObject("stop_spec"));

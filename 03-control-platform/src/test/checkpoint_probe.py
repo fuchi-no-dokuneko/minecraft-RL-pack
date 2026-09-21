@@ -21,7 +21,7 @@ class CheckpointProbe(AdvancementWorld):
         composition=manager.status('b').get('composition','control')
         manager.stop('b');state=manager.start('b',25566,composition)
         print('RESTART',state['incarnation'],flush=True)
-        return CheckpointProbe('b',name)
+        return type(self)('b',name)
 
 
 def compare(before,after):
