@@ -7,6 +7,6 @@ PARTIAL / 部分完成：40/47 requirements PASS; full acceptance is unfinished 
 05 mcp-gateway: Real HTTPS MCP, generated player tools, healing and four-species revival tested; complete six-source capability matrix pending / 真實MCP、產生玩家工具、治療與四物種復活已測；完整六來源能力矩陣待完成。
 06 camera-runtime: Native six modes, tracking,1000-frame projection, texture isolation, input and observer parity passed; remaining visual/player matrix unqualified / 原生六模式追蹤千張投影材質隔離輸入及觀察對照通過；其餘視覺玩家矩陣未齊。
 07 webui: Native monitoring fields/events/settings/maps/cameras and SSE recovery passed; history is bounded in memory / 原生監察欄位事件設定地圖鏡頭及SSE恢復通過；歷史為有界記憶體資料。
-Integration: G1–G20 fixtures PASS;141 criteria reviewed,133 PASS/8 BLOCKED / 二十流程通過，141條已評估，133通過及8受阻。
-Capacity: Local1–2 worlds only. Four measured workloads pass amended swap criteria; sustained fault test running. LAN/20–30 unverified / 僅本機一至兩服；四組依修訂swap標準通過，持續故障測試中；LAN及20–30服未測。
+Integration: G1–G20 fixtures PASS;141 criteria reviewed,134 PASS/7 BLOCKED / 二十流程通過，141條已評估，134通過及7受阻。
+Capacity: Local1–2 worlds only. Four measured workloads pass amended swap criteria; sustained structured fault test passed. LAN/20–30 unverified / 僅本機一至兩服；四組依修訂swap標準通過，持續結構化故障測試通過；LAN及20–30服未測。
 History: Request payload storage bounded; request IDs still grow / 請求內容有保留上限，ID仍增長。

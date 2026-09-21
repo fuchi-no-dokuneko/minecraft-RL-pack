@@ -10,6 +10,6 @@ requirement,new_status,evidence,remaining
 42,PASS,04-rl-toolkit/doc/gym-acceptance.md;04-rl-toolkit/doc/handoff-recovery.md,42.1-42.3 Gym/SB3 1000 valid steps same-episode structured/RGB handoff native outcomes discard and interrupted recovery passed
 43,PASS,04-rl-toolkit/doc/model-results.md,43.1-43.3 tagged two-world updates DQN/PPO/custom loads and independent-job sampling passed; policy and capacity separate
 44,PASS,04-rl-toolkit/doc/castle-evaluation.md,44.1-44.3 routes 20/20 four-species gates reward and current loaded policy 20/20 passed
-45,BLOCKED,04-rl-toolkit/doc/acceptance-amendment.md;fan-out/mc135-capacity-reassessment.log,User accepts swap; four retained local1/2 structured/RGB workloads pass amended gates. Sustained fault test running; no LAN/20-30/model-memory claim
+45,BLOCKED,04-rl-toolkit/doc/acceptance-amendment.md;fan-out/mc135-capacity-reassessment.log,User accepts swap; four retained local1/2 structured/RGB workloads pass amended gates. Sustained structured fault test passed; no LAN/20-30/model-memory claim
 46,BLOCKED,fan-out/acceptance-20260921/index.json,G1-G20 selected fixtures pass; complete C4 and remaining matrix gaps prevent full integration qualification
 47,PASS,fan-out/acceptance-20260921/review/summary.json,141 reviewed criteria; execution/model-update/policy outcomes separated; functionality incomplete
