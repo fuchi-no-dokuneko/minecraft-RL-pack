@@ -35,6 +35,11 @@ class Frames:
         return {"code":"OK"}
 
     async def attach(self, result):
+        started=time.monotonic()
+        value=await self.wait(result)
+        return dict(value,timings=dict(value.get('timings',{}),frame_wait_ms=(time.monotonic()-started)*1000))
+
+    async def wait(self, result):
         fence=result.get("frame_fence")
         if not fence:
             return dict(result,code="OBSERVATION_UNAVAILABLE",sampling="discard",reason="missing FrameFence")

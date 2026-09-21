@@ -1,4 +1,5 @@
 import asyncio
+import time
 import grpc
 from mc_contracts.wire import body, packet
 from mc_contracts.errors import DomainError
@@ -29,6 +30,7 @@ class Link(WorldLinkServicer):
                 item = await w.queue.get()
                 if item is None:
                     break
+                if item.kind=='command':w.dispatched[item.identity.request_id]=time.monotonic()
                 yield item
         finally:
             reader.cancel()

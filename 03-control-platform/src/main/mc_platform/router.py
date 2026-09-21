@@ -1,4 +1,5 @@
 import asyncio
+import time
 from mc_contracts.errors import DomainError
 from mc_contracts.wire import packet
 from .history import prune
@@ -23,6 +24,7 @@ class Router:
         return await asyncio.shield(task)
 
     async def execute(self, w, request, operation):
+        queued=time.monotonic()
         w.sequence += 1
         future = asyncio.get_running_loop().create_future()
         w.pending[request.request_id] = future
@@ -32,6 +34,9 @@ class Router:
             command_seq=w.sequence))
         try:
             result = await future
+            received=time.monotonic();sent=w.dispatched.get(request.request_id,queued)
+            result=dict(result,timings=dict(result.get('timings',{}),
+                platform_queue_ms=(sent-queued)*1000,worldlink_roundtrip_ms=(received-sent)*1000))
             if "observation" in result:
                 w.info.update(result["observation"])
             event = self.registry.event(w, "OPERATION_COMPLETED",
@@ -41,6 +46,7 @@ class Router:
                         event_cursor=event["event_id"])
         finally:
             w.pending.pop(request.request_id, None)
+            w.dispatched.pop(request.request_id,None)
 
     def operation(self, world_uuid, request_id):
         w = self.registry.worlds.get(world_uuid)

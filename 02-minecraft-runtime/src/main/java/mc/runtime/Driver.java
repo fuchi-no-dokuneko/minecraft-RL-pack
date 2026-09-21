@@ -42,6 +42,7 @@ public final class Driver implements AutoCloseable {
     public synchronized void send(String kind, String operation, JsonObject data, String request) {
         var sink = outbound;
         if (sink == null) return;
+        if(kind.equals("result"))data=core.boundary.timing.completed(request,data);
         sink.onNext(WorldPacket.newBuilder().setKind(kind).setOperation(operation)
             .setIdentity(Identity.newBuilder().setWorldUuid(core.worldId).setIncarnation(core.incarnation)
                 .setEpisodeId(core.episode).setRequestId(request))

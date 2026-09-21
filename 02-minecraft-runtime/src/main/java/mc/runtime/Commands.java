@@ -19,6 +19,7 @@ public final class Commands {
     }
     public void accept(WorldPacket p) {
         var id=p.getIdentity().getRequestId();
+        core.boundary.timing.accepted(id);
         if(results.containsKey(id)){reply(p,results.get(id));return;}
         try {
             if(ResetCommand.busy())throw new IllegalArgumentException("BUSY");

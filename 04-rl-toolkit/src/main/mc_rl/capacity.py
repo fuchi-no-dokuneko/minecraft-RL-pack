@@ -16,13 +16,14 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--warmup',type=float)
     parser.add_argument('--duration',type=float)
+    parser.add_argument('--observation',choices=('structured','rgb'),default='structured')
     args=parser.parse_args();root=Path(__file__).resolve().parents[4]
     config,instances=setup(root,args)
     args.output.mkdir(parents=True,exist_ok=True)
     (args.output/'configuration.json').write_text(json.dumps(config,indent=2))
     clock=[time.perf_counter()]
     barrier=threading.Barrier(len(instances)+1,action=lambda:clock.__setitem__(0,time.perf_counter()))
-    meter=Resources(root,args.world);samples=[]
+    meter=Resources(root,args.world,config.get('render_contexts',[]));samples=[]
     with ThreadPoolExecutor(max_workers=len(instances)) as pool:
         futures=[pool.submit(worker,info,config,args.output/f"{info['name']}.jsonl",barrier,clock) for info in instances]
         try:barrier.wait(timeout=180)
