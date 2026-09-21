@@ -7,6 +7,7 @@ import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket.Action;
 public final class PlayerBlocks {
     public static String run(HumanPlayer p,String op,JsonObject args) {
         var hit=InteractionTarget.hit(p,args);
+        TerrainReset.capture(p.getServerWorld(),hit.getBlockPos());
         if(op.equals("interact_block"))return p.interactionManager.interactBlock(p,p.getWorld(),p.getMainHandStack(),Hand.MAIN_HAND,hit).toString();
         var action=switch(op) {
             case "break_start" -> Action.START_DESTROY_BLOCK;

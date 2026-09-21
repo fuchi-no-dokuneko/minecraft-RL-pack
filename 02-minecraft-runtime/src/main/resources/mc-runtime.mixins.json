@@ -23,6 +23,7 @@
     "AdvancementRecords",
     "HumanRespawn",
     "FrameBlockUpdates",
+    "TerrainChanges",
     "LightingQueue",
     "CreeperEvents",
     "WitchDrinking",

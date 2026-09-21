@@ -19,6 +19,8 @@ public final class Reset {
         if(args.has("stop_spec"))StopRules.validate(args.getAsJsonObject("stop_spec"));
         InitialStop.validate(core,scene,rules,actors,args);
         var task=TaskConfig.prepare(core,args);
+        core.terrain.restoring=true;
+        try {
         ActorRemoval.recordReset(core);
         PlayActions.clear();core.clock.mode="FROZEN";
         core.server.getTickManager().setFrozen(true);core.server.getTickManager().step();
@@ -31,8 +33,9 @@ public final class Reset {
         core.economy.reset();core.spawns.reset();
         core.storage.reset(stock);
         core.life.deaths.clear();core.souls.ground.clear();core.damage.entries.clear();core.cycle.reset();
-        SceneEdits.restore(core);Scene.build(core.server.getOverworld());SceneEdits.apply(core);
+        core.terrain.restore();SceneEdits.restore(core);Scene.build(core.server.getOverworld());SceneEdits.apply(core);
         EconomyStations.build(core);core.actors.reset();core.metrics.reset();
         core.stops.reset(args);
+        } finally {core.terrain.restoring=false;}
     }
 }

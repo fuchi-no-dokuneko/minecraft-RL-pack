@@ -36,6 +36,7 @@ public final class Core {
     public final Occupancy occupancy=new Occupancy(this);
     public final SnapshotCache snapshots=new SnapshotCache();
     public final RegionSnapshots regions=new RegionSnapshots();
+    public final TerrainReset terrain=new TerrainReset(this);
     public final SpawnManager spawns=new SpawnManager(this);
     public final Economy economy=new Economy(this);
     public final SharedStorage storage=new SharedStorage(this);
