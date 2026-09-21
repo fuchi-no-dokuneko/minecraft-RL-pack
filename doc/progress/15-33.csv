@@ -14,7 +14,7 @@ requirement,new_status,evidence,remaining
 27,PARTIAL,02-minecraft-runtime/doc/player-environment.md;02-minecraft-runtime/doc/gliding.md,sleep trade glide pass; full D2 pending
 28,PARTIAL,fan-out/patrol-native.json;fan-out/patrol-combat.json;fan-out/patrol-revenge.json;fan-out/checkpoint-result.json,reload passed; ranged AI/swimming pending
 29,PASS,03-control-platform/doc/hunger.md,native reference and 1000 disabled ticks; full player matrix remains 27
-30,PARTIAL,fan-out/storage-native.json;fan-out/storage-pages.json;fan-out/storage-restart.json;fan-out/native-storage-result.json;fan-out/native-storage-play.json;fan-out/native-storage-handoff.json;fan-out/checkpoint-result.json,GUI/reload passed; 49 IDs/10000 component records tested; full player matrix pending
+30,PASS,03-control-platform/doc/storage-acceptance.md,30.1-30.3 three clients 10000 registered IDs competing withdrawal disabled persistence JVM reload and Reset passed
 31,PASS,02-minecraft-runtime/doc/advancement-results.md,31.1-31.3 native individual awards handoff respawn newborn/clone progress and Reset passed
 32,PASS,02-minecraft-runtime/doc/items-tnt.md;06-camera-runtime/doc/tnt-sync.md,32.1-32.3 purchase storage components crafting equip use drop and native/API TNT event parity passed
 33,PASS,02-minecraft-runtime/doc/items-tnt.md;06-camera-runtime/doc/tnt-sync.md,33.1-33.3 native sweep living pass objects recoil 100-block range self/friendly damage and low-distance chunk crossing passed
