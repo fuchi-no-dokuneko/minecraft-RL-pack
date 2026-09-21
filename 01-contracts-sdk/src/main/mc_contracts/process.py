@@ -1,11 +1,18 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import signal
 import subprocess
 import sys
 import psutil
+
+
+def context_id(value):
+    if not re.fullmatch('[a-z0-9_-]{1,9}',value):
+        raise argparse.ArgumentTypeError('context requires 1–9 lowercase letters, digits, _ or -')
+    return value
 
 
 def owned(state):
@@ -51,7 +58,7 @@ def main():
     parser.add_argument("--status", action="store_true")
     parser.add_argument("--force", action="store_true")
     parser.add_argument('--preserve-detached',action='store_true')
-    parser.add_argument("--context", choices=["uat", "train"], default="")
+    parser.add_argument("--context", type=context_id)
     args = parser.parse_args()
     data = args.app / "data"
     if args.context:
@@ -69,7 +76,7 @@ def main():
         return
     from .ports import check_ports
     check_ports(args.app, args.force)
-    env = dict(os.environ, MC_APP=str(args.app), MC_CONTEXT=args.context)
+    env = dict(os.environ, MC_APP=str(args.app), MC_CONTEXT=args.context or "")
     with (data / "console.log").open("ab") as log:
         child = subprocess.Popen([sys.executable, "-m", args.module], cwd=args.app,
             env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)

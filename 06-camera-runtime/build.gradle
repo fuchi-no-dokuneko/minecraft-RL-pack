@@ -13,11 +13,12 @@ sourceSets.main.java.srcDir '../01-contracts-sdk/src/main/java'
 sourceSets.main.java.srcDir '../02-minecraft-runtime/src/shared/java'
 sourceSets.main.resources.srcDir '../02-minecraft-runtime/src/shared/resources'
 def cameraId=project.findProperty('cameraId')?:'uat'
+if(!(cameraId==~/[a-z0-9_-]{1,9}/))throw new GradleException('Invalid renderer context')
 loom { accessWidenerPath=file('src/main/resources/mc-camera.accesswidener'); runs { client {
  runDir ".local-tool-app/runtime-${cameraId}"
  vmArg "-Dcamera.data=${project.file('data')}/${cameraId}"
  vmArg "-Dcamera.id=${cameraId}"
  vmArg "-Dcamera.server=${project.findProperty('serverAddress')?:'127.0.0.1:25565'}"
- programArgs '--username',cameraId=='uat'?'Observer':'Render_train','--width',cameraId=='uat'?'1600':'512','--height',cameraId=='uat'?'900':'512'
+ programArgs '--username',cameraId=='uat'?'Observer':"Render_${cameraId}",'--width',cameraId=='uat'?'1600':'512','--height',cameraId=='uat'?'900':'512'
  programArgs '--quickPlayMultiplayer',project.findProperty('serverAddress')?:'127.0.0.1:25565'
 } } }
