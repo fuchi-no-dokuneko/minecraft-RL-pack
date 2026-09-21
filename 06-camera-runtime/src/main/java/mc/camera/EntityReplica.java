@@ -11,6 +11,7 @@ public final class EntityReplica {
         HumanAppearance.bind(c,fence);
         if(!VehicleReplica.apply(c,fence))return false;
         if(!SoulReplica.apply(c,fence))return false;
+        if(!TntReplica.apply(c,fence))return false;
         var camera=fence.getAsJsonObject("camera");boolean first=camera.has("mode")&&camera.get("mode").getAsString().equals("first_person");
         c.setCameraEntity(c.player);boolean focused=false;
         for(var item:fence.getAsJsonArray("actors")) {

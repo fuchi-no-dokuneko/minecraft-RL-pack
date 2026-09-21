@@ -30,6 +30,7 @@ public final class FrameSignals {
         fence.add("render_state",s.get("render_state"));
         VehicleViews.attach(c,fence);
         SoulViews.attach(c,fence);
+        TntViews.attach(c,fence);
         fence.add("camera_pose",CameraViews.build(c,camera).get("camera_pose"));
         fence.add("required_chunks",Readiness.chunks());
         FrameChunks.flush(c);

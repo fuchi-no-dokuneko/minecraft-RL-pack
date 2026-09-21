@@ -28,7 +28,9 @@ public final class CheckpointExtras {
                 case "tnt" -> TntCheckpoint.read(c,n.getString("actor"),StateJson.get(n,"tnt").getAsJsonObject());
                 default -> throw new IllegalStateException("CHECKPOINT_ENTITY_UNSUPPORTED");
             };
-            e.readNbt(n.getCompound("entity"));e.age=n.getInt("age");c.server.getOverworld().spawnEntity(e);
+            e.readNbt(n.getCompound("entity"));e.age=n.getInt("age");
+            if(e instanceof TntShot shot)TntChunks.load(shot,e.getPos(),e.getPos());
+            c.server.getOverworld().spawnEntity(e);
             if(e instanceof SoulOrb orb)c.souls.ground.add(orb);
         }
     }

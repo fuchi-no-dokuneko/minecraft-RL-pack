@@ -11,6 +11,7 @@ public final class TntCannon {
     }
     public static void fire(Core c,ActorState a) {
         var shot=new TntShot(c,a);
+        TntChunks.load(shot,shot.getPos(),shot.getPos());
         c.server.getOverworld().spawnEntity(shot);
         a.skills.tntReady=c.clock.tick+c.rules.integer("tnt_cooldown_ticks");
         c.events.emit("TNT_FIRED",shot.json());

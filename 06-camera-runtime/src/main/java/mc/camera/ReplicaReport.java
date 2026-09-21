@@ -10,5 +10,6 @@ public final class ReplicaReport {
         output.add("vehicles_applied",VehicleReplica.read(c,view));
         output.add("fishing_applied",FishingReplica.read(c,view));
         output.add("souls_applied",SoulReplica.read(c,view));
+        output.add("tnt_applied",TntReplica.read(c,view));
     }
 }

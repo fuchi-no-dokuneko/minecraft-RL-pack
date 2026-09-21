@@ -19,7 +19,8 @@ try:
         if endpoint:
             assert abs(hit[0]["payload"]["travelled"]-100)<1e-6,hit
         else:
-            damage=[e["payload"] for e in events if e["event_type"]=="DAMAGE"]
+            damage=[e["payload"] for e in events if e["event_type"]=="DAMAGE"
+                and e["payload"].get("request_id")==hit[0]["payload"]["request_id"]]
             assert {d["actor_uuid"] for d in damage}=={a["actor_uuid"] for a in t.world["actors"]},damage
             assert all(d["source_actor_uuid"]==f["actor_uuid"] and d["weapon_snapshot"]["item_id"]=="mc:tnt_cannon" for d in damage),damage
         t.call("ReleaseActor",dict(f,next_mode="EXTERNAL_WAIT"));t.leases.remove(f)

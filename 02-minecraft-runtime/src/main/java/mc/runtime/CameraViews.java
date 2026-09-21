@@ -29,6 +29,7 @@ public final class CameraViews {
         out.add("render_state",RenderState.read(c));
         VehicleViews.attach(c,out);
         SoulViews.attach(c,out);
+        TntViews.attach(c,out);
         out.add("camera_pose",CameraGeometry.resolve(camera,target,bounds));return out;
     }
 }

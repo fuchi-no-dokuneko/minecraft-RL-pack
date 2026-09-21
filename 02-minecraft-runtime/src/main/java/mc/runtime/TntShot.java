@@ -12,6 +12,7 @@ public final class TntShot extends TntEntity {
     Vec3d direction;
     double speed;
     double travelled;
+    final java.util.Set<net.minecraft.util.math.ChunkPos> flightChunks=new java.util.HashSet<>();
     public TntShot(Core c,ActorState a) {
         super(c.server.getOverworld(),a.entity.getX(),a.entity.getEyeY(),a.entity.getZ(),a.entity);
         core=c;actorId=a.id;requestId=a.skills.requestId;
@@ -22,13 +23,11 @@ public final class TntShot extends TntEntity {
         addCommandTag("tnt_projectile");
     }
     @Override public void tick() {} // TickController advances each shot, including chunk transitions.
+    @Override public void remove(RemovalReason reason) {TntChunks.release(this);super.remove(reason);}
     public void advance() {
         if(isRemoved())return;age++;
         var from=getPos();double length=Math.min(speed,100-travelled);var to=from.add(direction.multiply(length));
-        // Load only the next swept segment before reading its collision shapes.
-        for(int x=Math.floorDiv((int)Math.floor(Math.min(from.x,to.x)),16);x<=Math.floorDiv((int)Math.floor(Math.max(from.x,to.x)),16);x++)
-            for(int z=Math.floorDiv((int)Math.floor(Math.min(from.z,to.z)),16);z<=Math.floorDiv((int)Math.floor(Math.max(from.z,to.z)),16);z++)
-                core.server.getOverworld().getChunk(x,z);
+        TntChunks.load(this,from,to);
         var hit=TntCollision.first(this,from,to);
         if(hit!=null) {
             travelled+=from.distanceTo(hit.point());setPosition(hit.point());
