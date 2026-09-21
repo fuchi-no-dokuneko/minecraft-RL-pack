@@ -13,9 +13,9 @@ public final class CheckpointData {
     }
     public static void read(Core c,NbtCompound n) {
         var remove=new ArrayList<net.minecraft.entity.Entity>();
-        c.server.getOverworld().iterateEntities().forEach(e->{
+        c.server.getWorlds().forEach(world->world.iterateEntities().forEach(e->{
             if(!(e instanceof PlayerEntity)&&e.getCommandTags().stream().anyMatch(Set.of("mc_actor","mc_soul","tnt_projectile","mc_training_potion")::contains))remove.add(e);
-        });remove.forEach(net.minecraft.entity.Entity::discard);
+        }));remove.forEach(net.minecraft.entity.Entity::discard);
         ActorCheckpoint.read(c,n.getList("actors",NbtElement.COMPOUND_TYPE));
         CheckpointExtras.read(c,n.getList("extras",NbtElement.COMPOUND_TYPE));
         CheckpointMetrics.read(c,n);CheckpointLedgers.read(c,n);

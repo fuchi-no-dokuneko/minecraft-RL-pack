@@ -4,12 +4,13 @@ import net.minecraft.entity.ExperienceOrbEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.World;
 
 public final class SoulOrb extends ExperienceOrbEntity {
     final Core core;
     public int count;
-    public SoulOrb(Core core,Vec3d p,int count) {
-        super(core.server.getOverworld(),p.x,p.y,p.z,1);this.core=core;this.count=count;
+    public SoulOrb(Core core,World world,Vec3d p,int count) {
+        super(world,p.x,p.y,p.z,1);this.core=core;this.count=count;
         addCommandTag("mc_soul");setVelocity(0,.1,0);setInvulnerable(true);
     }
     @Override public void tick() {

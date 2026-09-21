@@ -7,7 +7,8 @@ public final class ActorSetup {
         var previous=new LinkedHashMap<>(all);
         previous.values().forEach(a->{if(a.entity instanceof HumanPlayer p)c.server.getPlayerManager().remove(p);});
         var w=c.server.getOverworld();var remove=new ArrayList<net.minecraft.entity.Entity>();
-        w.iterateEntities().forEach(e->{if(!(e instanceof net.minecraft.entity.player.PlayerEntity))remove.add(e);});
+        c.server.getWorlds().forEach(world->world.iterateEntities().forEach(e->{
+            if(!(e instanceof net.minecraft.entity.player.PlayerEntity))remove.add(e);}));
         remove.forEach(net.minecraft.entity.Entity::discard);all.clear();
         var layout=c.initialActors==null?ActorLayout.defaults(c):c.initialActors;
         for(var item:layout) {

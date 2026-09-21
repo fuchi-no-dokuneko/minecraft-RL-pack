@@ -15,7 +15,7 @@ public final class LifeService {
                 a.dx=0;a.dz=0;a.skills.operation=null;core.events.emit("DEATH",d.json());
                 boolean drop=core.randoms.get("drop").nextDouble()<core.rules.number("drop_probability");
                 int amount=drop?core.rules.integer("drop_count"):0;
-                if(amount>0)core.souls.spawn(d.position,amount,"death:"+d.id);
+                if(amount>0)core.souls.spawn(a.entity.getWorld(),d.position,amount,"death:"+d.id);
                 core.events.emit("DROP_DECISION",Events.fields("death_id",d.id,"count",amount));
             }
         }

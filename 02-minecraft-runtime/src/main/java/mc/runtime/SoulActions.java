@@ -15,6 +15,6 @@ public final class SoulActions {
     public static void run(Core c,ActorState a,String type,JsonObject args) {
         int count=args.get("amount").getAsInt();
         if(type.equals("trade_souls"))c.souls.transfer(a,c.actors.require(args.get("recipient_actor_uuid").getAsString()),count);
-        else {a.skills.souls-=count;c.souls.spawn(a.entity.getPos(),count,"drop:"+a.id);}
+        else {a.skills.souls-=count;c.souls.spawn(a.entity.getWorld(),a.entity.getPos(),count,"drop:"+a.id);}
     }
 }

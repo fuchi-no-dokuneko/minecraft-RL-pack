@@ -1,11 +1,12 @@
-PARTIAL IMPLEMENTATION / 部分實作；尚未完成整份47項驗收。
-01: Native Java/Python/TS action bindings and WebUI identity passed; capability/config coverage incomplete / 三語動作綁定及WebUI身份通過；能力及設定合約未齊。
-02: Native gameplay, Reset/rebuild/StopSpec, checkpoints, redstone, replay, hunger boats fall/water and fishing replay summon/spawn/death/soul boundaries passed; full C4/player matrix/persistence pending / 原生玩法、選定重置、重載、紅石、重播、飢餓船駕駛墜落水域釣魚重播召喚、生成、死亡及靈魂石邊界通過；完整C4玩家矩陣及持久化待完成。
-03: Two worlds/TLS tested; request history and bounded caches implemented with unit tests. Native reconnect, storage activation and dual-world broadcasts tested; full restart recovery/activation incomplete / 雙世界與TLS已測；請求持久紀錄及保留上限已實作並通過單元測試；原生重連、儲物激活及雙世界廣播已測；完整重啟復原與功能激活未完成。
-04: DQN 100000-transition loaded policy 20/20; PPO/custom and multiworld tests passed. MCP/Gym/policy handoff, Gym/SB3, 1000 steps and native tagged DQN/PPO collectors passed; RGB handoff passed; interrupted transfer/restart recovery pending / DQN十萬筆策略20/20、PPO自訂與多世界已測；MCP/Gym/策略交接、Gym/SB3、千次Step及原生DQN/PPO採樣身份通過；RGB交接通過；中斷交接與重啟復原待完成。
-05: Real MCP move and actor handoff passed; generated actor and native boat/recipe tools and four-species revival tested; full capability generation and gameplay coverage incomplete / MCP實機移動及角色交接通過；產生工具及原生船配方與四物種復活已測，完整能力工具及玩法未完成。
-06: Native RGB, six modes, revival, frames/textures and controls passed. Storage, recipes, boat RGB, water/fishing/terminal GUI, free camera and observer parity/reset-view recovery and recipe filters tested; furnace/economy/TNT controls and RGB tested; observer/weather/particles pending / 原生RGB六視角復活影格材質控制通過；儲物配方船RGB水域釣魚及回合GUI自由鏡頭及觀察對照與重置鏡頭恢復及配方篩選已測；熔爐交易及TNT鍵鼠與RGB已測；觀察矩陣、天氣與粒子未齊。
-07: Requirement41 native monitoring fields events controls maps and metrics passed; bounded in-memory history documented / 需求41原生監察欄位事件控制地圖及指標通過；記憶體歷史上限已記錄。
-Capacity: only 1–2 worlds authorized for this workstation test; no 20–30 world or LAN claim / 此機測試一至兩服，未驗證二十至三十服及跨機容量。
-History: compacted 1.98GB to 3.21MB; native retries passed; IDs still grow / 庫縮至3.21MB，原生重送通過；ID仍增長。
-Witch: moving targets and other self abilities pending / 女巫移動目標及其他自身飲用條件待完成。
+PARTIAL / 部分完成：36/47 requirements PASS; full acceptance is unfinished / 36項通過，整份驗收未完成。
+01 contracts-sdk: Native Java/Python/TS actions and WebUI generated identities passed; complete capability/config schemas pending / 三語原生動作及WebUI產生身份通過；完整能力及設定schema待完成。
+02 minecraft-runtime: Native gameplay, selected Reset/reload/replay and player abilities passed; complete C4, dimensional terrain Reset, player/monster parity and golem reputation/anger pending / 原生玩法及選定重置重載重播玩家能力通過；完整C4、維度地形重置、玩家怪物對照及鐵巨人聲望憤怒待完成。
+02 dimensions: Native Nether soul spawning, attraction, persistence and cleanup passed; TNT dimension correction pending / 原生地獄靈魂石生成吸引存檔清理通過；TNT維度待修正。
+03 control-platform: Native Registry, broadcasts, sessions, restart, routing and independent jobs tested; full feature activation/recovery coverage incomplete / 原生登記廣播會話重啟路由及任務隔離已測；完整功能激活及復原覆蓋未齊。
+04 rl-toolkit: DQN100000 transitions, loaded policy20/20, PPO/custom, Gym/SB3 and handoffs passed; capacity excludes model/replay memory / 十萬筆DQN、載入策略20/20、PPO自訂、環境及交接通過；容量尚不含模型與經驗池。
+05 mcp-gateway: Real HTTPS MCP, generated player tools, healing and four-species revival tested; complete six-source capability matrix pending / 真實MCP、產生玩家工具、治療與四物種復活已測；完整六來源能力矩陣待完成。
+06 camera-runtime: Native six modes, tracking,1000-frame projection, texture isolation, input and observer parity passed; remaining visual/player matrix unqualified / 原生六模式追蹤千張投影材質隔離輸入及觀察對照通過；其餘視覺玩家矩陣未齊。
+07 webui: Native monitoring fields/events/settings/maps/cameras and SSE recovery passed; history is bounded in memory / 原生監察欄位事件設定地圖鏡頭及SSE恢復通過；歷史為有界記憶體資料。
+Integration: G1–G20 consolidated run and141 criterion records pending / G1–G20整合及141條逐項紀錄待完成。
+Capacity: Local1–2 worlds only. Two structured worlds passed; single structured and one/two RGB runs failed system swap writes. LAN and20–30 worlds unverified / 僅本機一至兩服；雙服結構化通過，單服結構化及單雙服RGB因全機swap未過；未驗證LAN及20–30服。
+History: Request payload storage bounded; request IDs still grow / 請求內容有保留上限，ID仍增長。

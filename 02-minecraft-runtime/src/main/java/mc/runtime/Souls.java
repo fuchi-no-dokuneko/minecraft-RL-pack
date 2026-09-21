@@ -8,11 +8,15 @@ public final class Souls {
     final List<SoulOrb> ground=new ArrayList<>();
     public Souls(Core core){this.core=core;}
     public void spawn(Vec3d p,int amount,String source) {
-        var orb=new SoulOrb(core,p,amount);core.server.getOverworld().spawnEntity(orb);ground.add(orb);
-        core.events.emit("SOUL_SPAWN",Events.fields("soul_count",amount,"source",source,"entity_uuid",orb.getUuidAsString()));
+        spawn(core.server.getOverworld(),p,amount,source);
+    }
+    public void spawn(net.minecraft.world.World world,Vec3d p,int amount,String source) {
+        var orb=new SoulOrb(core,world,p,amount);world.spawnEntity(orb);ground.add(orb);
+        core.events.emit("SOUL_SPAWN",Events.fields("soul_count",amount,"source",source,"entity_uuid",orb.getUuidAsString(),
+            "dimension_id",world.getRegistryKey().getValue().toString()));
     }
     public ActorState target(SoulOrb orb) {
-        return core.actors.all.values().stream().filter(v->v.entity.isAlive()&&
+        return core.actors.all.values().stream().filter(v->v.entity.isAlive()&&v.entity.getWorld()==orb.getWorld()&&
             core.rules.strings("pickup_species").contains(v.species)&&v.entity.getPos().squaredDistanceTo(orb.getPos())<=100)
             .min(Comparator.comparingDouble((ActorState v)->v.entity.getPos().squaredDistanceTo(orb.getPos())).thenComparing(v->v.id)).orElse(null);
     }
