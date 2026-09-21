@@ -11,5 +11,5 @@ requirement,new_status,evidence,remaining
 43,PARTIAL,fan-out/multiworld-native.log;fan-out/job-isolation.json,full RGB model and transport recovery matrix; short DQN smoke is update-only
 44,PASS,04-rl-toolkit/doc/castle-evaluation.md,44.1-44.3 routes 20/20 four-species gates reward and current loaded policy 20/20 passed
 45,PARTIAL,fan-out/capacity-two-structured-20260917/result.json;fan-out/capacity-one-structured-20260917/result.json,two-world structured PASS; single-world FAIL from swap writes despite throughput/latency PASS; model/replay RGB pending; LAN and 20-30 outside scope
-46,NOT_IMPLEMENTED,,complete end-to-end scenarios
+46,PARTIAL,fan-out/native-economy-result.json;fan-out/mcp-gym-handoff.json,individual native GUI and control handoff flows passed; complete G1-G20 integration pending
 47,PARTIAL,doc/progress,141 acceptance records and all technical gates

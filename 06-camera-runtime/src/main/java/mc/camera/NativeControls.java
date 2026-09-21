@@ -26,13 +26,15 @@ public final class NativeControls {
         var a=InputChannel.actor();if(a==null){lease="";pending=null;return;}
         if(c.currentScreen instanceof net.minecraft.client.gui.screen.ingame.InventoryScreen&&a.get("species").getAsString().equals("human_r"))c.setScreen(new ActorInventory());
         String current=InputChannel.state.getAsJsonObject("lease").get("actor_session_id").getAsString();
-        if(!current.equals(lease)) {
-            c.player.setYaw(a.get("yaw").getAsFloat());c.player.setPitch(a.get("pitch").getAsFloat());lease=current;pending=null;
+        String boundary=current+InputChannel.state.get("episode_id");
+        if(!boundary.equals(lease)) {
+            c.player.setYaw(a.get("yaw").getAsFloat());c.player.setPitch(a.get("pitch").getAsFloat());lease=boundary;pending=null;
         }
         ActorInventory.openContainer(c,a);
         if(StorageScreen.open(c,a)||c.currentScreen instanceof ActorInventory){TickKeys.drain();return;}
         boolean usable=c.currentScreen==null&&c.isWindowFocused();
         if(usable){var op=ControlOperations.sample(c);if(op!=null)pending=op;}
+        if(c.currentScreen instanceof EconomyScreen){TickKeys.drain();return;}
         var frame=new JsonObject();frame.add("move",ControlMovement.sample(c,usable));
         var look=new JsonObject();look.addProperty("yaw",c.player.getYaw());look.addProperty("pitch",c.player.getPitch());frame.add("look",look);
         InputDiagnostics.record(c,usable,frame);

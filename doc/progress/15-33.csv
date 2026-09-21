@@ -3,8 +3,8 @@ requirement,new_status,evidence,remaining
 16,PASS,02-minecraft-runtime/doc/spawn-results.md,16.1-16.3 caps rates effects overlap summon overflow and PLAY-SPRINT native replay passed
 17,PASS,02-minecraft-runtime/doc/death-results.md,17.1-17.3 native species drop boundaries two lives retries explosion and admin reset passed
 18,PASS,02-minecraft-runtime/doc/soul-results.md,18.1-18.3 native water 3D attraction competition conservation and selected physics reload passed
-19,PARTIAL,fan-out/birth-native.json,manual/full template pending; atomic cases in economy-atomic.json
-20,PARTIAL,fan-out/purchase-native.json,component validation and user input
+19,PARTIAL,fan-out/birth-native.json;fan-out/native-economy-result.json,100 attribute draws and native GUI passed; full player template pending
+20,PASS,06-camera-runtime/doc/economy.md,20.1-20.3 native thresholds retries capacity rollback and GUI item components passed
 21,PASS,02-minecraft-runtime/doc/potion-refill.md,21.1-21.3 native refill/cap/death/revival and three-potion retries passed
 22,PASS,02-minecraft-runtime/doc/command-results.md,22.1-22.3 native radius explosion precedence expiry and blocked navigation passed
 23,PASS,05-mcp-gateway/doc/revival.md,23.1-23.3 four-species MCP revival identity position and schedule race passed

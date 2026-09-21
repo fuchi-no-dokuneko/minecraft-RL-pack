@@ -28,6 +28,7 @@ public final class ControlAim {
         var entity=EntityAim.select(c,eye,end,eye.squaredDistanceTo(hit.getPos()),right);
         if(entity!=null)return entity;
         if(hit.getType()==HitResult.Type.BLOCK) {
+            if(right&&EconomyScreen.open(c,hit.getBlockPos()))return null;
             var op=player(right?"interact_block":"break_start");var args=op.getAsJsonObject("args");var pos=hit.getBlockPos();
             args.addProperty("x",pos.getX());args.addProperty("y",pos.getY());args.addProperty("z",pos.getZ());args.addProperty("face",hit.getSide().name());return op;
         }

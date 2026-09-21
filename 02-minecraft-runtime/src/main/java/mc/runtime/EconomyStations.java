@@ -8,6 +8,14 @@ import net.minecraft.util.hit.HitResult;
 
 public final class EconomyStations {
     public static final BlockPos BIRTH=new BlockPos(-5,64,-10),PURCHASE=new BlockPos(5,64,-10);
+    public static JsonArray view(Core c) {
+        var result=new JsonArray();if(!c.scene.equals("gameplay"))return result;
+        result.add(Events.fields("kind","birth","block_pos",new int[]{BIRTH.getX(),BIRTH.getY(),BIRTH.getZ()},
+            "cost",c.rules.integer("birth_soul_cost"),"actor_kind",c.rules.data.get("birth_actor_kind")));
+        result.add(Events.fields("kind","purchase","block_pos",new int[]{PURCHASE.getX(),PURCHASE.getY(),PURCHASE.getZ()},
+            "buckets",c.rules.data.get("purchase_buckets")));
+        return result;
+    }
     public static void build(Core c) {
         if(!c.scene.equals("gameplay"))return;
         var world=c.server.getOverworld();

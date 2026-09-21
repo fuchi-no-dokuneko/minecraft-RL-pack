@@ -4,6 +4,7 @@ import time
 from .native_session import NativeSession
 from .native_state import publish, storage_query
 from .native_camera import configure
+from .native_boundary import refresh
 
 
 def run(folder,url,stop):
@@ -20,10 +21,7 @@ def run(folder,url,stop):
                     view=json.loads((folder/'view.json').read_text())
                     worlds=session.client.worlds()
                     world=next(w for w in worlds if w['world_uuid']==view['world_uuid'] and w['connected'])
-                    if session.world and (world['incarnation'],world['episode_id'])!=(session.world['incarnation'],session.world['episode_id']):
-                        session.env='';session.lease=None;session.actor=None
-                        session.feedback=''
-                        session.receipt={}
+                    refresh(session,world)
                     session.world=world
                     session.call('Observe');refreshed=now;publish(folder,session)
                 if now-heartbeat>1:

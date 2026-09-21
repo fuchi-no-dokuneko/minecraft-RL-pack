@@ -17,6 +17,7 @@ public final class Snapshot {
         s.add("modules",Capabilities.modules());s.add("capabilities",Capabilities.available(c,true));
         s.addProperty("composition",Capabilities.full()?"full":"control");
         s.add("transactions",c.economy.json());
+        s.add("economy_stations",EconomyStations.view(c));
         s.add("shared_storage",c.storage.summary());
         s.add("tnt_projectiles",TntCannon.snapshot(c));
         s.add("spawn",c.spawns.json());
