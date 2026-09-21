@@ -1,13 +1,17 @@
 # Patrol / 巡邏 / 巡逻
 
-EN: Human R submits `set_patrol` with `human_s_uuid`, Vec3 `waypoints`, `dwell_ticks` and `loop`. Human S snapshots expose PATROL/DWELL/COMBAT/RETURN, current point, source, target and path status. Ordinary hostile selection uses the 1.21.1 iron-golem monster predicate, excluding creepers; recent attackers trigger retaliation. Melee calls the same native player attack, range, sight and cooldown rules. TNT remains restricted to human R.
+EN: R configures S waypoints, dwell and looping. Real player input follows an unspawned vanilla navigator; its water state mirrors the player. Blocked routes remain queryable. Combat interrupts patrol and returns to its saved waypoint. Native melee, bow and crossbow share player ammunition, durability, range and visibility rules. TNT is restricted to R.
 
-繁體：人類R提交巡邏動作、S身份、路點、停留tick及循環旗標。S快照提供四種狀態、路點、設定者、敵人及路徑結果。一般敵人使用原版鐵巨人怪物篩選並排除苦力怕；受擊後反擊。近戰沿用玩家攻擊、距離、視線及冷卻，TNT仍限人類R。
+繁體：R設定S路點、停留與循環。未生成的原版尋路器同步玩家水域狀態，實際玩家輸入移動；受阻保留路線。戰鬥後返回原路點。近戰、弓弩沿用玩家彈藥、耐久、距離與視線。TNT限R。
 
-简体：人类R提交巡逻动作、S身份、路点、停留tick及循环标志。S快照提供四种状态、路点、设置者、敌人及路径结果。普通敌人使用原版铁傀儡怪物筛选并排除苦力怕；受击后反击。近战沿用玩家攻击、距离、视线及冷却，TNT仍限人类R。
+简体：R设置S路点、停留与循环。未生成的原版寻路器同步玩家水域状态，实际玩家输入移动；受阻保留路线。战斗后返回原路点。近战、弓弩沿用玩家弹药、耐久、距离与视线。TNT限R。
 
-EN: An unspawned vanilla land navigator plans paths; real player inputs perform movement. The node evaluator includes the world border. An unreachable path returns PATH_BLOCKED while preserving the route. Evidence: `fan-out/patrol-native.json`, `patrol-combat.json`, `patrol-revenge.json`. Native sword pickup, combat return, retaliation, 20-tick dwell and player tick quota passed. Village reputation/anger parity, swimming, ranged weapon AI, initial patrol baselines, persistence and automatic armor selection remain incomplete.
+EN: Tests in `03-control-platform/src/test`: `live_patrol.py`, `live_patrol_combat.py`, `live_patrol_revenge.py`, `live_patrol_ranged.py` (SPRINT/FROZEN), `compare_patrol_ranged.py`, `live_patrol_water.py`. Results under `fan-out`: `patrol-{native,combat,revenge}.json`, `patrol-ranged-{sprint,frozen}-result.json`, `patrol-ranged-parity.json`, `patrol-water-result.json`, `system-replay/result.json`.
 
-繁體：未加入世界的原版陸地尋路器提供路徑，移動由真實玩家輸入執行；節點計算納入世界邊界。受阻時保留路線。上述證據涵蓋拾劍、戰後返回、反擊、20tick停留及玩家更新配額。村莊聲望與憤怒對照、游泳、遠程武器AI、初始路線基準、持久化及自動選甲未完成。
+EN: Bow fired/hit at 246/250; crossbow 287/289; each consumed one arrow. Water route completed at 101. Three 1000-tick PLAY/SPRINT traces matched. `06-camera-runtime/src/test/live_patrol_archery_view.py` captured aiming/hits; `patrol-archery-view.json` links inspected images. Failures remain in `mc111-{ranged,water,water-planner,camera}-before`.
 
-简体：未加入世界的原版陆地寻路器提供路径，移动由真实玩家输入执行；节点计算纳入世界边界。受阻时保留路线。上述证据涵盖拾剑、战后返回、反击、20tick停留及玩家更新配额。村庄声望与愤怒对照、游泳、远程武器AI、初始路线基准、持久化及自动选甲未完成。
+繁體：弓246/250、弩287/289發射命中，各耗一箭；水路101完成；三次千tick重播一致。原生GUI已檢視，原失敗保留。完整鐵巨人選敵對照及自動選甲未驗收，需求28維持部分完成。
+
+简体：弓246/250、弩287/289发射命中，各耗一箭；水路101完成；三次千tick重播一致。原生GUI已检查，原失败保留。完整铁傀儡选敌对照及自动选甲未验收，需求28维持部分完成。
+
+EN: Requirement 28 remains PARTIAL: full iron-golem target-selection parity and automatic armor selection are unverified.

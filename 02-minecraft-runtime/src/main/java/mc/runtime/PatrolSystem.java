@@ -10,6 +10,7 @@ public final class PatrolSystem {
     static void tick(Core c,ActorState a) {
         var s=a.patrol;s.target=PatrolTargets.select(a);
         if(s.target!=null){s.mode(c,a,"COMBAT");PatrolCombat.tick(c,a);return;}
+        PatrolRanged.cancel(a);
         if(s.mode.equals("COMBAT"))s.mode(c,a,"RETURN");
         if(s.waypoints.isEmpty())return;
         if(s.mode.equals("DWELL")) {

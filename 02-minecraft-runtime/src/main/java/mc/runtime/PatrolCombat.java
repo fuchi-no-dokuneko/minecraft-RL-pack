@@ -6,6 +6,7 @@ public final class PatrolCombat {
         var delta=target.getPos().subtract(p.getPos());
         float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));
         p.setYaw(yaw);p.setHeadYaw(yaw);p.bodyYaw=yaw;
+        if(PatrolRanged.tick(c,a))return;
         double range=p.getEntityInteractionRange();
         if(p.squaredDistanceTo(target)<=range*range&&p.canSee(target)) {
             s.pathStatus="IN_RANGE";
