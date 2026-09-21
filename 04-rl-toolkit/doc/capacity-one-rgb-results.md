@@ -1,10 +1,10 @@
 # One-world RGB / 單世界RGB / 单世界RGB
 
-EN: The native 300-second warm-up and 1,800-second measurement completed, exit0. Frame correctness, throughput and latency passed. Overall capacity **FAIL** because system swap writes increased. One game JVM, one native 256×256 training renderer and the visible UAT renderer ran on the existing 16.4GB/Iris Xe workstation; no model or replay buffer.
+EN: The native 300-second warm-up and 1,800-second measurement completed, exit0. Frame correctness, throughput and latency passed. Original zero-swap result: **FAIL**. User-amended result: **PASS**; see [amendment](acceptance-amendment.md). One game JVM, one native 256×256 training renderer and the visible UAT renderer ran on the existing 16.4GB/Iris Xe workstation; no model or replay buffer.
 
-繁體：原生暖機300秒、量測1800秒完成，退出0；影格、吞吐及延遲通過。整體容量因全機swap寫入增加而FAIL。本機16.4GB／Iris Xe，一個遊戲JVM、256×256訓練端及可見UAT端，無模型及經驗池。
+繁體：原生暖機300秒、量測1800秒完成，退出0；影格、吞吐及延遲通過。原零swap標準FAIL；使用者接受swap後修訂結果PASS。本機16.4GB／Iris Xe，一個遊戲JVM、256×256訓練端及可見UAT端，無模型及經驗池。
 
-简体：原生暖机300秒、量测1800秒完成，退出0；帧、吞吐及延迟通过。整体容量因全机swap写入增加而FAIL。本机16.4GB／Iris Xe，一个游戏JVM、256×256训练端及可见UAT端，无模型及经验池。
+简体：原生暖机300秒、量测1800秒完成，退出0；帧、吞吐及延迟通过。原零swap标准FAIL；用户接受swap后修订结果PASS。本机16.4GB／Iris Xe，一个游戏JVM、256×256训练端及可见UAT端，无模型及经验池。
 
 | Metric / 指標 / 指标 | Actual / 實測 / 实测 |
 |---|---:|
@@ -20,7 +20,7 @@ EN: The native 300-second warm-up and 1,800-second measurement completed, exit0.
 | GPU readback p95 ms / GPU讀回 / GPU读回 | 3.29 |
 | Local transport+encoding p95 ms / 本機傳輸編碼 / 本机传输编码 | 2.34 |
 
-EN: Castle witch, neutral Step10, automatic Reset. Every frame checked actual tracking offset[-3,4,0], FOV50, world/episode/tick and render state. These measurements do not identify all sources of system swap traffic. Local transport is not LAN latency. Two-world measurements retain their separate camera correction and failure.
+EN: Castle witch, neutral Step10, automatic Reset. Every frame checked actual tracking offset[-3,4,0], FOV50, world/episode/tick and render state. These measurements do not identify all sources of system swap traffic. Local transport is not LAN latency. Original results and amended-result.json remain separate; two-world camera correction is retained.
 
 繁體：城堡女巫neutral Step10、自動重置；逐張核對實際位移鏡頭、FOV50及世界、回合、tick與渲染狀態。全機swap來源未全歸因；本機傳輸不代表LAN。雙世界結果及鏡頭更正分開保存。
 

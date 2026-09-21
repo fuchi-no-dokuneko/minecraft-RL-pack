@@ -1,14 +1,14 @@
 requirement,new_status,evidence,remaining
-01,PARTIAL,fan-out/core-tests.log,UAT baseline comparison
+01,BLOCKED,fan-out/core-tests.log,UAT baseline comparison
 02,PASS,03-control-platform/doc/registration-results.md;02-minecraft-runtime/doc/revival-sources.md,02.1-02.3 native eight/ten module registration selected feature settings and Gym/MCP/keyboard revival parity passed
 03,PASS,02-minecraft-runtime/doc/identity-results.md,03.1-03.3 revival lives unique human births and six-species native type mappings passed
 04,PASS,fan-out/checkpoint-crash-result.json;fan-out/checkpoint-world-a-isolation.json;03-control-platform/doc/reconnect.md;03-control-platform/doc/lifecycle.md,04.1-04.3 two READY worlds attach third logical provision concurrent CLI/API start stop/restart and B isolation passed within two-JVM scope
 05,PASS,03-control-platform/doc/registry-isolation.md;03-control-platform/doc/registration-results.md,05.1-05.3 native registration ownership broadcast and paused-job ten-query/ten-action isolation passed
-06,PARTIAL,03-control-platform/doc/transport-results.md;fan-out/stream-limit-result.json,06.1 and 06.3 native ports/TLS WorldLink HTTPS/MCP/SSE routing passed; 06.2 LAN awaits second configured host
+06,BLOCKED,03-control-platform/doc/transport-results.md;fan-out/stream-limit-result.json,06.1 and 06.3 native ports/TLS WorldLink HTTPS/MCP/SSE routing passed; 06.2 LAN awaits second configured host
 07,PASS,05-mcp-gateway/doc/control-results.md,07.1-07.3 real MCP move/revival session events RL handoff old-lease rejection and 100-tick neutral physics passed
-08,PARTIAL,fan-out/mcp-generated-capabilities.json;fan-out/play-actions.json;fan-out/native-keyboard-events.json;fan-out/native-human-handoff.json;fan-out/act-switch-results.json,six controller sources full capability/config schemas and world-specific runtime switches incomplete
+08,BLOCKED,fan-out/actor-ownership-result.json;02-minecraft-runtime/doc/revival-sources.md,08.2-08.3 native denied kinds and lease races pass; full six-source matrix pending
 09,PASS,02-minecraft-runtime/doc/driver-events.md,09.1-09.3 game-thread move correlation five-second freeze Step10 and two-world interleaved snapshots passed
-10,PARTIAL,fan-out/reset-baseline-result.json;fan-out/stop-baseline-result.json;03-control-platform/doc/task-definition.md,100 runtime/three rebuild baselines and shared task/StopSpec retention pass; full C4 pending
+10,BLOCKED,02-minecraft-runtime/doc/dimension-reset.md;fan-out/reset-baseline-result.json,Nether runtime/reload terrain Reset and latest100runtime/1rebuild pass; full C4 schedules/unloaded state pending
 11,PASS,02-minecraft-runtime/doc/clock-results.md,11.1-11.3 four night lengths PLAY-SPRINT phase/refill/revival parity and six invalid configs passed
 12,PASS,02-minecraft-runtime/doc/castle-template.md,12.1-12.3 two-world amended scope; 97280 block records six layers metadata substitutions Reset and 20 routes passed
 13,PASS,03-control-platform/doc/chunk-results.md,13.1-13.3 native readiness two distance/RSS profiles boundary collision ticket release and other-world isolation passed

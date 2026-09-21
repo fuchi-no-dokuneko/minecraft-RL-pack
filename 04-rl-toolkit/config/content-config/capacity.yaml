@@ -10,3 +10,4 @@ minimum_transitions_per_second: 10
 maximum_step_p95_ms: 100
 maximum_ram_fraction: 0.9
 maximum_rss_growth: 1.05
+swap_acceptable: true

@@ -11,7 +11,9 @@ def memory_report(config,resources):
     swap=resources[-1]['swap_written']-resources[0]['swap_written'] if resources else None
     oom=resources[-1]['oom_kill']-resources[0]['oom_kill'] if resources and all(r['oom_kill'] is not None for r in resources) else None
     missing=sorted({pid for r in resources for pid,p in r['processes'].items() if p.get('missing')})
-    passed=peak is not None and peak<=config['maximum_ram_fraction'] and swap==0 and oom==0
+    swap_pass=swap is not None and (config.get('swap_acceptable',False) or swap==0)
+    passed=peak is not None and peak<=config['maximum_ram_fraction'] and swap_pass and oom==0
     passed &= ratio is not None and ratio<=config['maximum_rss_growth'] and not missing
     return dict(ram_peak_fraction=peak,tracked_rss_ratio=ratio,swap_written_delta=swap,
-                oom_kill_delta=oom,missing_processes=missing),passed
+                oom_kill_delta=oom,missing_processes=missing,
+                swap_acceptable=config.get('swap_acceptable',False)),passed
