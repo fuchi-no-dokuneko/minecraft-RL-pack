@@ -6,7 +6,7 @@ t=CameraWorld(sys.argv[1] if len(sys.argv)>1 else 'a','camera-revival-native');v
 sword=dict(item_id='minecraft:diamond_sword',count=1)
 def capture(label):
     path=f'/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules/camera-{label}.png'
-    subprocess.run(['/mnt/agnet/AI-agent/Common-script/pc-capscreen',path],check=True)
+    subprocess.run(['06-camera-runtime/capture.sh',path],check=True)
 
 try:
     blocks=[dict(x=-1,y=y,z=z,block='minecraft:stone') for y in [64,65] for z in [-13,-12]]

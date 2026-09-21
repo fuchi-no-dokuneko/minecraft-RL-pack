@@ -43,4 +43,4 @@ class EconomyProbe(Probe):
 
     def capture(self,name):
         p=Path('/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules')/(name+'.png')
-        subprocess.run(['/mnt/agnet/AI-agent/Common-script/pc-capscreen',str(p)],check=True);return str(p)
+        subprocess.run(['06-camera-runtime/capture.sh',str(p)],check=True);return str(p)

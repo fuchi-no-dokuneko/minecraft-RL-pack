@@ -21,7 +21,7 @@ try:
     p.recipe('mc:tnt_cannon');result['tnt_grid']=p.screen()
     assert next(s['stack']['item_id'] for s in p.screen()['slots'] if s['slot']==0)=='mc:tnt_cannon'
     path='/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules/native-recipe-book.png'
-    time.sleep(.5);subprocess.run(['/mnt/agnet/AI-agent/Common-script/pc-capscreen',path],check=True)
+    time.sleep(.5);subprocess.run(['06-camera-runtime/capture.sh',path],check=True)
     p.slot(0,shift=True);assert p.count('mc:tnt_cannon')==1 and p.count('minecraft:tnt')==0 and p.count('minecraft:crossbow')==0
     p.keys.tap('e');p.inventory(False);p.step()
     result.update(status='PASS',screenshot=path,world_uuid=p.read()['world_uuid'],episode_id=p.read()['episode_id'],

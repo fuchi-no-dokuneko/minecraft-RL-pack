@@ -26,4 +26,4 @@ class FilterProbe(RecipeProbe):
         return self.panel()
     def capture(self,name):
         image=Path('/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules')/(name+'.png')
-        subprocess.run(['/mnt/agnet/AI-agent/Common-script/pc-capscreen',str(image)],check=True);return str(image)
+        subprocess.run(['06-camera-runtime/capture.sh',str(image)],check=True);return str(image)

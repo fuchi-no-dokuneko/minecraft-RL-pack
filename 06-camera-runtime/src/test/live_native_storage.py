@@ -30,7 +30,7 @@ try:
     assert next(i['count'] for i in p.control_call('GetStorage')['items'] if i['item_id']==planks)==130
     result['stack_roundtrip']=130;exercise(p,result)
     p.keys.move(800,500);time.sleep(.3)
-    subprocess.run(['/mnt/agnet/AI-agent/Common-script/pc-capscreen',
+    subprocess.run(['06-camera-runtime/capture.sh',
         '/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules/native-storage.png'],check=True)
     result['final_view']=p.view();result['events']=p.control_call('GetEvents')
     p.keys.tap('g');p.view(lambda v:not v['open']);time.sleep(.2)

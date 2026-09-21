@@ -16,7 +16,7 @@ try:
         time.sleep(.1)
     else:raise AssertionError('Fixed native view not rendered')
     p.keys.tap('g');p.view();p.keys.move(500,830);time.sleep(.4)
-    subprocess.run(['/mnt/agnet/AI-agent/Common-script/pc-capscreen',
+    subprocess.run(['06-camera-runtime/capture.sh',
         '/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules/native-storage-final.png'],check=True)
     print('NATIVE_STORAGE_DEMO_FROZEN_OPEN')
 finally:p.close('native-storage-demo')

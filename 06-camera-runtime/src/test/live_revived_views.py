@@ -21,7 +21,7 @@ try:
         assert view['tick']==before==14
         time.sleep(.3)
         image=Path('/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules')/('revived-'+actor['species']+'.png')
-        subprocess.run(['/mnt/agnet/AI-agent/Common-script/pc-capscreen',str(image)],check=True)
+        subprocess.run(['06-camera-runtime/capture.sh',str(image)],check=True)
         views.append(dict(species=actor['species'],image=str(image),view=view))
     t.call('Observe');assert t.world['tick']==before
     path.write_text(json.dumps(dict(status='PASS',episode_id=t.world['episode_id'],views=views),indent=2))

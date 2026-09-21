@@ -23,7 +23,7 @@ try:
     Image.frombytes('RGB',(256,256),base64.b64decode(rgb['rgb'])).save('fan-out/portal-camera-rgb.png')
     time.sleep(1);t.call('Observe');assert t.world['tick']==100
     path='/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules/portal-camera-native.png'
-    subprocess.run(['/mnt/agnet/AI-agent/Common-script/pc-capscreen',path],check=True)
+    subprocess.run(['06-camera-runtime/capture.sh',path],check=True)
     out['native_image']=path
     out['view']=json.loads(Path('06-camera-runtime/data/uat/view.json').read_text())
     out['status']='PASS';print('NATIVE_PORTAL_CAMERA_DIMENSION_RGB_PASS',flush=True)

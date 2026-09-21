@@ -30,7 +30,7 @@ try:
             keys.focus();time.sleep(.4)
             suffix='detail' if detail else 'overview'
             image=Path('/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules')/f'native-soul-water-{tick}-{suffix}.png'
-            subprocess.run(['/mnt/agnet/AI-agent/Common-script/pc-capscreen',str(image)],check=True)
+            subprocess.run(['06-camera-runtime/capture.sh',str(image)],check=True)
             rows.append(dict(tick=tick,orb=orb,view=view,image=str(image)))
     assert rows[-1]['orb']['position'][0]>rows[0]['orb']['position'][0]+1
     result=dict(status='PASS',episode_id=t.world['episode_id'],rows=rows,

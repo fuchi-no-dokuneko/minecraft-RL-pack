@@ -25,7 +25,7 @@ try:
         time.sleep(.1)
     else:raise AssertionError('Native camera did not show the completed tick')
     time.sleep(.5)
-    subprocess.run(['/mnt/agnet/AI-agent/Common-script/pc-capscreen',
+    subprocess.run(['06-camera-runtime/capture.sh',
         '/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules/native-builtin-witch.png'],check=True)
     t.step(35)
     hit=next(e for e in t.events() if e['event_type']=='POTION_HIT')

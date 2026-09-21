@@ -8,7 +8,7 @@ p=InventoryProbe();out={};path=Path('fan-out/native-brewing-result.json')
 
 def capture(name):
     target=Path('/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules')/(name+'.png')
-    subprocess.run(['/mnt/agnet/AI-agent/Common-script/pc-capscreen',str(target)],check=True)
+    subprocess.run(['06-camera-runtime/capture.sh',str(target)],check=True)
     return str(target)
 
 

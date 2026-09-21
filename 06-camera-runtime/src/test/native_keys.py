@@ -28,14 +28,10 @@ class Keys:
         self.t.XTestFakeMotionEvent.argtypes=[C.c_void_p,C.c_int,C.c_int,C.c_int,C.c_ulong]
         self.t.XTestFakeRelativeMotionEvent.argtypes=[C.c_void_p,C.c_int,C.c_int,C.c_ulong]
     def focus(self):
-        root=self.x.XDefaultRootWindow(self.d);parent=C.c_ulong();r=C.c_ulong();n=C.c_uint();children=C.POINTER(C.c_ulong)()
-        self.x.XQueryTree(self.d,root,C.byref(r),C.byref(parent),C.byref(children),C.byref(n))
-        for window in list(children[:n.value]):
-            title=C.c_char_p();self.x.XFetchName(self.d,window,C.byref(title))
-            if title.value and b'Minecraft' in title.value:
-                from native_focus import activate
-                activate(self.x,self.d,root,window);return window
-        raise RuntimeError('Minecraft window not found')
+        from native_window import owned_window
+        from native_focus import activate
+        root=self.x.XDefaultRootWindow(self.d);window=owned_window(self.x,self.d,root)
+        activate(self.x,self.d,root,window);return window
     def key(self,name,down):
         code=self.x.XKeysymToKeycode(self.d,self.x.XStringToKeysym(name.encode()))
         self.t.XTestFakeKeyEvent(self.d,code,down,0);self.x.XFlush(self.d)

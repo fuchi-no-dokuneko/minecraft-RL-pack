@@ -20,7 +20,7 @@ try:
                 wait_view(world_uuid=t.world['world_uuid'],incarnation=t.world['incarnation'],
                     episode_id=t.world['episode_id'],tick=t.world['tick'])
                 time.sleep(.4);path=cache/f'patrol-{weapon}-{stage}.png'
-                subprocess.run(['/mnt/agnet/AI-agent/Common-script/pc-capscreen',str(path)],check=True)
+                subprocess.run(['06-camera-runtime/capture.sh',str(path)],check=True)
                 view=json.loads(Path('06-camera-runtime/data/uat/view.json').read_text())
                 case['frames'].append(dict(stage=stage,image=str(path),view=view,
                     actor=t.actor('human_s'),target=t.actor('witch_r')))

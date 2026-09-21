@@ -14,7 +14,7 @@ try:
         result=t.call('Observe',dict(observation=dict(rgb=True,camera_id='uat',mode='fixed',pose=spec['camera'])))
         assert result['frame']['tick']==t.world['tick']
         path=cache/f'native-patrol-{index}.png'
-        subprocess.run(['/mnt/agnet/AI-agent/Common-script/pc-capscreen',str(path)],check=True)
+        subprocess.run(['06-camera-runtime/capture.sh',str(path)],check=True)
         (cache/f'native-patrol-{index}.json').write_text(json.dumps(dict(
             camera=spec['camera'],world_uuid=t.world['world_uuid'],episode_id=t.world['episode_id'],
             tick=t.world['tick'],actor=t.actor('human_s'),frame_id=result['frame']['frame_id']),indent=2))

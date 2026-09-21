@@ -16,7 +16,7 @@ try:
     assert reply['code']=='OK'
     state=p.step(10);assert witch(state)['self_ability']['drinking']
     time.sleep(.5)
-    subprocess.run(['/mnt/agnet/AI-agent/Common-script/pc-capscreen',
+    subprocess.run(['06-camera-runtime/capture.sh',
         '/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules/native-witch-drinking.png'],check=True)
     for _ in range(3):state=p.step(10)
     assert not witch(state)['self_ability']['drinking']

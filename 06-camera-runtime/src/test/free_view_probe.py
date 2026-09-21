@@ -24,7 +24,7 @@ class FreeProbe(Probe):
         time.sleep(.7)
     def capture(self,name):
         path=Path('/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules')/(name+'.png')
-        subprocess.run(['/mnt/agnet/AI-agent/Common-script/pc-capscreen',str(path)],check=True)
+        subprocess.run(['06-camera-runtime/capture.sh',str(path)],check=True)
         return str(path)
     def close(self,name):
         for key in ('w','a','s','d','Control_L'):self.keys.key(key,False)

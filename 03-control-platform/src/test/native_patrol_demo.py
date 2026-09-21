@@ -1,10 +1,10 @@
-import json
+import json,sys
 from pathlib import Path
 from live_session import LiveWorld
 
 root=Path(__file__).resolve().parents[3]
 spec=json.loads((root/"02-minecraft-runtime/config/content-config/patrol-demo.json").read_text())
-t=LiveWorld("a","native-patrol-demo")
+t=LiveWorld(sys.argv[1] if len(sys.argv)>1 else "a","native-patrol-demo")
 try:
     t.call("Reset",dict(scene="gameplay",actors=spec["actors"],config=dict(day_minutes=600)))
     f=t.acquire("human_r")
