@@ -8,7 +8,7 @@ requirement,new_status,evidence,remaining
 40,PASS,06-camera-runtime/doc/rgb-results.md,40.1-40.3 native 1000 frames resource isolation RGB model update and timeout discard passed; water frozen/Reset stability fixed
 41,PARTIAL,fan-out/monitor-uat.json;fan-out/metrics-monitor-uat.json,settings SSE reconnect/restart and native resource/training charts tested; full pages and settings pending
 42,PARTIAL,fan-out/mcp-gym-handoff.json;fan-out/gym-collector-reset.json;fan-out/collector-result.json;03-control-platform/doc/task-definition.md;03-control-platform/doc/reconnect.md,Gym/SB3 1000 steps handoff collectors task settings and link/platform recovery pass; interrupted handoff matrix pending
-43,PARTIAL,fan-out/multiworld-native.log;fan-out/job-isolation.json,full RGB model and transport recovery matrix; short DQN smoke is update-only
+43,PASS,04-rl-toolkit/doc/model-results.md,43.1-43.3 tagged two-world updates DQN/PPO/custom loads and independent-job sampling passed; policy and capacity separate
 44,PASS,04-rl-toolkit/doc/castle-evaluation.md,44.1-44.3 routes 20/20 four-species gates reward and current loaded policy 20/20 passed
 45,PARTIAL,fan-out/capacity-two-structured-20260917/result.json;fan-out/capacity-one-structured-20260917/result.json,two-world structured PASS; single-world FAIL from swap writes despite throughput/latency PASS; model/replay RGB pending; LAN and 20-30 outside scope
 46,PARTIAL,fan-out/native-economy-result.json;fan-out/mcp-gym-handoff.json,individual native GUI and control handoff flows passed; complete G1-G20 integration pending
