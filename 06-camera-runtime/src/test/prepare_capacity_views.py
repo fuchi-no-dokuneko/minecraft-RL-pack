@@ -9,9 +9,11 @@ for name in args.worlds:
     try:
         t.call('Reset',dict(scene='castle_smoke',seed=11))
         actor=t.actor()['actor_uuid'];context='train-'+name
-        pose=dict(offset=[-3,4,0],fov=50)
-        view=t.view(context,'vanilla',pose,mode='tracking',actor_uuid=actor)
-        if name=='b':t.view('uat','vanilla',pose,mode='tracking',actor_uuid=actor)
+        config=dict(offset=[-3,4,0],fov=50,mode='tracking',actor_uuid=actor)
+        view=t.view(context,'vanilla',**config)
+        if name=='b':t.view('uat','vanilla',**config)
+        assert view['camera_pose']['fov']==50
+        assert view['camera_pose']['x']==t.actor()['position'][0]-3
         pixels,frame=t.image(context,'capacity-'+name)
         result=t.call('Observe');timings=result['timings']
         assert all(timings[k]>=0 for k in ('platform_queue_ms','worldlink_roundtrip_ms','driver_queue_ms','driver_operation_ms'))

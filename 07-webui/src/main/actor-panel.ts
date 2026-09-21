@@ -1,5 +1,5 @@
 import type {World} from './types';
-import {facts,section,choices} from './details';
+import {facts,section,choices,object} from './details';
 import {PagedQuery} from './paged-query';
 section('actor-panel','角色與查詢',`<label>角色 <select id="actor"></select></label><dl id="actor-values"></dl>
 <button id="advancements">查詢成就</button><button id="storage-query">查詢儲物櫃</button>
@@ -12,8 +12,10 @@ const queries=new PagedQuery(()=>world);
 function render(){
  const actor=world.actors.find(a=>a.actor_uuid===actors.value);if(!actor)return;
  facts('#actor-values',{'角色身份':actor.actor_uuid,'物種':actor.species,'生命':actor.health,'生命上限':actor.max_health,
- '生命狀態':actor.life_state,'控制來源':actor.controller,'位置':actor.position,'生命次數':actor.life_index,
- '能力與資源':actor.skills,'巡邏':actor.patrol,'食物':actor.food,'疲勞':actor.exhaustion,'背包':actor.inventory});
+ '生命狀態':actor.life_state,'控制來源':actor.controller,
+ '控制者':object(world.actor_controllers)[actor.actor_uuid]??(world.actor_controllers===undefined?'未提供':actor.controller==='BUILTIN'?'內建規則':'無有效外部會話'),
+ '位置':actor.position,'生命次數':actor.life_index,
+ '能力與資源':actor.skills,'屬性分項':actor.attributes,'巡邏':actor.patrol,'食物':actor.food,'疲勞':actor.exhaustion,'背包':actor.inventory});
  document.querySelector<HTMLButtonElement>('#advancements')!.disabled=!actor.species.startsWith('human_');
 }
 export function updateActor(w:World){

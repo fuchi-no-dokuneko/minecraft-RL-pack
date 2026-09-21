@@ -21,7 +21,7 @@ EN: Requires two READY full worlds and connected renderers. Defaults: 300s warm-
 
 简体：需要两个完整世界及渲染端。默认暖机300秒、量测1800秒；门槛每服每秒至少5笔、p95最多200毫秒、影格错误零、RAM最多90%、无swap写入或OOM、总RSS增长最多5%。短测不作为容量通过。
 
-EN: Timings include platform/Driver queues, WorldLink round trip, Driver operation, simulation, frame wait, capture, PNG readback/encoding and relay decoding. Nested durations overlap; do not add them. WorldLink residual subtracts Driver queue/operation and includes transport plus serialization, not isolated wire time. Process RSS is grouped by world, renderer, platform and sampler; DRM counters report GPU usage and shared memory.
+EN: Timings include platform/Driver queues, WorldLink round trip, Driver operation, simulation, frame wait, GPU readback, RGB packing/writing and relay decoding. Nested durations overlap; do not add them. WorldLink residual subtracts Driver queue/operation and includes transport plus serialization, not isolated wire time. Process RSS is grouped by world, renderer, platform and sampler; DRM counters report GPU usage and shared memory.
 
 繁體：分段時間有重疊，不能相加；WorldLink餘量含傳輸及序列化，不等於純線路時間。RSS按世界、渲染端、平台及採樣器分組；GPU採DRM實測。
 

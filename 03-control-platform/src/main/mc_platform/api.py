@@ -4,6 +4,7 @@ from fastapi import FastAPI, Request as HttpRequest
 from fastapi.responses import JSONResponse, StreamingResponse
 from mc_contracts.models import Request
 from mc_contracts.errors import DomainError
+from .world_views import listing
 
 
 def application(registry, control, manager=None):
@@ -15,7 +16,7 @@ def application(registry, control, manager=None):
 
     @app.get("/api/worlds")
     async def worlds():
-        return {"worlds": registry.listing()}
+        return {"worlds": listing(registry,control.sessions)}
 
     @app.post("/api/frames")
     async def frame_ready(frame: dict):
@@ -51,7 +52,7 @@ def application(registry, control, manager=None):
         cursor = int(request.headers.get("last-event-id", cursor))
 
         from .event_stream import stream
-        return StreamingResponse(stream(registry,request,cursor), media_type="text/event-stream")
+        return StreamingResponse(stream(registry,request,cursor,control.sessions), media_type="text/event-stream")
 
     if manager:
         from .instance_api import install

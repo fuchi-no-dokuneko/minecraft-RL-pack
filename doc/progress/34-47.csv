@@ -6,10 +6,10 @@ requirement,new_status,evidence,remaining
 38,PASS,fan-out/map-dynamic-result.json;fan-out/map-dynamic-gui.png,38.1-38.3 native snapshots and 18 PNGs passed; 116 pixel checks; scale-invariant scores
 39,PASS,06-camera-runtime/doc/observer-lifecycle.md;06-camera-runtime/doc/dimensions.md;fan-out/camera-tracking-views.json;fan-out/camera-revival-views.json,39.1-39.3 three actors six modes revival tracking dual dimensions and native 0/2/0 observer lifecycle parity passed
 40,PASS,06-camera-runtime/doc/rgb-results.md,40.1-40.3 native 1000 frames resource isolation RGB model update and timeout discard passed; water frozen/Reset stability fixed
-41,PARTIAL,fan-out/monitor-uat.json;fan-out/metrics-monitor-uat.json,settings SSE reconnect/restart and native resource/training charts tested; full pages and settings pending
+41,PARTIAL,07-webui/doc/control-results.md;fan-out/monitor-uat.json;fan-out/metrics-monitor-uat.json,native controller handoff spawn/region settings 18 cameras world-switch isolation and SSE passed; complete field/event correlation pending
 42,PASS,04-rl-toolkit/doc/gym-acceptance.md;04-rl-toolkit/doc/handoff-recovery.md,42.1-42.3 Gym/SB3 1000 valid steps same-episode structured/RGB handoff native outcomes discard and interrupted recovery passed
 43,PASS,04-rl-toolkit/doc/model-results.md,43.1-43.3 tagged two-world updates DQN/PPO/custom loads and independent-job sampling passed; policy and capacity separate
 44,PASS,04-rl-toolkit/doc/castle-evaluation.md,44.1-44.3 routes 20/20 four-species gates reward and current loaded policy 20/20 passed
-45,PARTIAL,fan-out/capacity-two-structured-20260917/result.json;fan-out/capacity-one-structured-20260917/result.json,two-world structured PASS; single-world FAIL from swap writes despite throughput/latency PASS; model/replay RGB pending; LAN and 20-30 outside scope
+45,PARTIAL,04-rl-toolkit/doc/capacity-rgb-results.md;fan-out/capacity-two-structured-20260917/result.json,two-world structured PASS; single structured and two RGB FAIL from swap writes; RGB 27996 frames zero mismatch; corrected-camera/single RGB pending; LAN unverified; scope amended to 1-2 worlds
 46,PARTIAL,fan-out/native-economy-result.json;fan-out/mcp-gym-handoff.json,individual native GUI and control handoff flows passed; complete G1-G20 integration pending
 47,PARTIAL,doc/progress,141 acceptance records and all technical gates

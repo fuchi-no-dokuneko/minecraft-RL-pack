@@ -7,7 +7,7 @@ def environment(instance,config):
     args=dict(world_uuid=instance['world_uuid'],job_id='capacity-'+instance['name'])
     if config['observation']!='rgb':return CastleEnv(**args)
     env=RgbEnv(**args,camera_id='train-'+instance['name'])
-    env.observation_spec.update(mode='tracking',pose=dict(offset=[-3,4,0],fov=50))
+    env.observation_spec.update(mode='tracking',offset=[-3,4,0],fov=50)
     return env
 
 
@@ -18,6 +18,10 @@ def timing(env):
         values['worldlink_residual_ms']=values['worldlink_roundtrip_ms']-values.get('driver_queue_ms',0)-values.get('driver_operation_ms',0)
     frame=getattr(env,'frame_info',None)
     if not frame:return values
+    actor=next(a for a in result['observation']['actors'] if a['actor_uuid']==env.actor)
+    pose=frame['camera_pose'];target=[a+b for a,b in zip(actor['position'],[-3,4,0])]
+    if pose['fov']!=50 or any(abs(pose[k]-v)>1e-6 for k,v in zip(('x','y','z'),target)):
+        raise RuntimeError('Capacity camera differs from configured offset/FOV')
     for k in ('gpu_readback','resize'):
         if k+'_ns' in frame:values[k+'_ms']=frame[k+'_ns']/1e6
     for k in ('pixel_pack','pixel_write'):
