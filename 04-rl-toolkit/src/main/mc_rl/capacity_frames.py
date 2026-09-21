@@ -18,6 +18,10 @@ def timing(env):
         values['worldlink_residual_ms']=values['worldlink_roundtrip_ms']-values.get('driver_queue_ms',0)-values.get('driver_operation_ms',0)
     frame=getattr(env,'frame_info',None)
     if not frame:return values
+    for k in ('gpu_readback','resize'):
+        if k+'_ns' in frame:values[k+'_ms']=frame[k+'_ns']/1e6
+    for k in ('pixel_pack','pixel_write'):
+        if k+'_ns' in frame.get('pixel_timing',{}):values[k+'_ms']=frame['pixel_timing'][k+'_ns']/1e6
     return dict(values,frame_id=frame['frame_id'],camera_id=frame['camera_id'],
         capture_ms=frame['capture_duration_ns']/1e6,
         readback_encode_ms=frame['readback_encode_ns']/1e6,
@@ -30,7 +34,8 @@ def stages(steps):
     frames=[s for s in steps if 'frame_id' in s]
     result=dict(rgb_frames=len(frames),frame_identity_errors=len(frames)-len({s['frame_id'] for s in frames}))
     for key in ('capture_ms','readback_encode_ms','decode_ms','platform_queue_ms',
-            'worldlink_roundtrip_ms','worldlink_residual_ms','driver_queue_ms','driver_operation_ms','frame_wait_ms'):
+            'worldlink_roundtrip_ms','worldlink_residual_ms','driver_queue_ms','driver_operation_ms','frame_wait_ms',
+            'gpu_readback_ms','resize_ms','pixel_pack_ms','pixel_write_ms'):
         values=[s[key] for s in steps if key in s]
         result[key]=dict(p50=float(np.median(values)),p95=float(np.percentile(values,95))) if values else None
     return result

@@ -19,6 +19,6 @@ loom { accessWidenerPath=file('src/main/resources/mc-camera.accesswidener'); run
  vmArg "-Dcamera.data=${project.file('data')}/${cameraId}"
  vmArg "-Dcamera.id=${cameraId}"
  vmArg "-Dcamera.server=${project.findProperty('serverAddress')?:'127.0.0.1:25565'}"
- programArgs '--username',cameraId=='uat'?'Observer':"Render_${cameraId}",'--width',cameraId=='uat'?'1600':'512','--height',cameraId=='uat'?'900':'512'
+ programArgs '--username',cameraId=='uat'?'Observer':"Render_${cameraId}",'--width',cameraId=='uat'?'1600':'256','--height',cameraId=='uat'?'900':'256'
  programArgs '--quickPlayMultiplayer',project.findProperty('serverAddress')?:'127.0.0.1:25565'
 } } }

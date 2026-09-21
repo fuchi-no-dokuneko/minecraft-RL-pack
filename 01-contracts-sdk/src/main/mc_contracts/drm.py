@@ -1,21 +1,19 @@
 from pathlib import Path
 import re
+from .drm_files import descriptors,invalidate
 
 
 def gpu_usage(pids):
     result={}
     for pid in pids:
-        folder=Path(f'/proc/{pid}/fdinfo')
-        try:
-            files=list(folder.iterdir())
-        except OSError:
-            continue
-        for path in files:
+        for path in descriptors(pid):
             try:
                 text=path.read_text()
             except OSError:
+                invalidate(pid)
                 continue
             if 'drm-driver:' not in text:
+                invalidate(pid)
                 continue
             fields=dict(line.split(':',1) for line in text.splitlines() if ':' in line)
             client=fields.get('drm-client-id','').strip()
