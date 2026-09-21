@@ -1,9 +1,9 @@
 requirement,new_status,evidence,remaining
 01,PARTIAL,fan-out/core-tests.log,UAT baseline comparison
-02,PARTIAL,fan-out/capabilities-native.json;fan-out/camera-reconnect.json,eight/ten module profiles registered on two worlds; all feature switches and packaging acceptance incomplete
+02,PARTIAL,fan-out/capabilities-native.json;fan-out/camera-reconnect.json;03-control-platform/doc/registration-results.md,eight/ten module profiles registered on two worlds; all feature switches and packaging acceptance incomplete
 03,PASS,02-minecraft-runtime/doc/identity-results.md,03.1-03.3 revival lives unique human births and six-species native type mappings passed
 04,PASS,fan-out/checkpoint-crash-result.json;fan-out/checkpoint-world-a-isolation.json;03-control-platform/doc/reconnect.md;03-control-platform/doc/lifecycle.md,04.1-04.3 two READY worlds attach third logical provision concurrent CLI/API start stop/restart and B isolation passed within two-JVM scope
-05,PARTIAL,fan-out/capabilities-native.json;fan-out/broadcast-native.json,storage activation and dual-world broadcasts verified; other feature activation and full job isolation incomplete
+05,PARTIAL,fan-out/capabilities-native.json;fan-out/broadcast-native.json;03-control-platform/doc/registration-results.md,storage activation and dual-world broadcasts verified; other feature activation and full job isolation incomplete
 06,PARTIAL,03-control-platform/doc/transport-results.md;fan-out/stream-limit-result.json,06.1 and 06.3 native ports/TLS WorldLink HTTPS/MCP/SSE routing passed; 06.2 LAN awaits second configured host
 07,PASS,05-mcp-gateway/doc/control-results.md,07.1-07.3 real MCP move/revival session events RL handoff old-lease rejection and 100-tick neutral physics passed
 08,PARTIAL,fan-out/mcp-generated-capabilities.json;fan-out/play-actions.json;fan-out/native-keyboard-events.json;fan-out/native-human-handoff.json;fan-out/act-switch-results.json,six controller sources full capability/config schemas and world-specific runtime switches incomplete

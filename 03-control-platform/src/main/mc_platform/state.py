@@ -1,4 +1,5 @@
 import asyncio
+from copy import deepcopy
 from dataclasses import dataclass, field
 from mc_contracts.errors import DomainError
 from collections import deque
@@ -51,7 +52,7 @@ class Registry:
         self.event_counter = self.counter.take()
         event = dict(event_id=str(self.event_counter), world_uuid=w.world_uuid,
                      incarnation=w.incarnation, episode_id=payload.get("episode_id",w.info.get("episode_id")),
-                     tick=payload.get("tick",w.info.get("tick",0)), event_type=kind, payload=payload)
+                     tick=payload.get("tick",w.info.get("tick",0)), event_type=kind, payload=deepcopy(payload))
         self.events.append(event)
         return event
 

@@ -19,9 +19,16 @@ def owned(state):
         return None
 
 
-def stop(p):
+def stop(p,preserve_detached=False):
     if p:
         children = p.children(recursive=True)
+        if preserve_detached:
+            selected=[]
+            for child in children:
+                try:
+                    if os.getpgid(child.pid)==p.pid:selected.append(child)
+                except ProcessLookupError:pass
+            children=selected
         os.killpg(p.pid, signal.SIGTERM)
         try:
             p.wait(12)
@@ -43,6 +50,7 @@ def main():
     parser.add_argument("--stop", action="store_true")
     parser.add_argument("--status", action="store_true")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument('--preserve-detached',action='store_true')
     parser.add_argument("--context", choices=["uat", "train"], default="")
     args = parser.parse_args()
     data = args.app / "data"
@@ -52,7 +60,7 @@ def main():
     state = data / "process.json"
     p = owned(state)
     if args.stop:
-        stop(p)
+        stop(p,args.preserve_detached)
         state.unlink(missing_ok=True)
         print("STOPPED")
         return
