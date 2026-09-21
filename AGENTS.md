@@ -11,3 +11,9 @@ EN: Other AI agents may test websites on another screen. Preserve their processe
 繁體：其他AI可能在另一螢幕測試網站；不得干擾其程序、瀏覽器工作及視窗內容。使用者准許本專案Minecraft GUI接管滑鼠與鍵盤，其他AI不使用滑鼠；操作只限專案所屬程序及視窗。
 
 简体：其他AI可能在另一屏幕测试网站；不得干扰其进程、浏览器工作及窗口内容。用户允许本项目Minecraft GUI接管鼠标与键盘，其他AI不使用鼠标；操作仅限项目所属进程及窗口。
+
+EN: Complete features before stress testing. Do not run CPU or memory monitoring until all features are complete. Swap I/O is acceptable. Test frames, but pixel-perfect accuracy is not required; preserve frame identity and readiness checks.
+
+繁體：功能全部完成後才壓測及監測CPU／記憶體。接受swap I/O；仍須測試影格，不要求像素百分百精確，但保留影格身份及就緒檢查。
+
+简体：功能全部完成后才压测及监测CPU／内存。接受swap I/O；仍须测试影格，不要求像素百分百精确，但保留影格身份及就绪检查。
