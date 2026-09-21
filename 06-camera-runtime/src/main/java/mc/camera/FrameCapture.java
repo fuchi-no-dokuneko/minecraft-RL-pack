@@ -22,6 +22,7 @@ public final class FrameCapture {
             ready.addProperty("capture_duration_ns",System.nanoTime()-ClientFence.received);
             ready.addProperty("readback_encode_ns",System.nanoTime()-captureStart);
             ready.addProperty("captured_ns",System.nanoTime());
+            ready.addProperty("rendered_dimension",ClientDimension.current(client));
             ready.addProperty("source_width",image.getWidth());ready.addProperty("source_height",image.getHeight());
             Files.writeString(folder.resolve(id+".json.part"),ready.toString());
             Files.move(folder.resolve(id+".json.part"),folder.resolve(id+".json"),StandardCopyOption.REPLACE_EXISTING);

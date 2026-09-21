@@ -3,11 +3,18 @@ from pathlib import Path
 from live_session import LiveWorld
 
 
+def optional_fields(value):
+    if isinstance(value,dict):
+        return {k:optional_fields(v) for k,v in value.items() if v is not None}
+    if isinstance(value,list):return [optional_fields(v) for v in value]
+    return value
+
+
 def comparable(view):
-    out={k:view.get(k) for k in ('world_uuid','incarnation','episode_id','tick','camera','camera_pose')}
+    out={k:view.get(k) for k in ('world_uuid','incarnation','episode_id','tick','dimension_id','camera','camera_pose')}
     # RPC omits optional null fields; the native payload preserves them.
     out['actors']=[dict(a,vehicle_uuid=a.get('vehicle_uuid')) for a in view.get('actors',[])]
-    return out
+    return optional_fields(out)
 
 
 class CameraWorld(LiveWorld):

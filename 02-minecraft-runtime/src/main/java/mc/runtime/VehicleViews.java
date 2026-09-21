@@ -7,7 +7,8 @@ import java.util.*;
 public final class VehicleViews {
     public static void attach(Core c,JsonObject view) {
         var vehicles=new JsonArray();var riders=new JsonArray();var seen=new HashSet<Integer>();
-        for(var a:c.actors.all.values())if(a.entity.isAlive()) {
+        for(var a:c.actors.all.values())if(a.entity.isAlive()&&
+            a.entity.getWorld().getRegistryKey().getValue().toString().equals(view.get("dimension_id").getAsString())) {
             Entity e=a.entity;
             riders.add(Events.fields("entity_id",e.getId(),"entity_uuid",e.getUuidAsString(),
                 "vehicle_uuid",e.hasVehicle()?e.getVehicle().getUuidAsString():""));

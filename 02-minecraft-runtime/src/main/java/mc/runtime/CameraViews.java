@@ -17,19 +17,23 @@ public final class CameraViews {
             for(String k:new String[]{"skills","inventory","player_screen","patrol"})target.remove(k);
             actors.add(target);
         }
-        var border=c.server.getOverworld().getWorldBorder();var bounds=new JsonArray();
+        var world=CameraWorld.resolve(c,camera);
+        out.addProperty("dimension_id",world.getRegistryKey().getValue().toString());
+        var border=world.getWorldBorder();var bounds=new JsonArray();
         for(double n:new double[]{border.getBoundWest(),border.getBoundNorth(),border.getBoundEast(),border.getBoundSouth()})bounds.add(n);
-        out.add("actors",actors);out.add("required_chunks",Readiness.chunks());
+        var pose=CameraGeometry.resolve(camera,target,bounds);var chunks=CameraWorld.chunks(c,world,pose);
+        out.add("actors",actors);out.add("required_chunks",chunks);
+        if(!CameraWorld.ready(world,chunks))out.addProperty("code","OBSERVATION_UNAVAILABLE");
         var appearance=new JsonArray();
-        for(var a:c.actors.all.values())if(a.entity instanceof HumanPlayer)
+        for(var a:c.actors.all.values())if(a.entity instanceof HumanPlayer&&a.entity.getWorld()==world)
             appearance.add(Events.fields("actor_uuid",a.id,"entity_uuid",a.entity.getUuidAsString(),
                 "entity_id",a.entity.getId(),"entity_age",a.entity.age,"species",a.species,
                 "limb_animation",ActorAnimation.read(a.entity)));
         out.add("appearance_actors",appearance);
-        out.add("render_state",RenderState.read(c));
+        out.add("render_state",RenderState.read(world));
         VehicleViews.attach(c,out);
         SoulViews.attach(c,out);
         TntViews.attach(c,out);
-        out.add("camera_pose",CameraGeometry.resolve(camera,target,bounds));return out;
+        out.add("camera_pose",pose);return out;
     }
 }

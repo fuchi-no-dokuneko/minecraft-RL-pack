@@ -16,7 +16,7 @@ class ResourceWorld(FrameWorld):
         while time.monotonic()<deadline:
             if path.exists():
                 actual=json.loads(path.read_text())
-                if comparable(actual)==comparable(expected):
+                if actual.get('available') and actual.get('rendered_ns') and comparable(actual)==comparable(expected):
                     assert actual['rendered_ns']>actual['resource_ready_ns']>0
                     return actual
             time.sleep(.1)

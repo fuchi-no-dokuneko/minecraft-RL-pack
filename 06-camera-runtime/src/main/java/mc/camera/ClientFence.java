@@ -26,6 +26,7 @@ public final class ClientFence {
     public static boolean apply(MinecraftClient c) {
         applied=false;
         if(pending==null||c.world==null||c.currentScreen!=null||c.getOverlay()!=null)return false;
+        if(!ClientDimension.matches(c,pending))return false;
         ViewEpoch.apply(c,pending);
         if(!ResourcePacks.ready(c,pending.get("resource_pack_id").getAsString())) {
             if(!ResourcePacks.failure.isEmpty())FrameFailure.write(ResourcePacks.failure);

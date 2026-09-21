@@ -23,6 +23,7 @@ public final class LiveView {
         if(ClientFence.pending!=null||latest==null||c.world==null)return;
         ViewEpoch.apply(c,latest);
         if(!latest.get("code").getAsString().equals("OK")){ViewStatus.unavailable(latest);return;}
+        if(!ClientDimension.matches(c,latest)){written=-1;ViewStatus.unavailable(latest,"Loading target world");return;}
         if(c.currentScreen!=null||c.getOverlay()!=null)return;
         if(!ResourcePacks.ready(c,latest.getAsJsonObject("camera").get("resource_pack_id").getAsString()))return;
         for(var item:latest.getAsJsonArray("required_chunks")) {
@@ -39,6 +40,7 @@ public final class LiveView {
         var camera=c.gameRenderer.getCamera();var p=camera.getPos();
         state.add("rendered_pose",mc.visual.CameraGeometry.pose(p.x,p.y,p.z,camera.getYaw(),camera.getPitch(),CameraMod.pose.get("fov").getAsDouble()));
         state.addProperty("rendered_ns",System.nanoTime());
+        state.addProperty("rendered_dimension",ClientDimension.current(c));
         state.addProperty("resource_ready_ns",ResourcePacks.readyNs);
         state.add("particle_reset",ViewEpoch.reset.deepCopy());
         state.addProperty("available",true);

@@ -22,22 +22,21 @@ public final class FrameSignals {
         if(!args.has("observation"))return;
         var wanted=args.getAsJsonObject("observation");if(!wanted.has("rgb")||!wanted.get("rgb").getAsBoolean())return;
         var camera=c.cameras.resolve(wanted);
+        var view=CameraViews.build(c,camera);var world=CameraWorld.resolve(c,camera);
+        if(!view.get("code").getAsString().equals("OK"))return;
         var s=result.getAsJsonObject("observation");
         var fence=Events.fields("world_uuid",c.worldId,"incarnation",c.incarnation,"episode_id",c.episode,
             "tick",c.clock.tick,"snapshot_id",s.get("snapshot_id"),"frame_id",UUID.randomUUID().toString(),
             "camera_id",camera.get("camera_id"),"resource_pack_id",camera.has("resource_pack_id")?camera.get("resource_pack_id").getAsString():"vanilla");
-        result.add("frame_fence",fence.deepCopy());fence.add("camera",camera);fence.add("actors",s.get("actors"));
-        fence.add("render_state",s.get("render_state"));
-        VehicleViews.attach(c,fence);
-        SoulViews.attach(c,fence);
-        TntViews.attach(c,fence);
-        fence.add("camera_pose",CameraViews.build(c,camera).get("camera_pose"));
-        fence.add("required_chunks",Readiness.chunks());
-        FrameChunks.flush(c);
+        fence.add("dimension_id",view.get("dimension_id"));result.add("frame_fence",fence.deepCopy());
+        fence.add("camera",camera);fence.add("actors",CameraWorld.actors(c,world));
+        for(String key:List.of("render_state","vehicles","riders","soul_orbs","tnt_entities","camera_pose","required_chunks"))fence.add(key,view.get(key));
+        var audience=new ArrayList<net.minecraft.server.network.ServerPlayerEntity>();
         for(var player:c.server.getPlayerManager().getPlayerList())
-            if(player.getCommandTags().contains("mc_observer")&&ServerPlayNetworking.canSend(player,FencePayload.ID))
-            {
-                ServerPlayNetworking.send(player,new FencePayload(fence.toString()));
+            if(CameraAudience.accepts(player,camera)&&ServerPlayNetworking.canSend(player,FencePayload.ID)) {
+                CameraAudience.move(player,world,view.getAsJsonObject("camera_pose"));audience.add(player);
             }
+        FrameChunks.flush(c,world,view.getAsJsonArray("required_chunks"),audience);
+        for(var player:audience)ServerPlayNetworking.send(player,new FencePayload(fence.toString()));
     }
 }

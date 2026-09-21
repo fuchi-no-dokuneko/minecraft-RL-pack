@@ -35,10 +35,16 @@ public final class CameraService {
         boolean force=lastTick<0||!episode.equals(core.episode)||viewers!=players.size();
         if(!force&&lastTick==core.clock.tick)return;
         lastTick=core.clock.tick;episode=core.episode;viewers=players.size();
+        boolean pending=false;
         for(var config:cameras.values()) {
             if(!force&&lastTick%config.get("sample_interval_ticks").getAsInt()!=0)continue;
             var view=CameraViews.build(core,config);view.addProperty("view_seq",++sequence);
-            for(var player:players)ServerPlayNetworking.send(player,new ViewPayload(view.toString()));
+            boolean ready=view.get("code").getAsString().equals("OK");pending|=!ready;
+            for(var player:players)if(CameraAudience.accepts(player,config)) {
+                if(ready)CameraAudience.move(player,CameraWorld.resolve(core,config),view.getAsJsonObject("camera_pose"));
+                ServerPlayNetworking.send(player,new ViewPayload(view.toString()));
+            }
         }
+        if(pending)lastTick=-1;
     }
 }

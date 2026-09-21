@@ -8,9 +8,13 @@ public final class ViewStatus {
     static JsonObject failure;
     public static void clear(){failure=null;}
     public static void unavailable(JsonObject view) {
+        unavailable(view,"");
+    }
+    public static void unavailable(JsonObject view,String reason) {
         LiveView.shown=null;
         if(failure==view)return;
         var state=view.deepCopy();state.addProperty("available",false);
+        if(!reason.isEmpty()){state.addProperty("code","OBSERVATION_UNAVAILABLE");state.addProperty("reason",reason);}
         state.add("particle_reset",ViewEpoch.reset.deepCopy());
         if(ViewFile.write(state))failure=view;
     }

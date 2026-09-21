@@ -1,8 +1,8 @@
-import json,subprocess,time
+import json,subprocess,time,sys
 from pathlib import Path
 from camera_fixture import CameraWorld
 
-t=CameraWorld('a','camera-revival-native');views=[]
+t=CameraWorld(sys.argv[1] if len(sys.argv)>1 else 'a','camera-revival-native');views=[]
 sword=dict(item_id='minecraft:diamond_sword',count=1)
 def capture(label):
     path=f'/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules/camera-{label}.png'

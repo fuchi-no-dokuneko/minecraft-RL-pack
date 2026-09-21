@@ -80,7 +80,14 @@
         "minimum": 1
       },
       "resource_pack_id": {
-        "enum": ["vanilla", "training"]
+        "enum": [
+          "vanilla",
+          "training"
+        ]
+      },
+      "dimension_id": {
+        "type": "string",
+        "description": "Dimension for fixed or free cameras; actor cameras follow the actor."
       }
     },
     "required": [

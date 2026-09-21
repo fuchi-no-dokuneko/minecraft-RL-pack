@@ -1,11 +1,11 @@
-import base64,json
+import base64,json,sys
 from pathlib import Path
 from PIL import Image
 from camera_fixture import CameraWorld
 
 views=[]
 for species in ['witch_r','human_r','human_s']:
-    t=CameraWorld('a',f'camera-{species}-native')
+    t=CameraWorld(sys.argv[1] if len(sys.argv)>1 else 'a',f'camera-{species}-native')
     try:
         t.call('Reset',dict(scene='gameplay',actors=[dict(key=species,species=species,x=.5,z=-12.5,yaw=0)],config=dict(day_minutes=600)))
         t.call('SetConfig',dict(mode='SPRINT'))

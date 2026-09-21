@@ -23,6 +23,7 @@ public final class CameraConfig {
             if(!camera.has("actor_uuid"))camera.addProperty("actor_uuid",c.actors.all.values().iterator().next().id);
         }
         if(camera.has("actor_uuid"))c.actors.require(camera.get("actor_uuid").getAsString());
+        if(camera.has("dimension_id"))Dimensions.world(c,camera.get("dimension_id").getAsString());
         if(camera.has("fov"))fov(camera.get("fov"));
         if(camera.has("offset")) {
             var a=camera.getAsJsonArray("offset");if(a.size()!=3)bad();for(var n:a)finite(n);

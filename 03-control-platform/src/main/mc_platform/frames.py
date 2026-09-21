@@ -5,7 +5,7 @@ from collections import OrderedDict
 from uuid import UUID
 from mc_contracts.errors import DomainError
 
-KEYS=("world_uuid","incarnation","episode_id","tick","snapshot_id","frame_id","camera_id","resource_pack_id")
+KEYS=("world_uuid","incarnation","episode_id","tick","snapshot_id","frame_id","camera_id","resource_pack_id","dimension_id")
 
 
 class Frames:
@@ -47,6 +47,7 @@ class Frames:
             if time.monotonic()-created>5 or any(frame[k]!=fence[k] for k in KEYS):
                 raise ValueError("stale or mismatched frame")
             if frame.get('code')=='OBSERVATION_UNAVAILABLE':raise ValueError(frame['reason'])
+            if frame.get('rendered_dimension')!=fence['dimension_id']:raise ValueError('wrong rendered dimension')
             return dict(result,frame=frame,sampling="accept")
         except (TimeoutError,ValueError) as error:
             return dict(result,code="OBSERVATION_UNAVAILABLE",sampling="discard",reason=str(error) or "render timeout")
