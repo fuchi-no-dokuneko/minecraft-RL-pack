@@ -1,0 +1,309 @@
+---20:57---雙世界監察原型
+type: success-test
+Current status: 真實 HTTPS 監察頁切換兩個已登記世界，原生客戶端登入並顯示女巫。
+Evidence: fan-out/webui-world-0.png、webui-world-1.png、native-detail-prototype.png。
+Elapsed minutes: 54.7（本次接續累計）。
+Issues: 原生畫面尚非 FrameReady；玩法及完整驗收未通過。
+---
+
+MC-010 milestone：原生影格同步與圖片模型更新
+六靜態鏡頭及凍結Observe實測通過；第一人稱自身模型遮擋已修正。
+CNN使用真實RGB更新並載入，策略達標與千張投影仍未驗收。
+精選證據本地保存至2026-09-16-rgb-proof；未上傳外部服務。
+
+2026-09-16 城堡策略里程碑：十萬轉移後載入20/20，另一世界新版模組亦20/20。
+PPO及自訂模型更新載入通過；出生百次、購買及交易失敗零扣款通過。
+最新提交412893f，兩世界READY，原生女巫GUI全身清楚；47项完整驗收仍未完成。
+精選證據僅保存本地2026-09-16-castle-policy，未上傳外部服務。
+---00:28---雙世界物種地圖操作
+milestone-type : success-test
+Time used (min) : 3
+有視窗瀏覽器選擇兩世界與三图層，檢視原生資料城堡及六物種分色；1024/2048顯示分數相等。
+原生Minecraft全螢幕女巫全身及帽子清楚，證據已保存，未對外上傳。
+---
+---01:20---原生人類巡邏示範
+milestone-type : success-test
+Time used (min) : 9
+左屏原生Minecraft全螢幕，三個FrameReady對應時點截圖已檢视人物全身與清楚前景。
+證據：fan-out/patrol-gui；場景回到PLAY，右屏使用者終端保持原狀。
+---
+---01:39---原生鏡頭重連復原
+milestone-type : success-test
+Time used (min) : 2
+同一客戶端程序重連重啟的A世界，原生全螢幕巡邏畫面恢復並已檢視；B推進100tick。
+證據：fan-out/camera-reconnect.json及native-reconnected.png。
+---
+
+---02:13---原生死亡復活鏡頭
+milestone-type : success-test
+Time used (min) : 28
+已在原生全螢幕檢視女巫存活、死亡及復活畫面，生命次數一至二，角色及鏡頭身份保持一致。
+三角色六視角、移動追蹤及 MCP 鏡頭工具通過；原生畫面與實際姿態紀錄存於 fan-out/camera-*。
+觀察端一致性與完整圖片驗收仍未完成。
+---
+
+---03:35---原生千張影格與貼圖
+milestone-type : success-test
+Time used (min) : 37
+千張活塞標靶最大偏差零點八四像素；三類貼圖及雙渲染上下文隔離通過。
+已檢視原生影格與桌面，左側全螢幕人物清楚完整，右側監察終端保留；失敗轉移未加入經驗池。
+本機證據：AI-agent-media/milestone/minecraft-seven-modules/2026-09-17-frame-sync；未上傳。
+---
+
+---04:23---原生角色鍵鼠接管
+milestone-type : success-test
+Time used (min) : 43
+原生GUI女巫移動瞄準投藥、人類攻擊跳躍TNT及控制交接通過。
+已目視檢查全螢幕選單與清楚巡邏畫面，右方btop保留。
+證據：本機milestone/minecraft-seven-modules/2026-09-17-native-controls，未上傳。
+---
+
+---05:07---監察設定與事件重連
+milestone-type : success-test
+Time used (min) : 17
+原生瀏覽器雙世界資料、成就分頁、設定及控制衝突通過。
+離線四筆事件補回、過期游標改用快照，2048與1024地圖回歸通過。
+已檢視完整頁面與視窗截圖；結束後左側原生遊戲及右側btop保留。
+---
+
+---05:14---平台重啟事件接續
+milestone-type : success-test
+Time used (min) : 7
+兩次平台重啟的原生瀏覽器快照接續通過，兩個Minecraft世界未重啟。
+持久計數重啟的游標9至10008；已檢視恢復頁面與原生遊戲截圖。
+有效控制會話恢復仍未完成，不列入本次通過範圍。
+---
+
+---06:20---雙世界結構化容量
+milestone-type : success-benchmark
+Time used (min) : 35
+五分鐘暖機、三十分鐘量測通過設定工程門檻；A有原生觀察端，B無，均單一女巫。
+兩服每秒46.57及47.48筆，RAM峰值72.62%，swap及OOM增量零；不含模型及RGB容量。
+本機證據：/mnt/agnet/AI-agent-media/milestone/minecraft-seven-modules/2026-09-17-capacity
+---
+
+---06:37---原生背包合成装備
+milestone-type: success-test
+Time used (min): 2
+原生Minecraft滑鼠合成TNT炮、裝備與卸下胸甲，凍結點擊不推進世界，F7逐項提交。
+截圖已目視核對；fan-out/native-inventory-results.json及native-inventory-crafting.png。
+---
+
+---07:28---女巫原生飲用與玩法
+milestone-type : success-test
+Time used (min) : 11
+原生API/MCP十一案例修正後通過；GUI R鍵治療及F7凍結步進通過。
+已檢查女巫飲藥清晰截圖，完整原版對照仍待完成。
+證據：/mnt/agnet/AI-agent-media/milestone/minecraft-seven-modules/20260917-0728-native-witch-drinking.png
+---
+
+---08:08---內建女巫與角色重放
+milestone-type : success-test
+Time used (min) : 37
+選藥資格、投藥回歸及三次百tick角色與投射物重放通過。
+原生GUI自主召喚已目視確認，鏡頭與投射物清楚；完整世界對照仍待完成。
+證據：/mnt/agnet/AI-agent-media/milestone/minecraft-seven-modules/20260917-0808-builtin-witch.png
+---
+
+---08:57---原生傷害帳本監察
+milestone-type : success-test
+Time used (min) : 22
+六個原生傷害案例及藥水回歸通過；MCP與瀏覽器分頁同為24筆、94.464111328125扣血。
+瀏覽器表格與世界tick核對，PC截圖已目視確認；持續效果來源及持久化未標通過。
+---
+
+---09:34---原生儲物鍵鼠驗收
+milestone-type : success-test
+Time used (min) : 14
+實機鍵鼠通過分頁、存取、競爭及控制交接；PLAY單擊於tick38產生一次蘋果交易。
+修正後截圖已目視確認清晰，native-storage-final.png保留遊戲與btop；證據native-storage-result/play/handoff.json。
+---
+
+---10:03---人物原生畫面一致
+milestone-type : success-test
+Time used (min) : 24
+原生Minecraft取得10張RGB，三次重置、凍結等待及走路等待的重複圖皆0像素差異。
+影格及PC截圖已目視核對，人物清晰且保留走路姿態；證據human-appearance-final.json及human-animation-final.png。
+---
+
+---13:12---原生紅石與效果證據
+milestone-type : research-success
+source of trust : 專案原生伺服器逐tick資料、原版位元碼與持續效果重啟紀錄
+九組红石比較及持續效果來源重載通過，結果與現存展示截圖存入本地milestone。
+截圖僅確認展示存在，未作CLI測試的GUI成功宣稱；千tick全系統重播待修正。
+---
+
+---14:22---觀察隔離與距離原生驗證
+milestone-type: research-success
+source of trust: fan-out原生請求、三轮600tick事件快照、取圖及距離實測。
+觀察端開關、會話交接與三維距離通過；千tick尋路FAIL保留。
+本地里程碑：20260917-1422-observer-distance；桌面只證明既有GUI保留，未新增GUI操作通過宣稱。
+---
+
+---14:42---動態鳥瞰圖瀏覽器驗收
+milestone-type: success-test
+Time used (min): 1
+原生B世界三階段、三圖層及兩尺寸共18圖，116像素、同格分色、分數及快照一致。
+已檢視瀏覽器與完整地圖；A原生角色狀態不變，測試瀏覽器已關閉。
+本地里程碑：20260917-1442-dynamic-map；未外部上傳。
+---
+
+---15:40---原生自由鏡頭驗收
+milestone-type : success-test
+Time used (min) : 18
+持角色租約及純觀察的移動升降轉向、F7隔離及返回通過；tick0與角色資源事件不變。
+已檢視兩角色完整入鏡截圖，連同千tick重播結果存於20260917-1540-tick-free-camera，未外傳。
+---
+
+---16:03---原生配方GUI
+milestone-type : success-test
+Time used (min) : 15
+人類R經E背包、配方圖示及F7完成單份與全量木板、TNT炮，物品與消耗一致。
+fan-out/native-recipes-result.json與已檢視native-recipe-book.png；完整原版配方書尚未覆蓋。
+---
+
+---16:34---原生滑鼠騎乘
+milestone-type : success-test
+Time used (min) : 14
+原生Minecraft右鍵與F7上船、Shift與F7下船通過；凍結按鍵不推進，完整船身乘客截圖已檢視。
+fan-out/native-boat-result.json及native-boat-mounted.png；駕駛仍未接入。
+---
+
+---17:06---原生船駕駛影格同步
+milestone-type : success-test
+Time used (min) : 15
+WASD與F9原生GUI上船行駛轉向下船通過；截圖已檢視，乘客與船一致。
+四張256RGB位置與關係符合伺服器，兩組凍結圖像逐像素相等。
+證據：fan-out/mc069-validation.json及native-steering-result.json。
+---
+
+---17:27---原生水域氧氣操作
+milestone-type : success-test
+Time used (min) : 5
+F9與Space原生GUI驗證氧氣200、溺水氧氣0及上浮回復300，凍結輸入未推進。
+已檢視水下與水面截圖，鏡頭位於槽內避免玻璃遮擋角色。
+證據：fan-out/native-water-result.json及mc071-validation.json。
+---
+
+---17:48---原生釣鱼鍵鼠閉環
+milestone-type : success-test
+Time used (min) : 18
+右鍵與F7拋竿收竿、F9等待咬鉤及掉落通過；凍結等待不推進。
+已檢視水下近距離浮標截圖，鏡頭至目標不穿水面或地形；釣魚重播仍待驗。
+證據：fan-out/native-fishing-result.json與mc072-validation.json。
+---
+
+---18:24---原生城堡終止回饋
+milestone-type : success-test
+Time used (min) : 8
+原生滑鼠與F7/F9使活塞推入骷髏，tick3終止並顯示SUCCESS及20.01；再次步進拒絕且增量零。
+已檢視native-castle-success.png，全身清楚且鏡頭射線不穿側牆與活塞。
+證據：fan-out/native-castle-goal-result.json及mc076-validation.json。
+---
+
+---19:05---復活與重置鏡頭
+milestone-type : success-test
+Time used (min) : 15
+四物種原生全身近鏡已檢視，舊屍體重疊消失；Reset不可用提示與F6恢復經GUI操作通過。
+粒子108變零、恢復仍tick0；fan-out/mc079-validation.json保存六張圖像路徑及RGB回歸。
+---
+
+---19:38---原生配方搜尋分類
+milestone-type : success-test
+Time used (min) : 17
+原生鍵鼠搜尋、五種分類、可合成篩選、木板與TNT炮合成通過；四張GUI截圖已檢視。
+fan-out/mc083-validation.json保存結果、畫面路徑及接口與單次全量合成回歸。
+---
+
+---20:40---原生靈魂石影像流程
+milestone-type: success-test
+Time used (min): 35
+API驅動原生Minecraft水道總覽及近照，四張GUI截圖已檢視；四張RGB的模型投影誤差最多1.133像素。
+球體凍結像素與身份映射通過，完整水面影格一致性另列缺口。
+證據：fan-out/mc086-validation.json及20260917-2037-recipes-spawn-death-souls本地里程碑。
+---
+
+---09:35---原生熔爐鍵鼠流程
+milestone-type: success-test
+Time used (min): 13
+原生Minecraft鍵鼠開爐、配方篩選、填料、加煤及取出鐵錠完成；半程與成品畫面已目視核對。
+證據：fan-out/mc087-validation.json；高爐與煙燻爐另外使用原生API測試，無完整玩家能力宣稱。
+---
+
+---10:18---原生靈魂石交易閉環
+milestone-type: success-test
+Time used (min): 14
+鍵鼠完成出生、購買、錯誤拒絕及重置後neutral步進；兩張原生畫面已檢視。
+證據：fan-out/mc090-validation.json及native-economy-result.json；需求20通過，完整玩家模板另計。
+---
+
+---13:33---原生玩家生活功能
+milestone-type: success-test
+Time used (min): 65
+原生鍵鼠附魔、釀造及睡眠離床通過，六張GUI圖已檢視；三次經驗重放修正通過。
+證據：fan-out/resume-milestone-4.json；24項完整通過，玩家矩陣及專案仍未完成。
+---
+
+---14:33---原生交易與滑翔
+milestone-type: success-test
+Time used (min): 30
+鍵鼠選取商人配方、交易取貨及Space起跳滑翔通過；四张原生圖已檢視。
+證據：fan-out/resume-milestone-5.json；24項完整通過，TNT區塊回歸修正中。
+---
+
+---16:45---巡邏弓弩原生畫面
+milestone-type : success-test
+Time used (min) : 23
+原生S弓弩各耗一箭命中，固定鏡頭已完整顯示射手與目標；两張GUI圖已檢視。
+證據：fan-out/patrol-archery-view.json；MC111提交6bbdd81。
+---
+
+---17:19---原生維度鏡頭
+milestone-type : success-test
+Time used (min) : 24
+原生人類進地獄後，GUI及RGB對應tick100；雙鏡頭維度隔離，tick223返回。
+已檢視地獄及復活截圖；證據fan-out/mc114-validation.json，完整觀察隔離另驗。
+---
+---19:29---原生監察鏡頭控制
+milestone-type : success-test
+Time used (min) : 12
+兩原生世界交接、生成設定及18鏡頭通過；千張RGB投影最大誤差0.8375像素。
+證據：fan-out/mc122-validation.json；容量結果另列FAIL。
+---
+
+---19:35---監察欄位事件驗收
+milestone-type : success-test
+Time used (min) : 5
+兩原生世界118欄位及交易成就傷害ID實測相等，需求41通過。
+證據：fan-out/mc123-validation.json及monitor-contract-web.png。
+---
+
+
+---20:28---單世界RGB容量量測
+milestone-type : success-benchmark
+Time used (min) : 35
+原生24271張，13.484次/秒，p95 87.57ms，影格錯誤零。
+容量门檻FAIL：全機swap增加1551663104位元組；結果及限制保存，未宣稱容量通過。
+---
+
+---21:29---三來源原生復活驗證
+milestone-type: success-test
+Time used (min): 10
+原生GUI鍵鼠完成受阻與成功復活，Gym及MCP重放實際向量，事件與結果相等；畫面已檢視。
+證據：fan-out/revive-source-parity-result.json及mc131-native-revive-parity截圖。
+---
+
+---23:00---MC135至137
+Elapsed minutes: 69
+Current status: 地獄即時及重載Reset、百次主世界及一次重建通過；四組容量依新swap標準通過。
+Evidence: 原生F2畫面已檢視，只含Minecraft；18項精選資料本機保存。
+Issues: 持續故障負載測試中；完整玩家及C4仍未完成；未外傳。
+---
+
+---00:00---MCP回圖及原生重置
+milestone-type: success-test
+Time used (min): 60
+原生鍵鼠六來源復活及MCP三角色PNG回傳通過，畫面已檢視。
+卸載實體Reset缺陷修正，同回合乾淨重啟保留物品身份。
+僅本機整理15個檔案，來源與目的見fan-out/resume-milestone-14.json；未上傳。
+---

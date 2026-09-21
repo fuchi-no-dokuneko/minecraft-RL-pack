@@ -9,13 +9,28 @@ import net.minecraft.world.World;
 public final class TerrainReset {
     private final Core core;
     private final Map<String,TerrainCell> cells=new LinkedHashMap<>();
+    final TerrainSchedules schedules;
     boolean restoring;
-    public TerrainReset(Core core) {this.core=core;}
+    public TerrainReset(Core core) {this.core=core;schedules=new TerrainSchedules(core);}
+    static boolean outside(ServerWorld world,BlockPos pos) {
+        return world.getRegistryKey()!=World.OVERWORLD||pos.getX()< -16||pos.getX()>=16
+            ||pos.getZ()< -16||pos.getZ()>=16||pos.getY()<58;
+    }
+    public static void container(net.minecraft.block.entity.BlockEntity entity) {
+        if(!(entity.getWorld() instanceof ServerWorld world))return;
+        var c=RuntimeMod.active;
+        if(c==null||!c.ready||c.terrain.restoring)return;
+        var pos=entity.getPos();capture(world,pos);
+        for(var direction:net.minecraft.util.math.Direction.values()) {
+            var adjacent=pos.offset(direction);
+            if(world.getChunkManager().isChunkLoaded(adjacent.getX()>>4,adjacent.getZ()>>4)
+                &&world.getBlockEntity(adjacent)!=null)capture(world,adjacent);
+        }
+    }
     public static void capture(ServerWorld world,BlockPos pos) {
         var c=RuntimeMod.active;
         if(c==null||!c.ready||c.terrain.restoring||world.getServer()!=c.server||!c.server.isOnThread())return;
-        if(world.getRegistryKey()==World.OVERWORLD&&pos.getX()>=-16&&pos.getX()<16
-            &&pos.getZ()>=-16&&pos.getZ()<16&&pos.getY()>=58)return;
+        if(!outside(world,pos))return;
         String key=world.getRegistryKey().getValue()+":"+pos.asLong();
         c.terrain.cells.computeIfAbsent(key,k->TerrainCell.capture(world,pos));
     }

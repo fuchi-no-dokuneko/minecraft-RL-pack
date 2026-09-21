@@ -1,0 +1,15 @@
+
+---00:02---自動容器夾具修正
+category: bug_discovery
+Current status: 首轮夾具區塊未開始模擬，尚不能判定容器還原功能。
+Issues: Nether強制載入票券尚未達到原生區塊tick就緒時已推進配額。
+修正：等待shouldTickBlocksInChunk，再採集基準並執行十tick；要求容器內容確有變化。
+首輪證據保留：fan-out/mc143-automation-unready/。
+---
+
+---00:10---自動容器重置缺陷
+category: bug_discovery
+Current status: 原生區塊完整就緒後已重現，待修正。
+Issues: 十tick熔爐煤4→3、燃燒進度1591；Reset保留煤3及進度1600。漏斗轉移未回復；初始五tick中繼器排程消失。
+前兩輪載入夾具缺陷保留；有效失敗：fan-out/mc143-automation-confirmed-failure/。
+---

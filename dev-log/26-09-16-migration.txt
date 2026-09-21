@@ -1,0 +1,107 @@
+---20:08---七模組接續
+category: migration
+Current status: 舊程式原樣移至 example-mvp，既有未提交資料保留。
+Apporch chosen: 新七模組共用合約，工具留在根目錄。
+Assumption made to chose this approch: 用戶已授權新實作及舊目錄唯讀。
+affect scope: 根目錄與七個新模組；舊程式不修改。
+---
+---20:32---初版建置
+category: devenv_change
+Current status: Fabric runtime、camera 與 TypeScript 建置通過。
+Issues: WorldLink 世界註冊尚未通過，正在加入診斷。
+Apporch chosen: 核心 Python 不安裝 PyTorch；MCP 與 RL 使用獨立環境。
+Assumption made to chose this approch: 按最新用戶修訂。
+affect scope: 01 至 07；舊原型保持不變。
+---
+---20:34---修復 WorldLink 打包
+category: bug_discovery
+Current status: Java Driver 出現 unix NameResolver transport 不支援錯誤。
+Apporch chosen: 合併 gRPC ServiceLoader 登記，Driver 使用明確 TCP 位址。
+Assumption made to chose this approch: fat JAR 的重複資源排除令登記遺失。
+affect scope: 02 runtime 的 Gradle 打包及連線。
+---
+---21:08---玩家程序內連線修復
+category: bug_discovery
+Current status: 真實玩家R/S建立成功；原版網絡flush假設有Netty通道而崩潰。
+Apporch chosen: 程序內輸入端自行處理flush及submit，不建立額外TCP端口。
+Assumption made to chose this approch: 角色的遊戲狀態仍由ServerPlayerEntity及原版世界更新處理。
+affect scope: 玩家適配器，完整能力矩陣仍待驗收。
+---
+
+MC-008 api_schema_change
+加入MCP重置、交接與釋放工具；真實女巫移動及新舊會話結果通過。
+玩家配額修正後，凍結位置不變且Step100各更新100次。
+證據：fan-out/mcp-handoff.json、human-prototype.json。
+完整玩法及玩家能力尚未驗收。
+
+MC-009 api_schema_change
+共用tick加入日夜、補給、死亡、復活、召喚、靈魂石及事件。
+修正外部怪物速度未沿用原版forward縮放；四起點路線20/20。
+四組原生玩法測試退出碼0；復活不恢復裝備。
+完整玩家能力、持久化與其他玩法仍未完成。
+
+MC-010 db_schema_change
+平台以SQLite保存request_id結果，避免記憶體淘汰後重複提交。
+Driver加入command_seq及256筆記憶體結果上限，SSE保留10000筆及過期快照。
+新增FrameFence與原生PNG讀回、RGB傳輸；正在實機驗證。
+鏡頭套件補上直接使用的httpx依賴。
+
+MC-010 bug_discovery
+首輪取圖因Fabric內建資源誤判而逾時；修正後讀回成功。
+像素檢視發現第一人稱自身模型遮擋；加入語義性排除並重測。
+六靜態視角與凍結Observe通過；有效RGB模型更新差值0.8266115。
+失敗資料保留於fan-out/pre-self-mask及before-builtin-pack-fix檔案。
+
+MC-011 refactor
+命令在完成模擬邊界提交，SPRINT跳過首次tick前的牆鐘等待。
+五秒凍結及Step1/10/100速度對照通過，玩家更新數等於配額。
+150次短測42.33轉移每秒，p95為34.6毫秒；未宣稱三十分鐘容量通過。
+證據：fan-out/clock-sprint-wake.log、tick-boundary-parity.json、structured-throughput-wake.json。
+
+MC-012 api_schema_change
+城堡訓練採表E十萬轉移設定，新增程序管理及每千步檢查點。
+訓練前、隨機及載入策略二十回合各自保存，尚未取得策略成功率。
+新版Gym千次真實步進與SB3檢查通過，後續回合種子覆蓋四起點。
+轉移記錄包含世界、回合、種子、動作及獎勵。
+
+MC-013 bug_discovery
+正式訓練前基準測試累積超過16MB，Nginx將WorldLink串流截斷。
+僅長連線gRPC路由取消累積body上限，HTTP單次請求仍限16MB。
+未知操作結果的actual_ticks改為null，清理錯誤不覆蓋原始失敗。
+首輪訓練尚未進入學習，失敗日誌保留。
+
+MC-013 bug_discovery
+連續18023次Observe、33555669位元組觀測資料通過，超越原16MB截斷點。
+全程同世界世代與回合、tick零，核心十五項測試通過。
+證據：fan-out/stream-limit-result.json、core-after-stream-fix.log。
+
+MC-014 api_schema_change
+新增同快照距離、最近物種及半開區域佔領接口，保留八份完成快照。
+玩家及四種怪物分開保存歷史格，Step開始值作新增格基準。
+3-4-5距離、2/100佔領、舊快照及空集合/死亡/維度錯誤實機通過。
+完整方塊與排程快照尚未完成；平台新讀取分類待訓練結束後重啟生效。
+
+MC-015 api_schema_change
+新增一格出生與購買方塊、共用交易服務、加權身體與装備抽樣、原版物品元件。
+一百次出生、三種投入門檻、重送、滿背包、餘額不足及批次預檢實機通過。
+出生位置衝突保留不同格，阻擋時零扣款；屬性超出原版範圍拒絕。
+手動方塊互動、共享儲物與持久化仍待實作。
+一次測試在舊程序停止前啟動，READY逾時紀錄保留，於新世代重新通過。
+
+MC-016 decision_make
+表E十萬真實轉移完成，DQN載入20/20，訓練前與隨機均0/20。
+同模型在另一世界及交易新版模組再次20/20。
+PPO及自訂REINFORCE各128筆更新、載入百次動作通過，未宣稱策略達標。
+47項進度分開記錄未實作與部分實測，尚未完成141條驗收。
+
+MC-017 bug_discovery
+平台剛啟動時立即測試會連線拒絕，客戶端新增等待指定世界世代READY。
+舊世代與暫時HTTP失聯的回歸案例通過，核心共十六項測試通過。
+程序status依PID存活回覆RUNNING/STOPPED，不再永遠顯示持久檔的STARTING。
+平台查詢更新已部署；匿名計分查詢與新版原生RGB取圖通過。
+---23:52---MC018共享儲物交易
+category: api_schema_change
+Current status: 原生並發取物、元件保留、開關、重置、萬筆分頁與重啟通過；單元16項通過。
+Issues: 一萬筆使用同一物品ID不同元件；人物完整背包持久化及原生介面未完成。
+affect scope: 遊戲經濟、共用Step與平台查詢；證據fan-out/storage-*.json。
+---

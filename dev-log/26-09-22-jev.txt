@@ -1,0 +1,34 @@
+---08:16---JEV01新增獨立模組
+category: api_schema_change
+Current status: 已記錄待實作；原工作暫停；本次未呼叫付費API。
+Issues: 缺少Jev決策接入及MCP每呼叫分類。
+Apporch chosen: 規劃08-jev-adapter；人類R／女巫R狀態→文字或JSON→Jev→共用MCP／ActorAction。
+Assumption made to chose this approch: Jev回傳預定選項；適配器組裝標準MCP呼叫，沿用會話、tick及動作驗證。
+affect scope: 新模組、共用合約及MCP；不修改example-mvp；提供者https://api.typesafe.ai/v1/systemone。
+---
+---08:16---JEV02呼叫分類
+category: api_schema_change
+Current status: 規劃每個遊戲工具必填call_type；JSON Schema enum及服務端校驗，拒絕未知或不符工具的分類。
+game_control：開始、等待、結束等遊戲／回合控制，使用共用生命週期服務。
+game_state_public：目前遊戲可公開的狀態。
+game_state_private：目前遊戲同隊可見狀態；回覆及送往Jev前過濾。
+game_act：目前遊戲的角色動作及結果；仍檢查能力與資源。
+game_other：已登記的其他遊戲工具，不能繞過私有資料或動作檢查。
+---
+---08:16---JEV03驗收及憑證
+category: decision_make
+Current status: 憑證已存/mnt/agnet/AI-agent-media/cred/minecraft-jev.env，權限0600；使用者稱一週後撤銷，不提交。
+Issues: 同隊規則待回覆；建議獨立team_id，不等同物種或R／S。
+Apporch chosen: 恢復後實測人類及女巫閉環、五分類、跨隊過濾、錯誤分類拒絕、請求與事件對應；等模型時凍結。
+Assumption made to chose this approch: few time暫定連續3次API失敗即停；DNS／TLS／連線不可達即停；記錄原因，不持續重試。
+affect scope: Jev功能測試；不執行壓測或CPU／記憶體監測；金鑰不送日誌、截圖或錯誤輸出。
+TODO for human: 確認同隊識別；文件https://docs.typesafe.ai/introduction/quickstart及https://docs.typesafe.ai/primitives/choice。
+---
+---08:16---JEV04分類標籤澄清
+category: decision_make
+Current status: 五種game_*是跨遊戲共用enum，每次MCP工具呼叫帶分類標籤。
+Issues: 取代JEV02／03的嚴格同隊過濾及team_id待確認提議。
+Apporch chosen: game_state_private表示同隊資訊；不新增嚴格隊伍隔離或權限系統。
+Assumption made to chose this approch: 標籤僅分類，不決定權限；既有控制會話與動作驗證保持有效。
+affect scope: 新Jev適配器及MCP分類；需求已清楚，實作仍暫停。
+---

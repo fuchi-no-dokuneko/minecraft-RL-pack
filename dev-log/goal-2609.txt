@@ -1,0 +1,69 @@
+---2609162008---
+YOU CAN start working on new 0-7 module , remember to commit suitable and follow <guide> ;  ``` the old testing can mv to example-mvp ( this new dir) no need ensure compatibility , command can run after path change. read only``` mean the current code in this dir turn to read only
+------
+
+---2609170208---
+slightly report current progress then continue
+------
+
+---2609210924---
+PLEASE RESUME YOUR WORK UNTIL GOAL FINISH
+------
+
+---2609212239---
+User decision: swap I/O is acceptable. Frame testing remains necessary; 100% pixel accuracy is not required. Retain measurements and stale/wrong-episode frame rejection.
+使用者決定：接受swap I/O；影格仍须實測，不要求百分之百像素精確。保留量測及舊回合影格拒絕。
+------
+
+---2609212245---
+User decision: other AI agents may use another screen for website tests. Never disturb unrelated processes, windows, browser sessions, display settings or input focus. Operate only project-owned Minecraft windows/processes. Avoid global input when another window owns focus; capture only the project window.
+使用者要求：其他AI可能使用另一螢幕測試網站；不得干擾其他程序、視窗、瀏覽器及焦點，GUI操作與取圖只限本專案。
+------
+
+---2609212246---
+Clarification supersedes the earlier focus restriction: user explicitly permits mouse and keyboard takeover for Minecraft GUI; other agents do not use the mouse. Preserve unrelated processes, website sessions and window contents. Target this project only.
+澄清：使用者明確准許接管滑鼠與鍵盤，其他AI不使用滑鼠；先前不搶焦點限制已被此授權取代。仍不得干擾其他程序、網站工作及視窗內容。
+------
+
+---2609212332---
+YOU CAN TAKE OVER MOUSE AND KEYBOARD< OTHER AGENT DO NOT USE MOUSE
+------
+
+---2609212334---
+is mcp + image is in plan? IS ALL FEATURE OK but just remain  the pressure test ?  DO pressure test at last!
+------
+
+---2609212337---
+also mark in memory, no need monitory memory and cpu etc before all feature complete
+------
+
+---2609220816---
+PLEASE STOP, i will let you resume later
+------
+
+---2609220816---
+ADD a new requirment, save in dev-log as <guide> requirment ```Missing jev endpoint, you should implement a mcp compatible jev https://typesafe.ai/blog/introducing-system-one-models-and-jev   and test with this api [REDACTED_API_KEY]   ( stop if this api fail few time or cant connect)
+MCP need specifict type in enum of each call
+game_control (start wait end etc)
+game_state_public  ( info related to current game)
+game_state_private (info related to current game, same team info only)
+game_act  info related to current game)
+game_other   the jev should be a new seperate module such convert entity endpoint (human or witch) to txt or json then sen to jev and +  something like mcp format  ```  is the requirmetn ok
+------
+
+---2609220816---
+you can save the key, this key is not high security , will void it one week later
+------
+備註：停止指示為本次補記；本次僅新增需求及保存憑證，不代表恢復原工作。金鑰原文單獨保存，日誌以佔位符替代。
+
+---2609220816---
+same team info only    no need be strict, the enum is share by other game consider is is a tag on each mcp tool call
+------
+
+---2609220853---
+try to push it to https://github.com/fuchi-no-dokuneko/minecraft-RL-pack.git   no time limit of this pc in every 6 hour work
+------
+
+---2609220853---
+the limit remove of 6 hour  is refer to the git push time limit, other behaviour keep normal, dev-log and private and push also, it is a priivate repo use as backup
+------

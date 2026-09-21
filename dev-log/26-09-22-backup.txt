@@ -1,0 +1,8 @@
+---08:53---MC144私人備份授權
+category: decision_make
+Current status: 使用者指定GitHub私人倉庫作備份，准許dev-log及專案私人資料隨同推送。
+Issues: 只取消Git push逾時；其餘工作規則及原實作暫停保持不變。
+Apporch chosen: 保留原工作樹，另建備份提交，含既有歷史、未提交程式與dev-log；遠端確認私人後推送。
+Assumption made to chose this approch: 本次備份授權優先於禁止提交dev-log的舊規則；不是整台工作站備份。
+affect scope: https://github.com/fuchi-no-dokuneko/minecraft-RL-pack.git；不主動加入安裝目錄、其他專案或外置憑證。
+---

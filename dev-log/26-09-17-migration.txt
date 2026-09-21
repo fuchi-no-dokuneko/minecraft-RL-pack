@@ -1,0 +1,1147 @@
+---00:05---TNT端點漏判
+category: bug_discovery
+Current status: 首輪原生測試發現100格端點牆面漏判；已修正射線端點處理，待重測。
+Issues: 原版射線遍歷未納入終點面；保留fan-out/tnt-endpoint-before-fix證據。
+affect scope: TNT線段碰撞，不改重力、射程或生物分類。
+---
+---00:08---原版薄方塊交互
+category: bug_discovery
+Current status: 盔甲架命中通過；礦車放置因鐵軌高度而被誤拒絕，已改為方塊實際外形瞄準。
+Issues: 原適配器使用整格表面；薄方塊的表面並非y+1。
+affect scope: 玩家方塊交互，等待原生礦車案例重測。
+---
+---00:10---MC019物品與TNT
+category: api_schema_change
+Current status: 合成裝備、穿越兩生物、2/8速掃掠、100格端點、自傷友傷、盔甲架礦車通過。
+Issues: 原生人物控制、飛行存檔、完整物件及畫面對照仍未完成。
+affect scope: 共用物品、玩家交互、TNT與傷害帳本；客戶端共用物品登記已建置。
+---
+---00:23---MC021區域快照
+category: api_schema_change
+Current status: 箱內物品、流體排程、實體及固定tick分頁通過；材料替換與重置通過。
+Issues: 完整自訂狀態仍PENDING；材料幾何對照目前抽驗九個牆格。
+affect scope: 遊戲快照、區域讀取與材料替換；JSON證據存於fan-out。
+---
+---00:28---MC022物種地圖
+category: api_schema_change
+Current status: 有視窗瀏覽器切換兩世界與三圖層；城堡、六物種分色、1024/2048分數不變通過。
+Issues: 動態探索軌跡、完整監察設定頁及事件復原仍未驗收。
+affect scope: WebUI共用區域快照；原生Minecraft全螢幕清楚鏡頭已恢复並檢視。
+---
+---00:47---MC023生成管理
+category: api_schema_change
+Current status: 1200tick生成嘗試120、成功31；人口10/12/9上限、倍率重疊、到期、物品、重送與重置通過。
+Issues: 完整原版生成、觀察端、重疊空間分配、持久化及加速重放未驗收。
+affect scope: 自然、召喚與復活共用帳本；既有召喚復活原生案例重跑通過。
+---
+---00:47---生成原型邊界
+category: decision_make
+Current status: 使用生成調節物品消耗一件；區域64個、有效率每區域物種每分鐘120萬為原型上限。
+Issues: 規格未指定物品本體消耗；完整有限頻率範圍仍屬缺口。
+Apporch chosen: 明示消耗與配置上限，超限拒絕，避免無界單tick工作。
+Assumption made to chose this approch: 以可堆疊消耗品承接暫時效果，先覆蓋指定驗收夾具。
+affect scope: 生成物品與頻率配置，未縮減整體驗收目標。
+---
+---01:00---MC024成就及重生
+category: api_schema_change
+Current status: 原版成就、交易成就、角色隔離、交接、死亡重生保留與Reset通過。
+Issues: 跨程序角色身份、非空成就基準及完整能力矩陣未完成。
+affect scope: 原版玩家成就及重生；首輪測試誤以單次TNT必定致死，保留失敗證據並改為兩次合法射擊。
+---
+---01:11---巡邏邊界尋路修正
+category: bug_discovery
+Current status: 原版規劃選擇邊界外繞路導致人物卡住，已於節點評估封鎖越界；重測通過。
+Issues: 原失敗保留patrol-border-path；夜晚夾具生成不足亦保留原結果。
+affect scope: 人類巡邏尋路，未改原版移動或世界邊界碰撞。
+---
+---01:11---MC025巡邏與反擊
+category: api_schema_change
+Current status: 三點循環、停留20tick、原版拾劍迎敵返回、受擊反擊與受阻路線保留通過。
+Issues: 村莊聲望憤怒、游泳、遠程AI、路線基準及持久化仍待補。
+affect scope: 人類R設定、人類S決策及原版玩家操作層。
+---
+---01:20---MC026原生巡邏畫面
+category: bug_discovery
+Current status: 鏡頭移至邊界內上方；原生全螢幕及三個凍結時點畫面已逐張檢視。
+Issues: 初始邊界遮擋及測試夾具接管後沿用舊tick已修正；完整鏡頭驗收待續。
+affect scope: UAT啟動畫面、示範佈局、實機測試夾具；第25次提交推送無remote，未重試。
+---
+---01:31---MC027共用能力清單
+category: api_schema_change
+Current status: 共用JSON產生十二項MCP角色工具；控制八模組、儲物開關與原生MCP召喚重送通過。
+Issues: 完整組合雙世界對照、其他功能開關、設定schema及所有控制來源待驗收。
+affect scope: 合約目錄、Fabric登記、程序組合與MCP；動作仍由共用Step驗證及執行。
+---
+---01:39---MC028鏡頭重新連線
+category: api_schema_change
+Current status: A重啟世代12至13，鏡頭PID1480739保留並自動重連；B完成十次Step。
+Issues: 崩潰、跨機與復活追蹤案例未完成；目前驗證正常重啟。
+affect scope: 原生客戶端斷線處理及雙世界組合；完整與控制登記為10/8，示範已恢復。
+---
+---01:43---MC029雙世界設定廣播
+category: api_schema_change
+Current status: 雙世界倍率廣播各生效一次，三次重送結果相同；部分成功與會話衝突通過。
+Issues: 跨機及廣播途中程序崩潰未驗收。
+affect scope: 既有HTTPS入口、共用SetConfig、WorldLink路由及逐世界結果。
+---
+
+---02:08---原生鏡頭追蹤
+category: api_schema_change
+Current status: 已接入 SetCamera、GetCameras 與共用姿態計算；三類角色六視角及移動、死亡復活原生案例通過，正在核對最終組合。
+Issues: 觀察端一致性、自由視角鍵鼠操作與完整圖片驗收尚未完成。
+Apporch chosen: 鏡頭操作使用獨立觀察通道，取圖屏障優先，原生標籤顯示已渲染生命狀態。
+Assumption made to chose this approch: 規格將鏡頭列為觀察端功能，不能接管訓練模擬。
+affect scope: 合約、遊戲端、平台、MCP 與原生鏡頭。
+---
+---02:08---半空復活及天氣基準
+category: bug_discovery
+Current status: 擊退後半空死亡被共用落地條件拒絕，已改為死亡位置碰撞檢查；重播通過。
+Issues: 原生檢視發現重置保留舊雨勢，已同步恢復場景晴天與雨雷強度。
+Apporch chosen: 復活保留原位置，一般生成維持站立條件；初始朝向可由場景指定。
+Assumption made to chose this approch: 復活要求原位置未受阻，場景基準須可重現且與客戶端一致。
+affect scope: 復活、場景重置及鏡頭展示夾具；修正前紀錄保留於 fan-out。
+---
+
+---02:18---雙世界共用模型
+category: api_schema_change
+Current status: 兩個原生世界各提供二百五十六筆經驗，共用 DQN 更新及載入後二百次動作通過。
+Issues: 正在驗證獨立任務延遲、重置及程序崩潰；此測試不是容量基準或新策略達標宣告。
+Apporch chosen: 每個世界一個 SubprocVecEnv 工作程序，同一任務共用模型與帶世界回合標記的經驗池。
+Assumption made to chose this approch: 目前硬體授權為一至兩個世界；錯誤批次丟棄而不產生虛構終止觀測。
+affect scope: 選配 RL 工具；平台與 MCP 不引入 PyTorch。
+---
+---02:18---第三十次提交推送
+category: devenv_change
+Current status: MC-030 已本機提交，依規則只執行一次五秒限時推送。
+Issues: Git 未設定遠端，推送失敗且未重試；輸出保存於 fan-out/git-push-30.txt。
+---
+
+---02:30---負載下重啟期限
+category: bug_discovery
+Current status: 首次故障隔離案例因六十秒啟動期限失敗，保留原始紀錄；明確設定一百八十秒後重測通過。
+Issues: A 重啟實測八十點五五秒；尚未進行三十分鐘容量驗收。
+Apporch chosen: RL 啟動設定分開提供世界就緒期限與批次期限；故障批次丟棄，其他任務維持取樣。
+Assumption made to chose this approch: 規格未指定冷啟動完成秒數，期限設定不改變 Step 延遲門檻。
+affect scope: RL 連線生命週期；B 在延遲、重置、崩潰及重啟階段分別完成三十二、三十五、三十二及一千七百五十四次轉移。
+---
+
+---02:34---双世界驗證完成
+category: refactor
+Current status: 二服共用模型及獨立任務案例通過，工作程序均已回收；重啟後舊策略二十回合全部成功。
+Issues: 此次短訓練只證明參數更新；三十分鐘容量、完整傳輸復原及圖片多世界尚未驗收。
+---
+
+---02:53---平台子程序回收
+category: bug_discovery
+Current status: 發現平台啟動的伺服器停止後成為殭屍程序；已加入父程序等待回收，正在原生重複啟停驗證。
+Issues: 原始程序狀態已存於 fan-out/instance-zombie-before-fix.json；連線埠檢查使用與啟動一致的重用選項排除 TIME_WAIT。
+affect scope: 控制平台的 InstanceManager；既有世界與圖像測試入口不變。
+---
+
+---02:55---平台回收驗證通過
+category: refactor
+Current status: 兩次原生 API 啟動及 CLI 停止皆退出零；PID 已消失且埠釋放，停止耗時約一點九三及一點九九秒。
+Issues: 完整世界持久化及重啟復原仍有獨立待驗案例。
+affect scope: InstanceManager 父程序回收；重現指令與結果已記錄。
+---
+
+---03:00---區塊影格不同步
+category: bug_discovery
+Current status: 原生活塞標靶顯示影格仍在舊位置，但同 tick 快照已移至新位置；偏差六十二點六七像素，尚待修正。
+Issues: 只檢查區塊存在及渲染佇列不足；原始 PNG、快照及請求保存於 fan-out/pixel-stale-chunk-*。
+affect scope: 原生 FrameFence 區塊套用及模型觀測；目前不接納此案例為通過。
+---
+
+---03:20---影格屏障修正進度
+category: refactor
+Current status: 客戶端改為等待原生區塊、光照、可見網格建構與上傳完成，繪製前建立取圖資格；十七張標靶位置相符。
+Issues: 雙觀察端測試出現五秒逾時，轉移已丟棄；千張連續案例與資源隔離仍待驗收。
+Apporch chosen: 原生方塊更新標記髒區塊，取圖只補送變更區塊；新增網格等待與讀回耗時計量。
+Assumption made to chose this approch: 網格工作出佇列後仍可能建構，不能用佇列清空作完整完成訊號。
+affect scope: 原生遊戲與相機模組，平台保留實際 tick 並丟棄無效觀測。
+---
+
+---03:26---資源隔離原生通過
+category: api_schema_change
+Current status: 雙客戶端三類貼圖及俯視切換通過；世界維持 tick 一，訓練鏡頭與貼圖不受 UAT 變更影響。
+Issues: 更新後二十張活塞標靶最大誤差零點八四像素；千張連續驗證正在執行。
+affect scope: 原生資源載入、獨立渲染上下文、共用鏡頭設定及影格觀測；未宣稱容量通過。
+---
+
+---03:34---千張影格及丟棄驗證
+category: refactor
+Current status: 千張原生活塞投影全通過，最大偏差零點八四像素，取圖 p95 約一百毫秒；圖片模型參數差值零點八五三。
+Issues: 資產損毀、完整觀察端一致性及三十分鐘容量仍待驗收；本次不宣稱容量通過。
+affect scope: 中斷訓練觀察端後世界完成十 tick，SB3 經驗池保持一筆，無效新增零；十七項單元案例通過。
+---
+
+---03:49---建置期間啟動缺口
+category: bug_discovery
+Current status: 發現並修正啟動器可複製建置中的空 JAR。
+Issues: B 世代23未載入模組且 READY 逾時，原檔22位元組已保存。
+Apporch chosen: 先複製暫存檔，檢查必要類別及 ZIP 完整性後原子替換。
+Assumption made to chose this approch: 允許中止尚未完成建置的啟動。
+affect scope: 平台實例準備及原生啟動。
+---
+
+---03:50---即時角色輸入通過
+category: api_schema_change
+Current status: Act 原生案例通過，三筆事件的生效 tick 相符。
+Issues: 原生鍵鼠介面另行驗收，完整六來源矩陣未完成。
+Apporch chosen: 使用共用動作驗證，PLAY 輸入採 tick 期限，FROZEN 要求 Step。
+Assumption made to chose this approch: MANUAL 接管保留原世界模式。
+affect scope: 合約、遊戲動作及平台環境服務。
+---
+
+---04:14---滑鼠藥水方向誤差
+category: bug_discovery
+Current status: 修正原生 fromPolar 向量未正規化；等待重測。
+Issues: yaw345及pitch81時投藥遭CONFIG_INVALID，庫存及tick保留原值。
+Apporch chosen: 滑鼠瞄準向量明確正規化後交共用驗證器。
+Assumption made to chose this approch: 投藥方向合約要求單位向量。
+affect scope: 原生鍵鼠瞄準及投藥。
+---
+
+---04:21---原生角色接管通過
+category: api_schema_change
+Current status: 女巫鍵鼠、斜角投藥、人類攻擊跳躍TNT及GUI釋放交接通過。
+Issues: 背包容器GUI、完整挖掘與六來源矩陣未完成。
+Apporch chosen: F6原生選單經HTTPS提交同一租約及動作；FROZEN以F7步進。
+Assumption made to chose this approch: 登入觀察者僅作輸入端，保持與Actor分離。
+affect scope: 相機客戶端、平台與遊戲動作邊界。
+---
+
+---04:21---輸入測試焦點修正
+category: bug_discovery
+Current status: GUI驅動改用桌面視窗管理器啟用Minecraft，實際輸入案例通過。
+Issues: 直接XSetInputFocus未啟用視窗，程式按設計送neutral；冷啟動等待改核對實際視圖。
+affect scope: 原生GUI測試工具，不放寬遊戲失焦處理。
+---
+
+---04:22---第三十五次提交推送
+category: migration
+Current status: MC035已本地提交；依規則執行一次五秒限時推送。
+Issues: 未設定遠端目的地，推送失敗；不重試。
+---
+
+---04:25---重置殘留流體排程
+category: bug_discovery
+Current status: 原生重現水流排程從tick5變為tick3，待修正。
+Issues: 執行Step2再Reset保留舊世界排程，無法回復相同基準。
+affect scope: 世界Reset及紅石流體重放。
+---
+
+---04:28---高處方塊重置缺口
+category: bug_discovery
+Current status: 真人基類角色連放二十格到y84，Reset後y80至83仍殘留石頭。
+Issues: 場景重建只清理y64至79；已改為地面以上全建築高度，等待原生重測。
+Apporch chosen: 擴大清理高度並在場景重建前後清除原版排程。
+Assumption made to chose this approch: 固定訓練場景的四個區塊是本次重設範圍。
+affect scope: 場景幾何及方塊流體排程。
+---
+
+---04:41---光照完成判定競爭
+category: bug_discovery
+Current status: 百次髒狀態重置在第八次發現兩格天空光不一致；正在修正。
+Issues: 原生光照佇列尚未執行時hasUpdates仍為false，快照誤報COMPLETE。
+Apporch chosen: 記錄光照佇列區塊，使用原生POST_UPDATE完成屏障，Reset凍結等待。
+Assumption made to chose this approch: 原生區塊光照工作依佇列順序完成。
+affect scope: 世界READY、Reset回覆與區域光照覆蓋狀態。
+---
+
+---04:51---重置回歸案例通過
+category: refactor
+Current status: 排程、y84石塔、百次髒狀態重置及PLAY重送案例通過，建置退出碼零。
+Issues: 完整C4與程序重建未驗完；冷啟動額外光照的PENDING紀錄另存。
+affect scope: 百次平均109毫秒、p95為164毫秒；比對世界回覆及197筆區域資料，排除運行ID與絕對排程計數。
+---
+
+---05:03---瀏覽器離線串流缺口
+category: bug_discovery
+Current status: 嚴格GUI案例發現Chrome離線設定未關閉既有SSE，先前案例不足以證明串流中斷。
+Issues: 已加入offline關閉與online按原游標重連，等待重測。
+affect scope: WebUI事件狀態與瀏覽器重連證據；未宣稱平台重啟游標世代已完成。
+---
+
+---05:07---雙世界監察介面通過
+category: api_schema_change
+Current status: 兩世界角色、成就分頁、儲物距離、設定衝突及變更通過；建置退出碼零。
+Issues: 系統資源、訓練圖表、全部設定及平台重啟游標仍待完成。
+affect scope: 真正關閉離線串流後游標17996保持不變，恢復補回四筆事件至18019；過期游標快照與地圖回歸通過。
+---
+
+---05:09---平台重啟游標重用
+category: bug_discovery
+Current status: 已重現舊游標6在重啟後計數9時漏過新事件1至6；正在修正。
+Issues: 原事件計數僅在記憶體，不能區分平台重啟。
+Apporch chosen: 在資料目錄先持久保留事件編號區段，再發布事件，重啟跳過舊區段。
+Assumption made to chose this approch: 平台資料目錄隨服務重啟保留。
+affect scope: SSE游標與平台事件，不更改遊戲領域事件身份。
+---
+
+---05:14---持久游標重啟通過
+category: refactor
+Current status: 十九项合約平台案例及兩次真實平台重啟GUI案例通過。
+Issues: 有效角色及環境會話的重啟恢復仍未驗收。
+affect scope: 兩世界世代與回合保持，PLAY前進、FROZEN為零；第二次游標9至10008，資料目錄保留編號上限。
+---
+
+---05:44---容量採集原型短測
+category: refactor
+Current status: 兩原生世界完成短測；有效轉移361及381筆，無操作錯誤，原生女巫鏡頭已目視核對。
+Issues: 短測未判容量通過；模型經驗池與RGB容量不在本負載，長時量測待執行。
+affect scope: 記錄請求回合與耗時、CPU、RAM、RSS、swap、OOM及DRM；日誌採寫入後分析，避免量測期間累積轉移記憶體。
+---
+
+---06:10---監察與原生操作接線
+category: refactor
+Current status: 新增資源訓練接口與曲線、原生背包槽位畫面及CloneHuman共用能力；僅靜態檢查完成。
+Issues: 正式容量量測尚在執行，未部署新碼；建置、原生GUI及MCP案例待量測完成後驗證。
+affect scope: 共用DRM採集、訓練回報、容器身份拒絕、人類模板複製與查詢分派；不更動舊原型。
+---
+
+---06:20---雙世界容量長測通過
+category: refactor
+Current status: 五分鐘暖機加三十分鐘完成，兩世界每秒46.57及47.48筆，p95為30.94及29.84毫秒。
+Issues: 僅單女巫結構化Step與Reset負載；模型、經驗池、RGB及單世界長測未涵蓋。
+affect scope: RAM峰值72.62%、RSS首末比1.0065、swap與OOM增量零；原生鏡頭畫面已檢視，證據僅本機保存。
+---
+
+---06:21---第五次提交推送失敗
+category: devenv_change
+Current status: MC040後已按規則執行一次timeout五秒git push，退出碼128。
+Issues: 倉庫未設定推送目的地；未重試、未更改系統網絡。
+affect scope: 提交57b1c93保留本機；推送輸出在fan-out/MC040-push.log。
+---
+
+---06:24---人類模板複製通過
+category: api_schema_change
+Current status: CloneHuman原生R／S及MCP案例通過，共用初次玩家工廠建立新身份、背包與成就。
+Issues: 完整原版玩家矩陣及重載持久化仍待完成；未複製來源現有狀態。
+affect scope: 檢查受阻位置與世界會話；同請求三次只新增一人，來源扣血與取得成就未改變新角色，Reset清理通過。
+---
+
+---06:26---原生背包空游標錯誤
+category: bug_discovery
+Current status: GUI實測發現空游標被JSON省略，客戶端直接讀取造成畫面錯誤；已補缺省空物品處理。
+Issues: 修正後待重建及鍵鼠重測；失敗日誌與狀態已另存。
+affect scope: 原生背包渲染；不更改伺服器物品或玩家狀態。
+---
+
+---06:30---背包回覆確認時序
+category: bug_discovery
+Current status: 第二次GUI實測找到畫面已更新但確認狀態未刷新時，下一次點擊被忽略；前三次物品操作成功。
+Issues: 已在點擊及步進入口即時處理現有回覆，不加等待掩蓋；待重建重測。
+affect scope: 原生背包輸入序列；錯誤案例保留，世界未多發物品。
+---
+
+---06:37---資源與訓練監察通過
+category: refactor
+Current status: 二十四項合約平台案例及真實瀏覽器兩世界資源、DQN曲線核對通過。
+Issues: 指標歷史只存記憶體；完整監察頁及設定仍待完成，本次未判定策略成功率。
+affect scope: 實跑2048筆、參數差值45.4474、載入100次動作；三次回報與畫面相符，資料位於fan-out。
+---
+
+---06:37---原生背包重測通過
+category: bug_discovery
+Current status: 空游標與快速點擊確認時序兩項修正經原生GUI重測通過，合成一把TNT炮並裝卸耐久4胸甲。
+Issues: 配方書、拖曳分配與特殊容器操作未完成；舊容器STALE_SCREEN零tick變化已測。
+affect scope: 真實鍵鼠、凍結點擊與F7提交；已目視檢查合成截圖，失败紀錄保留於fan-out。
+---
+
+---06:50---玩法來源與配置補缺
+category: api_schema_change
+Current status: 補藥水投射物原始請求、指揮来源事件、苦力怕爆炸事件、屬性分項及召喚權重；待建置實測。
+Issues: 單服容量量測進行中，新增程式尚未載入測試程序。
+Apporch chosen: species_attributes作四種R怪物的開局原版屬性覆寫，空映射維持原版值。
+Assumption made to chose this approch: 第15項基礎屬性配置未定欄位名；只接受原物種本來持有的屬性。
+affect scope: actors與world設定；運行期變更需要Reset，不變更EntityType。
+---
+
+---06:58---靈魂石基準與觀測
+category: api_schema_change
+Current status: 新增開局靈魂石位置數量與吸引目標觀測，邊界、競爭及水流原生案例已寫，尚未執行。
+Issues: 單服量測完成後才建置載入；目前不得視為功能通過。
+Apporch chosen: initial_soul_stones作Reset場景資源基準，快照與吸引共用同一目標選擇器。
+Assumption made to chose this approch: 第18項及表G允许場景預置地面資源，欄位名稱由實作提供。
+affect scope: world場景與economy資源，空清單維持原行為。
+---
+
+---07:05---女巫自身能力接入
+category: api_schema_change
+Current status: 補use_self_ability、四種原版飲用條件、MCP工具與原生R治療入口；案例已準備，未執行。
+Issues: 需待單服量測結束後建置及重新載入原生程序；不得視為通過。
+affect scope: 啟動原版飲用計時與速度減益，後續效果由WitchEntity處理，三種訓練藥水庫存獨立。
+---
+
+---07:13---請求歷史容量缺口
+category: bug_discovery
+Current status: 唯讀量測顯示平台資料約1.9GB，其中operations.sqlite3約1.87GB，完整請求結果無界保留。
+Issues: 超過每應用1GB優化目標；當前完整RL長期歷史無法符合該目標，尚未刪除歷史或改變重送語義。
+affect scope: 後續需驗證已完成舊回合的結果壓縮／保留邊界，仍須保證重送不重複提交。
+---
+
+---07:15---單世界容量量測失敗
+category: bug_discovery
+Current status: 完成五分鐘暖機及三十分鐘；112427筆，每秒62.46筆、p95為19.47毫秒，採樣錯誤零。
+Issues: 主機swap新增16101376 bytes，違反零写入門檻，整體FAIL；RAM峰值69.98%、RSS比1.0083、OOM增量零。
+affect scope: 保留完整結果與資源軌跡；未調整門檻或系統設定，後續分離觀察端記憶體及桌面背景負載再驗證。
+---
+
+---07:28---指揮尋路修正通過
+category: bug_discovery
+Current status: 原生測試發現預設尋路距離一使怪物停於容差外，且外部橫移殘留；改用精確目標格及清除衝突輸入後兩案例通過。
+Issues: 受阻路線與完整原版戰鬥對照仍待完成；原失敗及修正軌跡分開保留。
+affect scope: 苦力怕tick12距目標0.947344格爆炸，後到指揮覆寫、tick42到期與恢復外部移動通過。
+---
+
+---07:28---怪物與靈魂石實測
+category: refactor
+Current status: 屬性覆寫、陽光熔岩、夜間階數生命比例近戰、召喚權重重放、靈魂石邊界競爭水流及女巫API/MCP飲用通過。
+Issues: 原版完整矩陣、其他自身能力與夜間傷害來源及重啟持久化尚未完成。
+affect scope: 原生R鍵與F7步進飲用治療已通過，畫面女巫與藥水清楚無遮擋，截圖已目視核對。
+---
+
+---07:29---第五次提交推送結果
+category: devenv_change
+Current status: MC045已本機提交，依規則執行一次五秒逾時推送。
+Issues: Git未設定遠端目的地，推送失敗；未重試及未改系統網路。
+affect scope: 本機提交與證據保留，下次每五次提交節點為MC050。
+---
+
+---07:41---鏡頭邊界遮擋
+category: bug_discovery
+Current status: 自主召喚遊戲結果通過，但目視截圖发现固定鏡頭z=-19.5在世界邊界外，藍色邊界遮擋畫面；GUI不標通過。
+Issues: 已保留原畫面與軌跡，固定鏡頭改至界內高處(-4.5,69,-15.2)，待原生重測。
+affect scope: 示範鏡頭配置；世界邊界與角色物理不變。
+---
+
+---07:59---原版AI排程身份差異
+category: bug_discovery
+Current status: 同seed重置的女巫實體ID由3變10，後者百tick未投藥；原版tickNewAi按age加entity ID的奇偶切換目標搜尋。
+Issues: 已改用actor_uuid的穩定奇偶保留更新頻率，尚待跨實體ID重放驗證；不宣稱完整Reset確定性。
+affect scope: 自訂Actor原版AI排程；普通未登記生物維持原版，失敗軌跡保留builtin-witch-ai-phase-before.json。
+---
+
+---08:08---女巫內建選藥通過
+category: refactor
+Current status: 原版索敵及攻擊時機接入指揮復活召喚優先序，六個選藥及兩個復活資格案例通過，相關原生回歸通過。
+Issues: 完整移動目標、受阻指揮與原版戰鬥矩陣仍待完成。
+affect scope: GUI鏡頭移入界內並置中，tick69投擲、tick81召喚三隻；已目視確認角色與藥水清楚，原遮擋證據保留。
+---
+
+---08:08---箭矢亂數與重放修正
+category: bug_discovery
+Current status: 穩定AI奇偶後事件一致，但箭矢命中後位置分歧；角色投射物改用回合角色生命的獨立種子初始化原版RNG。
+Issues: 三次百tick普通步進及SPRINT的位置速度生命庫存與事件已相等；完整C4、千tick全系統及重啟仍待驗收。
+affect scope: 實體ID85/94/103驗證跨奇偶重放；原失敗保留於builtin-replay-before-projectile-fix，正常原版散布與傷害保留。
+---
+
+---08:31---請求歷史保留與整理
+category: db_schema_change
+Current status: 新增世界索引及每世界256筆完整結果保留；保留本程序全部操作ID與未定結果，唯讀心跳不再持久保存。
+Issues: 單程序長期ID仍增長，不承諾無限歷史小於1GB；完整會話重啟復原仍待完成。
+Apporch chosen: 過期ID重送拒絕，GetOperation回OUTCOME_UNKNOWN；舊程序結果可退役。
+Assumption made to chose this approch: 重送必須不重複提交，Reset不可解除本程序ID保護。
+affect scope: 原庫1.98GB歸檔後主庫縮至3.21MB，副本仍另占1.98GB；完整性與保護ID對照通過。
+---
+
+---08:31---歷史重送原生驗證
+category: refactor
+Current status: 29單元案例、640次原生Step、過期重送三次及跨Reset重用ID通過；平台重啟後重送拒絕，tick仍為0。
+Issues: 本次僅驗證結果保留與重送，未把完整控制會話恢復標為通過。
+affect scope: 證據history-retention-native-result.json、history-retention-restart.json及compaction.json已保存。
+---
+
+---08:48---傷害查詢欄位缺口
+category: bug_discovery
+Current status: 原生近戰箭矢藥水通過；帳本游標與平台SSE撞名、分頁序列化遺失null來源欄位已修正，待重測。
+Issues: TNT前後生命為原生float32，跨語言精確相等不適用；測試保留原始值並用0.00001扣血差值容差。
+affect scope: 原失敗保存damage-ledger-before-cursor-fix及damage-ledger-before-page-fix；不改遊戲扣血與位置精度。
+---
+
+---08:51---傷害數值保留精度
+category: bug_discovery
+Current status: 重新測試分頁通過；TNT事件浮點截短造成事件總和與累計值微差，已改以double保存原生float生命值並計算差值。
+Issues: 撤銷暫時的扣血容差，保留前後生命差與事件總和嚴格相等，等待原生重測。
+affect scope: 只改觀測數值精度，不改原版傷害結算；先前不等值證據保留damage-ledger-before-precision-fix。
+---
+
+---08:57---傷害來源與區域帳本
+category: api_schema_change
+Current status: 原生近戰箭矢噴濺TNT環境分頁及復活生命次數六案例與藥水回歸通過；十點攻擊只計五點致死扣血。
+Issues: 毒凋零持續火焰來源仍PENDING；投射物NBT已保存但卸載重啟未驗收。
+affect scope: GetDamageLedger與MCP能力共用區域快照；數值差值及TNT總和嚴格相等，原失敗證據保留。
+---
+
+---08:57---傷害帳本介面核對
+category: refactor
+Current status: MCP及瀏覽器顯示同一24筆原生熔岩事件，累計94.464111328125，快照分頁相等；表格列出個體短碼與生命次數。
+Issues: 此為既有監察頁擴充，非整份第34與41項完成；原生GUI與btop保留。
+affect scope: damage-monitor-uat.json/png及MCP工具結果已保存，PC截圖已目視核對並提升里程碑。
+---
+
+---09:09---Gym身份檢查相容缺口
+category: bug_discovery
+Current status: 原生MCP至Gym至載入策略再回MCP通過；Gymnasium標準檢查因兩次Reset的episode_id及游標不同而FAIL。
+Issues: 查閱官方EnvSpec後，nondeterministic指觀測狀態，未為略過身份差異啟用該旗標；保留原失敗。
+Apporch chosen: 保留必要身份合約，另外執行SB3介面及同seed遊戲狀態重放；標準checker保留FAIL。
+Assumption made to chose this approch: 新回合必須取得新身份，操作游標不應偽造成每回合相等。
+affect scope: 第42項相容性缺口，未修改Gymnasium依賴或遊戲規則。
+---
+
+---09:16---同回合環境交接
+category: api_schema_change
+Current status: MCP至Gym至載入DQN再回MCP全程同回合tick0至40通過，探索格獎勵與事件游標接續。
+Issues: RGB交接與傳輸中斷復原未驗收；原始Gym檢查仍FAIL，SB3及兩次50tick選定狀態重放PASS。
+affect scope: 新增resume_episode與handoff；舊角色世界會話及錯回合拒絕，close可重複執行，證據mcp-gym-handoff-final.log。
+---
+
+---09:26---原生儲物畫面模糊
+category: bug_discovery
+Current status: 原生鍵鼠交易及分頁通過；截圖目視發現物品與文字模糊，按鈕清晰，未接納為GUI里程碑。
+Issues: 排查原生Screen背景渲染與自訂內容次序，修正後重建並重新截圖核對。
+affect scope: MC050共享儲物櫃客戶端畫面，交易測試已保存native-storage-result.json，模糊截圖保留。
+---
+
+---09:34---原生共享儲物櫃
+category: refactor
+Current status: G畫面及49種ID分頁、附魔耐久、130木板往返、競爭、停用、PLAY單次交易與交接取消通過。
+Issues: 完整背包持久化、搜尋及任意數量輸入仍未完成；初次模糊已修正並保留失敗圖。
+affect scope: 06相機原生介面與共用交易接入；左側GUI凍結保留，右側btop保留，未改example-mvp。
+---
+
+---09:35---第五次提交推送
+category: devenv_change
+Current status: MC050已提交，依規則執行一次timeout5秒git push，退出128。
+Issues: 專案未設定推送remote；未重試，未更改網絡，後續本地工作繼續。
+affect scope: 推送紀錄fan-out/mc050-push.log；下一推送點MC055。
+---
+
+---09:41---人類重置外觀變化
+category: bug_discovery
+Current status: 三次同seed重置的角色UUID相等但玩家實體UUID不同，原生RGB差異最高14919像素，已目視確認換皮膚。
+Issues: 隨機GameProfile參與預設皮膚選擇；已改客戶端用邏輯角色身份選取皮膚並同步服務端entity_age，待原生重測。
+affect scope: 保留新實體與成就重置語義，只穩定Actor渲染；失敗證據human-appearance-before.json及RGB圖。
+---
+
+---09:45---凍結人物年齡漂移
+category: bug_discovery
+Current status: 原生快照顯示tick0且simulation_updates0時，人類entity_age由1增至640；畫面年齡核對FAIL。
+Issues: TickManager的玩家例外令ServerWorld在HumanPlayer.tick前增加age；已提前限制HumanPlayer及其載具樹，待重測。
+affect scope: 第14與27項凍結配額，新增entity_age觀測揭露舊測試未覆蓋欄位；保留human-appearance-age-drift原始結果。
+---
+
+---09:55---肢體動畫快照缺口
+category: bug_discovery
+Current status: 人類年齡凍結與步進通過，皮膚固定且凍結等待RGB差0；跨Reset下半身仍差最多6772像素，保持FAIL。
+Issues: 客戶端走路動畫有累積速度及位移；已把原生LimbAnimator三欄位加入伺服器快照與渲染適配，待重測。
+affect scope: 相機同步，保留human-appearance-fixed.json失敗資料；新增走路狀態案例，確保不是關閉肢體動畫。
+---
+
+---10:03---人物時鐘及畫面修正
+category: refactor
+Current status: R與S凍結年齡不變，Step1/10/100精確到111；三次Reset及等待圖像0像素差，走路速度0.82816523保留。
+Issues: 騎乘、游泳、完整玩家能力及全場景圖片尚未驗收；原始皮膚、年齡及肢體失敗證據保留。
+affect scope: Runtime排程及Actor動畫快照，Camera邏輯身份皮膚與原生肢體同步；成就交接重生回歸通過。
+---
+
+---10:17---Gym採樣身份分工
+category: decision_make
+Current status: 調整實際CastleEnv及採樣器；Gym保留重放遊戲欄位，採樣資料保留真實世界、回合、請求及快照。
+Apporch chosen: DQN經驗池、PPO軌跡及自訂模型共同使用來源適配；自動重置保留前一筆完成結果。
+Assumption made to chose this approch: 平台合約及完整回覆保持身份欄位；學習介面不把新回合ID當作遊戲隨機性。
+Issues: 待原生檢查、双世界回合邊界及緩衝區逐筆驗證；不改檢查器或非確定性旗標。
+affect scope: 模組04訓練、部署及容量採樣；原失敗證據保留。
+---
+
+---10:23---採樣身份原生驗收
+category: refactor
+Current status: Gym及SB3檢查、千次Step、雙世界Reset、DQN及PPO各448筆原生採樣通過；終止轉移保持舊回合。
+Issues: 完整C4、圖片交接與全傳輸復原待處理；原Gym失敗證據保留，未以新結果覆寫。
+affect scope: DQN環形256筆及PPO448筆身份逐筆核對；控制衝突新增0筆，重置可恢復；MCP交接及載入模型續訓回歸通過。
+---
+
+---10:26---圖片回合交接
+category: refactor
+Current status: RGB介面共用結構化交接入口，綁定角色後建立當前tick的FrameFence，不重置世界。
+Issues: 待MCP往返交接、圖片一致性及渲染失聯丟棄原生驗收；交接半途傳輸復原仍未完成。
+affect scope: 模組04圖片同步及05交接測試；圖片請求開始清除舊畫面，防止取用失敗前影格。
+---
+
+---10:29---邊界動畫使用牆鐘
+category: bug_discovery
+Current status: RGB交接在tick10成功；凍結等待後43382像素改變，世界與鏡頭座標相等，原影格已保存。
+Issues: 原版WorldRenderer邊界貼圖使用Util.getMeasuringTimeMs；已將取圖期間改為FrameFence.tick×50ms，待原生重測。
+affect scope: 相機取圖邊界動畫；一般GUI渲染保留原路徑，世界模擬與邊界碰撞不變。
+---
+
+---10:36---取圖缺少天空狀態
+category: bug_discovery
+Current status: 邊界圖案已固定，同回合交接PASS；Reset後仍有54163像素亮度變化，最大通道差7，保持FAIL。
+Issues: FrameFence未攜帶世界時間及天气；已補入原生render_state並在渲染前套用，同時保留套用前後值供驗證。
+affect scope: Runtime快照與相機視圖、客戶端副本；固定鏡頭失敗影格及原結果已保存。
+---
+
+---10:48---圖片交接與時鐘驗收
+category: refactor
+Current status: 原生MCP→RGB Gym→MCP同回合tick30通過；凍結及Reset圖像差0，固定鏡頭Step10圖像變化62431像素。
+Issues: 冷載入7.52秒案例依5秒期限正確拒收；暴雨、粒子雲層、完整觀察端一致性與中斷交接復原待驗收。
+affect scope: Runtime快照及視覺時間、RGB接續與丟棄；PyTorch參數差0.89637458，失聯經驗池1→1；雙服37/42與UAT已恢復。
+---
+
+---11:17---重啟狀態缺口
+category: bug_discovery
+Current status: 原生重啟背包、成就、計時與基準重置通過；擴大比較發現裝備攻擊加成6降為1及肢體動畫重置。
+Issues: 已補原生裝備同步、肢體狀態及攻擊冷卻／登入免傷剩餘值，等待重新建置與原生重測。
+affect scope: 模組02正常重啟保存；原失敗差異保留於fan-out/checkpoint-equipment-before-fix.json。
+---
+
+---11:26---原生世界重載驗收
+category: refactor
+Current status: 世界B正常重啟保留tick1199與角色背包成就、裝備、動畫、巡邏、帳本；1200補給復活及1210效果到期通過。
+Issues: 崩潰回最後持久基準、飛行藥水召喚3隻與TNT100格接續通過；完整原版暫態、AI、騎乘維度及訓練會話仍未完成。
+affect scope: 模組02原生世界NBT及玩法檢查點、模組03原生驗證；世界A的tick0與角色未改，原生GUI已截圖確認。
+---
+
+---11:34---MCP等待物理驗收
+category: refactor
+Current status: 真實MCP取得雙會話，空動作逐tick推進100次；下落碰撞、熔岩生命200至160及補給通過，等待1.2秒世界不變。
+Issues: 首次斷言錯誤要求第一tick位移；原生第一tick產生速度，第二tick位移，已修正測試並保存原紀錄。
+affect scope: 模組05原生MCP驗收；核心程式不變，完整控制矩陣仍待完成。
+---
+
+---11:35---第五次提交推送
+category: devenv_change
+Current status: 已提交MC054與MC055；按每五次提交規則執行一次timeout 5 git push，退出碼128。
+Issues: 未設定Git遠端，未重試；兩個原生世界均就緒，A展示維持tick0。
+affect scope: Git發布；本地原始碼與原生驗收證據已保留。
+---
+
+---11:57---紅石原生對照採集
+category: refactor
+Current status: 建立僅Fabric及採集器的對照JAR；原版、PLAY、SPRINT各三次100tick，初輪九條狀態與通知軌跡相等。
+Issues: 首次驗證器未處理活塞縮回的moving_piston；已修正，並新增方塊寫入完成與待執行排程採集，待完整重測。
+affect scope: 模組02獨立probe來源及模組03執行器；暫停B並重用25566，A展示維持運行；未宣稱千tick全系統驗收。
+---
+
+---12:06---MC056紅石對照通過
+category: migration
+Current status: 六組電路於原版採集器、PLAY、SPRINT各三輪100tick完全相等。
+Issues: 完整千tick玩法矩陣與全部Reset狀態仍待驗收；短時數據不屬容量結果。
+Current status: 每輪101快照、189寫入通知及111待執行更新；A維持原狀，B恢復READY。
+Current status: 證據保存fan-out/redstone-*；初次活塞屬性斷言已修正並保留原紀錄。
+---
+
+---12:18---MC057持續效果來源
+category: bug_discovery
+Current status: 原生中毒四筆扣血缺投藥角色與武器，已保存修正前重現紀錄。
+Issues: 來源標記為UNRESOLVED_EFFECT及PENDING；修正已建置，實機驗收中。
+Current status: 效果及隱藏效果保存發射来源與NBT，使用原生效果更新時計量。
+---
+
+---12:23---MC057原生效果驗證
+category: bug_discovery
+Current status: 噴濺7筆、滯留8筆、藥水箭4筆、凋零6筆持續傷害來源通過。
+Issues: 首轮測試未釋放Reset保留的租約；已修正測試，保留失敗紀錄。
+Current status: 原生中毒最低生命1阻止弱效果後續扣血；改以原生治療後再驗證。
+Current status: 較弱效果不能改寫來源通過；瞬傷藥水18傷害及箭矢8傷害回歸通過。
+---
+
+---12:22---MC057記錄時間更正
+category: bug_discovery
+Current status: 上筆原生效果驗證票據誤記12:23，實際寫入時間為12:22。
+Issues: 僅更正紀錄時間，保留原文及執行證據。
+---
+
+---12:25---MC057效果持久化通過
+category: migration
+Current status: tick136主動及隱藏中毒NBT正常重啟完全相等；21筆強效果及2筆恢復弱效果扣血來源正確。
+Current status: 原生治療、Reset清空效果帳本、兩項直接傷害回歸通過；A未改變，B就緒。
+Issues: 燃燒來源、全部效果組合及雲卸載持久化仍待驗收；保留原始失敗與修正後證據。
+---
+
+---12:35---MC058千tick共同時鐘
+category: migration
+Current status: 原生探針已建置，PLAY及兩輪SPRINT各1000tick逐tick記錄實測中。
+Current status: 使用共用動作驗證與玩法服務，包含角色靈魂石藥水TNT出生復活補給。
+Issues: 尚未取得比較結果；B暫停，單一探針使用25566，A展示維持。
+---
+
+---12:38---MC058夾具生存修正
+category: bug_discovery
+Current status: 首輪tick250動作遇女巫已死亡，驗證器回ACTOR_DEAD，探針中止。
+Current status: 保留system-replay-first；夾具明示女巫生命200，拒絕動作另記錄並判FAIL。
+Issues: 尚未完成千tick對照，未將缺少結果計作通過。
+---
+
+---12:51---MC058原版亂數差異
+category: bug_discovery
+Current status: 三輪1000tick完成但FAIL，初始掉落物數量不同；爆炸後於70及148tick出現角色位置差異。
+Current status: 原始對照保存system-replay-before-loot-fix；死亡來源ID以角色及生命次數映射比較。
+Current status: 修正原版掉落種子、掉落初速、爆炸亂數及Reset世界亂數；正在建置待重測。
+Issues: 未宣稱全系統軌跡通過。
+---
+
+---13:10---MC058爆炸亂數入口
+category: bug_discovery
+Current status: 原生掉落種類數量與初速三輪通過；千tick重播仍於56tick的爆炸掉落位置不同。
+Current status: 反組譯確認爆炸射線使用世界亂數，私有亂數只處理點火；補上射線種子並保留失敗證據。
+Issues: 正在重建，未宣稱軌跡通過；探針增加物品資料比較。
+---
+
+---13:18---MC058物品相位差異
+category: bug_discovery
+Current status: 完成三輪1000tick，tick12靜止物品垂直速度不同，另有爆炸方塊掉落數量差異。
+Current status: 原版物品採age加實體編號每四tick更新；改為回合亂數相位並保存NBT，方塊掉落表提供獨立種子。
+Issues: 修正待建置與原生重測；全部失敗紀錄保留。
+---
+
+---13:20---MC059觀察端對照原型
+category: migration
+Current status: 相機啟動地址加入config.yaml及單次環境覆寫；觀察端開關三輪對照原型已寫入。
+Issues: 等待MC058原生重播後，於B完整組合執行；尚無驗收結果。
+---
+
+---13:31---MC058尋路診斷
+category: bug_discovery
+Current status: 物品與爆炸差異修正後首個不同比較移至tick144怪物位置；两轮SPRINT至895tick一致。
+Current status: 原生經驗球於896tick新增時初速不同，加入構造種子；逐tick診斷增列尋路節點與目標。
+Issues: 千tick案例仍FAIL；初始掉落回歸延長至100tick等待重測，保留原10tick通過證據。
+---
+
+---13:37---MC058越界尋路修正
+category: bug_discovery
+Current status: 診斷找到tick125節點差異，原生路徑延伸至z負18，超出負16至16物理邊界及預載集合。
+Current status: LandPathNodeMaker於該世界將越界格標BLOCKED，玩家巡邏規劃器沿用；探針檢查全部路徑節點邊界。
+Issues: 修正正在建置，待逐tick重播驗證；原始差異保留system-replay-before-path-border。
+---
+
+---13:45---MC058尋路快取重置
+category: bug_discovery
+Current status: 三輪越界節點皆零；PLAY與首轮SPRINT選定外部狀態全1000tick相等，第二輪於277tick不同。
+Current status: 尋路內部節點於99tick已不同；世界共用PathNodeTypeCache未由Reset清空，補上清理並重測。
+Issues: 完整案例仍FAIL；保留前輪差異與逐tick證據，快取為本輪驗證假說。
+---
+
+---13:53---MC058快取適配器建置
+category: bug_discovery
+Current status: Mixin介面含預設方法造成編譯失敗；改成純欄位存取器，由SceneUpdates清空陣列，正在重建。
+Issues: 原失敗建置日誌保留，尚待原生千tick比較。
+---
+
+---14:01---MC058重播保留失敗
+category: bug_discovery
+Current status: 建置通過，三輪1000tick完成；尋路首次差異99tick、外部位置277tick，快取清理未消除，整體FAIL。
+Current status: 掉落三輪0／10／100tick通過；長測指定時間及尋路界內檢查通過，修正初次復活斷言只檢查life_index2。
+Issues: world及actors下一實驗記錄尋路候選成本與迭代順序；證據與原斷言失敗保留。
+---
+
+---14:03---MC058提交與MC059對照
+category: migration
+Current status: MC058已提交5d935a6；A維持incarnation37及tick0，B以完整組合incarnation63準備觀察對照。
+Current status: OFF案例600tick產生174事件，自然生成30次嘗試、3次成功；ON原生客戶端啟動中。
+Issues: 測試事件名稱更正為既有POTION_HIT；目前執行使用原載入腳本，若僅該斷言失敗保留原結果再驗證。
+---
+
+---14:11---MC059會話交接競態
+category: bug_discovery
+Current status: 首輪三次軌跡相等但事件名稱斷言有誤；第二輪渲染等待後Step取得CONTROL_CONFLICT，保留兩次失敗。
+Current status: 測試釋放Actor時心跳仍引用舊租約，可能停止心跳；釋放前停止並等待心跳，完成名單更新後重啟。
+Issues: 根因為程式路徑判讀，舊心跳錯誤未採集；補錯誤紀錄並以原生交接與等待重測。
+---
+
+---14:14---MC060距離案例準備
+category: migration
+Current status: 新增原生跳躍三維距離、保留快照、同距身份排序、半開區域及空距離錯誤案例。
+Issues: 尚未執行；等待MC059釋放B世界後驗證，未宣稱完整跨維度角色能力。
+---
+
+---14:18---MC059原生觀察對照通過
+category: migration
+Current status: OFF／ON／OFF三輪600tick、各61快照及174事件相等；自然生成30嘗試、3成功、27拒絕。
+Current status: tick0及600的256RGB已檢視；A身份角色tick0維持，訓練觀察程序已停止。
+Issues: 完整睡眠維度消失矩陣與RGB容量待完成；先前兩次失敗保留，未當作通過紀錄。
+---
+
+---14:20---MC060原生距離驗證
+category: migration
+Current status: 三維跳躍距離5.017608991241253、原距離5、反向及自身0、舊快照與同距UUID排序通過。
+Current status: 半開區域、高度排除、死亡與維度錯誤均回空距離及一致快照，完整程序退出碼0。
+Issues: 首次只等一tick的跳躍夾具失敗已保留；最終先等兩tick，玩法程式未改；實際跨維度角色轉移待驗。
+---
+
+---14:22---MC060提交及推送紀錄
+category: migration
+Current status: MC060已提交8ed850a，工作目錄無待提交變更；MC059為48975ba。
+Issues: 依每五次提交執行一次timeout5推送，退出128，未設定遠端；未重試及未修改系統網絡。
+---
+
+---14:27---MC061佔領探索通過
+category: migration
+Current status: 原生百格區域三女巫佔兩格為0.02；Step22新增三格，歷史0.05及探索獎勵0.03。
+Current status: 重訪停留新格零；營火死亡後當前一格、歷史五格，Reset回初始兩格及tick0。
+Issues: 第36項三個驗收案例PASS，影像地圖及完整C4另驗；證據在occupancy-matrix結果與請求軌跡。
+---
+
+---14:36---MC062動態鳥瞰圖
+category: migration
+Current status: 物種顏色移入content-config；TypeScript及Vite建置通過。
+Current status: 原生女巫人類同格、移動探索及死亡三階段，以1024與2048及三圖層核對API與像素。
+Issues: 瀏覽器實測執行中；使用既有Playwright套件唯讀載入，瀏覽器資料保存新模組，未改舊原型。
+---
+
+---14:41---MC062鳥瞰圖驗收通過
+category: migration
+Current status: 三階段各三圖層及兩尺寸共18張圖，116像素及API分數快照一致，已檢視原生瀏覽器畫面。
+Current status: 顏色移入設定；背景更新保留有效快照標示；修正後重測退出碼0，A維持incarnation37與tick0。
+Issues: 第38項三個驗收案例PASS；完整監察設定頁仍待完成。
+---
+
+---14:48---MC063死亡掉落矩陣
+category: migration
+Current status: 四種R怪物測機率0／1；另以一生命值骷髏原生夜間復活，再由人類近戰殺死。
+Current status: 相同致死Step請求重送三次，並再推進三tick核對死亡身份、生命次數及掉落決策數。
+Issues: 原生測試執行中；未把重送攻擊等同內部死亡事件注入驗收。
+---
+
+---14:53---MC063死亡掉落通過
+category: migration
+Current status: 四物種機率零及一、骷髏復活再死亡、致死請求三次重送均取得實測PASS。
+Current status: 骷髏tick60復活、tick61再死亡；tick64仍只有兩個death_id及兩粒靈魂石。
+Issues: 第17項維持PARTIAL；內部死亡回呼重播、爆炸死亡及管理移除尚未專項驗收。
+---
+
+---14:57---MC064尋路搜尋診斷
+category: bug_discovery
+Current status: 加入原生尋路搜尋探針，記錄tick90至101的目標、展開節點、成本、類型及結果。
+Current status: 未更改尋路規則；探針啟停保留B世界原有功能組合，建置中。
+Issues: 第99tick路徑差異仍待定位，先保留MC058失敗證據。
+---
+
+---15:03---MC064初始化亂數差異
+category: bug_discovery
+Current status: 探針重現tick99差異；苦力怕索敵距離15.950171與16.289不同，殭屍亦不同。
+Current status: 原生Mob初始化使用世界共用亂數；改以角色命名亂數包覆初始化，保留原生分布與規則。
+Issues: 修正後仍待建置與三輪1000tick原生重播；原失敗留於system-replay-world-random。
+---
+
+---15:11---MC064步進清輸入修正
+category: bug_discovery
+Current status: 三輪原生前999tick及尋路搜尋相等；tick1000因SPRINT完成清除內建AI的forwardSpeed而不同。
+Current status: Step清輸入改限EXTERNAL角色；加入四段Step250與單段Step1000、PLAY比較。
+Issues: 新修正待建置與實測；前次FAIL保留於system-replay-step-input-clearing。
+---
+
+---15:23---MC064千tick一致性通過
+category: migration
+Current status: PLAY、單段1000及四段250的SPRINT共3003筆狀態與事件逐筆相等；執行退出碼零。
+Current status: 人類凍結與Step1／10／100回歸通過；A世界不變，B恢復第66程序世代及完整組合。
+Issues: 第14項三個案例PASS；完整C4、玩家原版矩陣及亂數重載仍另列待驗。
+---
+
+---15:23---MC065原生自由鏡頭
+category: migration
+Current status: 新增F8自由鏡頭、WASD滑鼠與升降；經既有SetCamera只修改uat鏡頭，保留訓練鏡頭。
+Current status: 建置通過；自由鏡頭期間攔截角色輸入及F7，切回恢復原鏡頭，待原生GUI實測。
+Issues: 僅更新觀察客戶端；不重啟A世界，保留原生展示。
+---
+
+---15:36---MC065觀察端入口去重
+category: bug_discovery
+Current status: 預設與uat入口原使用兩個程序檔，造成兩客戶端搶同一Observer登入；已關閉舊樹。
+Current status: start.sh預設明示uat，現存程序紀錄移至uat；連續啟動及status皆回傳同一PID1800094。
+Issues: 相對滑鼠注入首測未轉向；實際游標事件測試通過，較寬展示截圖已檢視，純觀察模式續測。
+---
+
+---15:39---MC065自由鏡頭GUI通過
+category: migration
+Current status: 持角色租約及純觀察兩案例退出碼零；移動升降轉向、F7隔離、返回與訓練鏡頭設定保留通過。
+Current status: A世界第37世代tick0；角色、資源、傷害、儲物及事件不變，已檢視兩角色完整入鏡截圖。
+Issues: PLAY進入、任意自由路線及完整觀察矩陣另驗；現只一個uat客戶端。
+---
+
+---15:40---MC065推送與證據
+category: migration
+Current status: 完成第五次提交後以五秒上限推送一次，退出碼128；未設定遠端，未重試。
+Current status: 原生鏡頭及千tick證據已存本地里程碑，舊MVP維持唯讀。
+Issues: 全47項及141條結案驗收仍未完成。
+---
+
+---15:51---MC066原生配方接入
+category: api_schema_change
+Current status: 新增fill_recipe及角色已解鎖配方資料，沿用原版材料比對、容量檢查與填格。
+Current status: GUI接入角色配方圖示、單次與全量填格；新增TNT炮材料解鎖成就。
+Issues: 建置進行中，原生伺服器及GUI案例尚待執行。
+---
+
+---16:03---MC066配方實機通過
+category: migration
+Current status: 雙建置及原生配方、工作台、滿背包、GUI四組測試退出碼零。
+Current status: 單份四木板、全量十二木板、一把TNT炮；重送僅一次，失敗零tick零資源變更。
+Current status: GUI清晰固定視角截圖已檢視；A世代37及tick0、角色與資源保持原值。
+Issues: 熔爐、配方搜尋分類、重載與完整玩家能力矩陣另驗；完整47項未完成。
+---
+
+---16:15---MC067飢餓原版對照
+category: migration
+Current status: 原生普通ServerPlayerEntity與R/S五組共1085列逐tick資料相等；恢復、飢餓傷害及進食通過。
+Current status: 衝刺原版移動統計消耗相等；新增快照飽食度，實際運動與開關測試進行中。
+Issues: 首次接口測試未耗盡飽食度，誤以食物必下降斷言失敗；已保留原輸入並修正判準。
+---
+
+---16:18---MC067飢餓驗收通過
+category: migration
+Current status: 千tick停用全程食物20疲勞0生命20；R衝刺跳躍及S巡邏均移動，切換與Reset通過。
+Current status: 啟用首500tick飽食5降至3，再啟用千tick後食物19；五組原版對照1085列相等。
+Current status: 探針程序已回收，B以第68世代完整組合恢復；A第37世代tick0及原角色資源相等。
+Issues: 第29項通過；完整玩家能力矩陣仍屬第27項未完成。
+---
+
+---16:34---MC068實體互動通過
+category: api_schema_change
+Current status: 新增原版實體互動攻擊及下乘具，共用UUID距離視線冷卻驗證；槽位處理抽離並回歸通過。
+Current status: API上船凍結下船破船與重送通過；盔甲架裝卸保留損耗4，GUI滑鼠上船與Shift下船通過。
+Current status: 已檢視完整船乘客截圖；A第37世代tick0角色資源不變，B第69世代。
+Issues: 初始空欄位及劍冷卻測試假設失敗保留；船駕駛與其他乘具、騎乘重載待完成。
+---
+
+---16:35---本地證據彙整
+category: migration
+Current status: MC066至MC068已驗證結果、逐tick對照及兩張已檢視GUI截圖存入本地里程碑。
+Current status: /mnt/agnet/AI-agent-media/milestone/minecraft-seven-modules/20260917-1635-recipes-hunger-boarding；20檔共3710820位元組。
+Issues: 無外部上傳；完整47項與玩家能力仍待完成。
+---
+
+---16:54---船乘客顯示錯位
+category: bug_discovery
+Current status: 原生船鍵盤狀態斷言通過，但人工檢視截圖發現乘客站於船外，GUI驗收未通過。
+Current status: 已加入同tick乘具位置及騎乘關係副本，缺失實體延後取圖；正在建置與重驗。
+Issues: 原始失敗截圖及輸入結果保留於fan-out/native-steering-render-gap。
+---
+
+---17:01---船槳凍結動畫差異
+category: bug_discovery
+Current status: 乘具及騎乘關係修正後GUI圖像通過；同tick兩張RGB仍有1060像素不同。
+Current status: 已同步船槳相位與搖晃狀態，正在重建；未將此RGB案例標記通過。
+Issues: 初次影格及請求保存於fan-out/boat-rgb-paddle-drift。
+---
+
+---17:06---MC069船駕駛與同步
+category: api_schema_change
+Current status: 原版船前進倒退轉向、配額1/10/100與三次重播通過；F9原生十tick操作通過。
+Current status: 修正乘客船錯位及船槳凍結漂移；已檢視GUI與RGB，兩組同tick影格逐像素相等。
+Current status: 建置退出碼零，A角色資源與第37世代tick0保持相等，B第72世代。
+Issues: 三組早期失敗證據保留；其他乘具、騎乘重載及完整玩家矩陣待驗。
+---
+
+---17:08---MC070玩家MCP閉環
+category: api_schema_change
+Current status: Gateway重新載入能力目錄；HTTPS MCP原生上船二十tick行駛下船及三原木合成十二木板通過。
+Current status: 上船與填格重送只提交一次，未知實體及材料用盡拒絕且tick角色不變；A保持基準。
+Issues: 完整玩家矩陣及六來源對照仍待完成，此項為協定與實機整合，未列GUI里程碑。
+---
+
+---17:09---MC070推送未設定遠端
+category: devenv_change
+Current status: 五次提交範圍75檔138756位元組，遠端清單空；依規則只執行一次timeout 5 git push。
+Issues: 退出碼128，沒有設定推送目的地；未重試、未更改系統網絡，提交保留本地。
+---
+
+---17:13---人類墜落漏算伤害
+category: bug_discovery
+Current status: 原生人類S開活板門落五格於tick92落地，生命仍20且無伤害事件，已實測重現。
+Current status: 原版服務端玩家fall為空，結算由移動封包呼叫；新增Actor移動後原版handleFall及成就追蹤。
+Issues: 修正待建置驗證，原始失敗保留於fan-out/player-fall-missing-settlement。
+---
+
+---17:27---MC071墜落水域修正
+category: bug_discovery
+Current status: 墜落漏算已修正，R/S五格落地各扣兩點，三次步進重播相等；船回歸維持滿血。
+Current status: 三次500tick水域重播相等，氧氣200、溺水320及340各兩點、游泳及上浮氧氣300通過。
+Current status: 原生GUI按鍵及兩張近距離無玻璃遮擋截圖已檢視；建置零退出碼，A基準保持相等。
+Issues: 初始漏算及玻璃遮擋證據保留；完整玩家對照、滑翔與其他能力待驗。
+---
+
+---17:29---本地船與玩家證據
+category: migration
+Current status: MC069至MC071完成證據彙整，23檔共4590791位元組；三張GUI與四張RGB已檢視。
+Current status: /mnt/agnet/AI-agent-media/milestone/minecraft-seven-modules/20260917-1729-boats-player-physics
+Issues: 僅本地副本，未外部上傳；完整玩家能力及47項驗收仍待完成。
+---
+
+---17:48---MC072原生釣魚閉環
+category: api_schema_change
+Current status: 原生拋竿咬鉤收竿、一次掉落及一點耐久、重送和凍結通過；GUI浮標清楚可見並核對身份位置。
+Current status: Runtime與Camera建置零退出碼；船RGB回歸通過，A世界基準保持相等。
+Issues: 小池近岸及水面遮擋失敗證據保留；釣魚重播、真人玩家對照、附魔與持久化仍待驗。
+---
+
+---17:51---釣魚亂數重播差異
+category: bug_discovery
+Current status: 同seed三次原生釣魚，浮標位置及掉落均不相等；證據保存於fan-out/fishing-replay-unseeded。
+Current status: 原版浮標使用UUID世界時間決定位移、世界釣魚掉落序列跨Reset保留；正在改由角色回合亂數流供應。
+Issues: 修正尚待建置及三次實機驗證；原版非Actor玩家保留原有亂數路徑。
+---
+
+---17:55---MC073釣魚重播修正
+category: bug_discovery
+Current status: 角色釣魚位移與掉落改用獨立回合亂數流，三次定速加SPRINT各31個樣本相等，tick302咬鉤。
+Current status: 收竿均取得一條熱帶魚與一點耐久損耗；重送凍結回歸通過，A基準未變，建置退出碼零。
+Issues: 修正前差異保留；附魔、勾實體、釣魚持久化與完整玩家對照待驗。
+---
+
+---18:03---MC074女巫補給邊界
+category: api_schema_change
+Current status: PLAY實跑三分鐘與SPRINT補給事件1200/2400/3600及庫存1/2/2相等；1199為零。
+Current status: 定速及SPRINT死亡26復活104補給124，死亡間停止發放且庫存保留；靈魂石七粒不變。
+Current status: 三種藥水各三次重送僅一個投射物及事件，空庫存拒絕且tick角色不變；A保持基準。
+Issues: 第21項三條件通過；指揮尋路、復活競合及整份驗收仍待完成，未新增GUI里程碑。
+---
+
+---18:07---城堡成功資格缺口
+category: bug_discovery
+Current status: 四種R怪物原生活塞推入中心均tick2成功；停用骷髏後仍成功，已重現並保留。
+Current status: 初始女巫已在中心的Reset回傳OK，違反SCENE_START_TERMINAL；已加入提交前檢查及啟用物種判定。
+Issues: fan-out/castle-goal-before保存兩項錯誤；修正正在建置，尚未標記通過。
+---
+
+---18:13---MC075城堡資格修正
+category: bug_discovery
+Current status: 停用物種不再計入成功；開局已完成或受控女巫死亡於Reset提交前拒絕，十六原生案例通過。
+Current status: 四物種活塞推入均tick2成功二十分；停用後十tick無成功；原狀態於失敗Reset保留。
+Current status: 目前程式的程式路線20/20、載入DQN20/20與探索獎勵回歸通過；A基準不變，建置零退出碼。
+Issues: 第44項三條件通過，訓練更新及比較基準沿用原實測；完整端到端及其他驗收仍待完成。
+---
+
+---18:14---MC075例行推送
+category: devenv_change
+Current status: 五次提交範圍49檔86283位元組，依規則單次timeout 5 git push，退出碼128。
+Issues: 遠端清單為空，未設定推送目的地；未重試或調整網絡，提交保留本地。
+---
+
+---18:24---MC076原生回合回饋
+category: api_schema_change
+Current status: 原生回條增加回合請求、實際tick、原因及獎勵；HUD顯示SUCCESS20.01及終止後拒絕。
+Current status: 右鍵拉桿F7提交、F9請求十tick但只完成一tick，在回合tick3成功；再F7增量零。
+Current status: 已檢視近距離全身骷髏截圖，通道鏡頭避開側牆與活塞；放開控制清除回條，A基準保持。
+Issues: 首次測試讀到舊回合畫面，改為核對目前回合後通過；啟動失敗保留，完整驗收仍待完成。
+---
+
+---18:30---MC077夜間復活競合
+category: api_schema_change
+Current status: 骷髏與殭屍CD40、白天CD20等候夜晚60、藥水34先復活及tick40同時競合通過。
+Current status: 位置受阻後人類移開於51復活，停用物種重新啟用後47復活；每物種只有一個存活副本且無裝備。
+Issues: 第25項三條件通過；四物種MCP復活閉環尚待驗，未新增GUI里程碑。
+---
+
+---18:31---本地釣魚城堡復活證據
+category: migration
+Current status: MC072至MC077本地里程碑，25檔共2325054位元組；兩張GUI截圖已檢視。
+Current status: /mnt/agnet/AI-agent-media/milestone/minecraft-seven-modules/20260917-1831-fishing-castle-revival
+Issues: 僅本地副本，未外部上傳；完整47項驗收仍未完成。
+---
+
+---18:59---MC078四物種MCP復活
+category: bug_discovery
+Current status: 真實HTTPS MCP移動十tick並投藥，四物種於tick14原位滿血復活；身份保留、生命加一、新UUID且無裝備。
+Current status: 修正成功復活未清除旧屍體；原生區域查詢確認舊UUID不存在，三次重送只投擲一次，四粒靈魂石保留。
+Current status: 第23項三條件及六組冷卻競合回歸通過，建置零退出碼，A基準不變。
+Issues: 舊GUI數值相符但屍體及粒子干擾，已保留失敗截圖；鏡頭重設修正與GUI重驗另行處理。
+---
+
+---19:05---MC079重置鏡頭修正
+category: bug_discovery
+Current status: 已修正目標移除後仍保留舊回合畫面；目前回合回傳ACTOR_UNKNOWN且available=false，沒有渲染時間。
+Current status: 回合邊界清除粒子及外觀快取；原生案例108粒子變零，F6接管人類恢復畫面且tick維持零。
+Current status: 四物種复活及不可用與恢復六張截圖已檢視；四張船RGB同tick像素相等，建置零退出碼，A不變。
+Issues: 可選載具欄位的null與缺省造成測試比較失敗，已按相同語義比較；完整觀察矩陣仍待完成。
+---
+
+---19:09---MC080召喚交易驗收
+category: api_schema_change
+Current status: 第24項三條件通過；空地、重播、恰好三格、兩格、零格、空候選及僅殭屍七組原生案例完成。
+Current status: 三格在命中tick完整生成三隻；兩格與零格均零生成，三次重送只投擲及命中一次，藥水只扣一瓶。
+Current status: seed11的物種位置與tick重播相等；來源及原生實體身份相符，靈魂石餘額7不變。
+Issues: 本次為接口與原生遊戲整合，未新增GUI里程碑；完整47項仍未完成。
+---
+
+---19:09---MC080例行推送
+category: devenv_change
+Current status: MC076至MC080共33檔66946位元組；依規則單次timeout 5 git push，退出碼128。
+Issues: 遠端清單為空，未設定推送目的地；未重試或調整網絡，提交保留本地。
+---
+
+---19:12---MC081指揮尋路驗收
+category: api_schema_change
+Current status: 第22項三條件通過；玻璃圍住殭屍，指揮tick4命中、tick6回報PATH_BLOCKED、tick84到期一次。
+Current status: 四物種範圍選取、苦力怕抵達爆炸、兩次命中順序、外部移動覆蓋與到期恢復原生回歸通過。
+Issues: 本次沒有GUI里程碑；移動目標及其他自身飲用條件仍列待辦，完整47項未完成。
+---
+
+---19:20---MC082夜間傷害驗收
+category: api_schema_change
+Current status: 夜間階數1配對，骷髏箭矢tick18030為2.5與3.5；苦力怕爆炸tick18059為34.31845093與35.31845093。
+Current status: 相同seed位置與命中tick，傷害增量只加入一次；[5,1,1]的新生骷髏與復活苦力怕皆生命25/25、防禦1。
+Current status: 合併既有四物種陽光熔岩、階數黎明及近戰證據，第26项三條件通過。
+Issues: 無新增GUI里程碑；其他玩家能力、完整Reset及端到端仍待完成。
+---
+
+---19:29---本地復活玩法鏡頭證據
+category: migration
+Current status: MC078至MC082本地里程碑，24檔共6309836位元組；六張原生GUI截圖已檢視。
+Current status: /mnt/agnet/AI-agent-media/milestone/minecraft-seven-modules/20260917-1929-revival-camera-summon-night
+Issues: 僅本地副本，未外部上傳；配方搜尋GUI仍待驗，完整47項未完成。
+---
+
+---19:38---MC083原生配方篩選
+category: api_schema_change
+Current status: 配方提供原版分類；原生背包加入名稱與ID搜尋、五種分類及可合成篩選，17組畫面狀態與伺服器資料相等。
+Current status: 無匹配與含E文字輸入、木板與TNT炮合成通過；單次全量合成回歸通過，四張GUI截圖已檢視。
+Current status: 修正接管時立即按E短暫打開觀察者背包，收到角色狀態後自動轉為角色背包；初次失敗保留。
+Issues: 建置與接口回歸退出碼零、A基準不變；熔爐配方與完整原版玩家矩陣仍待完成。
+---
+
+---19:50---MC084生成邊界驗收
+category: api_schema_change
+Current status: 第16項三條件通過；上限10人口10／12／9的名額0／0／1，1200tick產生120次嘗試。
+Current status: 半開區域及同優先序識別排序通過；上限2召喚3隻保留，後續20次自然生成拒絕。
+Current status: PLAY與SPRINT的240次嘗試及生成事件相等，倍率tick601到期；物品到期與重送回歸通過。
+Issues: A世界基準不變；無GUI里程碑，持久化與容量另驗，整份47項未完成。
+---
+
+---20:00---MC085死亡事件補全
+category: bug_discovery
+Current status: 修正死亡紀錄未含物種、Reset未記管理移除；舊回合每角色記ADMIN_REMOVE及零掉落。
+Current status: 第17項三條件通過；四物種0／1機率、兩次生命與重送通過；苦力怕tick12爆炸產量0／3。
+Current status: 六物種Reset重送只產六筆移除、零死亡掉落；死亡物種及選定狀態存檔重啟相等，PLAY重置回歸通過。
+Issues: A基準不變；原生展示恢復且截圖已檢視，無新增GUI功能驗收；完整C4仍未完成。
+---
+
+---20:00---MC085例行推送
+category: devenv_change
+Current status: MC081至MC085共35檔74500位元組；單次timeout 5 git push，退出碼128。
+Issues: 未設定遠端目的地；未重試及未更改網絡，提交保留本地。
+---
+
+---20:19---MC086靈魂石漏圖追查
+category: bug_discovery
+Current status: 守恆與水流重啟測試通過，既有SoulPhysics已隔離XP副作用；完整水道的兩張原生畫面均未見靈魂石。
+Current status: 漏圖畫面保留；加入靈魂石視覺位置、實體載入檢查與客戶端凍結；XP封包沒有UUID，另記原生與伺服器映射。
+Issues: 建置通過；原生畫面及RGB投影仍待重啟後驗證，尚未標記視覺通過。
+---
+
+---20:35---MC086靈魂石整合驗收
+category: api_schema_change
+Current status: 第18項三條件通過；三維邊界、競爭、81粒合併隔離、6001tick保留、水流存檔與重播通過。
+Current status: 加入原生靈魂石位置屏障及身份映射；總覽與近照四張已檢視，四張256RGB投影誤差最多1.133像素。
+Current status: 配對球體掩碼與像素相等；船RGB回歸通過，A基準不變。
+Issues: 水下可見度及足部投影測試修正已留證；先前2036個水面像素差異原因未確認，完整影格穩定性仍待驗。
+---
+
+---20:37---本地配方與靈魂石證據
+category: migration
+Current status: MC083至MC086本地里程碑，26檔共7604996位元組；原生截圖與兩張RGB已檢視。
+Current status: /mnt/agnet/AI-agent-media/milestone/minecraft-seven-modules/20260917-2037-recipes-spawn-death-souls
+Issues: 僅本地副本，未外部上傳；整份47項與完整影格穩定性未完成。
+---
