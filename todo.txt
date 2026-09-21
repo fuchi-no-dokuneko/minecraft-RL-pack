@@ -1,7 +1,7 @@
 PARTIAL / 部分完成：36/47 requirements PASS; full acceptance is unfinished / 36項通過，整份驗收未完成。
 01 contracts-sdk: Native Java/Python/TS actions and WebUI generated identities passed; complete capability/config schemas pending / 三語原生動作及WebUI產生身份通過；完整能力及設定schema待完成。
 02 minecraft-runtime: Native gameplay, selected Reset/reload/replay and player abilities passed; complete C4, dimensional terrain Reset, player/monster parity and golem reputation/anger pending / 原生玩法及選定重置重載重播玩家能力通過；完整C4、維度地形重置、玩家怪物對照及鐵巨人聲望憤怒待完成。
-02 dimensions: Native Nether soul spawning, attraction, persistence and cleanup passed; TNT dimension correction pending / 原生地獄靈魂石生成吸引存檔清理通過；TNT維度待修正。
+02 dimensions: Native Nether souls and TNT flight/collision/reload passed; dimensional potions and complete terrain Reset pending / 原生地獄靈魂石及TNT飛行碰撞重載通過；維度藥水及完整地形重置待完成。
 03 control-platform: Native Registry, broadcasts, sessions, restart, routing and independent jobs tested; full feature activation/recovery coverage incomplete / 原生登記廣播會話重啟路由及任務隔離已測；完整功能激活及復原覆蓋未齊。
 04 rl-toolkit: DQN100000 transitions, loaded policy20/20, PPO/custom, Gym/SB3 and handoffs passed; capacity excludes model/replay memory / 十萬筆DQN、載入策略20/20、PPO自訂、環境及交接通過；容量尚不含模型與經驗池。
 05 mcp-gateway: Real HTTPS MCP, generated player tools, healing and four-species revival tested; complete six-source capability matrix pending / 真實MCP、產生玩家工具、治療與四物種復活已測；完整六來源能力矩陣待完成。

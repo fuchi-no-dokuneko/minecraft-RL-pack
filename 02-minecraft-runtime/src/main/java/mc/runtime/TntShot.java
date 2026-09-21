@@ -14,7 +14,10 @@ public final class TntShot extends TntEntity {
     double travelled;
     final java.util.Set<net.minecraft.util.math.ChunkPos> flightChunks=new java.util.HashSet<>();
     public TntShot(Core c,ActorState a) {
-        super(c.server.getOverworld(),a.entity.getX(),a.entity.getEyeY(),a.entity.getZ(),a.entity);
+        this(c,a,a.entity.getWorld());
+    }
+    public TntShot(Core c,ActorState a,net.minecraft.world.World world) {
+        super(world,a.entity.getX(),a.entity.getEyeY(),a.entity.getZ(),a.entity);
         core=c;actorId=a.id;requestId=a.skills.requestId;
         weapon=ItemData.encode(c,a.entity.getMainHandStack());
         origin=DamageSourceData.actor(c,a.entity,a.entity.getMainHandStack());origin.addProperty("request_id",requestId);
@@ -38,6 +41,7 @@ public final class TntShot extends TntEntity {
     void removeShot(String reason) {var event=json();event.addProperty("reason",reason);core.events.emit("TNT_REMOVED",event);discard();}
     public JsonObject json() {
         var p=getPos();return Events.fields("entity_uuid",getUuidAsString(),"actor_uuid",actorId,"request_id",requestId,
-            "position",new double[]{p.x,p.y,p.z},"travelled",travelled,"speed",speed,"weapon",weapon);
+            "position",new double[]{p.x,p.y,p.z},"travelled",travelled,"speed",speed,"weapon",weapon,
+            "dimension_id",getWorld().getRegistryKey().getValue().toString());
     }
 }
