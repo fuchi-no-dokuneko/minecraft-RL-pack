@@ -1,4 +1,4 @@
-import json
+import json,sys
 from pathlib import Path
 import numpy as np
 import torch
@@ -6,7 +6,8 @@ from mc_rl.rgb_env import RgbEnv
 
 torch.set_num_threads(2)
 torch.manual_seed(11)
-wid=json.loads(Path("02-minecraft-runtime/data/a/instance.json").read_text())["world_uuid"]
+name=sys.argv[1] if len(sys.argv)>1 else 'a'
+wid=json.loads(Path(f"02-minecraft-runtime/data/{name}/instance.json").read_text())["world_uuid"]
 env=RgbEnv(wid)
 model=torch.nn.Sequential(torch.nn.Conv2d(3,8,5,stride=4),torch.nn.ReLU(),
     torch.nn.Conv2d(8,16,3,stride=4),torch.nn.ReLU(),torch.nn.AdaptiveAvgPool2d(4),

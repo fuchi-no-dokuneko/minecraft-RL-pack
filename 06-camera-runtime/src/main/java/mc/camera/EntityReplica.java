@@ -7,6 +7,7 @@ import net.minecraft.entity.LivingEntity;
 public final class EntityReplica {
     public static boolean apply(MinecraftClient c,JsonObject fence) {
         RenderEnvironment.apply(c,fence);
+        SpriteClock.apply(c,fence);
         HumanAppearance.bind(c,fence);
         if(!VehicleReplica.apply(c,fence))return false;
         if(!SoulReplica.apply(c,fence))return false;

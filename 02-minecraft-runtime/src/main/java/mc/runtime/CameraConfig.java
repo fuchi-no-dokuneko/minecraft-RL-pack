@@ -14,6 +14,7 @@ public final class CameraConfig {
         if(!camera.has("resource_pack_id"))camera.addProperty("resource_pack_id","vanilla");
         if(!Set.of("vanilla","training").contains(camera.get("resource_pack_id").getAsString()))throw new IllegalArgumentException("RESOURCE_PACK_UNAVAILABLE");
         if(mode.equals("fixed")||mode.equals("free")) {
+            camera.remove("actor_uuid");
             var pose=camera.getAsJsonObject("pose");
             for(String key:new String[]{"x","y","z","yaw","pitch","fov"})finite(pose.get(key));
             if(Math.abs(pose.get("pitch").getAsDouble())>90)bad();

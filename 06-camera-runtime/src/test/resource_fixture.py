@@ -3,6 +3,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from frame_trace import FrameWorld
+from camera_fixture import comparable
 
 
 class ResourceWorld(FrameWorld):
@@ -15,7 +16,7 @@ class ResourceWorld(FrameWorld):
         while time.monotonic()<deadline:
             if path.exists():
                 actual=json.loads(path.read_text())
-                if all(actual.get(k)==expected.get(k) for k in ['episode_id','tick','camera','actors','camera_pose']):
+                if comparable(actual)==comparable(expected):
                     assert actual['rendered_ns']>actual['resource_ready_ns']>0
                     return actual
             time.sleep(.1)

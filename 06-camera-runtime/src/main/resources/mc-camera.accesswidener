@@ -1,0 +1,10 @@
+accessWidener v2 named
+accessible class net/minecraft/client/texture/SpriteContents$Animation
+accessible class net/minecraft/client/texture/SpriteContents$AnimationFrame
+accessible class net/minecraft/client/texture/SpriteContents$AnimatorImpl
+accessible class net/minecraft/client/texture/SpriteContents$Interpolation
+accessible field net/minecraft/client/texture/SpriteContents$Animation frames Ljava/util/List;
+accessible field net/minecraft/client/texture/SpriteContents$AnimationFrame index I
+accessible field net/minecraft/client/texture/SpriteContents$AnimationFrame time I
+accessible method net/minecraft/client/texture/SpriteContents$Animation upload (III)V
+accessible method net/minecraft/client/texture/SpriteContents$Interpolation apply (IILnet/minecraft/client/texture/SpriteContents$AnimatorImpl;)V

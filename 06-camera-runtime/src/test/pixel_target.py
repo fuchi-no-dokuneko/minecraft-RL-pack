@@ -19,9 +19,9 @@ def center(frame,position):
     return rgb,actual,expected
 
 
-def main(count,camera_id='uat'):
+def main(count,camera_id='uat',world='a'):
     spec=json.loads(Path('06-camera-runtime/config/content-config/pixel-target.json').read_text())
-    t=ResourceWorld('a',f'pixel-target-{count}');rows=[]
+    t=ResourceWorld(world,f'pixel-target-{count}');rows=[]
     try:
         t.call('Reset',dict(scene='gameplay',actors=spec['actors'],config=spec['config']))
         t.call('SetConfig',dict(mode='SPRINT'));actor=t.acquire('human_r')
@@ -50,4 +50,4 @@ def main(count,camera_id='uat'):
 
 if __name__=='__main__':
     import sys
-    main(int(sys.argv[1]) if len(sys.argv)>1 else 20,sys.argv[2] if len(sys.argv)>2 else 'uat')
+    main(int(sys.argv[1]) if len(sys.argv)>1 else 20,sys.argv[2] if len(sys.argv)>2 else 'uat',sys.argv[3] if len(sys.argv)>3 else 'a')

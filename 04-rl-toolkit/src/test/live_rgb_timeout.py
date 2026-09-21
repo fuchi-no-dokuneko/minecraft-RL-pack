@@ -1,4 +1,4 @@
-import json
+import json,sys,os
 import subprocess
 from pathlib import Path
 import torch
@@ -7,7 +7,8 @@ from mc_rl.rgb_env import RgbEnv
 from mc_rl.provenance import TaggedReplayBuffer,ProvenanceCallback
 
 torch.set_num_threads(2)
-wid=json.loads(Path('02-minecraft-runtime/data/a/instance.json').read_text())['world_uuid']
+name=sys.argv[1] if len(sys.argv)>1 else 'a'
+instance=json.loads(Path(f'02-minecraft-runtime/data/{name}/instance.json').read_text());wid=instance['world_uuid']
 env=RgbEnv(wid);calls=[];original=env.client.call
 
 
@@ -43,4 +44,5 @@ try:
 finally:
     Path('fan-out/rgb-collector-timeout.json').write_text(json.dumps(dict(result=result,calls=calls),indent=2))
     env.close()
-    subprocess.run(['06-camera-runtime/start.sh','--context','train'],check=True,timeout=10)
+    subprocess.run(['06-camera-runtime/start.sh','--context','train'],check=True,timeout=10,
+        env=dict(os.environ,MC_SERVER_ADDRESS=f"127.0.0.1:{instance['port']}"))

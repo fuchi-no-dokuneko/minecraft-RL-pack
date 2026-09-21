@@ -1,9 +1,9 @@
-import json
+import json,sys
 from pathlib import Path
 import numpy as np
 from resource_fixture import ResourceWorld,pose
 
-t=ResourceWorld('a','resource-isolation');rows=[]
+t=ResourceWorld(sys.argv[1] if len(sys.argv)>1 else 'a','resource-isolation');rows=[]
 witch_pose=dict(pose(.5,65.45),fov=60)
 try:
     actors=[dict(key=s,species=s,x=x,z=-12.5,yaw=180) for s,x in [('witch_r',.5),('human_r',3.5)]]
