@@ -34,16 +34,18 @@ public final class ActorInventory extends Screen {
         renderBackground(draw,x,y,delta);
         var a=InputChannel.actor();if(a==null||!a.has("player_screen"))return;
         var view=a.getAsJsonObject("player_screen");
-        drawing.update(view);left=(width-drawing.width+148)/2;top=(height-drawing.height)/2;
+        drawing.update(view);left=(width-drawing.width+recipes.width(view))/2;top=(height-drawing.height)/2;
         drawing.draw(draw,left,top,x,y);
         recipes.draw(draw,view,left,top,x,y);
         drawing.heading(draw,title,width,top,actions.busy());
         InventoryDiagnostics.write(true,left,top,view);
     }
     public boolean mouseClicked(double x,double y,int button) {
-        if(button==0&&recipes.click(x,y,hasShiftDown(),InputChannel.actor().getAsJsonObject("player_screen"),actions))return true;
+        var view=InputChannel.actor().getAsJsonObject("player_screen");
+        if(EnchantDrawing.click(x-left,y-top,button,view,actions))return true;
+        if(button==0&&recipes.click(x,y,hasShiftDown(),view,actions))return true;
         var slot=drawing.at(x-left,y-top);
-        if(slot!=null&&button<=1){actions.click(InputChannel.actor().getAsJsonObject("player_screen"),slot.id(),button,hasShiftDown());return true;}
+        if(slot!=null&&button<=1){actions.click(view,slot.id(),button,hasShiftDown());return true;}
         return super.mouseClicked(x,y,button);
     }
     public boolean keyPressed(int key,int scan,int mods) {

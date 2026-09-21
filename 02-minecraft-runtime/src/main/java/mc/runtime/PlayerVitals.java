@@ -9,6 +9,8 @@ public final class PlayerVitals {
             "swimming",p.isSwimming(),"gliding",p.isFallFlying(),
             "horizontal_collision",p.horizontalCollision,"vertical_collision",p.verticalCollision);
         var abilities=p.getAbilities();
+        out.add("experience",Events.fields("level",p.experienceLevel,"progress",p.experienceProgress,
+            "total",p.totalExperience,"enchanting_seed",p.getEnchantmentTableSeed()));
         out.add("player_abilities",Events.fields("game_mode",p.interactionManager.getGameMode().asString(),
             "invulnerable",abilities.invulnerable,"flying",abilities.flying,"allow_flying",abilities.allowFlying,
             "creative",abilities.creativeMode,"allow_modify_world",abilities.allowModifyWorld,

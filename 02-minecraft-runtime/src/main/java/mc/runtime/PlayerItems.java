@@ -13,6 +13,7 @@ public final class PlayerItems {
         switch(args.get("operation_id").getAsString()) {
             case "interact_entity","attack_entity","dismount" -> PlayerEntities.validate(p,args);
             case "fill_recipe" -> PlayerRecipes.validate(p,args);
+            case "screen_button" -> EnchantButtons.validate(p,args);
             case "respawn" -> {if(p.isAlive())throw new IllegalArgumentException("ACTOR_ALIVE");}
             case "select_slot" -> integer(args,"slot",0,8);
             case "drop" -> {if(args.has("all")&&!args.getAsJsonPrimitive("all").isBoolean())bad();}
@@ -32,6 +33,7 @@ public final class PlayerItems {
         switch(op) {
             case "interact_entity","attack_entity","dismount" -> result=PlayerEntities.run(p,args);
             case "fill_recipe" -> PlayerRecipes.fill(p,args);
+            case "screen_button" -> result=EnchantButtons.click(p,args);
             case "respawn" -> HumanLife.respawn(c,a);
             case "select_slot" -> p.getInventory().selectedSlot=args.get("slot").getAsInt();
             case "drop" -> p.dropSelectedItem(args.has("all")&&args.get("all").getAsBoolean());

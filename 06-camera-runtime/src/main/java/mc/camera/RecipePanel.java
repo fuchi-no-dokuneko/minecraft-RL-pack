@@ -11,7 +11,9 @@ public final class RecipePanel {
     int page,left,top;
     static final int PAGE=25;
     public RecipePanel(){filters.search.setChangedListener(s->page=0);}
+    public int width(JsonObject view){return EnchantDrawing.data(view)==null?148:0;}
     public void draw(DrawContext d,JsonObject view,int x,int y,int mouseX,int mouseY) {
+        if(width(view)==0){state=new JsonObject();return;}
         filters.configure(view);
         recipes=filters.apply(view.has("recipes")?view.getAsJsonArray("recipes"):new JsonArray());
         page=Math.min(page,Math.max(0,(recipes.size()-1)/PAGE));left=x-148;top=y;
@@ -26,6 +28,7 @@ public final class RecipePanel {
         state.addProperty("page",page);var ids=new JsonArray();recipes.forEach(r->ids.add(r.getAsJsonObject().get("recipe_id")));state.add("recipe_ids",ids);
     }
     public boolean click(double x,double y,boolean all,JsonObject view,InventoryActions actions) {
+        if(width(view)==0)return false;
         if(filters.click(x,y)){page=0;return true;}
         if(x<left||x>=left+136||y<top||y>=top+220)return false;
         if(y>=top+196){page=Math.max(0,Math.min(Math.max(0,(recipes.size()-1)/PAGE),page+(x<left+68?-1:1)));return true;}

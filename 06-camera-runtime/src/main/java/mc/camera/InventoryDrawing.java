@@ -36,7 +36,7 @@ public final class InventoryDrawing {
     public void draw(DrawContext d,int left,int top,int mouseX,int mouseY) {
         var text=MinecraftClient.getInstance().textRenderer;
         d.fill(left-8,top-6,left+width+8,top+height,0xffc6c6c6);
-        FurnaceDrawing.draw(d,previous,left,top);
+        ContainerDrawing.draw(d,previous,left,top,mouseX,mouseY);
         for(var s:slots) {
             int x=left+s.x,y=top+s.y;d.fill(x-1,y-1,x+17,y+17,0xff373737);d.fill(x,y,x+16,y+16,0xff8b8b8b);
             if(!s.item.isEmpty()){d.drawItem(s.item,x,y);d.drawItemInSlot(text,s.item,x,y);}

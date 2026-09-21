@@ -11,7 +11,7 @@ requirement,new_status,evidence,remaining
 24,PASS,02-minecraft-runtime/doc/summon-atomic.md,24.1-24.3 native space/candidate failures one-shot retries and seed replay passed
 25,PASS,02-minecraft-runtime/doc/night-revival.md,25.1-25.3 native CD night wait potion race and blocked/disabled retry passed
 26,PASS,02-minecraft-runtime/doc/night-results.md,26.1-26.3 sunlight lava stages damage and newborn/revived attributes passed
-27,PARTIAL,02-minecraft-runtime/doc/player-environment.md;fan-out/human-age-quota-result.json,native player cases passed; full player matrix pending
+27,PARTIAL,02-minecraft-runtime/doc/player-environment.md;02-minecraft-runtime/doc/enchanting.md,player cases and enchanting pass; full D2 pending
 28,PARTIAL,fan-out/patrol-native.json;fan-out/patrol-combat.json;fan-out/patrol-revenge.json;fan-out/checkpoint-result.json,reload passed; ranged AI/swimming pending
 29,PASS,03-control-platform/doc/hunger.md,native reference and 1000 disabled ticks; full player matrix remains 27
 30,PARTIAL,fan-out/storage-native.json;fan-out/storage-pages.json;fan-out/storage-restart.json;fan-out/native-storage-result.json;fan-out/native-storage-play.json;fan-out/native-storage-handoff.json;fan-out/checkpoint-result.json,GUI/reload passed; 49 IDs/10000 component records tested; full player matrix pending
