@@ -19,14 +19,4 @@ def resume(env,actor_uuid,actor_session_id,episode_id,seed):
     return observation,dict(env.identity(),tick=env.world['tick'],resumed=True)
 
 
-def transfer(env,controller_id):
-    if env.closed or len(env.leases)!=1:raise RuntimeError('No attached actor to hand off')
-    result=env._call('TransferActor',dict(env.leases[0],next_controller_id=controller_id))
-    ticket=dict(env.identity(),actor_uuid=env.actor,actor_session_id=result['actor_session_id'],
-        tick=env.world['tick'],episode_seed=env.reset_seed,controller_id=controller_id)
-    env.pending_handoff=ticket
-    env.leases.clear()
-    released=env._call('ReleaseEnvironment',dict(mode='FROZEN'))
-    ticket['event_cursor']=released['event_cursor']
-    env.heartbeat.close();env.client.close();env.closed=True
-    return ticket
+from .handoff_transfer import transfer

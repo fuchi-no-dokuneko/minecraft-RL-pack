@@ -11,10 +11,10 @@ class RgbEnv(CastleEnv):
         super().__init__(world_uuid,url,job_id)
         self.observation_space=gym.spaces.Box(0,255,shape=(256,256,3),dtype=np.uint8)
 
-    def _call(self,method,args=None):
+    def _call(self,method,args=None,request_id=None):
         rgb=bool((args or {}).get('observation',{}).get('rgb'))
         if rgb:self.image=None;self.frame_info=None
-        result=super()._call(method,args)
+        result=super()._call(method,args,request_id)
         if rgb and 'frame' not in result:
             raise RuntimeError('discard transition: missing frame')
         if "frame" in result:

@@ -1,16 +1,16 @@
 # Episode handoff / 回合交接 / 回合交接
 
-EN: The outgoing controller transfers the actor and releases the environment as FROZEN. Create CastleEnv, then call `resume_episode(actor_uuid, actor_session_id, episode_id=..., seed=...)`. It verifies the current episode, living witch and both sessions without Reset. `handoff(controller_id)` transfers the actor, releases the environment and returns a ticket; close is idempotent.
+EN: The outgoing controller transfers the actor and releases the environment as FROZEN. Create CastleEnv, then call `resume_episode(actor_uuid, actor_session_id, episode_id=..., seed=...)`. It verifies the episode and sessions without Reset. `handoff(controller_id)` transfers the actor, releases the environment and returns a ticket; close is idempotent.
 
 繁體：原控制者轉移角色並以FROZEN釋放環境；建立CastleEnv後呼叫resume_episode。接口核對回合、存活女巫及會話，不執行Reset；未知種子為null。handoff轉移角色、釋放環境並回傳交接資料，close可重複呼叫。
 
 简体：原控制者转移角色并冻结释放环境；CastleEnv通过resume_episode接续，不Reset。核对回合及会话，未知种子为null；handoff返回交接信息，close可重复调用。
 
-EN: CastleEnv and RgbEnv both resume the same castle episode. RgbEnv synchronizes a fresh frame without advancing simulation. Actor and environment transfer are separate operations; transport failure after the actor transfer leaves `pending_handoff` for inspection, not a success result. Automatic recovery remains open.
+EN: CastleEnv and RgbEnv both resume the same castle episode. RgbEnv synchronizes a fresh frame without advancing simulation. Actor and environment transfer are separate operations. Repeat handoff with the same target after a transport failure: pending_handoff retains phases and stable request IDs. Expired leases reject recovery; close and Reset a fresh environment.
 
-繁體：CastleEnv與RgbEnv可接續同一城堡回合；RgbEnv同步新影格而不推進模擬。角色與環境交接為分開操作；中途傳輸失敗保留pending_handoff供核對，不回傳成功，未實作自動復原。
+繁體：CastleEnv與RgbEnv可接續同一城堡回合；RgbEnv同步新影格而不推進模擬。角色及世界分階段交接；失聯後以相同目標重試，pending_handoff保留階段及固定請求ID。租約過期拒絕恢復，關閉後建立新環境Reset。
 
-简体：支持结构化及RGB城堡回合接续；中断自动恢复未验收，中途失败保留pending_handoff，不冒充成功。
+简体：支持结构化及RGB接续；失联后同目标重試，pending_handoff保留阶段及请求ID；租约过期拒绝恢复，关闭后新建环境Reset。
 
 EN: Native MCP → Gym → loaded DQN → MCP passed in one episode: ticks 0→10→20→30→40. Rewards, visited cells and cursors continued; stale sessions were rejected. Evidence: `fan-out/mcp-gym-handoff.json`, `gym-handoff-worker.json` and `mcp-gym-handoff-final.log`.
 
@@ -18,7 +18,7 @@ EN: Native MCP → Gym → loaded DQN → MCP passed in one episode: ticks 0→1
 
 简体：原生交接同一回合到tick40，探索格与游标接续，旧会话拒绝；各段奖励及证据如上。
 
-EN: Run gateway Python with `05-mcp-gateway/src/test/live_gym_handoff.py`; it uses `fan-out/castle-policy` model. Policy success is not reevaluated here.
+EN: Run gateway Python with `05-mcp-gateway/src/test/live_gym_handoff.py`; it uses `fan-out/castle-policy` model.
 
 繁體：用MCP應用Python執行上述腳本，另啟RL程序並載入既有策略；此為交接驗證，非新策略成功率評估。
 

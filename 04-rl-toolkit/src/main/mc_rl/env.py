@@ -2,6 +2,7 @@ import gymnasium as gym
 from .cleanup import connect
 from .observations import castle, castle_space
 from .reset_options import reset
+from .calls import invoke,available
 
 
 class CastleEnv(gym.Env):
@@ -10,19 +11,15 @@ class CastleEnv(gym.Env):
         self.action_space = gym.spaces.Discrete(5)
         self.observation_space = castle_space()
 
-    def _call(self, method, args=None):
-        result = self.client.call(self.world, method, args, getattr(self, "session", ""))
-        if result["code"] != "OK":
-            raise RuntimeError(f"discard transition: {result}")
-        if "observation" in result:
-            self.world.update(result["observation"])
-        return result
+    def _call(self, method, args=None, request_id=None):
+        return invoke(self,method,args,request_id)
 
     def observation(self):
         actor = next(a for a in self.world["actors"] if a["actor_uuid"] == self.actor)
         return castle(actor)
 
     def reset(self, *, seed=None, options=None):
+        available(self)
         super().reset(seed=seed)
         value = int(self.np_random.integers(0, 2**63-1)) if seed is None else seed
         self.reset_seed = value
@@ -39,6 +36,7 @@ class CastleEnv(gym.Env):
 
     def step(self, action):
         self.last_transition = None
+        available(self)
         dx,dz = [(0,0),(0,-1),(0,1),(1,0),(-1,0)][int(action)]
         frame = dict(actor_uuid=self.actor, actor_session_id=self.actor_session,
                      move=dict(world_dx=dx, world_dz=dz))

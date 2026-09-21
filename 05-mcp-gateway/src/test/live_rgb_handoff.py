@@ -1,4 +1,4 @@
-import asyncio,json,subprocess
+import asyncio,json,subprocess,sys
 from pathlib import Path
 import httpx
 from mcp import ClientSession
@@ -11,7 +11,8 @@ async def main():
     async with streamablehttp_client('https://127.0.0.1:8444/mcp',httpx_client_factory=factory) as streams:
         async with ClientSession(streams[0],streams[1]) as session:
             await session.initialize();bridge=Bridge(session,trace,look=dict(yaw=0,pitch=0))
-            wid=json.loads(Path('02-minecraft-runtime/data/a/instance.json').read_text())['world_uuid']
+            name=sys.argv[1] if len(sys.argv)>1 else 'b'
+            wid=json.loads(Path(f'02-minecraft-runtime/data/{name}/instance.json').read_text())['world_uuid']
             ticket=await bridge.prepare(wid)
             source=Path('fan-out/rgb-handoff-ticket.json');source.write_text(json.dumps(ticket))
             target=Path('fan-out/rgb-handoff-worker.json')
