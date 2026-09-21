@@ -1,0 +1,12 @@
+[
+  {"id":"G06","description":"Atomic three-monster summon / 三怪物召喚交易",
+   "commands":[["03","live_summon_atomic.py"]],"artifacts":["summon-atomic-*.json"]},
+  {"id":"G07","description":"Three nights and WAIT_NIGHT / 三夜與等待入夜",
+   "commands":[["03","live_acceptance_nights.py"]],"artifacts":["acceptance-nights-result.json","acceptance-nights-trace.jsonl"]},
+  {"id":"G08","description":"Night stages and damage / 夜間階數及傷害",
+   "commands":[["03","live_night_attributes.py"],["03","live_night_sources.py"]],
+   "artifacts":["night-attributes-*.json","night-sources-*.json"]},
+  {"id":"G09","description":"Soul water attraction and conservation / 靈魂石水流吸引及守恆",
+   "commands":[["03","live_soul_water.py"],["03","live_soul_boundaries.py"],["03","live_souls.py"]],
+   "artifacts":["soul-water-native.json","soul-boundaries-native.json","live-soul-transfer.json"]}
+]

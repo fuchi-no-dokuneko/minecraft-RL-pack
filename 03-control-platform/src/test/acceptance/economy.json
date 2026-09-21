@@ -1,0 +1,16 @@
+[
+  {"id":"G10","description":"Birth once after request retries / 重送繁殖只出生一次",
+   "commands":[["03","live_birth_transaction.py"]],"artifacts":["birth-transaction-result.json","birth-transaction-trace.jsonl"]},
+  {"id":"G11","description":"Purchase fifteen and twenty-five souls / 投入十五及二十五粒購買",
+   "commands":[["03","live_acceptance_purchase.py"],["03","live_purchase.py"]],
+   "artifacts":["acceptance-purchase-*.json","purchase-native.json"]},
+  {"id":"G12","description":"Concurrent shared-storage withdrawal / 共享庫存競爭取物",
+   "commands":[["03","live_storage.py"]],"artifacts":["storage-native.json"]},
+  {"id":"G13","description":"Patrol combat return and restrictions / 巡邏戰鬥返回及限制",
+   "commands":[["03","live_patrol.py"],["03","live_patrol_combat.py"],["03","live_patrol_revenge.py"]],
+   "artifacts":["patrol-native.json","patrol-combat.json","patrol-revenge.json"],
+   "scope":"Native patrol/combat/quota and external human_s control rejection; direct built-in TNT operation remains unexercised"},
+  {"id":"G14","description":"Individual advancements and handoff / 個體成就及控制交接",
+   "commands":[["03","live_advancements.py"],["03","live_advancement_clones.py"]],
+   "artifacts":["advancements-native.json","advancement-clones-*.json"]}
+]

@@ -10,7 +10,7 @@ p=Probe();out={}
 
 
 def capture(name):
-    target=Path('/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules')/(name+'.png')
+    target=Path('/mnt/agnet/AI-agent-media/process-cache/minecraft')/(name+'.png')
     subprocess.run(['/mnt/agnet/AI-agent/Common-script/pc-capscreen',str(target)],check=True);return str(target)
 
 

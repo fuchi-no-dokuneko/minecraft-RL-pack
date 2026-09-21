@@ -1,0 +1,14 @@
+[
+  {"id":"G01","description":"Native lifecycle and READY registration / 原生生命週期及就緒登記",
+   "commands":[["03","live_lifecycle.py"],["03","live_registry_isolation.py"]],
+   "artifacts":["lifecycle-*.json","registry-job-*.json"],"scope":"Two concurrent JVMs; third logical provision replaces A temporarily"},
+  {"id":"G02","description":"MCP exact stepping and native Driver / MCP精確步進及原生Driver",
+   "commands":[["05","live_acceptance_step.py"],["03","live_driver_trace.py"]],
+   "artifacts":["acceptance-step-result.json","driver-trace-*.json"]},
+  {"id":"G03","description":"MCP four-species revival and drops / MCP四物種復活及掉落",
+   "commands":[["05","live_revive_tool.py"]],"artifacts":["mcp-revive-*.json"]},
+  {"id":"G04","description":"Death after revival and unique drops / 復活後死亡及唯一掉落",
+   "commands":[["03","live_death_drops.py"]],"artifacts":["death-drops-*.json"]},
+  {"id":"G05","description":"Four-species command and creeper blast / 四物種指揮及苦力怕爆炸",
+   "commands":[["03","live_command_group.py"]],"artifacts":["command-group-native.json"]}
+]

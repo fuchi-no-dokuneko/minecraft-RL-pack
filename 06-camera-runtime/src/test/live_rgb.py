@@ -1,18 +1,20 @@
 import base64
 import json
+import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
 from live_session import LiveWorld
 
-t=LiveWorld("a","live-rgb")
+t=LiveWorld(sys.argv[1] if len(sys.argv)>1 else 'a',"live-rgb")
+camera=sys.argv[2] if len(sys.argv)>2 else 'train'
 results=[]
 try:
     t.call("Reset",dict(scene="gameplay",actors=[dict(key="witch_r",species="witch_r",x=.5,z=-10.5)]))
     t.call("SetConfig",{"mode":"SPRINT"})
     actor=t.acquire()
     for mode in ["tracking","third_person","first_person","top_down","fixed","free"]:
-        observation=dict(rgb=True,camera_id="train",mode=mode,actor_uuid=actor["actor_uuid"],resource_pack_id="vanilla")
+        observation=dict(rgb=True,camera_id=camera,mode=mode,actor_uuid=actor["actor_uuid"],resource_pack_id="vanilla")
         if mode in {"fixed","free"}:
             observation["pose"]=dict(x=.5 if mode=="fixed" else 3,y=65.2,z=-15.5,yaw=0 if mode=="fixed" else 25,pitch=0,fov=40)
         result=t.call("Step",dict(expected_tick=t.world["tick"],n_ticks=1,actions=[actor],observation=observation))

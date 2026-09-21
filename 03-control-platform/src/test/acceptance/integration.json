@@ -1,0 +1,22 @@
+[
+  {"id":"G15","description":"TNT sweep range damage and native input / TNT掃掠射程傷害及原生輸入",
+   "commands":[["03","live_tnt.py"],["03","live_tnt_boundaries.py"],["03","live_weapon_program.py"],["06","native_weapon_fixture.py"],["06","live_native_weapon.py"]],
+   "artifacts":["tnt-native.json","tnt-boundaries.json","weapon-program-result.json","native-weapon-fixture.json","native-weapon-result.json"]},
+  {"id":"G16","description":"Occupancy exploration and lethal damage / 佔領探索及致死傷害",
+   "commands":[["03","live_occupancy_matrix.py"],["03","live_damage_lives.py"]],
+   "artifacts":["occupancy-matrix-*.json","damage-lives-native.json"]},
+  {"id":"G17","description":"Native RGB resource isolation and model input / 原生RGB材質隔離及模型輸入",
+   "commands":[["06","live_rgb.py","b","train-b"],["06","live_resources.py","b","train-b"],["06","pixel_target.py","1000","train-b","b"],["04","live_rgb_model.py","b","train-b"]],
+   "artifacts":["rgb-summary.json","rgb-*.png","live-rgb.json","resource-isolation-results.json","resource-isolation.json","resource-*.png","rgb-model*.json","pixel-target-results.json","pixel-target-*.png"],
+   "scope":"Six modes, resource/model isolation and 1000 native projection observations"},
+  {"id":"G18","description":"MCP Gym handoff update and loaded policy / MCP與Gym交接更新及載入策略",
+   "commands":[["05","live_gym_handoff.py"],["04","live_model.py"],["04","live_loaded_policy.py"]],
+   "artifacts":["mcp-gym-handoff.json","gym-handoff-worker.json","dqn-smoke.json","loaded-policy-current.json"],
+   "scope":"MCP/Gym/deployment handoff and loaded castle policy; native user handoff has separate evidence"},
+  {"id":"G19","description":"Selected Reset baseline and deterministic replay / 選定重置基準及確定性重放",
+   "commands":[["03","live_reset_baselines.py","--cycles","100","--rebuilds","3"],["03","live_system_replay.py"]],
+   "artifacts":["reset-baseline-result.json","reset-baseline*.jsonl","system-replay/*.json","system-replay/*.jsonl","system-replay/console.log"],
+   "scope":"Selected C4 fields only; full dimensional terrain and unloaded state Reset remains unqualified"},
+  {"id":"G20","description":"Independent job during reset and crash / 重置及崩潰期間獨立任務",
+   "commands":[["04","live_job_isolation.py"]],"artifacts":["job-isolation.json"]}
+]

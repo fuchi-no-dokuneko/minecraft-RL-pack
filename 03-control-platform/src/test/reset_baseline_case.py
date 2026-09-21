@@ -22,6 +22,8 @@ def capture(t):
     for key in ('snapshot_id','incarnation','episode_id','command_seq','connected','load_kind'):
         state.pop(key,None)
     state['render_state'].pop('world_time')
+    # JVM caches/counters are diagnostics; required/ready/forced chunks stay compared.
+    for key in ('completed_loads','chunk_holders'):state['chunk_loading'].pop(key)
     for actor in state['actors']:
         for key in ('entity_id','entity_uuid'):actor.pop(key,None)
     region=dict(dimension_id='minecraft:overworld',xmin=-1,ymin=63,zmin=-13,xmax=4,ymax=67,zmax=-9)
