@@ -14,8 +14,8 @@ EN: Distance queries compare dimensions from the same snapshot. Cross-dimension 
 
 EN: Run the following in order with A/B ready, using the platform venv and `PYTHONPATH=03-control-platform/src/test`: `live_portal.py`, `live_portal_reload.py`, `live_portal_return.py`, `live_distance_matrix.py a`. All reside in that test directory. Evidence: `fan-out/portal-{result,reload-result,return-result}.json`, `distance-matrix-result.json`, `mc112-*.log`. Original missing-dimension failure remains in `mc112-portal-before/`.
 
-EN: Observed entry tick82, return tick200; reload preserved inventory/location and B completed ten Steps. Requirement35 passes. Nether region snapshots, full camera tracking, monster transfers and the complete player matrix remain outside this result.
+EN: Observed entry tick82, return tick200; reload preserved inventory/location and B completed ten Steps. Requirement35 passes. MC113 adds region snapshots/history in `dimension-regions.md`; full camera tracking, monster transfers and player parity remain separate.
 
-繁體：實測82進入、200返回；重載保存背包位置，B完成十步。需求35通過；地獄區域快照、鏡頭、怪物轉移及完整玩家矩陣仍待完成。
+繁體：實測82進入、200返回；重載保存背包位置，B完成十步。需求35通過；MC113補區域快照與歷史，鏡頭、怪物轉移及完整玩家矩陣另列。
 
-简体：实测82进入、200返回；重载保存背包位置，B完成十步。需求35通过；地狱区域快照、镜头、怪物转移及完整玩家矩阵仍待完成。
+简体：实测82进入、200返回；重载保存背包位置，B完成十步。需求35通过；MC113补区域快照与历史，镜头、怪物转移及完整玩家矩阵另列。

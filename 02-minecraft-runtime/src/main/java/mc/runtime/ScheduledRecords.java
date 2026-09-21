@@ -9,7 +9,7 @@ import java.util.function.Function;
 
 public final class ScheduledRecords {
     public static void add(Core c,Region r,JsonArray rows) {
-        var w=c.server.getOverworld();
+        var w=Dimensions.world(c,r.dimension());
         read(c,r,rows,w.getBlockTickScheduler(),"block",v->Registries.BLOCK.getId(v).toString());
         read(c,r,rows,w.getFluidTickScheduler(),"fluid",v->Registries.FLUID.getId(v).toString());
     }
@@ -23,7 +23,7 @@ public final class ScheduledRecords {
         for(var t:pending) {
             var p=t.pos();rows.add(Events.fields("kind","scheduled_update","source",source,"type_id",name.apply(t.type()),
                 "position",new int[]{p.getX(),p.getY(),p.getZ()},"native_trigger_tick",t.triggerTick(),
-                "episode_trigger_tick",c.clock.tick+t.triggerTick()-c.server.getOverworld().getTime(),
+                "episode_trigger_tick",c.clock.tick+t.triggerTick()-Dimensions.world(c,r.dimension()).getTime(),
                 "priority",t.priority().name(),"sub_tick_order",t.subTickOrder()));
         }
     }

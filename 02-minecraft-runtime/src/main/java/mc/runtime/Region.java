@@ -2,13 +2,14 @@ package mc.runtime;
 
 import com.google.gson.*;
 
-public record Region(int xmin,int ymin,int zmin,int xmax,int ymax,int zmax) {
-    public static Region score(){return new Region(-16,64,-16,16,96,16);}
+public record Region(String dimension,int xmin,int ymin,int zmin,int xmax,int ymax,int zmax) {
+    public static Region score(){return new Region(Dimensions.OVERWORLD,-16,64,-16,16,96,16);}
+    public static Region read(Core c,JsonObject args) {
+        var r=read(args);Dimensions.world(c,r.dimension());return r;
+    }
     public static Region read(JsonObject args) {
         if(!args.has("region"))return score();
         var j=args.getAsJsonObject("region");
-        if(!j.get("dimension_id").getAsString().equals("minecraft:overworld"))
-            throw new IllegalArgumentException("DIMENSION_MISMATCH");
         return bounds(j);
     }
     public static Region bounds(JsonObject j) {
@@ -18,7 +19,9 @@ public record Region(int xmin,int ymin,int zmin,int xmax,int ymax,int zmax) {
             if(!Double.isFinite(n)||n%1!=0||Math.abs(n)>30000000)throw new IllegalArgumentException("CONFIG_INVALID");
             v[i]=(int)n;
         }
-        var r=new Region(v[0],v[1],v[2],v[3],v[4],v[5]);
+        String dimension=j.get("dimension_id").getAsString();
+        if(net.minecraft.util.Identifier.tryParse(dimension)==null)throw new IllegalArgumentException("CONFIG_INVALID");
+        var r=new Region(dimension,v[0],v[1],v[2],v[3],v[4],v[5]);
         if(r.xmin>=r.xmax||r.ymin>=r.ymax||r.zmin>=r.zmax)throw new IllegalArgumentException("CONFIG_INVALID");
         return r;
     }
@@ -27,6 +30,6 @@ public record Region(int xmin,int ymin,int zmin,int xmax,int ymax,int zmax) {
     }
     public boolean contains(JsonArray p){return contains(p.get(0).getAsDouble(),p.get(1).getAsDouble(),p.get(2).getAsDouble());}
     public long area(){return (long)(xmax-xmin)*(zmax-zmin);}
-    public JsonObject json(){return Events.fields("dimension_id","minecraft:overworld","xmin",xmin,"ymin",ymin,
+    public JsonObject json(){return Events.fields("dimension_id",dimension,"xmin",xmin,"ymin",ymin,
         "zmin",zmin,"xmax",xmax,"ymax",ymax,"zmax",zmax);}
 }

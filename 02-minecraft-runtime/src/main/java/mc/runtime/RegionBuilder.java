@@ -7,16 +7,16 @@ import net.minecraft.world.Heightmap;
 public final class RegionBuilder {
     public record Data(JsonObject meta,JsonArray rows){}
     public static Data build(Core c,Region r,java.util.Set<String> fields) {
-        if(r.area()>65536||r.ymin()< -64||r.ymax()>320)throw new IllegalArgumentException("CONFIG_INVALID");
+        var w=Dimensions.world(c,r.dimension());
+        if(r.area()>65536)throw new IllegalArgumentException("CONFIG_INVALID");
         long volume=r.area()*(r.ymax()-r.ymin());
-        if(volume>65536||r.ymin()< -64||r.ymax()>320)throw new IllegalArgumentException("CONFIG_INVALID");
-        var w=c.server.getOverworld();
+        if(volume>65536||r.ymin()<w.getBottomY()||r.ymax()>w.getTopY())throw new IllegalArgumentException("CONFIG_INVALID");
         for(int x=Math.floorDiv(r.xmin(),16);x<=Math.floorDiv(r.xmax()-1,16);x++)
             for(int z=Math.floorDiv(r.zmin(),16);z<=Math.floorDiv(r.zmax()-1,16);z++)
                 if(!w.isChunkLoaded(ChunkPos.toLong(x,z)))throw new IllegalArgumentException("OBSERVATION_UNAVAILABLE");
         var rows=new JsonArray();
         for(int x=r.xmin();x<r.xmax();x++)for(int z=r.zmin();z<r.zmax();z++) {
-            if(RegionFields.blocks(fields))for(int y=r.ymin();y<r.ymax();y++)BlockRecords.add(c,new BlockPos(x,y,z),rows);
+            if(RegionFields.blocks(fields))for(int y=r.ymin();y<r.ymax();y++)BlockRecords.add(w,new BlockPos(x,y,z),rows);
             if(fields.contains("terrain")) {
                 int y=w.getTopY(Heightmap.Type.WORLD_SURFACE,x,z);
                 rows.add(Events.fields("kind","terrain","x",x,"z",z,"surface_y",y,"top_block",BlockRecords.state(w.getBlockState(new BlockPos(x,y-1,z)))));

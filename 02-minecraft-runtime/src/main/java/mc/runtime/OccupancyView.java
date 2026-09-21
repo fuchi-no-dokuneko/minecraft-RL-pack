@@ -6,7 +6,7 @@ import java.util.*;
 public final class OccupancyView {
     static Set<String> cells(JsonArray points,Region region) {
         Set<String> out=new TreeSet<>();
-        for(var value:points){var p=value.getAsJsonArray();if(region.contains(p))
+        for(var value:points){var p=value.getAsJsonArray();if(SpatialPoint.read(p).dimension().equals(region.dimension())&&region.contains(p))
             out.add(p.get(0).getAsInt()+","+p.get(2).getAsInt());}
         return out;
     }

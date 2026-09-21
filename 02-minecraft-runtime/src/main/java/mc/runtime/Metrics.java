@@ -11,7 +11,7 @@ public final class Metrics {
     public void reset() { cells.clear();core.occupancy.reset();update(); }
     public void update() {
         core.occupancy.update();
-        for(var a:core.actors.all.values()) if(a.entity.isAlive()&&Species.MONSTERS.contains(a.species)) {
+        for(var a:core.actors.all.values()) if(a.entity.isAlive()&&Dimensions.overworld(a.entity)&&Species.MONSTERS.contains(a.species)) {
             var p=a.entity.getBlockPos();
             if(p.getX()>=-16&&p.getX()<16&&p.getZ()>=-16&&p.getZ()<16&&p.getY()>=64&&p.getY()<96)
                 cells.add(p.getX()+","+p.getZ());
@@ -26,7 +26,7 @@ public final class Metrics {
         cells.clear();saved.forEach(v->{var p=v.getAsJsonArray();cells.add(p.get(0).getAsInt()+","+p.get(1).getAsInt());});
     }
     public boolean success() {
-        return core.actors.all.values().stream().anyMatch(a -> CastleGoal.eligible(core.rules,a.species)&&a.entity.isAlive() &&
+        return core.actors.all.values().stream().anyMatch(a -> Dimensions.overworld(a.entity)&&CastleGoal.eligible(core.rules,a.species)&&a.entity.isAlive() &&
             CastleGoal.contains(a.entity.getX(),a.entity.getY(),a.entity.getZ()));
     }
 }

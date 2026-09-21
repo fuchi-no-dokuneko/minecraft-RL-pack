@@ -7,7 +7,7 @@ import net.minecraft.registry.Registries;
 
 public final class EntityRecords {
     public static void add(Core c,Region region,JsonArray rows) {
-        c.server.getOverworld().iterateEntities().forEach(e->{
+        Dimensions.world(c,region.dimension()).iterateEntities().forEach(e->{
             if(e.isRemoved()||!region.contains(e.getX(),e.getY(),e.getZ()))return;
             var nbt=new NbtCompound();e.writeNbt(nbt);
             var row=Events.fields("kind","entity","entity_uuid",e.getUuidAsString(),

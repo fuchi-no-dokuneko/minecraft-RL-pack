@@ -1,7 +1,6 @@
 package mc.runtime;
 
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.util.math.BlockPos;
 import com.google.gson.*;
 import java.util.*;
 
@@ -23,8 +22,8 @@ public final class CheckpointMetrics {
         });
         c.metrics.restore(StateJson.get(n,"visited").getAsJsonArray());
     }
-    static Set<BlockPos> points(JsonArray values) {
-        var out=new LinkedHashSet<BlockPos>();
-        values.forEach(v->{var p=v.getAsJsonArray();out.add(new BlockPos(p.get(0).getAsInt(),p.get(1).getAsInt(),p.get(2).getAsInt()));});return out;
+    static Set<SpatialPoint> points(JsonArray values) {
+        var out=new LinkedHashSet<SpatialPoint>();
+        values.forEach(v->out.add(SpatialPoint.read(v.getAsJsonArray())));return out;
     }
 }

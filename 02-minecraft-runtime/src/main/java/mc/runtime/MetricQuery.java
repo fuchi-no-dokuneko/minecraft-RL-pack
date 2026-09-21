@@ -8,7 +8,7 @@ public final class MetricQuery {
         var entry=c.snapshots.get(id);var snapshot=entry.snapshot();JsonObject result;
         try {
             result=operation.equals("GetOccupancy")?
-                Events.fields("species",OccupancyView.read(entry.occupancy(),Region.read(args)),"region",Region.read(args).json()):
+                Events.fields("species",OccupancyView.read(entry.occupancy(),Region.read(c,args)),"region",Region.read(c,args).json()):
                 DistanceQuery.read(operation,snapshot,args);
             result.addProperty("code","OK");
         } catch(IllegalArgumentException error) {result=Events.fields("code",error.getMessage(),"distance",null);}

@@ -12,7 +12,8 @@ public final class SpawnRules {
         for(var item:regions) {
             var r=item.getAsJsonObject();String id=r.get("region_id").getAsString();
             if(id.isBlank()||!ids.add(id))bad();
-            Region.read(r);integer(r.get("priority"),Integer.MIN_VALUE,Integer.MAX_VALUE);
+            if(!Region.read(r).dimension().equals(Dimensions.OVERWORLD))throw new IllegalArgumentException("DIMENSION_MISMATCH");
+            integer(r.get("priority"),Integer.MIN_VALUE,Integer.MAX_VALUE);
             values(r.getAsJsonObject("multipliers"),false);values(r.getAsJsonObject("cap"),true);
             for(String s:Species.MONSTERS)if(rate(j,s)*number(r.getAsJsonObject("multipliers"),s,1)>MAX_RATE)bad();
         }

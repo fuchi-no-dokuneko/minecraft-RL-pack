@@ -13,13 +13,14 @@ public final class DamageQuery {
         var snapshot=args.has("snapshot_id")?c.snapshots.get(args.get("snapshot_id").getAsString()).snapshot():c.snapshot();
         if(!snapshot.get("episode_id").getAsString().equals(c.episode))throw new IllegalArgumentException("STALE_EPISODE");
         var region=DamageRegion.read(args,snapshot);
+        Dimensions.world(c,region.dimension());
         long upper=snapshot.getAsJsonObject("damage_ledger").get("last_event_seq").getAsLong();
         long after=number(args,"after",0,0,upper);int size=(int)number(args,"page_size",100,1,100);
         var page=new JsonArray();double total=0;int count=0;Long next=null;boolean complete=true;
         for(var event:c.damage.entries) {
             long seq=event.get("event_seq").getAsLong();if(seq>upper)break;
             var data=event.getAsJsonObject("payload");
-            if(!data.get("dimension_id").getAsString().equals("minecraft:overworld")||!region.contains(data.getAsJsonArray("position")))continue;
+            if(!data.get("dimension_id").getAsString().equals(region.dimension())||!region.contains(data.getAsJsonArray("position")))continue;
             total+=data.get("damage").getAsDouble();count++;
             complete&=data.get("weapon_snapshot_coverage").getAsString().equals("COMPLETE");
             if(seq<=after)continue;

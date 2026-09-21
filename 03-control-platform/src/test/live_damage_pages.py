@@ -16,7 +16,8 @@ try:
     left=dict(dimension_id='minecraft:overworld',xmin=-16,xmax=0,ymin=64,ymax=96,zmin=-16,zmax=16)
     right=dict(left,xmin=0,xmax=16)
     assert t.ledger(region=left)[0]['total_damage']+t.ledger(region=right)[0]['total_damage']==current['total_damage']
-    t.call('GetDamageLedger',dict(region=dict(left,dimension_id='minecraft:the_nether')),code='DIMENSION_MISMATCH')
+    empty=t.call('GetDamageLedger',dict(region=dict(left,dimension_id='minecraft:the_nether')))
+    assert empty['total_damage']==0 and empty['events']==[]
     t.call('Reset',dict(scene='castle_smoke'))
     assert t.ledger()[0]['total_damage']==0
     t.call('GetDamageLedger',dict(snapshot_id=first['snapshot_id']),code='SNAPSHOT_EXPIRED')

@@ -10,9 +10,12 @@ public final class ResetCommand {
         Reset.apply(c,args);pending=packet;
     }
     public static void tick(Core c) {
-        var provider=c.server.getOverworld().getChunkManager().getLightingProvider();
-        var work=LightingWork.of(provider);work.flush(provider);
-        if(pending==null||work.pending(provider))return;
+        boolean lighting=false;
+        for(var world:c.server.getWorlds()) {
+            var provider=world.getChunkManager().getLightingProvider();
+            var work=LightingWork.of(provider);work.flush(provider);lighting|=work.pending(provider);
+        }
+        if(pending==null||lighting)return;
         var packet=pending;pending=null;c.commands.reply(packet,c.commands.ok());
     }
 }

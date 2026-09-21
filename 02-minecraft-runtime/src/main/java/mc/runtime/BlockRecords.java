@@ -11,8 +11,8 @@ public final class BlockRecords {
         var properties=new JsonObject();state.getEntries().forEach((p,v)->properties.addProperty(p.getName(),v.toString()));
         return Events.fields("block_id",Registries.BLOCK.getId(state.getBlock()).toString(),"properties",properties);
     }
-    public static void add(Core c,BlockPos p,JsonArray records) {
-        var w=c.server.getOverworld();var s=w.getBlockState(p);var power=new JsonObject();
+    public static void add(net.minecraft.server.world.ServerWorld w,BlockPos p,JsonArray records) {
+        var s=w.getBlockState(p);var power=new JsonObject();
         for(var direction:Direction.values())power.addProperty(direction.name(),s.getWeakRedstonePower(w,p,direction));
         var row=Events.fields("kind","block","position",new int[]{p.getX(),p.getY(),p.getZ()},"state",state(s),
             "redstone",Events.fields("received",w.getReceivedRedstonePower(p),"emitted",power),

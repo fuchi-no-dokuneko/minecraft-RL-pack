@@ -18,7 +18,7 @@ public final class SpawnManager {
     public SpawnRegion owner(Vec3d p){return regions.stream().filter(r->r.bounds().contains(p.x,p.y,p.z)).findFirst().orElse(null);}
     public long alive(String species,SpawnRegion r) {
         return core.actors.all.values().stream().filter(a->a.species.equals(species)&&a.entity.isAlive()&&
-            (r==null||r.equals(owner(a.entity.getPos())))).count();
+            (r==null||Dimensions.overworld(a.entity)&&r.equals(owner(a.entity.getPos())))).count();
     }
     public long remaining(String species,SpawnRegion r) {
         long cap=(long)SpawnRules.number(core.rules.data.getAsJsonObject("world_cap"),species,0);
