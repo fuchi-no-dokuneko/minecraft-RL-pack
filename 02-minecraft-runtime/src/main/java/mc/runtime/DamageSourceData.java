@@ -17,7 +17,9 @@ public final class DamageSourceData {
     public static JsonObject read(Core c,DamageSource source,LivingEntity victim) {
         var direct=source.getSource();JsonObject data;
         var effect=source.getAttacker()==null?EffectOrigins.current(victim):null;
+        var fire=FireOrigins.damage(c,victim,source.getName());
         if(effect!=null)data=effect;
+        else if(fire!=null)data=fire;
         else if(direct instanceof TntShot shot)data=shot.origin.deepCopy();
         else if(direct instanceof LaunchEvidence shot&&shot.mc$launch()!=null)data=shot.mc$launch().deepCopy();
         else {
@@ -32,7 +34,7 @@ public final class DamageSourceData {
         }
         data.addProperty("damage_type",source.getName());
         data.addProperty("damage_type_id",source.getTypeRegistryEntry().getKey().map(k->k.getValue().toString()).orElse(source.getName()));
-        if(effect==null)data.addProperty("source_entity_uuid",direct==null?null:direct.getUuidAsString());
+        if(effect==null&&fire==null)data.addProperty("source_entity_uuid",direct==null?null:direct.getUuidAsString());
         return data;
     }
 }
