@@ -5,9 +5,9 @@ requirement,new_status,evidence,remaining
 04,PARTIAL,fan-out/checkpoint-crash-result.json;fan-out/checkpoint-world-a-isolation.json;03-control-platform/doc/reconnect.md,native clean/crash reload and platform/link recovery pass; provision lifecycle matrix pending
 05,PARTIAL,fan-out/capabilities-native.json;fan-out/broadcast-native.json,storage activation and dual-world broadcasts verified; other feature activation and full job isolation incomplete
 06,PARTIAL,fan-out/stream-limit-result.json,LAN and full routing acceptance
-07,PARTIAL,fan-out/mcp-handoff.json;fan-out/mcp-neutral-results.json,100-tick neutral physics damage and refill passed; full control matrix pending
+07,PASS,05-mcp-gateway/doc/control-results.md,07.1-07.3 real MCP move/revival session events RL handoff old-lease rejection and 100-tick neutral physics passed
 08,PARTIAL,fan-out/mcp-generated-capabilities.json;fan-out/play-actions.json;fan-out/native-keyboard-events.json;fan-out/native-human-handoff.json;fan-out/act-switch-results.json,six controller sources full capability/config schemas and world-specific runtime switches incomplete
-09,PARTIAL,fan-out/tick-boundary-parity.json,full Driver responsibility acceptance
+09,PASS,02-minecraft-runtime/doc/driver-events.md,09.1-09.3 game-thread move correlation five-second freeze Step10 and two-world interleaved snapshots passed
 10,PARTIAL,fan-out/reset-baseline-result.json;fan-out/stop-baseline-result.json;03-control-platform/doc/task-definition.md,100 runtime/three rebuild baselines and shared task/StopSpec retention pass; full C4 pending
 11,PASS,02-minecraft-runtime/doc/clock-results.md,11.1-11.3 four night lengths PLAY-SPRINT phase/refill/revival parity and six invalid configs passed
 12,PARTIAL,fan-out/castle-routes.json;fan-out/materials-native.json,three-world geometry comparison; two substitutions counted and nine wall positions verified

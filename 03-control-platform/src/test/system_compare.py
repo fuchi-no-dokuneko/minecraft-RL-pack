@@ -4,7 +4,7 @@ from system_expect import validate
 
 VOLATILE={'world_uuid','incarnation','episode_id','snapshot_id','event_id','entity_uuid','entity_id',
           'source_entity_uuid','source_owner_entity_uuid','actor_session_id','death_id',
-          'command_source_event_id'}
+          'command_source_event_id','observer_count'}
 
 
 def canonical(value,aliases=None):
@@ -42,6 +42,7 @@ def compare(folder):
                 raise AssertionError(('SYSTEM_REPLAY_DIFFERENCE',cycle,tick,path))
     counts=validate(raw[0])
     result=dict(status='PASS',ticks=1000,replays=3,event_counts=counts,
+        observer_counts=[sorted({r.get('observer_count',0) for r in rows}) for rows in raw],
         cycles=json.loads((folder/'system-result.json').read_text()))
     (folder/'result.json').write_text(json.dumps(result,indent=2))
     print('NATIVE_PLAY_SPRINT_1000_TICKS_THREE_REPLAYS_PASS',counts,flush=True)

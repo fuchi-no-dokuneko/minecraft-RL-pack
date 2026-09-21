@@ -38,7 +38,7 @@ public final class PlayActions {
         if(queued==null)return;
         var f=queued.getAsJsonObject("frame");var a=c.actors.all.get(f.get("actor_uuid").getAsString());
         boolean valid=a!=null&&a.session.equals(f.get("actor_session_id").getAsString());
-        c.events.emit(valid?"ACTOR_ACTION":"ACTION_CANCELLED",queued);queued=null;
+        c.events.emit(valid?"ACTOR_ACTION":"ACTION_CANCELLED",ActionTrace.annotate(c,queued));queued=null;
     }
     public static void expire(Core c) {
         active.entrySet().removeIf(e->{

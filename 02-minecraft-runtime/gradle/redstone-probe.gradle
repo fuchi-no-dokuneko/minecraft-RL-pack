@@ -17,3 +17,4 @@ tasks.register('remapProbeJar', tasks.remapJar.class.superclass) {
  classpath.from(sourceSets.probe.compileClasspath)
  addNestedDependencies=false
 }
+tasks.named('build') { dependsOn remapProbeJar }

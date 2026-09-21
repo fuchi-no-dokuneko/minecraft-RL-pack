@@ -14,9 +14,10 @@ public final class SystemTrace {
             for(String k:List.of("actor_uuid","species","life_index","life_state","health","max_health","position","velocity","skills","inventory","food","exhaustion","simulation_updates"))
                 if(all.has(k))row.add(k,all.get(k));actors.add(row);
         });
-        var entities=new ArrayList<JsonObject>();
+        var entities=new ArrayList<JsonObject>();int[] observers={0};
         c.server.getOverworld().iterateEntities().forEach(e->{
             if(e.isRemoved()||c.actors.find(e)!=null)return;
+            if(e.getCommandTags().contains("mc_observer")){observers[0]++;return;}
             var p=e.getPos();var v=e.getVelocity();
             var row=Events.fields("type",net.minecraft.registry.Registries.ENTITY_TYPE.getId(e.getType()).toString(),
                 "position",new double[]{p.x,p.y,p.z},"velocity",new double[]{v.x,v.y,v.z});
@@ -31,6 +32,7 @@ public final class SystemTrace {
         var row=Events.fields("tick",c.clock.tick,"actors",actors,"entities",entities,"events",events,
             "day_cycle",c.cycle.json(),"ground_souls",c.souls.groundTotal(),"deaths",Snapshot.build(c).get("deaths"));
         row.add("brains",SystemBrains.read(c));
+        row.addProperty("observer_count",observers[0]);
         Trace.write(file,row+"\n",true);
     }
 }

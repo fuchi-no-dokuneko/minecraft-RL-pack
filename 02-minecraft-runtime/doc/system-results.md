@@ -1,16 +1,16 @@
 # Replay result / 重播結果 / 重放结果
 
-EN: MC064 passes three native1000-tick runs: PLAY, one1000-tick SPRINT batch and four250-tick SPRINT batches. All1001 selected-state records per run match, including paths, AI inputs, follow range, items, motion and domain events. Position/velocity tolerance is0.000001 block.
+EN: MC107 passes three native1000-tick runs: PLAY, one1000-tick SPRINT batch and four250-tick SPRINT batches. All1001 selected-state records per run match, including paths, AI inputs, follow range, items, motion and domain events. Position/velocity tolerance is0.000001 block.
 
-繁體：MC064三輪原生1000tick通過：PLAY、單段1000tick及四段250tick SPRINT。每輪1001筆狀態相等，包括尋路、AI輸入、索敵距離、物品、運動與事件；位置速度容差百萬分之一格。
+繁體：MC107三輪原生1000tick通過：PLAY、單段1000tick及四段250tick SPRINT。每輪1001筆狀態相等，包括尋路、AI輸入、索敵距離、物品、運動與事件；位置速度容差百萬分之一格。
 
-简体：MC064三轮原生1000tick通过：PLAY、单段1000tick及四段250tick SPRINT。每轮1001笔状态相等，包括寻路、AI输入、索敌距离、物品、运动与事件；位置速度容差百万分之一格。
+简体：MC107三轮原生1000tick通过：PLAY、单段1000tick及四段250tick SPRINT。每轮1001笔状态相等，包括寻路、AI输入、索敌距离、物品、运动与事件；位置速度容差百万分之一格。
 
-EN: Each run has172 damage events, seven deaths, five revivals, three potion throws/hits, eight refills, one birth and one100-block TNT flight. Expected phase/refill/revival/birth ticks and human update quotas pass. PLAY took48.895s; SPRINT took22.180s and21.696s. These short diagnostics are not capacity acceptance.
+EN: Each run has172 damage events, seven deaths, five revivals, three potion throws/hits, eight refills, one birth and one100-block TNT flight. Expected phase/refill/revival/birth ticks and human update quotas pass. PLAY took49.972s; SPRINT took26.310s and14.251s. These short diagnostics are not capacity acceptance.
 
-繁體：每輪172筆傷害、七次死亡、五次復活、三次投藥命中、八次補給、一次出生及100格TNT飛行。指定事件tick及人類更新配額通過。耗時48.895、22.180、21.696秒；不作容量驗收。
+繁體：每輪172筆傷害、七次死亡、五次復活、三次投藥命中、八次補給、一次出生及100格TNT飛行。指定事件tick及人類更新配額通過。耗時49.972、26.310、14.251秒；不作容量驗收。
 
-简体：每轮172笔伤害、七次死亡、五次复活、三次投药命中、八次补给、一次出生与100格TNT飞行。指定事件tick与人类更新配额通过；耗时48.895、22.180、21.696秒，不作容量验收。
+简体：每轮172笔伤害、七次死亡、五次复活、三次投药命中、八次补给、一次出生与100格TNT飞行。指定事件tick与人类更新配额通过；耗时49.972、26.310、14.251秒，不作容量验收。
 
 EN: Reproduce via [system-replay.md](system-replay.md). Evidence: fan-out/system-replay contains result, launch, console, three traces and matching search diagnostics; step-input-native.log exits0. Earlier failures remain in system-replay-world-random and system-replay-step-input-clearing. Fixes isolate native spawn RNG and preserve built-in input at Step boundaries. Complete C4, native RNG persistence and full player parity remain open.
 

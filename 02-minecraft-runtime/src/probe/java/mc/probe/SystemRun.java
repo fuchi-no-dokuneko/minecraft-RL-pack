@@ -26,6 +26,7 @@ public final class SystemRun {
         ServerTickEvents.END_SERVER_TICK.register(post,s->{
             if(done||!built)return;var c=RuntimeMod.active;
             if(!armed) {
+                if(!SystemControl.ready(c))return;
                 var light=s.getOverworld().getChunkManager().getLightingProvider();
                 if(LightingWork.of(light).pending(light))return;
                 SystemTrace.row(c);started=System.nanoTime();worldStart=s.getOverworld().getTime();armed=true;

@@ -7,6 +7,7 @@ public final class Simulation {
         core.boundary.simulating=true;
         PlayActions.start(core);
         core.clock.tick++;core.cycle.tick();ReviveSchedule.tick(core);core.potions.refill();
+        ActionTrace.step(core);
         core.storage.apply();
         for(var actor:List.copyOf(core.actors.all.values()))Operations.run(core,actor);
         PlayActions.applied(core);

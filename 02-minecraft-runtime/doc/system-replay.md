@@ -19,7 +19,7 @@ EN: Each tick records actors, items, motion, goals, paths, events, souls and day
 简体：逐tick比较逻辑身份、状态、物品、位置速度与事件；排除运行期标识，位置速度容差百万分之一格。核对已知事件tick，动作遭拒即FAIL。
 
 ```bash
-02-minecraft-runtime/build.sh remapProbeJar
+02-minecraft-runtime/build.sh build
 03-control-platform/.local-tool-app/venv/bin/python 03-control-platform/src/test/live_system_replay.py
 ```
 

@@ -9,6 +9,7 @@ from handoff_probe import Bridge
 from player_tool_probe import PlayerTools
 from revive_tool_fixture import prepare,verify
 from revive_tool_flow import move_and_revive
+from mcp_action_trace import verify as action_trace
 
 trace=[];result={}
 async def main():
@@ -27,6 +28,7 @@ async def main():
                 request_id=await move_and_revive(b,p,ctx,before,base)
                 result=dict(status='PASS',world_uuid=wid,episode_id=before['episode_id'],tick=ctx.world['tick'],
                     evidence=verify(ctx.world,before,request_id))
+                result['action_events']=action_trace(ctx.world,before,trace,ctx.env)
                 print('MCP_MOVE_REVIVE_STEP_FOUR_SPECIES_IDENTITY_RETRY_PASS',flush=True)
             finally:
                 beat.close();await b.call('release_actor',dict(base,**f));await b.call('release_environment',base)
