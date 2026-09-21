@@ -16,7 +16,11 @@ public final class ControlOperations {
     public static JsonObject sample(MinecraftClient c) {
         long win=c.getWindow().getHandle();var a=InputChannel.actor();if(a==null)return null;
         boolean witch=a.get("species").getAsString().equals("witch_r");JsonObject result=null;
-        if(edge(win,GLFW.GLFW_KEY_LEFT_SHIFT)&&!witch&&a.has("vehicle_uuid")&&!a.get("vehicle_uuid").isJsonNull())result=ControlAim.player("dismount");
+        if(edge(win,GLFW.GLFW_KEY_LEFT_SHIFT)&&!witch) {
+            var body=a.getAsJsonObject("body");
+            if(body.has("sleep")&&body.getAsJsonObject("sleep").get("sleeping").getAsBoolean())result=ControlAim.player("wake_up");
+            else if(a.has("vehicle_uuid")&&!a.get("vehicle_uuid").isJsonNull())result=ControlAim.player("dismount");
+        }
         for(int i=0;i<9;i++)if(edge(win,GLFW.GLFW_KEY_1+i)) {
             if(witch){if(i<3)potion=i;}
             else{result=ControlAim.player("select_slot");result.getAsJsonObject("args").addProperty("slot",i);}

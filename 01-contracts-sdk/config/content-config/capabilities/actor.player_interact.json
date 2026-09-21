@@ -32,6 +32,7 @@
           "break_abort",
           "slot_click",
           "screen_button",
+          "wake_up",
           "fill_recipe",
           "respawn",
           "interact_entity",
