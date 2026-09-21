@@ -30,6 +30,8 @@ public final class EntityRecords {
                     "distance",target==null?null:target.entity.getPos().distanceTo(soul.getPos())));
             }
             if(e instanceof TntShot shot)row.add("projectile",shot.json());
+            if(e instanceof TrainingPotion potion)row.add("training_potion",Events.fields("actor_uuid",potion.actor.id,
+                "potion_kind",potion.kind,"request_id",potion.requestId));
             rows.add(row);
         });
     }

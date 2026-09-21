@@ -14,7 +14,8 @@ try:
     action(operation_id="slot_click",slot=54,button=0,slot_action="QUICK_MOVE")
     action(operation_id="close_container")
     t.call("SetConfig",dict(mode="PLAY"))
-    first=t.call("GetRegionSnapshot",dict(region=region,page_size=13,required_fields=["blocks","containers","scheduled_updates"]))
+    first=t.call("GetRegionSnapshot",dict(region=region,page_size=13,fields=["blocks","containers","scheduled_updates","living_entities"],
+        required_fields=["blocks","containers","scheduled_updates"]))
     rows=list(first["records"]);page=first
     while page["next_cursor"] is not None:
         page=t.call("GetRegionSnapshot",dict(snapshot_id=first["snapshot_id"],cursor=page["next_cursor"],page_size=13))

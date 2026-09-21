@@ -22,7 +22,7 @@ public final class RegionFields {
         var result=new JsonObject();ALL.forEach(f->result.addProperty(f,"PENDING"));
         if(blocks(fields))for(String f:List.of("blocks","block_entities","containers","redstone","light"))result.addProperty(f,"COMPLETE");
         if(entities(fields))for(String f:List.of("living_entities","items","equipment"))result.addProperty(f,"COMPLETE");
-        for(String f:List.of("terrain","scheduled_updates"))if(fields.contains(f))result.addProperty(f,"COMPLETE");
+        for(String f:List.of("terrain","scheduled_updates","module_state"))if(fields.contains(f))result.addProperty(f,"COMPLETE");
         if(lighting)result.addProperty("light","PENDING");return result;
     }
 }
