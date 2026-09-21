@@ -10,6 +10,6 @@ requirement,new_status,evidence,remaining
 09,PASS,02-minecraft-runtime/doc/driver-events.md,09.1-09.3 game-thread move correlation five-second freeze Step10 and two-world interleaved snapshots passed
 10,PARTIAL,fan-out/reset-baseline-result.json;fan-out/stop-baseline-result.json;03-control-platform/doc/task-definition.md,100 runtime/three rebuild baselines and shared task/StopSpec retention pass; full C4 pending
 11,PASS,02-minecraft-runtime/doc/clock-results.md,11.1-11.3 four night lengths PLAY-SPRINT phase/refill/revival parity and six invalid configs passed
-12,PARTIAL,fan-out/castle-routes.json;fan-out/materials-native.json,three-world geometry comparison; two substitutions counted and nine wall positions verified
+12,PASS,02-minecraft-runtime/doc/castle-template.md,12.1-12.3 two-world amended scope; 97280 block records six layers metadata substitutions Reset and 20 routes passed
 13,PASS,03-control-platform/doc/chunk-results.md,13.1-13.3 native readiness two distance/RSS profiles boundary collision ticket release and other-world isolation passed
 14,PASS,fan-out/redstone-result.json;fan-out/human-age-quota-result.json;fan-out/system-replay/result.json,14.1-14.3 native cases passed; full C4/player parity tracked separately

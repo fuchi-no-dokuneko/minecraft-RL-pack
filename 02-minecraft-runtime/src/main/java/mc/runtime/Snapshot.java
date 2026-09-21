@@ -14,6 +14,7 @@ public final class Snapshot {
         s.add("chunk_loading",ChunkStatus.read(c));
         s.addProperty("load_kind",c.loadKind);
         s.addProperty("scene",c.scene);s.add("task_definition",TaskConfig.view(c));
+        s.add("castle_template",CastleTemplate.metadata());
         s.add("render_state",RenderState.read(c));
         s.add("weather",SceneWeather.read(c.server.getOverworld()));
         s.add("modules",Capabilities.modules());s.add("capabilities",Capabilities.available(c,true));
