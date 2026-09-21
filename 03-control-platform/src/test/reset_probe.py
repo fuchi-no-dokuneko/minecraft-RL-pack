@@ -24,7 +24,7 @@ class ResetProbe(LiveWorld):
 
     def facts(self):
         value=json.loads(json.dumps(self.world))
-        for key in ('snapshot_id','world_uuid','incarnation','episode_id','command_seq','connected'):
+        for key in ('snapshot_id','world_uuid','incarnation','episode_id','command_seq','connected','chunk_loading'):
             value.pop(key,None)
         for actor in value['actors']:
             for key in ('entity_uuid','entity_id'):actor.pop(key,None)

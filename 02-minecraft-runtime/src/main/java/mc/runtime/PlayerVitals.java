@@ -6,7 +6,8 @@ public final class PlayerVitals {
     public static JsonObject read(HumanPlayer p) {
         var out=Events.fields("air",p.getAir(),"max_air",p.getMaxAir(),"fall_distance",p.fallDistance,
             "on_ground",p.isOnGround(),"submerged",p.isSubmergedInWater(),
-            "swimming",p.isSwimming(),"gliding",p.isFallFlying());
+            "swimming",p.isSwimming(),"gliding",p.isFallFlying(),
+            "horizontal_collision",p.horizontalCollision,"vertical_collision",p.verticalCollision);
         var abilities=p.getAbilities();
         out.add("player_abilities",Events.fields("game_mode",p.interactionManager.getGameMode().asString(),
             "invulnerable",abilities.invulnerable,"flying",abilities.flying,"allow_flying",abilities.allowFlying,

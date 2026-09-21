@@ -3,7 +3,9 @@ import shutil
 import yaml
 
 
-def prepare(root, name, port):
+def prepare(root, name, port,settings=None):
+    from .instance_settings import validate
+    settings=validate({},settings)
     app = root / "02-minecraft-runtime"
     run = app / "data" / name
     run.mkdir(parents=True, exist_ok=True)
@@ -27,7 +29,7 @@ def prepare(root, name, port):
         "enforce-secure-profile": "false", "white-list": "false", "level-type": "minecraft:flat",
         "generator-settings": json.dumps(dict(layers=layers, biome="minecraft:plains")),
         "level-seed": 11, "generate-structures": "false", "spawn-protection": 0,
-        "max-tick-time": -1, "view-distance": 2, "simulation-distance": 2,
+        "max-tick-time": -1, "view-distance": settings['view_distance'], "simulation-distance": settings['simulation_distance'],
         "enable-rcon": "false", "enable-query": "false", "max-players": 4,
         "motd": "Minecraft RL native runtime", "gamemode": "survival"}
     (run / "server.properties").write_text("".join(f"{k}={v}\n" for k,v in values.items()))

@@ -12,6 +12,8 @@ def main():
     parser.add_argument("--composition",choices=["full","control"],default="full")
     parser.add_argument("--stop", action="store_true")
     parser.add_argument("--status", action="store_true")
+    parser.add_argument('--view-distance',type=int)
+    parser.add_argument('--simulation-distance',type=int)
     args = parser.parse_args()
     manager = InstanceManager(args.root)
     if args.stop:
@@ -19,7 +21,8 @@ def main():
     elif args.status:
         result = manager.status(args.name)
     else:
-        result = manager.start(args.name, args.port,args.composition)
+        settings={k:getattr(args,k) for k in ('view_distance','simulation_distance') if getattr(args,k) is not None}
+        result = manager.start(args.name, args.port,args.composition,settings)
     print(json.dumps(result))
 
 

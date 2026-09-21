@@ -22,6 +22,7 @@ class ResourceMonitor:
             if world is None:continue
             value=dict(instance_name=path.parent.name,running=bool(process),
                 **{k:world[k] for k in ('world_uuid','incarnation','episode_id','tick')})
+            value['chunk_loading']=world.get('chunk_loading',{})
             if process:
                 try:
                     key=(process.pid,process.create_time());active.add(key)

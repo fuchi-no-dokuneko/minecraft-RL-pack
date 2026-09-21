@@ -31,6 +31,7 @@ public final class SceneEdits {
         var w=c.server.getOverworld();
         for(var item:c.rules.data.getAsJsonArray("scene_blocks")) {
             var b=item.getAsJsonObject();var p=new BlockPos(b.get("x").getAsInt(),b.get("y").getAsInt(),b.get("z").getAsInt());
+            Readiness.include(w,new net.minecraft.util.math.ChunkPos(p));
             previous.putIfAbsent(p,w.getBlockState(p));
             w.setBlockState(p,SceneBlockState.read(b),3);
         }
