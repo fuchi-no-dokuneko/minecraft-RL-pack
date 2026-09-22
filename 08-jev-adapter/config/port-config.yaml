@@ -1,0 +1,2 @@
+# Uses the MCP platform HTTPS entry; the worker binds only a Unix socket.
+ports: []

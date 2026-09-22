@@ -10,6 +10,8 @@ def launch(app, cert, key, mcp=False):
         raise ValueError("network policy adapter not yet implemented; no fallback to public")
     backend = "mcp.sock" if mcp else "http.sock"
     routes = f"location / {{ proxy_pass http://unix:{data / backend}:; proxy_buffering off; }}"
+    if mcp and (root/'08-jev-adapter').is_dir():
+        routes+=f"\nlocation /jev/ {{ proxy_pass http://unix:{root / '08-jev-adapter/data/jev.sock'}:; proxy_buffering off; }}"
     if not mcp:
         routes = f"""
 location /mcwire.WorldLink/ {{ client_max_body_size 0; grpc_pass grpc://unix:{data / 'grpc.sock'}; grpc_read_timeout 1d; }}

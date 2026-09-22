@@ -1,0 +1,7 @@
+[
+ {"name":"neutral","description":"Wait with neutral input; world physics continues."},
+ {"name":"north","description":"Move north, decreasing world Z.","move":{"world_dx":0,"world_dz":-1}},
+ {"name":"south","description":"Move south, increasing world Z.","move":{"world_dx":0,"world_dz":1}},
+ {"name":"east","description":"Move east, increasing world X.","move":{"world_dx":1,"world_dz":0}},
+ {"name":"west","description":"Move west, decreasing world X.","move":{"world_dx":-1,"world_dz":0}}
+]

@@ -1,5 +1,5 @@
 import asyncio
-from .tagged import TaggedMCP
+from mc_contracts.mcp_tags import TaggedMCP
 from mc_contracts.client import Client
 from mc_contracts.models import ActionFrame
 

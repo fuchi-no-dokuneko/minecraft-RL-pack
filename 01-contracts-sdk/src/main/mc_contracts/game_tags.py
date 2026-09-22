@@ -10,11 +10,11 @@ class GameToolType(StrEnum):
 
 
 def tool_type(name):
-    if name == 'observe_actor':
+    if name in {'observe_actor','jev_observe'}:
         return GameToolType.PRIVATE
     if name.startswith(('acquire_', 'release_', 'transfer_', 'reset_')):
         return GameToolType.CONTROL
-    if name == 'step_world' or name.startswith(('actor_', 'economy_')):
+    if name in {'step_world','jev_step'} or name.startswith(('actor_', 'economy_')):
         return GameToolType.ACT
     if name.startswith(('observe_', 'metrics_')) or name in {'camera_list', 'camera_observe'}:
         return GameToolType.PUBLIC

@@ -26,8 +26,10 @@ class TaggedMCP(FastMCP):
             request.params.arguments = arguments
             result = await original(request)
             metadata = dict(result.root.meta or {}, game_type=kind.value, tool_name=name)
-            for key in ('world_uuid', 'actor_uuid', 'request_id'):
-                if key in arguments: metadata[key] = arguments[key]
+            identity=arguments.get('request',arguments)
+            if isinstance(identity,dict):
+                for key in ('world_uuid', 'actor_uuid', 'request_id'):
+                    if key in identity: metadata[key] = identity[key]
             result.root.meta = metadata
             print('MCP_GAME_CALL '+json.dumps(dict(metadata, is_error=result.root.isError)), flush=True)
             return result

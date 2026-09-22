@@ -15,6 +15,7 @@ EN: Seven independent installation units share one control contract. The previou
 | 05-mcp-gateway | MCP tools / MCP 工具 / MCP 工具 |
 | 06-camera-runtime | Native rendering / 原生渲染 / 原生渲染 |
 | 07-webui | Monitoring / 監察 / 监控 |
+| 08-jev-adapter | Optional Jev decisions / 選配Jev決策 / 可选Jev决策 |
 
 EN: `todo.txt` records unfinished work. `doc/progress` covers all 47 requirements; 141 criteria are assessed and functional gaps remain. `text-coverage.txt` distinguishes real integration from test doubles. Local evidence is delivered through `fan-out`; logs and evidence are not committed.
 
