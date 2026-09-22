@@ -41,5 +41,5 @@ not establish a sustained speedup; MC174 measures the full workload.
 短测及平台状态改变不代表持续加速；完整容量另由MC174量测。
 
 EN / 繁 / 简: Evidence / 證據 / 证据: `fan-out/mc172-two-structured/result.json`,
-`mc173-api-smoke/result.json`, `mc173-platform-tests.log`, `mc173-native-routing.log`.
+`fan-out/mc173-api-smoke/result.json`, `fan-out/mc173-platform-tests.log`, `fan-out/mc173-native-routing.log`.
 [FastAPI response behavior](https://fastapi.tiangolo.com/advanced/response-directly/).
