@@ -16,7 +16,7 @@ def application(registry, control, manager=None):
 
     @app.get("/api/worlds")
     async def worlds():
-        return {"worlds": listing(registry,control.sessions)}
+        return JSONResponse({"worlds": listing(registry,control.sessions)})
 
     @app.post("/api/frames")
     async def frame_ready(frame: dict):
@@ -30,7 +30,8 @@ def application(registry, control, manager=None):
         if world_uuid != request.world_uuid:
             raise DomainError("CONFIG_INVALID", field="world_uuid")
         try:
-            return await asyncio.wait_for(control.call(request, operation), timeout=10)
+            result = await asyncio.wait_for(control.call(request, operation), timeout=10)
+            return JSONResponse(result)
         except TimeoutError:
             return JSONResponse({"code": "RUNNING", "request_id": request.request_id}, 202)
 
