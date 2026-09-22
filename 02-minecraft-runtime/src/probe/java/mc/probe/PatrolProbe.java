@@ -27,6 +27,7 @@ public final class PatrolProbe implements ModInitializer {
                         "position",PatrolCases.candidate.getPos().toString(),"native_follow_range",r.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.GENERIC_FOLLOW_RANGE)));
                     PatrolCases.clear(c);
                 }
+                pass&=PatrolSocial.run(c,rows);
                 Trace.write("patrol-reference-result.json",Trace.gson.toJson(Map.of("status",pass?"PASS":"FAIL","cases",rows,"selection_cycles",100)),false);
             }catch(Throwable error) {
                 Trace.write("patrol-reference-result.json",Trace.gson.toJson(Map.of("status","ERROR","error",error.toString(),"cases",rows)),false);
