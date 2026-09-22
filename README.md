@@ -1,10 +1,10 @@
 # Minecraft RL
 
-EN: Seven independent installation units share one control contract. The previous prototype is preserved in `example-mvp` as read-only reference. New work uses Ubuntu native processes and no Docker or sudo.
+EN: Seven base installation units and an optional Jev adapter share one control contract. The previous prototype is preserved in `example-mvp` as read-only reference. New work uses Ubuntu native processes and no Docker or sudo.
 
-繁體：七個獨立安裝單位共用控制合約。舊原型保存在 `example-mvp`，僅作唯讀參考。新實作使用 Ubuntu 原生程序，不執行 Docker 或 sudo。
+繁體：七個基礎安裝單位及選配Jev共用控制合約。舊原型保存在 `example-mvp`，僅作唯讀參考。新實作使用 Ubuntu 原生程序，不執行 Docker 或 sudo。
 
-简体：七个独立安装单元共用控制合约。旧原型保存在 `example-mvp`，仅作只读参考。新实现使用 Ubuntu 原生进程，不执行 Docker 或 sudo。
+简体：七个基础安装单元及可选Jev共用控制合约。旧原型保存在 `example-mvp`，仅作只读参考。新实现使用 Ubuntu 原生进程，不执行 Docker 或 sudo。
 
 | Directory / 目錄 / 目录 | Responsibility / 責任 / 职责 |
 |---|---|

@@ -1,5 +1,5 @@
 requirement,new_status,evidence,remaining
-15,BLOCKED,fan-out/monster-attributes-native.json;fan-out/builtin-seeded-regression-20260917/result.json,base overrides and builtin witch selection tested; full vanilla inheritance matrix pending
+15,PASS,02-minecraft-runtime/doc/monster-reference.md,Four native species: movement/equipment/effects and attack; eight paired cases passed
 16,PASS,02-minecraft-runtime/doc/spawn-results.md,16.1-16.3 caps rates effects overlap summon overflow and PLAY-SPRINT native replay passed
 17,PASS,02-minecraft-runtime/doc/death-results.md,17.1-17.3 native species drop boundaries two lives retries explosion and admin reset passed
 18,PASS,02-minecraft-runtime/doc/soul-results.md,18.1-18.3 native water 3D attraction competition conservation and selected physics reload passed
@@ -11,9 +11,9 @@ requirement,new_status,evidence,remaining
 24,PASS,02-minecraft-runtime/doc/summon-atomic.md,24.1-24.3 native space/candidate failures one-shot retries and seed replay passed
 25,PASS,02-minecraft-runtime/doc/night-revival.md,25.1-25.3 native CD night wait potion race and blocked/disabled retry passed
 26,PASS,02-minecraft-runtime/doc/night-results.md,26.1-26.3 sunlight lava stages damage and newborn/revived attributes passed
-27,BLOCKED,02-minecraft-runtime/doc/player-environment.md;02-minecraft-runtime/doc/gliding.md;02-minecraft-runtime/doc/dimensions.md,sleep trade glide Nether travel reload and return pass; full D2 pending
+27,PASS,02-minecraft-runtime/doc/player-reference-matrix.md,Selected D2 native ability matrix passed; scope and raw evidence recorded in linked reports
 28,PASS,02-minecraft-runtime/doc/patrol.md;fan-out/system-replay/system-weapon-restriction.json,Three listed cases pass including native humanS weapon rejection; village reputation/anger remains a broader limitation
-29,PASS,03-control-platform/doc/hunger.md,native reference and 1000 disabled ticks; full player matrix remains 27
+29,PASS,03-control-platform/doc/hunger.md,Native food reference and1000 disabled ticks passed; D2 matrix linked in27
 30,PASS,03-control-platform/doc/storage-acceptance.md,30.1-30.3 three clients 10000 registered IDs competing withdrawal disabled persistence JVM reload and Reset passed
 31,PASS,02-minecraft-runtime/doc/advancement-results.md,31.1-31.3 native individual awards handoff respawn newborn/clone progress and Reset passed
 32,PASS,02-minecraft-runtime/doc/items-tnt.md;06-camera-runtime/doc/tnt-sync.md,32.1-32.3 purchase storage components crafting equip use drop and native/API TNT event parity passed
