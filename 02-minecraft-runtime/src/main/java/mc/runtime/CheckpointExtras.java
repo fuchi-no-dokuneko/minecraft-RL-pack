@@ -25,7 +25,7 @@ public final class CheckpointExtras {
         for(int i=0;i<list.size();i++) {
             var n=list.getCompound(i);Entity e=switch(n.getString("kind")) {
                 case "soul" -> new SoulOrb(c,Dimensions.world(c,n.contains("dimension")?n.getString("dimension"):Dimensions.OVERWORLD),Vec3d.ZERO,n.getInt("count"));
-                case "potion" -> new TrainingPotion(c,c.actors.require(n.getString("actor")),n.getString("potion"),n.getString("request"));
+                case "potion" -> new TrainingPotion(c,Dimensions.world(c,n.getString("dimension")),c.actors.require(n.getString("actor")),n.getString("potion"),n.getString("request"));
                 case "tnt" -> TntCheckpoint.read(c,n.getString("actor"),StateJson.get(n,"tnt").getAsJsonObject());
                 default -> throw new IllegalStateException("CHECKPOINT_ENTITY_UNSUPPORTED");
             };

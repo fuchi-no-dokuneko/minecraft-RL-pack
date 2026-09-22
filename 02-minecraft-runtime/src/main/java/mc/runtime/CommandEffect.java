@@ -5,10 +5,11 @@ import net.minecraft.entity.mob.*;
 import net.minecraft.util.math.Vec3d;
 
 public final class CommandEffect {
-    public static JsonArray apply(Core c,ActorState source,Vec3d p,String requestId) {
+    public static JsonArray apply(Core c,net.minecraft.server.world.ServerWorld world,ActorState source,Vec3d p,String requestId) {
         var out=new JsonArray();double r=c.rules.number("command_radius");
-        for(var a:c.actors.all.values())if(a.entity.isAlive()&&Species.MONSTERS.contains(a.species)&&a.entity.getPos().squaredDistanceTo(p)<=r*r) {
+        for(var a:c.actors.all.values())if(a.entity.getWorld()==world&&a.entity.isAlive()&&Species.MONSTERS.contains(a.species)&&a.entity.getPos().squaredDistanceTo(p)<=r*r) {
             a.skills.commandTarget=p;a.skills.commandUntil=c.clock.tick+c.rules.integer("command_duration_ticks");
+            a.skills.commandDimension=world.getRegistryKey().getValue().toString();
             a.skills.path="MOVING";var navigation=((MobEntity)a.entity).getNavigation();
             navigation.stop();navigation.startMovingTo(p.x,p.y,p.z,0,1);
             var event=c.events.emit("COMMAND_TARGET",Events.fields("actor_uuid",a.id,"until",a.skills.commandUntil,
@@ -21,7 +22,7 @@ public final class CommandEffect {
     public static boolean tick(Core c,ActorState a) {
         var s=a.skills;if(s.commandTarget==null)return false;
         var mob=(MobEntity)a.entity;
-        if(c.clock.tick>=s.commandUntil) {
+        if(c.clock.tick>=s.commandUntil||!a.entity.getWorld().getRegistryKey().getValue().toString().equals(s.commandDimension)) {
             s.commandTarget=null;s.path="EXPIRED";mob.getNavigation().stop();
             c.events.emit("COMMAND_EXPIRED",Events.fields("actor_uuid",a.id));return false;
         }

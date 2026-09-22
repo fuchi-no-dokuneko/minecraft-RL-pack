@@ -7,20 +7,20 @@ from mc_contracts.process import stop
 
 
 class AutomationProcess:
-    def __init__(self,folder):
+    def __init__(self,folder,probe='automation',properties=()):
         self.root=Path.cwd();self.app=self.root/'02-minecraft-runtime';self.folder=folder
-        self.run=prepare(self.root,'automation-probe',25566);self.process=None
+        self.probe=probe;self.properties=list(properties);self.run=prepare(self.root,probe+'-probe',25566);self.process=None
         shutil.copy2(self.app/'build/libs/minecraft-runtime-dev-probe.jar',self.run/'mods/probe.jar')
 
     def start(self,phase):
         state=self.run/'probe-state.json';s=json.loads(state.read_text()) if state.exists() else {}
         s=dict(world_uuid=s.get('world_uuid',str(uuid4())),incarnation=s.get('incarnation',0)+1);state.write_text(json.dumps(s))
         command=[str(self.root/'.local-tool/jdk/bin/java'),'-Djava.net.preferIPv4Stack=true','-Xms128m','-Xmx1024m',
-            '-Dmc.probe.automation=true',f'-Dmc.world={s["world_uuid"]}',f'-Dmc.incarnation={s["incarnation"]}',
+            f'-Dmc.probe.{self.probe}=true',f'-Dmc.world={s["world_uuid"]}',f'-Dmc.incarnation={s["incarnation"]}',
             '-Dmc.composition=control',f'-Dmc.ca={self.root}/03-control-platform/data/tls.crt']
-        if phase!='immediate':command.append('-Dmc.probe.automation.'+phase+'=true')
-        command+=['-jar',str(self.app/'.local-tool-app/fabric-server.jar'),'nogui']
-        name='automation-dirty.json' if phase=='save' else 'automation-result.json'
+        if phase!='immediate':command.append(f'-Dmc.probe.{self.probe}.'+phase+'=true')
+        command+=self.properties+['-jar',str(self.app/'.local-tool-app/fabric-server.jar'),'nogui']
+        name=self.probe+('-dirty.json' if phase=='save' else '-result.json')
         (self.run/name).unlink(missing_ok=True)
         with (self.folder/(phase+'.log')).open('wb') as log:
             self.process=subprocess.Popen(command,cwd=self.run,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)

@@ -26,10 +26,10 @@ public final class PotionAbilities {
         String kind=args.get("potion_kind").getAsString();int index=KINDS.indexOf(kind);
         var projectile=new TrainingPotion(core,a,kind,requestId);var d=direction(args);
         projectile.setVelocity(d.x,d.y,d.z,.75f,0);
-        if(!core.server.getOverworld().spawnEntity(projectile))throw new IllegalStateException("SPAWN_FAILED");
+        if(!((net.minecraft.server.world.ServerWorld)projectile.getWorld()).spawnEntity(projectile))throw new IllegalStateException("SPAWN_FAILED");
         a.skills.potions[index]--;
         core.events.emit("POTION_THROW",Events.fields("actor_uuid",a.id,"potion_kind",kind,
-            "entity_uuid",projectile.getUuidAsString(),"request_id",requestId,"controller",a.source));
+            "entity_uuid",projectile.getUuidAsString(),"dimension_id",projectile.getWorld().getRegistryKey().getValue().toString(),"request_id",requestId,"controller",a.source));
     }
     public void refill() {
         for(var a:core.actors.all.values())if(a.species.equals("witch_r")&&a.entity.isAlive()&&core.clock.tick>=a.skills.refill) {
@@ -37,15 +37,5 @@ public final class PotionAbilities {
             a.skills.refill+=core.rules.ticks("refill_minutes");
             core.events.emit("POTION_REFILL",Events.fields("actor_uuid",a.id,"inventory",a.skills.json().get("potions")));
         }
-    }
-    public void hit(ActorState owner,String kind,Vec3d p,String requestId) {
-        var result=switch(kind) {
-            case "COMMAND" -> CommandEffect.apply(core,owner,p,requestId);
-            case "REVIVE" -> ReviveArea.apply(core,p);
-            case "SUMMON" -> Summoning.apply(core,owner,p);
-            default -> throw new IllegalArgumentException("ACTION_UNSUPPORTED");
-        };
-        core.events.emit("POTION_HIT",Events.fields("actor_uuid",owner.id,"potion_kind",kind,
-            "position",new double[]{p.x,p.y,p.z},"result",result,"request_id",requestId));
     }
 }

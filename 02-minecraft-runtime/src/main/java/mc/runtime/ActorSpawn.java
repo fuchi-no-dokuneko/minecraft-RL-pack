@@ -9,7 +9,7 @@ public final class ActorSpawn {
     private record Context(World world,Random random) {}
     private static final ThreadLocal<Context> current=new ThreadLocal<>();
     public static void initialize(Core c,String id,MobEntity mob,SpawnReason reason) {
-        var world=c.server.getOverworld();var previous=current.get();
+        var world=(net.minecraft.server.world.ServerWorld)mob.getWorld();var previous=current.get();
         current.set(new Context(world,Random.create(c.randoms.get("actor_spawn:"+id).nextLong())));
         try{mob.initialize(world,world.getLocalDifficulty(mob.getBlockPos()),reason,null);}
         finally{if(previous==null)current.remove();else current.set(previous);}

@@ -5,14 +5,14 @@ import net.minecraft.entity.mob.WitchEntity;
 import net.minecraft.util.math.Vec3d;
 
 public final class BuiltinPotions {
-    static boolean eligible(Core c,String kind,Vec3d p) {
+    static boolean eligible(Core c,net.minecraft.server.world.ServerWorld world,String kind,Vec3d p) {
         return switch(kind) {
-            case "COMMAND"->c.actors.all.values().stream().anyMatch(a->a.entity.isAlive()&&
+            case "COMMAND"->c.actors.all.values().stream().anyMatch(a->a.entity.getWorld()==world&&a.entity.isAlive()&&
                 Species.MONSTERS.contains(a.species)&&a.entity.getPos().squaredDistanceTo(p)<=Math.pow(c.rules.number("command_radius"),2));
-            case "REVIVE"->c.life.deaths.values().stream().anyMatch(d->d.status.equals("DEAD")&&
+            case "REVIVE"->c.life.deaths.values().stream().anyMatch(d->world.getRegistryKey().getValue().toString().equals(d.dimension)&&d.status.equals("DEAD")&&
                 d.position.squaredDistanceTo(p)<=Math.pow(c.rules.number("revive_radius"),2)&&c.life.eligibility(d).equals("OK"));
             default->!SummonWeights.pool(c).isEmpty()&&
-                Locations.nearby(c,p,c.rules.number("summon_radius")).size()>=c.rules.integer("summon_z");
+                WorldLocations.nearby(world,p,c.rules.number("summon_radius")).size()>=c.rules.integer("summon_z");
         };
     }
     public static void attack(Core c,ActorState actor,LivingEntity target) {
@@ -21,7 +21,7 @@ public final class BuiltinPotions {
         var p=target.getPos();String chosen=null;
         for(int i=0;i<PotionAbilities.KINDS.size();i++) {
             String kind=PotionAbilities.KINDS.get(i);
-            if(actor.skills.potions[i]>0&&eligible(c,kind,p)){chosen=kind;break;}
+            if(actor.skills.potions[i]>0&&eligible(c,(net.minecraft.server.world.ServerWorld)witch.getWorld(),kind,p)){chosen=kind;break;}
         }
         if(chosen==null)return;
         var velocity=target.getVelocity();double x=p.x+velocity.x-witch.getX(),z=p.z+velocity.z-witch.getZ();

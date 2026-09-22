@@ -24,25 +24,19 @@ public final class LifeService {
         var a=core.actors.require(d.actor);
         if(!d.status.equals("DEAD"))return "ALREADY_REVIVED";
         if(!core.rules.strings("enabled_species").contains(a.species))return "SPECIES_DISABLED";
-        return Locations.clear(core,d.position,a.entity.getWidth(),a.entity.getHeight())?"OK":"BLOCKED_POSITION";
+        return WorldLocations.clear(Dimensions.world(core,d.dimension),d.position,a.entity.getWidth(),a.entity.getHeight())?"OK":"BLOCKED_POSITION";
     }
     public JsonObject revive(Death d) {
         var a=core.actors.require(d.actor);String code=eligibility(d);
         if(!code.equals("OK")){SpawnRecords.record(core,"REVIVE",a.species,d.position,code,a.id);return Events.fields("death_id",d.id,"code",code);}
         var old=a.entity;
-        a.entity=ActorFactory.create(core,a.id,a.species,d.position.x,d.position.z).entity;
-        for(var slot:net.minecraft.entity.EquipmentSlot.values())a.entity.equipStack(slot,net.minecraft.item.ItemStack.EMPTY);
-        a.entity.refreshPositionAndAngles(d.position.x,d.position.y,d.position.z,old.getYaw(),old.getPitch());
-        for(var key:List.of(EntityAttributes.GENERIC_MAX_HEALTH,EntityAttributes.GENERIC_ATTACK_DAMAGE,EntityAttributes.GENERIC_ARMOR)) {
-            var from=old.getAttributeInstance(key);var to=a.entity.getAttributeInstance(key);
-            if(from!=null&&to!=null)to.setBaseValue(from.getBaseValue());
-        }
+        a.entity=RevivedActor.create(core,a,d);
         a.life++;a.skills.deathId="";a.skills.refill=core.clock.tick+core.rules.ticks("refill_minutes");
         NightBonus.apply(core,a);a.entity.setHealth(a.entity.getMaxHealth());
         old.discard();
         d.status="REVIVED";d.schedule="COMPLETED";
         var result=Events.fields("code","OK","death_id",d.id,"actor_uuid",a.id,"life_index",a.life,
-            "entity_uuid",a.entity.getUuidAsString(),"equipment_restored",false);
+            "entity_uuid",a.entity.getUuidAsString(),"dimension_id",d.dimension,"equipment_restored",false);
         core.events.emit("REVIVED",result);SpawnRecords.record(core,"REVIVE",a.species,d.position,"OK",a.id);return result;
     }
 }

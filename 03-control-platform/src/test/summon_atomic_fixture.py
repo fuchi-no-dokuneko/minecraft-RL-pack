@@ -8,7 +8,7 @@ def run(t,name,spaces=None,enabled=None):
     if spaces is not None:
         free={(0,-13),*((x,-13) for x in range(1,spaces+1))}
         config['scene_blocks']=[dict(x=x,y=y,z=z,block='minecraft:stone')
-            for x in range(-4,5) for z in range(-17,-7) for y in (64,65) if (x,z) not in free]
+            for x in range(-4,5) for z in range(-17,-7) for y in range(64,70) if (x,z) not in free]
     t.call('Reset',dict(scene='gameplay',seed=11,config=config,
         actors=[dict(key='caster',species='witch_r',x=.5,z=-12.5,souls=7)]))
     f=t.acquire();t.call('SetConfig',dict(mode='SPRINT'));request=str(uuid4())
