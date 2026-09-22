@@ -37,7 +37,7 @@ def timing(env):
 def stages(steps):
     frames=[s for s in steps if 'frame_id' in s]
     result=dict(rgb_frames=len(frames),frame_identity_errors=len(frames)-len({s['frame_id'] for s in frames}))
-    for key in ('capture_ms','readback_encode_ms','decode_ms','platform_queue_ms',
+    for key in ('cycle_ms','inference_ms','replay_ms','learning_ms','capture_ms','readback_encode_ms','decode_ms','platform_queue_ms',
             'worldlink_roundtrip_ms','worldlink_residual_ms','driver_queue_ms','driver_operation_ms','frame_wait_ms',
             'gpu_readback_ms','resize_ms','pixel_pack_ms','pixel_write_ms'):
         values=[s[key] for s in steps if key in s]

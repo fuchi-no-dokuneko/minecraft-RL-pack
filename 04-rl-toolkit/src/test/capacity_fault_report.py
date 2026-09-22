@@ -19,8 +19,9 @@ for index,name in enumerate(names):
     phases.append(dict(phase=name,start=start,end=end,valid_transitions=len(rows),
         transitions_per_second=rate,step_p95_ms=p95,status='PASS' if passed else 'FAIL'))
 out=dict(status='PASS' if capacity['engineering_thresholds']=='PASS' and all(p['status']=='PASS' for p in phases) else 'FAIL',
-    workload='Structured job B during native world A pause/reset/crash/restart/active phases',
+    workload=config['observation']+' job B during native world A pause/reset/crash/restart/active phases',
     warmup_seconds=config['warmup_seconds'],measurement_seconds=config['measurement_seconds'],
     phases=phases,capacity_result=str(root/'result.json'),fault_events=str(root/'fault-events.json'),
-    scope='Local two JVMs; no LAN or RGB/model/replay throughput claim')
+    scope='Local two JVMs; no LAN claim',observation=config['observation'],model=config.get('model','none'),
+    replay=config.get('replay','none'))
 (root/'fault-result.json').write_text(json.dumps(out,indent=2));print(json.dumps(out))

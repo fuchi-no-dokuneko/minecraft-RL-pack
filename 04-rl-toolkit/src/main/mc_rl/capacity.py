@@ -17,8 +17,13 @@ def main():
     parser.add_argument('--warmup',type=float)
     parser.add_argument('--duration',type=float)
     parser.add_argument('--observation',choices=('structured','rgb'),default='structured')
+    parser.add_argument('--model',choices=('none','dqn'),default='none')
+    parser.add_argument('--buffer-size',type=int,default=2048)
     args=parser.parse_args();root=Path(__file__).resolve().parents[4]
     config,instances=setup(root,args)
+    if config['model']=='dqn':
+        import torch
+        torch.set_num_threads(1)
     args.output.mkdir(parents=True,exist_ok=True)
     (args.output/'configuration.json').write_text(json.dumps(config,indent=2))
     clock=[time.perf_counter()]

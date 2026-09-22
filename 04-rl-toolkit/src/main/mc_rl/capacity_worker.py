@@ -1,7 +1,8 @@
 import json
 import time
 from .capacity_frames import environment,timing
-from .transitions import collect_step
+from .capacity_sampler import Sampler
+from .capacity_metadata import write
 
 
 def worker(instance,config,path,barrier,clock):
@@ -12,28 +13,21 @@ def worker(instance,config,path,barrier,clock):
             output.write(json.dumps(row)+'\n');output.flush()
         try:
             env=environment(instance,config)
-            env.reset(seed=config['seed']);env._call('SetConfig',dict(mode='SPRINT'))
-            if instance['name']=='a' and config['observation']=='structured':
-                env._call('SetCamera',dict(camera_id='uat',mode='fixed',actor_uuid=env.actor,
-                    pose=dict(x=.5,y=68.5,z=-15.5,yaw=0,pitch=45,fov=50,width=1920,height=1080)))
-            metadata=dict(instance=instance,world=env.world,configuration=config)
-            if config['observation']=='rgb':metadata['rendered_frame']=env.frame_info
-            path.with_suffix('.metadata.json').write_text(json.dumps(metadata,indent=2))
+            obs,_=env.reset(seed=config['seed']);env._call('SetConfig',dict(mode='SPRINT'))
+            sampler=Sampler(env,config);sampler.reset(obs);write(env,instance,config,path,sampler)
             barrier.wait(timeout=180)
             warm=config['warmup_seconds'];end=clock[0]+warm+config['measurement_seconds']
             while time.perf_counter()<end:
-                started=time.perf_counter();obs,reward,terminated,truncated,info=collect_step(env,config['action'])
+                started=time.perf_counter();obs,reward,terminated,truncated,info=sampler.step()
                 result=env.last_transition
-                if not env.observation_space.contains(obs) or info['actual_ticks']!=config['step_ticks']:
-                    raise RuntimeError('Invalid observation or step quota; transition discarded')
                 record('step',phase='measure' if started>=clock[0]+warm else 'warmup',
-                    duration_ms=(time.perf_counter()-started)*1000,simulation_ms=result['simulation_ms'],
+                    duration_ms=sampler.step_ms,cycle_ms=(time.perf_counter()-started)*1000,simulation_ms=result['simulation_ms'],
                     request_id=result['request_id'],episode_id=info['episode_id'],tick_start=info['tick_start'],
-                    tick_end=info['tick_end'],actual_ticks=info['actual_ticks'],reward=reward,**timing(env))
+                    tick_end=info['tick_end'],actual_ticks=info['actual_ticks'],reward=reward,**timing(env),**sampler.timings)
                 if terminated or truncated:
-                    started=time.perf_counter();env.reset(seed=config['seed'])
+                    started=time.perf_counter();obs,_=env.reset(seed=config['seed']);sampler.reset(obs)
                     record('reset',duration_ms=(time.perf_counter()-started)*1000)
-            return dict(world_uuid=instance['world_uuid'],elapsed=time.perf_counter()-clock[0],path=path)
+            return dict(world_uuid=instance['world_uuid'],elapsed=time.perf_counter()-clock[0],path=path,model=sampler.summary())
         except Exception as error:
             failure=repr(error);record('error',error=failure)
             barrier.abort()
