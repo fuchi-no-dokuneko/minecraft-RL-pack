@@ -14,6 +14,8 @@ public abstract class ReferenceProjectileRandom extends Entity {
     @Inject(method="setOwner",at=@At("TAIL"))
     private void sameFixtureSeed(Entity owner,CallbackInfo ci) {
         var seed=MonsterFixture.referenceSeed(owner);
+        if(Boolean.getBoolean("mc.probe.player_timed")&&owner instanceof net.minecraft.server.network.ServerPlayerEntity
+            &&mc.runtime.RuntimeMod.active.actors.find(owner)==null)seed=new java.util.Random(11).nextLong();
         if(seed!=null)random.setSeed(seed);
     }
 }
