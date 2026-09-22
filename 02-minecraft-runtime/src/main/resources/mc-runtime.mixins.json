@@ -25,6 +25,7 @@
     "FrameBlockUpdates",
     "TerrainChanges",
     "EntityEpisode",
+    "ContainerBaseline",
     "LightingQueue",
     "CreeperEvents",
     "WitchDrinking",

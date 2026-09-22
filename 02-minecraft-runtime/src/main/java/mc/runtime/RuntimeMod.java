@@ -10,6 +10,7 @@ public final class RuntimeMod implements ModInitializer {
         Observers.install();
         FrameSignals.install();
         EntityEpisodes.install();
+        TerrainSchedules.install();
         LaunchCapture.install();
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             active = new Core(server);
