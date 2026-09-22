@@ -18,6 +18,8 @@ async def main():
                 tool=next(v for v in (await session.list_tools()).tools if v.name=='actor_player_interact')
                 schema=tool.inputSchema['properties']['args']
                 assert {'interact_entity','dismount','fill_recipe','slot_click'}<=set(schema['properties']['operation_id']['enum'])
+                assert {'slot','slot_action','all','x','y','z','face'}<=set(schema['properties'])
+                assert schema['additionalProperties'] is False
                 result['schema']=schema;result['boat']=await boat(p);result['recipes']=await recipes(p)
                 result.update(status='PASS',world_uuid=t.world['world_uuid'],incarnation=t.world['incarnation'])
                 print('MCP_NATIVE_BOAT_STEERING_RECIPE_RETRY_REJECTIONS_PASS',flush=True)
