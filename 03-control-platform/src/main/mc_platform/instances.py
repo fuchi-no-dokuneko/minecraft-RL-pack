@@ -41,7 +41,7 @@ class InstanceManager:
     @serialized
     def stop(self, name):
         state = self.path(name) / "instance.json"
-        stop(owned(state))
+        stop(owned(state),grace_seconds=45)
         return {"status": "STOPPED"}
 
     def status(self, name):

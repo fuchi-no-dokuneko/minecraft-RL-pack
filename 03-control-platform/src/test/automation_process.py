@@ -13,6 +13,7 @@ class AutomationProcess:
         shutil.copy2(self.app/'build/libs/minecraft-runtime-dev-probe.jar',self.run/'mods/probe.jar')
 
     def start(self,phase):
+        self.phase=phase
         state=self.run/'probe-state.json';s=json.loads(state.read_text()) if state.exists() else {}
         s=dict(world_uuid=s.get('world_uuid',str(uuid4())),incarnation=s.get('incarnation',0)+1);state.write_text(json.dumps(s))
         command=[str(self.root/'.local-tool/jdk/bin/java'),'-Djava.net.preferIPv4Stack=true','-Xms128m','-Xmx1024m',
@@ -38,5 +39,8 @@ class AutomationProcess:
 
     def close(self):
         if self.process is not None:
-            if self.process.poll() is None:stop(psutil.Process(self.process.pid))
-            self.process.wait();self.process=None
+            started=time.monotonic()
+            if self.process.poll() is None:stop(psutil.Process(self.process.pid),grace_seconds=45)
+            code=self.process.wait()
+            (self.folder/(self.phase+'-stop.json')).write_text(json.dumps(dict(exit_code=code,seconds=time.monotonic()-started)))
+            self.process=None

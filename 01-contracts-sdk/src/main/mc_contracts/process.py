@@ -26,7 +26,7 @@ def owned(state):
         return None
 
 
-def stop(p,preserve_detached=False):
+def stop(p,preserve_detached=False,grace_seconds=12):
     if p:
         children = p.children(recursive=True)
         if preserve_detached:
@@ -38,7 +38,7 @@ def stop(p,preserve_detached=False):
             children=selected
         os.killpg(p.pid, signal.SIGTERM)
         try:
-            p.wait(12)
+            p.wait(grace_seconds)
         except psutil.TimeoutExpired:
             os.killpg(p.pid, signal.SIGKILL)
             p.wait(5)
