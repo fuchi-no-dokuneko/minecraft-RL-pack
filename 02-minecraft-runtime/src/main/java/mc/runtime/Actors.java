@@ -32,19 +32,12 @@ public final class Actors {
         for(var a:all.values()) if(a.source.startsWith("EXTERNAL"))input(a);
     }
     public void input(ActorState a) {
-            float playerScale=1;
-            if(a.entity instanceof HumanPlayer p) {
-                if(p.isInSneakingPose()||p.isCrawling())
-                    playerScale=(float)p.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.PLAYER_SNEAKING_SPEED);
-                if(p.isUsingItem()&&!p.hasVehicle())playerScale*=.2f;
-                p.setJumping(a.jump);p.setSneaking(a.sneak);
-                p.setSprinting(a.sprint&&!a.sneak&&p.getHungerManager().getFoodLevel()>6);
-            }
+            if(a.entity instanceof HumanPlayer)return;
             double yaw=Math.toRadians(a.entity.getYaw());
             float speed=(float)a.entity.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.GENERIC_MOVEMENT_SPEED);
             a.entity.setMovementSpeed(speed);
             // Vanilla MobEntity.setMovementSpeed also scales its forward input.
-            double scale=a.entity instanceof net.minecraft.entity.mob.MobEntity?speed:playerScale;
+            double scale=a.entity instanceof net.minecraft.entity.mob.MobEntity?speed:1;
             a.entity.forwardSpeed=(float)((-Math.sin(yaw)*a.dx+Math.cos(yaw)*a.dz)*scale);
             a.entity.sidewaysSpeed=(float)((Math.cos(yaw)*a.dx+Math.sin(yaw)*a.dz)*scale);
     }

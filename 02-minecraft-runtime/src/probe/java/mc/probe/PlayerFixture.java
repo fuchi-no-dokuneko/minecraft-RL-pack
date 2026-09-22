@@ -2,13 +2,13 @@ package mc.probe;
 
 import mc.runtime.*;
 import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.block.Blocks;
-import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.GameMode;
 import java.util.*;
 
 public final class PlayerFixture {
-    static final String[] cases={"walk","jump","sprint","sneak","wall","fall","shield"};
+    static final String[] cases=Boolean.getBoolean("mc.probe.player.extended")?
+        new String[]{"diagonal","backward_sprint","swim","dive","glide","shield_sprint"}:
+        new String[]{"walk","jump","sprint","sneak","wall","fall","shield"};
     static final int ticks=35;
     static ActorState actor;
     static String kind;
@@ -22,26 +22,29 @@ public final class PlayerFixture {
             "x",phase==0?14:-12.5,"z",phase==0?14:-12.5));
         Reset.apply(c,Events.fields("scene","gameplay","seed",11,"actors",actors));
         var blocks=PlayerArena.prepare(c,kind);
-        double y=kind.equals("fall")?69:64;
+        double y=kind.equals("fall")?69:kind.equals("glide")?80:PlayerArena.water(kind)?65:64;
         ServerPlayerEntity p=reference;
         actor=phase==0?null:c.actors.all.values().iterator().next();
         if(actor!=null)p=(HumanPlayer)actor.entity;
         p.changeGameMode(GameMode.SURVIVAL);p.stopUsingItem();p.getInventory().clear();p.setHealth(20);
         p.setSprinting(false);p.setSneaking(false);p.setJumping(false);
         p.setPose(net.minecraft.entity.EntityPose.STANDING);
-        if(kind.equals("shield")) {
+        p.setSwimming(false);p.stopFallFlying();p.setAir(300);
+        if(kind.startsWith("shield")) {
             p.setStackInHand(net.minecraft.util.Hand.MAIN_HAND,net.minecraft.item.Items.SHIELD.getDefaultStack());
             p.setCurrentHand(net.minecraft.util.Hand.MAIN_HAND);
         }
         p.getHungerManager().setFoodLevel(20);p.getHungerManager().setSaturationLevel(5);
         p.networkHandler.requestTeleport(-12.5,y,-12.5,-90,0);p.setVelocity(0,0,0);
-        p.setOnGround(!kind.equals("fall"));p.fallDistance=0;
+        p.setOnGround(y==64);p.fallDistance=0;
+        if(kind.equals("glide")) {
+            p.equipStack(net.minecraft.entity.EquipmentSlot.CHEST,net.minecraft.item.Items.ELYTRA.getDefaultStack());p.startFallFlying();
+        }
         return Events.fields("id",UUID.randomUUID().toString(),"case",kind,"ticks",ticks,"x",-12.5,"y",y,"blocks",blocks);
     }
     public static void input(HumanPlayer p) {
         if(actor==null||p!=actor.entity)return;
-        actor.dx=kind.equals("fall")?0:1;actor.dz=0;actor.jump=kind.equals("jump");
-        actor.sprint=kind.equals("sprint");actor.sneak=kind.equals("sneak");RuntimeMod.active.actors.input(actor);
+        PlayerArena.input(actor,kind);
     }
     static void write(java.nio.file.Path path,com.google.gson.JsonObject command) throws Exception {
         var temp=path.resolve("command.tmp");java.nio.file.Files.writeString(temp,command.toString());

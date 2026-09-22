@@ -18,6 +18,12 @@ public final class HumanPlayer extends ServerPlayerEntity {
         super.onDeath(source);HumanLife.died(this);
     }
     @Override public boolean isLogicalSideForUpdatingMovement() { return true; }
+    @Override public void tickMovement() {
+        var c=RuntimeMod.active;var a=c==null?null:c.actors.find(this);
+        if(a!=null)HumanInput.apply(this,a);
+        if(isTouchingWater()&&isSneaking()&&shouldSwimInFluids())knockDownwards();
+        super.tickMovement();
+    }
     @Override public net.minecraft.entity.Entity teleportTo(net.minecraft.world.TeleportTarget target) {
         var before=getServerWorld();var moved=super.teleportTo(target);
         if(moved==this) {
