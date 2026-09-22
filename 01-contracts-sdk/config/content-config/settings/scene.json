@@ -1,0 +1,51 @@
+{
+ "properties": {
+  "scene_blocks": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/scene_block"
+   },
+   "maxItems": 4096,
+   "x-module": "world",
+   "x-apply": "RESET"
+  },
+  "initial_soul_stones": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "type": "number",
+      "minimum": -16,
+      "exclusiveMaximum": 16
+     },
+     "y": {
+      "type": "number",
+      "minimum": 64,
+      "exclusiveMaximum": 96
+     },
+     "z": {
+      "type": "number",
+      "minimum": -16,
+      "exclusiveMaximum": 16
+     },
+     "count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+     }
+    },
+    "required": [
+     "x",
+     "y",
+     "z",
+     "count"
+    ],
+    "additionalProperties": false
+   },
+   "maxItems": 128,
+   "x-module": "world",
+   "x-apply": "RESET"
+  }
+ }
+}

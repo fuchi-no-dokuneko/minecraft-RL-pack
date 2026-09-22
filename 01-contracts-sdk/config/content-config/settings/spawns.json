@@ -1,0 +1,44 @@
+{
+ "properties": {
+  "enabled_species": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/monster"
+   },
+   "x-module": "world",
+   "x-apply": "BOUNDARY"
+  },
+  "global_spawn_rate": {
+   "$ref": "#/$defs/rates",
+   "x-module": "world",
+   "x-apply": "BOUNDARY"
+  },
+  "world_cap": {
+   "$ref": "#/$defs/caps",
+   "x-module": "world",
+   "x-apply": "BOUNDARY"
+  },
+  "spawn_item_multiplier": {
+   "type": "number",
+   "minimum": 0,
+   "x-module": "world",
+   "x-apply": "RESET"
+  },
+  "spawn_modifier_duration_ticks": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 2147483647,
+   "x-module": "world",
+   "x-apply": "RESET"
+  },
+  "spawn_regions": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/spawn_region"
+   },
+   "maxItems": 64,
+   "x-module": "world",
+   "x-apply": "BOUNDARY"
+  }
+ }
+}

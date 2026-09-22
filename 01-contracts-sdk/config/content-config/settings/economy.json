@@ -1,0 +1,85 @@
+{
+ "properties": {
+  "drop_probability": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1,
+   "x-module": "economy",
+   "x-apply": "RESET"
+  },
+  "drop_count": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 2147483647,
+   "x-module": "economy",
+   "x-apply": "RESET"
+  },
+  "pickup_species": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/species"
+   },
+   "x-module": "economy",
+   "x-apply": "RESET"
+  },
+  "shared_storage_enabled": {
+   "type": "boolean",
+   "x-module": "economy",
+   "x-apply": "BOUNDARY"
+  },
+  "initial_stock": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/item"
+   },
+   "x-module": "economy",
+   "x-apply": "RESET"
+  },
+  "birth_soul_cost": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 2147483647,
+   "x-module": "economy",
+   "x-apply": "RESET"
+  },
+  "birth_actor_kind": {
+   "enum": [
+    "human_r",
+    "human_s"
+   ],
+   "x-module": "economy",
+   "x-apply": "RESET"
+  },
+  "birth_attribute_pools": {
+   "type": "object",
+   "properties": {
+    "max_health": {
+     "$ref": "#/$defs/pool_health"
+    },
+    "attack_damage": {
+     "$ref": "#/$defs/pool_damage"
+    },
+    "armor": {
+     "$ref": "#/$defs/pool_armor"
+    }
+   },
+   "required": [
+    "max_health",
+    "attack_damage",
+    "armor"
+   ],
+   "additionalProperties": false,
+   "x-module": "economy",
+   "x-apply": "RESET"
+  },
+  "purchase_buckets": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/bucket"
+   },
+   "minItems": 1,
+   "x-module": "economy",
+   "x-apply": "RESET"
+  }
+ }
+}

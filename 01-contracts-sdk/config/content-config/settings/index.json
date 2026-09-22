@@ -1,0 +1,11 @@
+[
+ "types-core.json",
+ "types-items.json",
+ "types-world.json",
+ "clock.json",
+ "actors.json",
+ "weapons.json",
+ "economy.json",
+ "spawns.json",
+ "scene.json"
+]

@@ -1,0 +1,79 @@
+{
+ "$defs": {
+  "minutes": {
+   "type": "number",
+   "exclusiveMinimum": 0,
+   "description": "Game minutes; value * 1200 must be an integer tick count."
+  },
+  "monster": {
+   "enum": [
+    "skeleton_r",
+    "zombie_r",
+    "witch_r",
+    "creeper_r"
+   ]
+  },
+  "species": {
+   "enum": [
+    "skeleton_r",
+    "zombie_r",
+    "witch_r",
+    "creeper_r",
+    "human_r",
+    "human_s"
+   ]
+  },
+  "count": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 2147483647
+  },
+  "nonnegative": {
+   "type": "number",
+   "minimum": 0
+  },
+  "attributes": {
+   "type": "object",
+   "properties": {
+    "max_health": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 1024
+    },
+    "attack_damage": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 2048
+    },
+    "armor": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 30
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "rates": {
+   "type": "object",
+   "propertyNames": {
+    "$ref": "#/$defs/monster"
+   },
+   "additionalProperties": {
+    "type": "number",
+    "minimum": 0
+   }
+  },
+  "caps": {
+   "type": "object",
+   "propertyNames": {
+    "$ref": "#/$defs/monster"
+   },
+   "additionalProperties": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 2147483647
+   }
+  }
+ }
+}

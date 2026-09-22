@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 from mc_contracts.catalog import catalog
+from mc_contracts.settings import settings_schema
 from live_session import LiveWorld
 
 worlds=[];out={}
@@ -8,6 +9,7 @@ worlds=[];out={}
 
 def check(t,full,storage):
     actual=t.call('GetCapabilities')
+    assert actual['composition']==('full' if full else 'control'),'Fixture requires control A and full B'
     expected=[v for v in catalog() if (full or not v.get('requires_camera'))
         and (storage or v.get('enabled_by')!='shared_storage_enabled')]
     assert actual['capabilities']==expected
@@ -15,6 +17,8 @@ def check(t,full,storage):
     t.call('Observe')
     assert t.world['capabilities']==[v['capability_id'] for v in expected]
     assert actual['effective_settings']==t.world['effective_config']
+    assert actual['configuration_schema']==settings_schema()
+    assert set(actual['configuration_schema']['properties'])==set(actual['effective_settings'])
     assert actual['features']['shared_storage']==storage
     return actual
 

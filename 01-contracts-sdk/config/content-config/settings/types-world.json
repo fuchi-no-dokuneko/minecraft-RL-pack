@@ -1,0 +1,142 @@
+{
+ "$defs": {
+  "region": {
+   "type": "object",
+   "properties": {
+    "dimension_id": {
+     "type": "string"
+    },
+    "xmin": {
+     "type": "integer",
+     "minimum": -30000000,
+     "maximum": 30000000
+    },
+    "ymin": {
+     "type": "integer",
+     "minimum": -30000000,
+     "maximum": 30000000
+    },
+    "zmin": {
+     "type": "integer",
+     "minimum": -30000000,
+     "maximum": 30000000
+    },
+    "xmax": {
+     "type": "integer",
+     "minimum": -30000000,
+     "maximum": 30000000
+    },
+    "ymax": {
+     "type": "integer",
+     "minimum": -30000000,
+     "maximum": 30000000
+    },
+    "zmax": {
+     "type": "integer",
+     "minimum": -30000000,
+     "maximum": 30000000
+    }
+   },
+   "required": [
+    "dimension_id",
+    "xmin",
+    "ymin",
+    "zmin",
+    "xmax",
+    "ymax",
+    "zmax"
+   ],
+   "additionalProperties": false,
+   "description": "Half-open AABB; every min must be smaller than its max."
+  },
+  "spawn_region": {
+   "type": "object",
+   "properties": {
+    "region_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "priority": {
+     "type": "integer",
+     "minimum": -2147483648,
+     "maximum": 2147483647
+    },
+    "region": {
+     "$ref": "#/$defs/region"
+    },
+    "multipliers": {
+     "$ref": "#/$defs/rates"
+    },
+    "cap": {
+     "$ref": "#/$defs/caps"
+    }
+   },
+   "required": [
+    "region_id",
+    "priority",
+    "region",
+    "multipliers",
+    "cap"
+   ],
+   "additionalProperties": false,
+   "description": "Natural-spawn regions currently require minecraft:overworld; IDs must be unique."
+  },
+  "scene_block": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "type": "integer",
+     "minimum": -256,
+     "maximum": 256
+    },
+    "y": {
+     "type": "integer",
+     "minimum": 58,
+     "maximum": 256
+    },
+    "z": {
+     "type": "integer",
+     "minimum": -256,
+     "maximum": 256
+    },
+    "block": {
+     "type": "string"
+    },
+    "properties": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "slot": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2147483647
+       },
+       "stack": {
+        "$ref": "#/$defs/item"
+       }
+      },
+      "required": [
+       "slot",
+       "stack"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "x",
+    "y",
+    "z",
+    "block"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

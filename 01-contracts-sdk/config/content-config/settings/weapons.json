@@ -1,0 +1,34 @@
+{
+ "properties": {
+  "tnt_speed_blocks_per_tick": {
+   "type": "number",
+   "exclusiveMinimum": 0,
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "tnt_power": {
+   "type": "number",
+   "exclusiveMinimum": 0,
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "tnt_damage_scale": {
+   "type": "number",
+   "minimum": 0,
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "tnt_break_blocks": {
+   "type": "boolean",
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "tnt_cooldown_ticks": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 2147483647,
+   "x-module": "actors",
+   "x-apply": "RESET"
+  }
+ }
+}

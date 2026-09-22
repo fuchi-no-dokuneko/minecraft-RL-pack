@@ -1,0 +1,18 @@
+{
+ "properties": {
+  "day_minutes": {
+   "$ref": "#/$defs/minutes",
+   "x-module": "world",
+   "x-apply": "RESET"
+  },
+  "night_minutes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/minutes"
+   },
+   "minItems": 1,
+   "x-module": "world",
+   "x-apply": "RESET"
+  }
+ }
+}

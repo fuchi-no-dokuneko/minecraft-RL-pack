@@ -1,0 +1,134 @@
+{
+ "$defs": {
+  "item": {
+   "type": "object",
+   "properties": {
+    "item_id": {
+     "type": "string"
+    },
+    "count": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 2147483647
+    },
+    "components": {
+     "type": "object"
+    }
+   },
+   "required": [
+    "item_id",
+    "count"
+   ],
+   "additionalProperties": false
+  },
+  "pool_health": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1024
+     },
+     "weight": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    },
+    "required": [
+     "value",
+     "weight"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1
+  },
+  "pool_damage": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2048
+     },
+     "weight": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    },
+    "required": [
+     "value",
+     "weight"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1
+  },
+  "pool_armor": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "weight": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    },
+    "required": [
+     "value",
+     "weight"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1
+  },
+  "bucket": {
+   "type": "object",
+   "properties": {
+    "bucket_id": {
+     "type": "string"
+    },
+    "min_souls": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 2147483647
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "value": {
+        "$ref": "#/$defs/item"
+       },
+       "weight": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      },
+      "required": [
+       "value",
+       "weight"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 1
+    }
+   },
+   "required": [
+    "bucket_id",
+    "min_souls",
+    "items"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

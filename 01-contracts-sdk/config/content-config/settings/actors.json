@@ -1,0 +1,120 @@
+{
+ "properties": {
+  "refill_minutes": {
+   "$ref": "#/$defs/minutes",
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "potion_cap": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 2147483647,
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "initial_potions": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 2147483647,
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "command_radius": {
+   "type": "number",
+   "exclusiveMinimum": 0,
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "command_duration_ticks": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 2147483647,
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "target_tolerance": {
+   "type": "number",
+   "exclusiveMinimum": 0,
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "revive_radius": {
+   "type": "number",
+   "exclusiveMinimum": 0,
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "revive_cd_ticks": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 2147483647,
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "summon_z": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 2147483647,
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "summon_radius": {
+   "type": "number",
+   "exclusiveMinimum": 0,
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "summon_weights": {
+   "type": "object",
+   "properties": {
+    "skeleton_r": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "zombie_r": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "creeper_r": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    }
+   },
+   "required": [
+    "skeleton_r",
+    "zombie_r",
+    "creeper_r"
+   ],
+   "additionalProperties": false,
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "night_bonus": {
+   "type": "array",
+   "items": {
+    "type": "number",
+    "minimum": 0
+   },
+   "minItems": 3,
+   "maxItems": 3,
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "species_attributes": {
+   "type": "object",
+   "propertyNames": {
+    "$ref": "#/$defs/monster"
+   },
+   "additionalProperties": {
+    "$ref": "#/$defs/attributes"
+   },
+   "x-module": "actors",
+   "x-apply": "RESET"
+  },
+  "hunger_enabled": {
+   "type": "boolean",
+   "x-module": "actors",
+   "x-apply": "BOUNDARY"
+  }
+ }
+}
