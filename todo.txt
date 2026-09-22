@@ -1,13 +1,26 @@
-PARTIAL / 部分完成：44/47 requirements PASS; full acceptance is unfinished / 44項通過，整份驗收未完成。
-01 contracts-sdk: Native Java/Python/TS actions, complete player-tool fields and39-setting Java/Python schemas passed / 三語動作、玩家工具欄位及39設定跨語言schema通過。
-02 minecraft-runtime: Container, schedule and block-event Reset passed;18 native golem cases passed; four-monster and D2 player matrix passed; C4 runtime100/rebuild100 passed / 容器排程方塊事件重置及18項原生鐵巨人對照通過；四種怪物及D2玩家矩陣通過；C4運行期100／重建100通過。
-02 dimensions: Nether souls/TNT/potions and actor dimensional reload passed, including flying revival potion / 地獄靈魂石、TNT、藥水及角色維度重載通過，包含飛行中復活藥水。
-03 control-platform: Native Registry, broadcasts, sessions, restart, routing and independent jobs tested; selected feature activation/recovery passed / 原生登記廣播會話重啟路由及任務隔離已測；選定功能激活及復原通過。
-04 rl-toolkit: DQN100000 transitions, policy20/20, PPO/custom, actor/castle Gym/SB3 and handoffs passed; final model/replay capacity running / 十萬筆DQN、策略20/20、PPO自訂、角色城堡環境及交接通過；含模型與經驗池的最終容量執行中。
-05 mcp-gateway: Real HTTPS MCP, generated player tools, healing and four-species revival tested; six-source revival parity passed; native PNG and five enum tags/actor query passed / MCP玩家工具、復活六來源、原生回圖及五分類角色查詢通過。
-06 camera-runtime: Native six modes, tracking,1000-frame projection, texture isolation, input and observer parity passed; selected visual/player matrix passed / 原生六模式追蹤千張投影材質隔離輸入及觀察對照通過；選定視覺玩家矩陣通過。
-07 webui: Native monitoring fields/events/settings/maps/cameras and SSE recovery passed; history is bounded in memory / 原生監察欄位事件設定地圖鏡頭及SSE恢復通過；歷史為有界記憶體資料。
-Integration: G1–G20 fixtures PASS;141 criteria reviewed,138 PASS/3 BLOCKED / 二十流程通過，141條已評估，138通過及3受阻。
-Capacity: Local1–2 worlds only. Four measured workloads pass amended swap criteria; sustained structured fault test passed. LAN/20–30 unverified / 僅本機一至兩服；四組依修訂swap標準通過，持續結構化故障測試通過；LAN及20–30服未測。
-History: Request payload storage bounded; request IDs still grow / 請求內容有保留上限，ID仍增長。
-08 jev-adapter: Real human JSON/witch text decisions and MCP/native Step passed; frozen wait0ticks and duplicate suppression passed; stop logic uses mocked HTTP failures / 真實人類JSON及女巫文字決策、MCP原生步進、凍結等待與去重通過；HTTP替身驗證故障停止。
+LOCAL COMPLETE / 本機工作完成 / 本机工作完成
+47 requirements:45PASS/2BLOCKED;141 criteria:139PASS/2BLOCKED.
+47項需求45通過2受阻；141條驗收139通過2受阻。
+47项需求45通过2受阻；141条验收139通过2受阻。
+
+Remaining external conditions / 外部缺失條件 / 外部缺失条件
+06.2: Second LAN host unavailable. Repeat HTTPS/gRPC/SSE/MCP routing from that host.
+06.2：缺第二台LAN主機；取得主機後重放HTTPS/gRPC/SSE/MCP路由。
+06.2：缺第二台LAN主机；取得主机后重放HTTPS/gRPC/SSE/MCP路由。
+45.3: LAN and original128GB/20–30-world capacity unverified; authorized local1–2 scope is complete.
+45.3：LAN及原始128GB／20至30服未驗證；本次授權的一至兩服範圍完成。
+45.3：LAN及原始128GB／20至30服未验证；本次授权的一至两服范围完成。
+
+Completed / 已完成 / 已完成
+Native features, player matrix, C4 runtime100/rebuild100, replay, DQN100000 and loaded20/20, PPO/custom,1000RGB frames, MCP images/tags and real Jev tested.
+原生功能、玩家矩陣、C4兩模式各百次、重播、DQN十萬筆及載入20/20、PPO自訂、千張RGB、MCP圖片分類及真實Jev已測。
+原生功能、玩家矩阵、C4两模式各百次、重播、DQN十万条及载入20/20、PPO自定义、千帧RGB、MCP图片分类及真实Jev已测。
+Four model-inclusive local capacity runs plus structured model fault isolation PASS. See04-rl-toolkit/doc/capacity-model-*.md.
+四組含模型容量及結構化模型故障隔離通過，詳見模組04文件。
+四组含模型容量及结构化模型故障隔离通过，详见模块04文档。
+Native GUI checked; project UI/services stopped; test ports and renderer remnants zero. See06-camera-runtime/doc/final-gui.md.
+原生畫面已檢查；專案UI與服務停止，测试埠及渲染殘留零。
+原生画面已检查；项目UI与服务停止，测试端口及渲染残留零。
+Evidence remains local under fan-out/data/media; never commit credentials or dev-log.
+證據留本機fan-out/data/media，不提交金鑰或dev-log。
+证据留本机fan-out/data/media，不提交密钥或dev-log。

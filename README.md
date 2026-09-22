@@ -17,8 +17,8 @@ EN: Seven base installation units and an optional Jev adapter share one control 
 | 07-webui | Monitoring / 監察 / 监控 |
 | 08-jev-adapter | Optional Jev decisions / 選配Jev決策 / 可选Jev决策 |
 
-EN: `todo.txt` records unfinished work. `doc/progress` covers all 47 requirements; 141 criteria are assessed and functional gaps remain. `text-coverage.txt` distinguishes real integration from test doubles. Local evidence is delivered through `fan-out`; logs and evidence are not committed.
+EN: `todo.txt` records unfinished work. `doc/progress` covers all 47 requirements; 139/141 criteria pass; LAN and original larger capacity remain unverified. `text-coverage.txt` distinguishes real integration from test doubles. Local evidence is delivered through `fan-out`; logs and evidence are not committed.
 
-繁體：`todo.txt` 記錄未完成項目，`doc/progress` 涵蓋47項需求，141條已評估，功能仍有缺口。`text-coverage.txt` 區分真實整合與測試替身。證據經 `fan-out` 交付，日誌與證據不提交。
+繁體：`todo.txt` 記錄未完成項目，`doc/progress` 涵蓋47項需求，139/141條通過，LAN及原始較大容量未驗證。`text-coverage.txt` 區分真實整合與測試替身。證據經 `fan-out` 交付，日誌與證據不提交。
 
-简体：`todo.txt` 记录未完成项目，`doc/progress` 覆盖47项需求，141条已评估，功能仍有缺口。`text-coverage.txt` 区分真实集成与测试替身。证据经 `fan-out` 交付，日志与证据不提交。
+简体：`todo.txt` 记录未完成项目，`doc/progress` 覆盖47项需求，139/141条通过，LAN及原始更大容量未验证。`text-coverage.txt` 区分真实集成与测试替身。证据经 `fan-out` 交付，日志与证据不提交。

@@ -1,13 +1,16 @@
-import json
+import argparse,json
 import subprocess
 from pathlib import Path
 from live_session import LiveWorld
 
 root=Path(__file__).resolve().parents[3]
-cache=Path('/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules')
+p=argparse.ArgumentParser();p.add_argument('--world',choices=('a','b'),default='a')
+p.add_argument('--evidence',default='native-patrol-visual')
+p.add_argument('--output',type=Path,default=Path('/mnt/agnet/AI-agent-media/process-cache/minecraft-seven-modules'))
+args=p.parse_args();cache=args.output;cache.mkdir(parents=True,exist_ok=True)
 spec=json.loads((root/'02-minecraft-runtime/config/content-config/patrol-demo.json').read_text())
 (root/'06-camera-runtime/data/uat/camera.json').write_text(json.dumps(spec['camera']))
-t=LiveWorld('a','native-patrol-visual')
+t=LiveWorld(args.world,args.evidence)
 try:
     for index in range(3):
         t.step(70)
