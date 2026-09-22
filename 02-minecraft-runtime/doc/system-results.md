@@ -12,8 +12,8 @@ EN: Each run has167 damage events, seven deaths, seven revivals, three potion th
 
 简体：每轮167笔伤害、七次死亡、七次复活、三次投药命中、八次补给、一次出生与100格TNT飞行。指定事件tick与人类更新配额通过；耗时49.942、19.414、20.337秒，不作容量验收。
 
-EN: Reproduce via [system-replay.md](system-replay.md). Evidence: fan-out/system-replay contains result, launch, console, three traces and matching search diagnostics; mc164-system-replay.log exits0. Earlier failures remain in system-replay-world-random and system-replay-step-input-clearing. Fixes isolate native spawn RNG and preserve built-in input at Step boundaries. The MC164 recheck follows the native player input fix; full C4 rebuild qualification continues.
+EN: Reproduce via [system-replay.md](system-replay.md). Evidence: fan-out/system-replay contains result, launch, console, three traces and matching search diagnostics; mc164-system-replay.log exits0. Earlier failures remain in system-replay-world-random and system-replay-step-input-clearing. Fixes isolate native spawn RNG and preserve built-in input at Step boundaries. The MC164 recheck follows the native player input fix; C4 now passes100runtime/100rebuild cycles; see reset-c4.md.
 
-繁體：重現見連結；fan-out/system-replay含結果、啟動、日誌、三輪軌跡及搜尋對照，執行日誌退出碼零。原失敗保留於上述兩目錄。修正隔離生成亂數並保留內建AI跨Step輸入；此次為玩家輸入修正後重驗；完整C4重建資格繼續。
+繁體：重現見連結；fan-out/system-replay含結果、啟動、日誌、三輪軌跡及搜尋對照，執行日誌退出碼零。原失敗保留於上述兩目錄。修正隔離生成亂數並保留內建AI跨Step輸入；此次為玩家輸入修正後重驗；C4已通過百次運行期及百次重建，見reset-c4.md。
 
-简体：重现见链接；证据含结果、启动、日志、三轮轨迹与搜索对照，运行日志退出码零。旧失败保留于两个目录。修正隔离生成随机数并保留内建AI跨Step输入；此次为玩家输入修正后重验；完整C4重建资格继续。
+简体：重现见链接；证据含结果、启动、日志、三轮轨迹与搜索对照，运行日志退出码零。旧失败保留于两个目录。修正隔离生成随机数并保留内建AI跨Step输入；此次为玩家输入修正后重验；C4已通过百次运行期及百次重建，见reset-c4.md。

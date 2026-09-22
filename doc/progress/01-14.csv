@@ -8,7 +8,7 @@ requirement,new_status,evidence,remaining
 07,PASS,05-mcp-gateway/doc/control-results.md,07.1-07.3 real MCP move/revival session events RL handoff old-lease rejection and 100-tick neutral physics passed
 08,PASS,02-minecraft-runtime/doc/revival-sources.md;fan-out/six-source-revive-result.json,08.1-08.3 six-source revival effects and five-source blocked/clear replay passed; unsupported roles and competing leases passed
 09,PASS,02-minecraft-runtime/doc/driver-events.md,09.1-09.3 game-thread move correlation five-second freeze Step10 and two-world interleaved snapshots passed
-10,BLOCKED,02-minecraft-runtime/doc/dimension-reset.md;fan-out/reset-baseline-result.json,Nether runtime/reload terrain Reset and latest100runtime/1rebuild pass; full C4 schedules/unloaded state pending
+10,PASS,02-minecraft-runtime/doc/reset-c4.md;02-minecraft-runtime/doc/reset-c4-matrix.md,Native C4 runtime100/rebuild100 and component Reset cases passed; traceability records comparison scope
 11,PASS,02-minecraft-runtime/doc/clock-results.md,11.1-11.3 four night lengths PLAY-SPRINT phase/refill/revival parity and six invalid configs passed
 12,PASS,02-minecraft-runtime/doc/castle-template.md,12.1-12.3 two-world amended scope; 97280 block records six layers metadata substitutions Reset and 20 routes passed
 13,PASS,03-control-platform/doc/chunk-results.md,13.1-13.3 native readiness two distance/RSS profiles boundary collision ticket release and other-world isolation passed

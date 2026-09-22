@@ -1,5 +1,5 @@
 01-contracts-sdk: Native Java/Python/TS action exchange and generated WebUI identity tested; contracts and process controls checked / 三語動作交換與WebUI產生型別身份經原生驗證，合約及程序控制已測。
-02-minecraft-runtime: Native gameplay, redstone, identities, players, economy, metrics, selected Reset and replay tested without game mocks; native monster8 and selected D2 player references passed; full C4 running / 原生玩法紅石身份玩家經濟計分重置重播已測；原版怪物8及選定D2玩家矩陣通過；完整C4執行中。
+02-minecraft-runtime: Native gameplay, redstone, identities, players, economy, metrics, selected Reset and replay tested without game mocks; native monster8 and selected D2 player references passed; C4 runtime100/rebuild100 passed / 原生玩法紅石身份玩家經濟計分重置重播已測；原版怪物8及選定D2玩家矩陣通過；C4運行期100／重建100通過。
 03-control-platform: 77 SDK/platform checks include in-memory and SQLite cases; native Registry, sessions, routing, snapshots and frames tested / 77項含記憶體及SQLite案例；登記會話路由快照影格以原生遊戲驗證。
 04-rl-toolkit: Native actor/castle Gym/SB3, DQN/PPO/custom updates, loaded policy 20/20, handoffs and capacity measured; four local capacity runs pass amended swap criterion / 原生角色及城堡環境模型更新策略20/20交接容量已測；四組本機容量依修訂swap標準通過。
 05-mcp-gateway: Real HTTPS MCP movement, control handoff, player tools, healing and revival tested; six-source revival, native PNG and enum/actor query passed / 真實MCP移動交接玩家工具復活、原生PNG及五分類角色查詢通過。
