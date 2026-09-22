@@ -15,6 +15,9 @@ final class PotionDimensionsFixture {
         nether.setChunkForced(0,0,true);nether.getChunk(0,0);
     }
     static void start(Core c,String name) {
+        start(c,name,10);
+    }
+    static void start(Core c,String name,int ticks) {
         RuntimeProbe.reset();
         for(var world:List.of(c.server.getOverworld(),nether))
             for(int x=1;x<13;x++)for(int z=1;z<13;z++)for(int y=69;y<77;y++)
@@ -34,7 +37,7 @@ final class PotionDimensionsFixture {
             "launch_direction",Events.fields("x",0,"y",-v,"z",v));
         request=UUID.randomUUID().toString();c.potions.validate(caster,args);c.potions.cast(caster,args,request);
         c.clock.accelerated=true;c.clock.step(mc.contracts.WorldPacket.newBuilder().setOperation("Step")
-            .setBodyJson("{\"args\":{}}").setIdentity(mc.contracts.Identity.newBuilder().setRequestId(request)).build(),10);
+            .setBodyJson("{\"args\":{}}").setIdentity(mc.contracts.Identity.newBuilder().setRequestId(request)).build(),ticks);
     }
     static ActorState actor(Core c,ServerWorld world,String key,String kind,Vec3d p) {
         var id=UUID.nameUUIDFromBytes(("potion_dimensions:"+key).getBytes()).toString();

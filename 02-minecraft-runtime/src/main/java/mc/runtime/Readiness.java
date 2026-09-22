@@ -13,19 +13,14 @@ public final class Readiness {
         c.spawns.reset();StoragePersistence.load(c.storage);
         if(RuntimeCheckpoint.load(c)) {
             baseline(c.server.getOverworld());Scene.structure.clear();Scene.structure.addAll(CastleTemplate.blocks());
-            for(var key:List.of("actors","extras")) {
-                var list=c.pendingRestore.getList(key,NbtElement.COMPOUND_TYPE);
-                for(int i=0;i<list.size();i++) {
-                    var p=list.getCompound(i).getCompound("entity").getList("Pos",NbtElement.DOUBLE_TYPE);
-                    include(c.server.getOverworld(),new ChunkPos(net.minecraft.util.math.BlockPos.ofFloored(p.getDouble(0),p.getDouble(1),p.getDouble(2))));
-                }
-            }
+            RestoreChunks.prepare(c);
             StateJson.get(c.pendingRestore,"required_chunks").getAsJsonArray().forEach(v->{var p=v.getAsJsonArray();include(c.server.getOverworld(),new ChunkPos(p.get(0).getAsInt(),p.get(1).getAsInt()));});
         } else {
             c.spawns.reset();Scene.build(c.server.getOverworld());SceneEdits.apply(c);EconomyStations.build(c);c.cycle.reset();
         }
     }
     public static void baseline(ServerWorld world) {
+        RestoreChunks.release();
         // Persisted scene tickets can outlive the in-memory required set after reload.
         for(long packed:world.getForcedChunks().toLongArray()) {
             var p=new ChunkPos(packed);
@@ -37,6 +32,7 @@ public final class Readiness {
         required.add(pos);world.setChunkForced(pos.x,pos.z,true);
     }
     public static boolean complete(Core core) {
+        if(!RestoreChunks.complete())return false;
         var light=core.server.getOverworld().getChunkManager().getLightingProvider();
         if(LightingWork.of(light).pending(light))return false;
         var manager=((WorldEntities)core.server.getOverworld()).entities();

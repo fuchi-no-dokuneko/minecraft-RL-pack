@@ -11,6 +11,7 @@ public final class ActorCheckpoint {
         for(var a:c.actors.all.values()) {
             var n=new NbtCompound();n.putString("actor",a.id);n.putString("species",a.species);
             n.putInt("life",a.life);n.putInt("age",a.entity.age);n.putString("source",a.source);
+            n.putString("dimension",a.entity.getWorld().getRegistryKey().getValue().toString());
             n.putLong("updates",a.entity instanceof HumanPlayer p?p.simulationUpdates:0);
             ActorTransient.write(a.entity,n);
             var entity=new NbtCompound();a.entity.writeNbt(entity);
@@ -23,17 +24,7 @@ public final class ActorCheckpoint {
     public static void read(Core c,NbtList list) {
         for(int i=0;i<list.size();i++) {
             var n=list.getCompound(i);var data=n.getCompound("entity");String id=n.getString("actor"),species=n.getString("species");
-            LivingEntity entity;
-            if(species.startsWith("human_")) {
-                var profile=new GameProfile(data.getUuid("UUID"),species+"_"+id.substring(0,6));
-                var player=new HumanPlayer(c.server,c.server.getOverworld(),profile);
-                c.server.getPlayerManager().onPlayerConnect(new LocalConnection(),player,ConnectedClientData.createDefault(profile,false));
-                player.readNbt(data);player.simulationUpdates=n.getLong("updates");
-                player.networkHandler.requestTeleport(player.getX(),player.getY(),player.getZ(),player.getYaw(),player.getPitch());entity=player;
-            } else {
-                entity=(LivingEntity)EntityType.getEntityFromNbt(data,c.server.getOverworld()).orElseThrow();
-                if(entity.isAlive())c.server.getOverworld().spawnEntity(entity);
-            }
+            LivingEntity entity=ActorRestore.entity(c,n);
             entity.age=n.getInt("age");ActorTransient.read(entity,n);
             var a=new ActorState(id,species,entity);a.life=n.getInt("life");
             a.source=n.getString("source").startsWith("EXTERNAL")?"EXTERNAL_WAIT":"BUILTIN";
