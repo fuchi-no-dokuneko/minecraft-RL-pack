@@ -12,11 +12,11 @@ EN: Each accepted sample checks the observation space and exact tick quota, and 
 
 简体：有效转移核对观测及tick配额；资源记录CPU、RAM、RSS、swap、OOM和DRM。整合GPU使用共享RAM；队列与网络尚未分开计时。
 
-EN: World A uses a fixed courtyard camera. The sole witch stays at (0.5,64,-12.5), the camera at (0.5,68.5,-15.5); the foreground contains no walls or other actors. Other registered worlds are recorded explicitly. Stop unsampled instances for a one-JVM case. Only one or two worlds are authorized on this workstation.
+EN: Earlier runs used a fixed courtyard camera. The sampler now preserves UAT camera settings and structured sampling supports the control composition. Other registered worlds are recorded explicitly. Stop unsampled instances for a one-JVM case. Only one or two worlds are authorized on this workstation.
 
-繁體：A使用固定前院鏡頭，單一女巫保持原地，前景無牆及其他角色。設定記錄其他已登記世界；單JVM案例須先停止未採樣實例。此機只測一至兩世界。
+繁體：舊紀錄使用固定前院鏡頭；採樣器現保留UAT鏡頭設定，結構化採樣支援控制組合。設定記錄其他已登記世界；單JVM案例須先停止未採樣實例。此機只測一至兩世界。
 
-简体：A使用固定前院镜头，单一女巫保持原地，前景无墙及其他角色。单JVM案例须停止未采样实例；此机只测一至两世界。
+简体：旧记录使用固定前院镜头；采样器现保留UAT镜头设置，结构化采样支持控制组合。单JVM案例须停止未采样实例；此机只测一至两世界。
 
 ```bash
 04-rl-toolkit/.local-tool-app/venv/bin/python -m mc_rl.capacity \
