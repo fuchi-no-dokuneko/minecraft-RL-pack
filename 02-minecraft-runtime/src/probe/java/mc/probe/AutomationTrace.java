@@ -19,7 +19,11 @@ public final class AutomationTrace {
     static Map<String,Object> state() {
         var result=new LinkedHashMap<String,Object>(Map.of("containers",AutomationFixture.containers().stream().map(NbtCompound::toString).toList(),
             "scheduled",queue(),"repeater",Trace.state(AutomationFixture.world.getBlockState(AutomationFixture.positions[3]))));
-        if(Boolean.getBoolean("mc.probe.automation.events"))result.put("piston",PistonFixture.read(AutomationFixture.world));
+        if(Boolean.getBoolean("mc.probe.automation.events")) {
+            result.put("piston",PistonFixture.read(AutomationFixture.world));
+            var region=new Region("minecraft:the_nether",9,70,9,14,74,12);
+            result.put("piston_snapshot",RegionBuilder.build(RuntimeMod.active,region,Set.of("scheduled_updates")).rows());
+        }
         return result;
     }
 }

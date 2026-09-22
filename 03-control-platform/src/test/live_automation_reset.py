@@ -30,6 +30,10 @@ try:
         assert not before['extended'] and len(before['events'])==1
         assert dirty['extended'] and not dirty['events']
         assert result['after']['piston']==before
+        rows=result['before']['piston_snapshot']
+        assert len(rows)==1 and rows[0]['source']=='block_event'
+        assert rows[0]['position']==[10,70,10] and rows[0]['event_type']==0 and rows[0]['event_data']==5
+        assert result['after']['piston_snapshot']==rows and not result['dirty']['piston_snapshot']
     print('NATIVE_AUTOMATED_CONTAINER_AND_SCHEDULE_RESET_PASS',flush=True)
 finally:
     if probe is not None:probe.close()
