@@ -39,7 +39,8 @@ if context=='uat':
     native=native_input.start(data,control_url)
 try:
     address=os.environ.get("MC_SERVER_ADDRESS") or startup.get("server_address","127.0.0.1:25565")
-    code=subprocess.call([str(app / "build.sh"),"runClient",f"-PcameraId={context}",f"-PserverAddress={address}"],env=env)
+    extra=['-PplayerReference'] if os.environ.get('MC_PLAYER_REFERENCE')=='1' else []
+    code=subprocess.call([str(app / "build.sh"),"runClient",f"-PcameraId={context}",f"-PserverAddress={address}",*extra],env=env)
 finally:
     stop.set();thread.join(6)
     if native:native[0].set();native[1].join(13)

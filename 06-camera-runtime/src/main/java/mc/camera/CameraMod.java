@@ -9,6 +9,7 @@ public final class CameraMod implements ClientModInitializer {
     public static JsonObject pose;
     private long modified=-1;
     public void onInitializeClient() {
+        if(Boolean.getBoolean("camera.reference")){PlayerReference.install();return;}
         ResourcePacks.install();
         ClientFence.install();
         LiveView.install();

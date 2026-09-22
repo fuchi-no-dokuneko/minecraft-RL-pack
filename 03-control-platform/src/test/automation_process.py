@@ -28,8 +28,8 @@ class AutomationProcess:
         (self.folder/(phase+'-launch.json')).write_text(json.dumps(dict(command=command,pid=self.process.pid),indent=2))
         return name
 
-    def wait(self,name):
-        end=time.monotonic()+240
+    def wait(self,name,timeout=240):
+        end=time.monotonic()+timeout
         while not (self.run/name).exists():
             assert self.process.poll() is None,('PROBE_EXIT',self.process.returncode)
             assert time.monotonic()<end,'PROBE_TIMEOUT'
