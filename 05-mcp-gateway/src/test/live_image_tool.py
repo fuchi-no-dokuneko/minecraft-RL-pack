@@ -29,7 +29,7 @@ async def main():
                         frame=value['frame'];assert frame['tick']==t.world['tick']
                         for k in key:assert frame[k]==key[k]
                         assert frame['snapshot_id']==value['observation']['snapshot_id']
-                        assert images[0].mimeType=='image/png'
+                        assert images[0].mimeType=='image/png' and r.meta['game_type']=='game_state_public'
                         Path('fan-out/mcp-image-'+label+'.png').write_bytes(base64.b64decode(images[0].data))
                     out['cases'].append(dict(label=label,request=args,result=value,image_count=len(images)))
                 for a in t.world['actors']:

@@ -1,11 +1,11 @@
 import asyncio
-from mcp.server.fastmcp import FastMCP
+from .tagged import TaggedMCP
 from mc_contracts.client import Client
 from mc_contracts.models import ActionFrame
 
 
 def create():
-    mcp = FastMCP("Minecraft", stateless_http=True, json_response=True)
+    mcp = TaggedMCP("Minecraft", stateless_http=True, json_response=True)
     client = Client()
 
     @mcp.tool()
@@ -47,4 +47,6 @@ def create():
     register(mcp, client)
     from .capabilities import register as capabilities
     capabilities(mcp,client)
+    from .actor_query import register as actors
+    actors(mcp,client)
     return mcp

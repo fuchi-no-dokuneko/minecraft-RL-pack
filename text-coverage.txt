@@ -2,6 +2,6 @@
 02-minecraft-runtime: Native gameplay, redstone, identities, players, economy, metrics, selected Reset and replay tested without game mocks; full player/C4 pending / 原生玩法紅石身份玩家經濟計分重置重播已測；完整玩家及C4待完成。
 03-control-platform: 77 SDK/platform checks include in-memory and SQLite cases; native Registry, sessions, routing, snapshots and frames tested / 77項含記憶體及SQLite案例；登記會話路由快照影格以原生遊戲驗證。
 04-rl-toolkit: Native actor/castle Gym/SB3, DQN/PPO/custom updates, loaded policy 20/20, handoffs and capacity measured; four local capacity runs pass amended swap criterion / 原生角色及城堡環境模型更新策略20/20交接容量已測；四組本機容量依修訂swap標準通過。
-05-mcp-gateway: Real HTTPS MCP movement, control handoff, player tools, healing and revival tested; six-source revival and native PNG delivery passed / 真實MCP移動交接玩家工具治療復活已測；六來源復活及原生PNG回傳通過。
+05-mcp-gateway: Real HTTPS MCP movement, control handoff, player tools, healing and revival tested; six-source revival, native PNG and enum/actor query passed / 真實MCP移動交接玩家工具復活、原生PNG及五分類角色查詢通過。
 06-camera-runtime: Native RGB, 1000-frame projection, texture isolation, three actors/six modes, native keyboard and observer parity tested; no renderer mock / 原生RGB千張投影材質隔離六鏡頭鍵鼠觀察對照已測；未模擬渲染端。
 07-webui: Headful native API monitoring, maps, metrics, controllers, settings, 18 camera operations, world-switch isolation, SSE and 118 field/event checks passed / 有視窗原生監察地圖計分控制設定18鏡頭跨世界隔離事件及118欄位關聯通過。
