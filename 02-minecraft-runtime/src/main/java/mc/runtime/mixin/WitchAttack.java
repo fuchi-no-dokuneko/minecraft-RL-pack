@@ -13,7 +13,7 @@ public abstract class WitchAttack {
     private void trainingAttack(LivingEntity target,float pull,CallbackInfo info) {
         var c=RuntimeMod.active;if(c==null)return;
         var a=c.actors.find((WitchEntity)(Object)this);
-        if(a==null||!a.species.equals("witch_r"))return;
+        if(a==null||!a.species.equals("witch_r")||!c.rules.flag("training_potions_enabled"))return;
         BuiltinPotions.attack(c,a,target);info.cancel();
     }
 }

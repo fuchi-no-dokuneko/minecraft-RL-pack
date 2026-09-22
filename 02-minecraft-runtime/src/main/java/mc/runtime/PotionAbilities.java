@@ -10,6 +10,7 @@ public final class PotionAbilities {
     public PotionAbilities(Core core){this.core=core;}
     public void validate(ActorState a,JsonObject args) {
         if(!a.species.equals("witch_r"))throw new IllegalArgumentException("ACTOR_KIND_UNSUPPORTED");
+        if(!core.rules.flag("training_potions_enabled"))throw new IllegalArgumentException("FEATURE_DISABLED");
         int index=KINDS.indexOf(args.get("potion_kind").getAsString());
         if(index<0)throw new IllegalArgumentException("ACTION_UNSUPPORTED");
         if(a.skills.potions[index]<1)throw new IllegalArgumentException("INSUFFICIENT_RESOURCE");

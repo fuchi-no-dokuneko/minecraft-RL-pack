@@ -41,6 +41,7 @@ public final class Capabilities {
             "episode_id",c.episode,"tick",c.clock.tick,"composition",full()?"full":"control",
             "modules",modules(),"capabilities",available(c,false),"effective_settings",c.rules.data,
             "configuration_schema",SettingSchema.forWorld(c),
-            "features",Events.fields("shared_storage",c.rules.flag("shared_storage_enabled"),"camera",full()));
+            "features",Events.fields("shared_storage",c.rules.flag("shared_storage_enabled"),
+                "training_potions",c.rules.flag("training_potions_enabled"),"camera",full()));
     }
 }

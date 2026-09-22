@@ -55,5 +55,6 @@
     "live actor except native respawn",
     "native distance cooldown and resource checks"
   ],
-  "description": "Throw one training potion through the shared ability service."
+  "description": "Throw one training potion through the shared ability service.",
+  "enabled_by": "training_potions_enabled"
 }

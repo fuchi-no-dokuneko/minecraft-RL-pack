@@ -9,7 +9,7 @@ public final class ModeConfig {
         if(mode!=null&&!java.util.Set.of("FROZEN","PLAY","SPRINT").contains(mode))throw new IllegalArgumentException("CONFIG_INVALID");
         var changes=new JsonObject();
         for(var e:args.entrySet())if(!e.getKey().equals("mode")) {
-            if(!java.util.Set.of("hunger_enabled","shared_storage_enabled","global_spawn_rate","world_cap","spawn_regions","enabled_species").contains(e.getKey()))
+            if(!java.util.Set.of("hunger_enabled","training_potions_enabled","shared_storage_enabled","global_spawn_rate","world_cap","spawn_regions","enabled_species").contains(e.getKey()))
                 throw new IllegalArgumentException(core.baseline.data.has(e.getKey())?"RESET_REQUIRED":"CONFIG_INVALID");
             changes.add(e.getKey(),e.getValue());
         }

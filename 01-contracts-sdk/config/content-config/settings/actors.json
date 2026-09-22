@@ -115,6 +115,11 @@
    "type": "boolean",
    "x-module": "actors",
    "x-apply": "BOUNDARY"
+  },
+  "training_potions_enabled": {
+   "type": "boolean",
+   "x-module": "actors",
+   "x-apply": "BOUNDARY"
   }
  }
 }

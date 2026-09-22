@@ -7,8 +7,9 @@ public final class FeatureCommands {
         if(operation.equals("SetCamera"))return c.cameras.configure(args);
         if(operation.equals("GetCameras"))return c.cameras.read();
         if(operation.equals("SetFeature")) {
-            if(!args.get("feature_id").getAsString().equals("shared_storage"))throw new IllegalArgumentException("FEATURE_UNSUPPORTED");
-            var change=new JsonObject();change.add("shared_storage_enabled",args.get("enabled"));args=change;
+            String feature=args.get("feature_id").getAsString();
+            if(!java.util.Set.of("shared_storage","training_potions").contains(feature))throw new IllegalArgumentException("FEATURE_UNSUPPORTED");
+            var change=new JsonObject();change.add(feature+"_enabled",args.get("enabled"));args=change;
         }
         ModeConfig.apply(c,args);var result=c.commands.ok();
         result.addProperty("applied_tick",c.clock.tick);return result;

@@ -15,8 +15,8 @@ public final class CheckpointConfig {
     }
     public static void read(Core c,NbtCompound n) {
         c.episode=n.getString("episode");c.scene=n.getString("scene");c.seed=n.getLong("seed");c.clock.tick=n.getLong("tick");
-        c.rules=new Rules(StateJson.get(n,"rules").getAsJsonObject());
-        c.resetRules=new Rules(StateJson.get(n,"reset_rules").getAsJsonObject());
+        c.rules=c.baseline.with(StateJson.get(n,"rules").getAsJsonObject());
+        c.resetRules=c.baseline.with(StateJson.get(n,"reset_rules").getAsJsonObject());
         var actors=StateJson.get(n,"initial_actors");c.initialActors=actors.isJsonNull()?null:actors.getAsJsonArray();
         var cycle=StateJson.get(n,"cycle").getAsJsonObject();
         c.cycle.phase=cycle.get("phase").getAsString();c.cycle.elapsed=cycle.get("phase_elapsed_ticks").getAsLong();
