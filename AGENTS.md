@@ -18,8 +18,8 @@ EN: Complete features before stress testing. Do not run CPU or memory monitoring
 
 简体：功能全部完成后才压测及监测CPU／内存。接受swap I/O；仍须测试影格，不要求像素百分百精确，但保留影格身份及就绪检查。
 
-EN: Order: features, tests, Jev, 1–2-world pressure tests, then optimization. Jev is a separate module; game_* enums are shared MCP tags. Close project UI at completion. The user permits dev-log/private project backups to the specified private GitHub repo, with no push timeout.
+EN: Order: features, tests, Jev, 1–2-world pressure, optimization. Jev is separate; game_* tags MCP tools. Close all project UI at completion. GitHub push has no timeout; exclude data, credentials, dev-log and fan-in/out.
 
-繁體：次序為功能、測試、Jev、一至兩服壓測及按需優化。Jev獨立模組；game_*是共用MCP標籤。完成後關閉專案UI。指定私人GitHub備份可含dev-log及私人專案資料，push不設逾時。
+繁體：次序為功能、測試、Jev、一至兩服壓測及按需優化。Jev獨立模組；game_*是共用MCP標籤。完成後關閉全部專案UI。私人GitHub的push不設逾時；依最新指示排除資料、金鑰、dev-log及fan-in/out。
 
-简体：依次完成功能、测试、Jev、一至两服压测及按需优化。Jev独立模块；game_*为共用MCP标签。完成后关闭项目UI。指定私人GitHub备份可含dev-log及私人项目资料，push不限时。
+简体：依次完成功能、测试、Jev、一至两服压测及按需优化。Jev独立模块；game_*为共用MCP标签。完成后关闭全部项目UI。私人GitHub的push不限时；按最新指示排除数据、密钥、dev-log及fan-in/out。
