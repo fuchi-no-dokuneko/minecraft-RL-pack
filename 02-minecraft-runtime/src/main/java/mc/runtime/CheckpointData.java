@@ -10,6 +10,7 @@ public final class CheckpointData {
         n.put("actors",ActorCheckpoint.write(c));n.put("extras",CheckpointExtras.write(c));
         n.put("terrain_reset",c.terrain.write());
         n.put("terrain_schedules",c.terrain.schedules.write());
+        c.terrain.events.write(n);
         n.put("scene_edits",CheckpointScene.write());StateJson.put(n,"stock",c.storage.stock.json(c));
         StateJson.put(n,"required_chunks",Readiness.chunks());return n;
     }
@@ -24,6 +25,7 @@ public final class CheckpointData {
         CheckpointScene.read(c,n.getList("scene_edits",NbtElement.COMPOUND_TYPE));
         c.terrain.read(n.getList("terrain_reset",NbtElement.COMPOUND_TYPE));
         c.terrain.schedules.read(n.getList("terrain_schedules",NbtElement.COMPOUND_TYPE));
+        c.terrain.events.read(n);
         c.storage.stock=Stock.read(c,StateJson.get(n,"stock").getAsJsonArray());c.storage.begin();StoragePersistence.changed(c.storage);
     }
 }

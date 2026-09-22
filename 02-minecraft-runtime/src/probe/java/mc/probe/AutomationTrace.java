@@ -17,7 +17,9 @@ public final class AutomationTrace {
         return result;
     }
     static Map<String,Object> state() {
-        return Map.of("containers",AutomationFixture.containers().stream().map(NbtCompound::toString).toList(),
-            "scheduled",queue(),"repeater",Trace.state(AutomationFixture.world.getBlockState(AutomationFixture.positions[3])));
+        var result=new LinkedHashMap<String,Object>(Map.of("containers",AutomationFixture.containers().stream().map(NbtCompound::toString).toList(),
+            "scheduled",queue(),"repeater",Trace.state(AutomationFixture.world.getBlockState(AutomationFixture.positions[3]))));
+        if(Boolean.getBoolean("mc.probe.automation.events"))result.put("piston",PistonFixture.read(AutomationFixture.world));
+        return result;
     }
 }

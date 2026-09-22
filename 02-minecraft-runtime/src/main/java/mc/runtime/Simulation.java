@@ -6,6 +6,7 @@ public final class Simulation {
     public static void start(Core core) {
         core.boundary.simulating=true;
         core.terrain.schedules.capture();
+        core.terrain.events.capture();
         PlayActions.start(core);
         core.clock.tick++;core.cycle.tick();ReviveSchedule.tick(core);core.potions.refill();
         ActionTrace.step(core);

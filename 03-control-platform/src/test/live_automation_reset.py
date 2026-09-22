@@ -5,13 +5,15 @@ from automation_process import AutomationProcess
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--reload',action='store_true')
+parser.add_argument('--events',action='store_true')
 args=parser.parse_args()
 root=Path.cwd();manager=InstanceManager(root);previous=manager.status('b')
-folder=root/'fan-out'/('automation-reload' if args.reload else 'automation-reset')
+label=('automation-events' if args.events else 'automation')+('-reload' if args.reload else '-reset')
+folder=root/'fan-out'/label
 folder.mkdir(exist_ok=True);probe=None
 manager.stop('b')
 try:
-    probe=AutomationProcess(folder)
+    probe=AutomationProcess(folder,properties=['-Dmc.probe.automation.events=true'] if args.events else [])
     if args.reload:
         dirty=probe.wait(probe.start('save'))
         assert dirty['before']['containers']!=dirty['dirty']['containers'],'NO_NATIVE_CONTAINER_MUTATION'
@@ -23,6 +25,11 @@ try:
         result=probe.wait(probe.start('immediate'))
     assert result['before']['containers']!=result['dirty']['containers'],'NO_NATIVE_CONTAINER_MUTATION'
     assert result['status']=='PASS',result
+    if args.events:
+        before=result['before']['piston'];dirty=result['dirty']['piston']
+        assert not before['extended'] and len(before['events'])==1
+        assert dirty['extended'] and not dirty['events']
+        assert result['after']['piston']==before
     print('NATIVE_AUTOMATED_CONTAINER_AND_SCHEDULE_RESET_PASS',flush=True)
 finally:
     if probe is not None:probe.close()

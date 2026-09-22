@@ -35,6 +35,7 @@ public final class Reset {
         core.life.deaths.clear();core.souls.ground.clear();core.damage.entries.clear();core.cycle.reset();
         core.terrain.restore();SceneEdits.restore(core);Scene.build(core.server.getOverworld());SceneEdits.apply(core);
         core.terrain.schedules.restore();
+        core.terrain.events.restore();
         EconomyStations.build(core);core.actors.reset();core.metrics.reset();
         core.stops.reset(args);
         } finally {core.terrain.restoring=false;}

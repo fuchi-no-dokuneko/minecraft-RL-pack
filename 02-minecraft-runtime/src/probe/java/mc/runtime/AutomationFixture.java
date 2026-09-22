@@ -40,6 +40,7 @@ public final class AutomationFixture {
             hopper.setStack(0,new net.minecraft.item.ItemStack(Items.DIAMOND,5));
             ((Inventory)world.getBlockEntity(positions[2])).clear();
             world.scheduleBlockTick(positions[3],Blocks.REPEATER,5);
+            if(Boolean.getBoolean("mc.probe.automation.events"))PistonFixture.build(world);
         } finally {c.terrain.restoring=false;}
     }
     public static List<NbtCompound> containers() {

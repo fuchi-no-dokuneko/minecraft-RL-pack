@@ -10,8 +10,9 @@ public final class TerrainReset {
     private final Core core;
     private final Map<String,TerrainCell> cells=new LinkedHashMap<>();
     final TerrainSchedules schedules;
+    final TerrainEvents events;
     boolean restoring;
-    public TerrainReset(Core core) {this.core=core;schedules=new TerrainSchedules(core);}
+    public TerrainReset(Core core) {this.core=core;schedules=new TerrainSchedules(core);events=new TerrainEvents(core);}
     static boolean outside(ServerWorld world,BlockPos pos) {
         return world.getRegistryKey()!=World.OVERWORLD||pos.getX()< -16||pos.getX()>=16
             ||pos.getZ()< -16||pos.getZ()>=16||pos.getY()<58;
