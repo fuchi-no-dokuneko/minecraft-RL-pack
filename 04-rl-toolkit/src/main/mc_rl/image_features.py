@@ -1,5 +1,6 @@
 from torch import nn
 from stable_baselines3.common.torch_layers import BaseFeaturesExtractor
+from .image_stride import StridePolicy,StridedRGB
 
 
 class CompactRGB(BaseFeaturesExtractor):
@@ -26,8 +27,13 @@ class PooledRGB(BaseFeaturesExtractor):
 
 def policy_kwargs(config):
     options=dict(net_arch=[64,64])
-    kinds=dict(compact=CompactRGB,pooled=PooledRGB)
+    kinds=dict(compact=CompactRGB,pooled=PooledRGB,strided=StridedRGB)
     encoder=kinds.get(config.get('rgb_encoder','compact'))
     if config['observation']=='rgb' and encoder:
         options['features_extractor_class']=encoder
     return options
+
+
+def policy_type(config):
+    if config['observation']!='rgb':return 'MlpPolicy'
+    return StridePolicy if config.get('rgb_encoder')=='strided' else 'CnnPolicy'

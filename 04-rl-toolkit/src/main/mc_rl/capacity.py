@@ -19,7 +19,7 @@ def main():
     parser.add_argument('--observation',choices=('structured','rgb'),default='structured')
     parser.add_argument('--model',choices=('none','dqn'),default='none')
     parser.add_argument('--buffer-size',type=int,default=2048)
-    parser.add_argument('--rgb-encoder',choices=('compact','nature','pooled'),default='compact')
+    parser.add_argument('--rgb-encoder',choices=('compact','nature','pooled','strided'),default='compact')
     parser.add_argument('--torch-threads',type=int,default=1)
     args=parser.parse_args();root=Path(__file__).resolve().parents[4]
     config,instances=setup(root,args)

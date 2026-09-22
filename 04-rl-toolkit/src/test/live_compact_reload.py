@@ -6,7 +6,7 @@ from stable_baselines3 import DQN
 from mc_rl.capacity_frames import environment
 from mc_rl.capacity_sampler import Sampler
 
-p=argparse.ArgumentParser();p.add_argument('--encoder',choices=('compact','pooled'),default='compact')
+p=argparse.ArgumentParser();p.add_argument('--encoder',choices=('compact','pooled','strided'),default='compact')
 p.add_argument('--output',type=Path,default=Path('fan-out/mc170-compact'));args=p.parse_args()
 torch.set_num_threads(1)
 instance=dict(json.loads(Path('02-minecraft-runtime/data/b/instance.json').read_text()),name='b')

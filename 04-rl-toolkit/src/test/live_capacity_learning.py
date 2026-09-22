@@ -8,7 +8,7 @@ from mc_rl.capacity_sampler import Sampler
 
 p=argparse.ArgumentParser();p.add_argument('--world',default='b')
 p.add_argument('--observation',choices=('structured','rgb'),default='structured')
-p.add_argument('--rgb-encoder',choices=('compact','nature','pooled'),default='compact')
+p.add_argument('--rgb-encoder',choices=('compact','nature','pooled','strided'),default='compact')
 p.add_argument('--output',type=Path,required=True);a=p.parse_args()
 torch.set_num_threads(1)
 instance=dict(json.loads(Path(f'02-minecraft-runtime/data/{a.world}/instance.json').read_text()),name=a.world)
