@@ -34,7 +34,9 @@ class History:
             retain(self.db,wid,world.incarnation,self.result_limit)
 
     def finish(self, key, value):
-        data = zlib.compress(json.dumps(value).encode())
+        raw = json.dumps(value).encode()
+        # Large RGB replies favor latency; zlib's stored blocks keep old readers.
+        data = zlib.compress(raw, level=0 if len(raw)>=65536 else 1)
         self.db.execute("UPDATE operations SET result=? WHERE world=? AND incarnation=? AND request=?", (data, *key))
         self.db.commit()
 
