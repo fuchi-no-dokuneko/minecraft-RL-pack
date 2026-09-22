@@ -2,16 +2,16 @@
 
 EN: `--model dqn` adds CPU DQN inference, a tagged replay buffer and one
 batch of 64 every four transitions after 1000. Structured observations use
-MlpPolicy; RGB uses CnnPolicy. Each sampled world is a separate job/model.
+MlpPolicy; RGB uses CnnPolicy with CompactRGB; --rgb-encoder nature selects NatureCNN. Each sampled world is a separate job/model.
 This measures the declared workload, not learned policy success or a shared
 multiworker learner. Existing `--model none` results retain their original scope.
 
 繁體：`--model dqn`加入CPU推論、具身份的經驗池，1000筆後每四筆更新一批64筆。
-結構化使用MlpPolicy，RGB使用CnnPolicy；每個世界是獨立任務／模型。
+結構化使用MlpPolicy，RGB使用CnnPolicy（CompactRGB或nature）；每個世界是獨立任務／模型。
 此處量測指定負載，未代表策略達標或共用多worker學習器；舊none結果保留原範圍。
 
 简体：`--model dqn`加入CPU推断、带身份的经验池，1000条后每四条更新一批64条。
-结构化用MlpPolicy，RGB用CnnPolicy；各世界为独立任务／模型。
+结构化用MlpPolicy，RGB用CnnPolicy（CompactRGB或nature）；各世界为独立任务／模型。
 此处量测指定负载，不代表策略达标或共用多worker学习器；旧none结果保留原范围。
 
 ```bash

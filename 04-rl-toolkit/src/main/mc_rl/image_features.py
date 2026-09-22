@@ -1,0 +1,20 @@
+from torch import nn
+from stable_baselines3.common.torch_layers import BaseFeaturesExtractor
+
+
+class CompactRGB(BaseFeaturesExtractor):
+    """Learned strided features from the full 256x256 RGB observation."""
+    def __init__(self,observation_space):
+        assert observation_space.shape==(3,256,256)
+        super().__init__(observation_space,features_dim=256)
+        self.layers=nn.Sequential(nn.Conv2d(3,8,5,stride=4),nn.ReLU(),
+            nn.Conv2d(8,16,3,stride=4),nn.ReLU(),nn.AdaptiveAvgPool2d(4),nn.Flatten())
+
+    def forward(self,observations):return self.layers(observations)
+
+
+def policy_kwargs(config):
+    options=dict(net_arch=[64,64])
+    if config['observation']=='rgb' and config.get('rgb_encoder','compact')=='compact':
+        options['features_extractor_class']=CompactRGB
+    return options

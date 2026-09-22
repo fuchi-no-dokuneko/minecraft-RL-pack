@@ -12,10 +12,11 @@ class Learner:
         from stable_baselines3 import DQN
         from stable_baselines3.common.logger import configure
         from .tagged_buffers import TaggedReplayBuffer
+        from .image_features import policy_kwargs
         self.model=DQN('CnnPolicy' if config['observation']=='rgb' else 'MlpPolicy',env,
             buffer_size=config['buffer_size'],learning_starts=1000,batch_size=64,learning_rate=.0003,
             target_update_interval=1000,seed=config['seed'],device='cpu',
-            replay_buffer_class=TaggedReplayBuffer,policy_kwargs=dict(net_arch=[64,64]))
+            replay_buffer_class=TaggedReplayBuffer,policy_kwargs=policy_kwargs(config))
         self.model.set_logger(configure(format_strings=[]));self.loss=None
 
     def encode(self,observation):
@@ -41,4 +42,4 @@ class Learner:
         return dict(model='DQN',policy=type(m.policy).__name__,device='cpu',training_updates=m._n_updates,last_loss=self.loss,
             replay_entries=b.size(),replay_capacity=b.buffer_size,replay_array_bytes=arrays,
             parameter_bytes=tensor_bytes(m.policy.parameters()),optimizer_bytes=tensor_bytes(optimizer),
-            observation_shape=m.observation_space.shape)
+            observation_shape=m.observation_space.shape,encoder=type(m.q_net.features_extractor).__name__)

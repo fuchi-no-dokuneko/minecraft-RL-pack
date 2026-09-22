@@ -8,10 +8,12 @@ from mc_rl.capacity_sampler import Sampler
 
 p=argparse.ArgumentParser();p.add_argument('--world',default='b')
 p.add_argument('--observation',choices=('structured','rgb'),default='structured')
+p.add_argument('--rgb-encoder',choices=('compact','nature'),default='compact')
 p.add_argument('--output',type=Path,required=True);a=p.parse_args()
 torch.set_num_threads(1)
 instance=dict(json.loads(Path(f'02-minecraft-runtime/data/{a.world}/instance.json').read_text()),name=a.world)
 config=dict(model='dqn',buffer_size=256,seed=11,step_ticks=10,action=0,observation=a.observation)
+config['rgb_encoder']=a.rgb_encoder
 env=environment(instance,config);out=dict(status='RUNNING',configuration=config,world_uuid=instance['world_uuid'])
 try:
     obs,_=env.reset(seed=11);env._call('SetConfig',dict(mode='SPRINT'))

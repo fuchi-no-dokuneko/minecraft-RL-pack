@@ -12,6 +12,7 @@ def setup(root,args):
     if args.duration is not None:config['measurement_seconds']=args.duration
     config['observation']=args.observation
     config.update(model=args.model,buffer_size=args.buffer_size,replay_buffer='tagged_sb3' if args.model=='dqn' else 'none')
+    config['rgb_encoder']=args.rgb_encoder if args.observation=='rgb' else None
     if args.observation=='rgb':
         config.update(minimum_transitions_per_second=5,maximum_step_p95_ms=200,
             render_contexts=['train-'+name for name in args.world])

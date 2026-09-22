@@ -20,6 +20,8 @@ def timing(env):
     if not frame:return values
     actor=next(a for a in result['observation']['actors'] if a['actor_uuid']==env.actor)
     pose=frame['camera_pose'];target=[a+b for a,b in zip(actor['position'],[-3,4,0])]
+    # castle_smoke has a [-16,16] border; tracking keeps a .35-block inset.
+    for index in (0,2):target[index]=max(-15.65,min(15.65,target[index]))
     if pose['fov']!=50 or any(abs(pose[k]-v)>1e-6 for k,v in zip(('x','y','z'),target)):
         raise RuntimeError('Capacity camera differs from configured offset/FOV')
     for k in ('gpu_readback','resize'):
