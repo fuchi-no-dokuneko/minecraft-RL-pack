@@ -13,6 +13,7 @@ def setup(root,args):
     config['observation']=args.observation
     config.update(model=args.model,buffer_size=args.buffer_size,replay_buffer='tagged_sb3' if args.model=='dqn' else 'none')
     config['rgb_encoder']=args.rgb_encoder if args.observation=='rgb' else None
+    config['torch_threads']=args.torch_threads
     if args.observation=='rgb':
         config.update(minimum_transitions_per_second=5,maximum_step_p95_ms=200,
             render_contexts=['train-'+name for name in args.world])
@@ -22,6 +23,7 @@ def setup(root,args):
     valid &= config['warmup_seconds']>=0 and config['measurement_seconds']>0
     valid &= 1<=len(args.world)<=2 and len(set(args.world))==len(args.world)
     valid &= (config['step_ticks'],config['action'])==(10,0) and args.buffer_size>=64
+    valid &= 1<=args.torch_threads<=os.cpu_count()
     if not valid:raise ValueError('Requires 1–2 distinct worlds, finite times, Step10 and buffer>=64')
     instances=[dict(json.loads((root/f'02-minecraft-runtime/data/{name}/instance.json').read_text()),name=name) for name in args.world]
     client=Client()
