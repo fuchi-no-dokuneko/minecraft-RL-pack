@@ -1,1 +1,1 @@
-{"required":true,"package":"mc.probe.mixin","compatibilityLevel":"JAVA_21","mixins":["BlockTrace","BlockMutation","EntityAccess","ScheduleAccess","NavigationProbe","GoalsProbe","PathSearchProbe"],"injectors":{"defaultRequire":1}}
+{"required":true,"package":"mc.probe.mixin","compatibilityLevel":"JAVA_21","mixins":["BlockTrace","BlockMutation","EntityAccess","ScheduleAccess","NavigationProbe","GoalsProbe","PathSearchProbe","ReferenceProjectileRandom"],"injectors":{"defaultRequire":1}}
