@@ -15,6 +15,7 @@ public final class CameraMod implements ClientModInitializer {
         LiveView.install();
         CameraHud.install();
         NativeControls.install();
+        Runtime.getRuntime().addShutdownHook(new Thread(NativeRecorder::close,"uat-video-close"));
         ClientTickEvents.END_CLIENT_TICK.register(DisplaySetup::tick);
         ClientTickEvents.END_CLIENT_TICK.register(Reconnect::tick);
         ClientTickEvents.END_CLIENT_TICK.register(client->ClientFence.apply(client));

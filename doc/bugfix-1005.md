@@ -25,7 +25,8 @@ EN: 85 Python tests and two RL lease tests pass. Map selection is a
 TypeScript unit test; the other rows use native JVM integration.
 The endpoint test uses another IPv4 loopback address, not a separate LAN host.
 Scene borders are square and overworld-only; unsupported shapes are rejected.
-The video is an edited demonstration, not a throughput measurement.
+Historical reads use the existing eight-snapshot cache; expired IDs return
+SNAPSHOT_EXPIRED. The edited video is not a throughput measurement.
 
 繁體：通過範圍限於以上缺陷；不代表重新驗收全部47項規格。
 場景邊界限主世界正方形。異機LAN及容量不屬本次已驗證結果。
@@ -33,3 +34,5 @@ The video is an edited demonstration, not a throughput measurement.
 场景边界限主世界正方形。异机LAN及容量不属本次已验证结果。
 
 [Replay / 重現 / 重现](bugfix-1005-replay.md)
+
+[UAT video / 驗收影片 / 验收视频](uat-1005.md)
