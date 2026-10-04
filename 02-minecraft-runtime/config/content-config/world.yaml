@@ -1,0 +1,23 @@
+world_region: {dimension_id: 'minecraft:overworld', xmin: -16, ymin: 64, zmin: -16, xmax: 16, ymax: 96, zmax: 16}
+score_region: {dimension_id: 'minecraft:overworld', xmin: -16, ymin: 64, zmin: -16, xmax: 16, ymax: 96, zmax: 16}
+target_region: {dimension_id: 'minecraft:overworld', xmin: 0, ymin: 64, zmin: 0, xmax: 1, ymax: 66, zmax: 1}
+foundation:
+  top_y: 63
+  layers: ['minecraft:bedrock', 'minecraft:stone', 'minecraft:stone', 'minecraft:stone', 'minecraft:stone', 'minecraft:stone']
+castle_template:
+  template_id: castle_smoke
+  placement_origin: [0, 64, 0]
+  material: 'minecraft:stone_bricks'
+required_chunks: [[-1, -1], [-1, 0], [0, -1], [0, 0]]
+play_tick_rate: 20
+random_tick_speed: 3
+map_width: 2048
+map_height: 2048
+human_template:
+  game_mode: survival
+  max_health: 20
+  attack_damage: 1
+  armor: 0
+  food: 20
+  saturation: 5
+  inventory: []

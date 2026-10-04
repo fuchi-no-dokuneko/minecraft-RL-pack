@@ -8,7 +8,8 @@ from .relay import start
 app = Path(os.environ["MC_APP"])
 config = yaml.safe_load((app / "config/content-config/camera.yaml").read_text())
 startup = yaml.safe_load((app / "config/config.yaml").read_text())
-control_url = startup.get("control_url", "https://127.0.0.1:8443")
+from mc_contracts.endpoint import control
+control_url = os.environ.get('MC_CONTROL_URL') or startup.get('control_url') or control()['url']
 context = os.environ.get("MC_CONTEXT") or "uat"
 data=app/"data"/context
 data.mkdir(parents=True,exist_ok=True)

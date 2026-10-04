@@ -9,7 +9,7 @@ import java.util.UUID;
 
 public final class ActorFactory {
     public static ActorState create(Core core,String id,String species,double x,double z) {
-        return createAt(core,id,species,new net.minecraft.util.math.Vec3d(x,64,z),SpawnReason.COMMAND);
+        return createAt(core,id,species,new net.minecraft.util.math.Vec3d(x,WorldSettings.ground(core.rules),z),SpawnReason.COMMAND);
     }
     public static ActorState createAt(Core core,String id,String species,net.minecraft.util.math.Vec3d p,SpawnReason reason) {
         return createAt(core,core.server.getOverworld(),id,species,p,reason);
@@ -39,6 +39,7 @@ public final class ActorFactory {
         if(entity instanceof MobEntity mob)ActorSpawn.initialize(core,id,mob,reason);
         entity.addCommandTag("mc_actor");
         if(entity instanceof MobEntity)world.spawnEntity(entity);
-        var actor=new ActorState(id,species,entity);MonsterAttributes.apply(core,actor);return actor;
+        var actor=new ActorState(id,species,entity);MonsterAttributes.apply(core,actor);
+        ActorDefaults.initialize(core,actor);return actor;
     }
 }

@@ -5,7 +5,7 @@ from .client import Client
 
 
 class Heartbeat:
-    def __init__(self, world, env_session_id, actors, url="https://127.0.0.1:8443"):
+    def __init__(self, world, env_session_id, actors, url=None):
         self.world, self.env, self.actors, self.url = world, env_session_id, actors, url
         self.stop_event = threading.Event()
         self.error = None

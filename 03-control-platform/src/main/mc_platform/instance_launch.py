@@ -2,12 +2,15 @@ import json
 import subprocess
 from threading import Thread
 import psutil
+from mc_contracts.endpoint import control
 
 
 def launch(root,run,name,world,incarnation,port,composition,settings):
+    endpoint=control(root)
     command=[str(root/'.local-tool/jdk/bin/java'),'-Djava.net.preferIPv4Stack=true',
         '-Xms128m','-Xmx1024m',f'-Dmc.world={world}',f'-Dmc.incarnation={incarnation}',
-        f'-Dmc.composition={composition}',f'-Dmc.ca={root / "03-control-platform/data/tls.crt"}',
+        f'-Dmc.composition={composition}',f'-Dmc.ca={endpoint["ca"]}',
+        f'-Dmc.host={endpoint["host"]}',f'-Dmc.port={endpoint["port"]}',
         '-jar',str(root/'02-minecraft-runtime/.local-tool-app/fabric-server.jar'),'nogui']
     with (run/'console.log').open('ab') as log:
         child=subprocess.Popen(command,cwd=run,stdin=subprocess.DEVNULL,

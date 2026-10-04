@@ -6,7 +6,7 @@ from .calls import invoke,available
 
 
 class CastleEnv(gym.Env):
-    def __init__(self, world_uuid, url="https://127.0.0.1:8443", job_id="gym"):
+    def __init__(self, world_uuid, url=None, job_id="gym"):
         connect(self,world_uuid,url,job_id)
         self.action_space = gym.spaces.Discrete(5)
         self.observation_space = castle_space()
@@ -16,7 +16,7 @@ class CastleEnv(gym.Env):
 
     def observation(self):
         actor = next(a for a in self.world["actors"] if a["actor_uuid"] == self.actor)
-        return castle(actor)
+        return castle(actor,self.world.get('effective_config'))
 
     def reset(self, *, seed=None, options=None):
         available(self)
@@ -24,11 +24,8 @@ class CastleEnv(gym.Env):
         value = int(self.np_random.integers(0, 2**63-1)) if seed is None else seed
         self.reset_seed = value
         reset(self,value,options)
-        self.actor = self.world["actors"][0]["actor_uuid"]
-        if not self.leases:
-            lease = self._call("AcquireActor", {"actor_uuid": self.actor, "controller_id": "gym:"+self.job_id})
-            self.actor_session = lease["actor_session_id"]
-            self.leases.append(dict(actor_uuid=self.actor, actor_session_id=self.actor_session))
+        from .actor_lease import bind
+        bind(self)
         return self.observation(), self.identity()
 
     def identity(self):

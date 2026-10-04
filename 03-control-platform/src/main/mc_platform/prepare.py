@@ -22,6 +22,7 @@ def prepare(root, name, port,settings=None):
     shutil.copy2(tools / "fabric-api.jar", run / "mods/fabric-api.jar")
     (run / "eula.txt").write_text("eula=true\n")
     rules = yaml.safe_load((app / "config/content-config/gameplay.yaml").read_text())
+    rules.update(yaml.safe_load((app/'config/content-config/world.yaml').read_text()))
     (run / "gameplay.json").write_text(json.dumps(rules))
     layers = [dict(block="minecraft:air", height=122), dict(block="minecraft:bedrock", height=1),
               dict(block="minecraft:stone", height=5)]

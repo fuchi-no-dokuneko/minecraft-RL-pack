@@ -15,7 +15,7 @@ public final class InitialStop {
             if(castle&&actor.isEmpty()&&species.equals("witch_r"))actor=id;
             boolean dead=a.has("dead")&&a.get("dead").getAsBoolean();
             if(dead&&actor.equals(id)||!dead&&castle&&CastleGoal.eligible(rules,species)&&
-                CastleGoal.contains(a.get("x").getAsDouble(),64,a.get("z").getAsDouble()))
+                CastleGoal.contains(rules,a.get("x").getAsDouble(),a.has("y")?a.get("y").getAsDouble():WorldSettings.ground(rules),a.get("z").getAsDouble()))
                 throw new IllegalArgumentException("SCENE_START_TERMINAL");
         }
     }

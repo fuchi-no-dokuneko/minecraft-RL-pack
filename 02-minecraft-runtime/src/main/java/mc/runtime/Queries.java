@@ -8,7 +8,7 @@ public final class Queries {
         FrameSignals.validate(c,args);
         if(args.has("observation")&&args.getAsJsonObject("observation").has("rgb")&&
             (c.clock.pending!=null||c.clock.mode.equals("PLAY")))throw new IllegalArgumentException("OBSERVATION_UNAVAILABLE");
-        var result=c.commands.ok();
+        var result=ObservationContract.read(c,args);ObservationContract.check(result,args);
         if(packet.getOperation().equals("GetEvents"))result.add("events",c.events.after(args.has("after")?args.get("after").getAsLong():0));
         FrameSignals.send(c,packet,result);return result;
     }

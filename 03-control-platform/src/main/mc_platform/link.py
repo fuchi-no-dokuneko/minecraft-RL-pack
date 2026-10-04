@@ -58,7 +58,9 @@ class Link(WorldLinkServicer):
                     if future and not future.done():
                         future.set_result(payload)
                 elif item.kind == "snapshot":
-                    w.info.update(payload)
+                    from .snapshot_update import update
+                    update(self.registry,w,payload)
+                    self.registry.event(w,'WORLD_SNAPSHOT',dict(tick=w.info.get('tick',0)))
                 elif item.kind == "event":
                     self.registry.event(w, item.operation, payload)
         finally:

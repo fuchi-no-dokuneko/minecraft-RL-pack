@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from mc_contracts.errors import DomainError
 from collections import deque
 from .event_counter import EventCounter
+from .episodes import Episodes
 
 
 @dataclass
@@ -26,12 +27,15 @@ class Registry:
         self.events = deque(maxlen=10000)
         self.counter=EventCounter(cursor_path)
         self.event_counter = self.counter.current
+        self.episodes=Episodes(cursor_path.with_name('episodes.json') if cursor_path else None)
 
     def register(self, identity, info):
         old = self.worlds.get(identity.world_uuid)
         if old and (old.incarnation>identity.incarnation or old.incarnation==identity.incarnation and old.connected):
             raise DomainError("CONTROL_CONFLICT", reason="incarnation already linked")
         if old:
+            if old.incarnation!=identity.incarnation:
+                self.episodes.abort(self,old,'INCARNATION_REPLACED')
             old.connected=False
             for future in old.pending.values():
                 if not future.done():future.set_exception(DomainError('OUTCOME_UNKNOWN'))
@@ -40,6 +44,7 @@ class Registry:
         w = World(identity.world_uuid, identity.incarnation, info)
         w.sequence = info.get("command_seq", 0)
         self.worlds[w.world_uuid] = w
+        self.episodes.set(w)
         self.event(w, "WORLD_REGISTERED", info)
         return w
 

@@ -9,7 +9,7 @@ from .steps import advance
 
 
 class ActorEnv(CastleEnv):
-    def __init__(self,world_uuid,task_definition,url='https://127.0.0.1:8443',job_id='actor-gym'):
+    def __init__(self,world_uuid,task_definition,url=None,job_id='actor-gym'):
         self.task=TaskDefinition.model_validate(task_definition)
         self.plan=self.task.environment
         if self.plan is None:raise ValueError('Task environment definition required')
@@ -33,15 +33,8 @@ class ActorEnv(CastleEnv):
             task_definition=self.task.model_dump(mode='json',exclude_none=True),**chosen))
         self.reset_seed,self.reset_options=value,chosen
         actor=next(a for a in self.world['actors'] if a['species']==self.plan.actor_kind)
-        self.actor=actor['actor_uuid']
-        present={a['actor_uuid'] for a in self.world['actors']}
-        self.leases[:]=[a for a in self.leases if a['actor_uuid'] in present]
-        lease=next((a for a in self.leases if a['actor_uuid']==self.actor),None)
-        if lease is None:
-            lease=dict(actor_uuid=self.actor,actor_session_id=self._call('AcquireActor',
-                dict(actor_uuid=self.actor,controller_id='gym:'+self.job_id))['actor_session_id'])
-            self.leases.append(lease)
-        self.actor_session=lease['actor_session_id']
+        from .actor_lease import bind
+        bind(self,actor)
         return self.observation(),self.identity()
 
     def step(self,action):

@@ -5,6 +5,7 @@ import java.util.*;
 
 public final class Souls {
     final Core core;
+    final SoulBudget budget=new SoulBudget();
     final List<SoulOrb> ground=new ArrayList<>();
     public Souls(Core core){this.core=core;}
     public void spawn(Vec3d p,int amount,String source) {
@@ -24,7 +25,8 @@ public final class Souls {
         var a=target(orb);
         if(a==null)return;
         if(a.entity.getBoundingBox().expand(.2).intersects(orb.getBoundingBox())) {
-            a.skills.souls=Math.addExact(a.skills.souls,orb.count);
+            if((long)a.skills.souls+orb.count>Integer.MAX_VALUE)return;
+            a.skills.souls+=orb.count;
             core.events.emit("SOUL_PICKUP",Events.fields("actor_uuid",a.id,"amount",orb.count,"entity_uuid",orb.getUuidAsString()));
             orb.count=0;orb.discard();return;
         }

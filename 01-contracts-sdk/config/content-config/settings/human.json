@@ -1,0 +1,9 @@
+{"properties":{"human_template":{"type":"object","properties":{
+ "game_mode":{"enum":["survival","adventure"]},
+ "max_health":{"type":"number","exclusiveMinimum":0,"maximum":1024},
+ "attack_damage":{"type":"number","minimum":0,"maximum":2048},
+ "armor":{"type":"number","minimum":0,"maximum":30},
+ "food":{"type":"integer","minimum":0,"maximum":20},
+ "saturation":{"type":"number","minimum":0,"maximum":20},
+ "inventory":{"type":"array","maxItems":41,"items":{"type":"object","properties":{"slot":{"type":"integer","minimum":0,"maximum":40},"stack":{"$ref":"#/$defs/item"}},"required":["slot","stack"],"additionalProperties":false}}
+ },"required":["game_mode","max_health","attack_damage","armor","food","saturation","inventory"],"additionalProperties":false,"x-module":"actors","x-apply":"RESET"}}}

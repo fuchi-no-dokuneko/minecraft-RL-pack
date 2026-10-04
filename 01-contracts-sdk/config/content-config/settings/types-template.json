@@ -1,0 +1,11 @@
+{"$defs":{
+ "block_vector":{"type":"array","items":{"type":"integer"},"minItems":3,"maxItems":3},
+ "template":{"type":"object","properties":{
+  "template_id":{"enum":["castle_smoke","inline"]},
+  "placement_origin":{"$ref":"#/$defs/block_vector"},
+  "material":{"type":"string"},
+  "blocks":{"type":"array","items":{"$ref":"#/$defs/block_vector"},"uniqueItems":true,"minItems":1,"maxItems":10000},
+  "entrance":{"$ref":"#/$defs/block_vector"},"center":{"$ref":"#/$defs/block_vector"}
+ },"required":["template_id","placement_origin","material"],"additionalProperties":false,
+ "allOf":[{"if":{"properties":{"template_id":{"const":"inline"}}},"then":{"required":["blocks","entrance","center"]}}]}
+}}

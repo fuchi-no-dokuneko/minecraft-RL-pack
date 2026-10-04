@@ -2,6 +2,7 @@ import type {World,MapData,Layer} from './types';
 import {mapSnapshot} from './api';
 import {draw} from './map';
 import {scores} from './map-layers';
+import {resolution} from './map-region';
 const canvas=document.querySelector<HTMLCanvasElement>('#map')!;
 const status=document.querySelector<HTMLElement>('#map-status')!;
 const layers=document.querySelector<HTMLSelectElement>('#layer')!;
@@ -14,7 +15,8 @@ export async function updateMap(world:World,force=false){
  const generation=sequence;pending=true;if(!data)status.textContent='讀取地形與物種快照…';
  try{
   const result=await mapSnapshot(world);if(generation!==sequence)return;
-  data=result;status.textContent=`世界 ${data.world_uuid} · 回合 ${data.episode_id} · tick ${data.tick}`;
+  data=result;[canvas.width,canvas.height]=resolution(data.state);
+  status.textContent=`世界 ${data.world_uuid} · 回合 ${data.episode_id} · tick ${data.tick}`;
   render();
  }catch(error){if(generation===sequence)status.textContent=`地圖尚未就緒：${error}`;}
  finally{if(generation===sequence){pending=false;last=Date.now();}}

@@ -1,0 +1,12 @@
+{"properties":{
+ "world_region":{"$ref":"#/$defs/region","x-module":"world","x-apply":"RESET"},
+ "score_region":{"$ref":"#/$defs/region","x-module":"metrics","x-apply":"RESET"},
+ "target_region":{"$ref":"#/$defs/region","x-module":"metrics","x-apply":"RESET"},
+ "foundation":{"type":"object","properties":{"top_y":{"type":"integer","minimum":-59,"maximum":317},"layers":{"type":"array","minItems":6,"maxItems":6,"items":{"type":"string"}}},"required":["top_y","layers"],"additionalProperties":false,"x-module":"world","x-apply":"RESET"},
+ "castle_template":{"$ref":"#/$defs/template","x-module":"world","x-apply":"RESET"},
+ "required_chunks":{"type":"array","uniqueItems":true,"items":{"type":"array","items":{"type":"integer"},"minItems":2,"maxItems":2},"maxItems":4096,"x-module":"world","x-apply":"RESET"},
+ "play_tick_rate":{"type":"number","minimum":1,"maximum":10000,"x-module":"world","x-apply":"RESET"},
+ "random_tick_speed":{"type":"integer","minimum":0,"maximum":2147483647,"x-module":"world","x-apply":"RESET"},
+ "map_width":{"type":"integer","minimum":1,"maximum":8192,"x-module":"webui","x-apply":"RESET"},
+ "map_height":{"type":"integer","minimum":1,"maximum":8192,"x-module":"webui","x-apply":"RESET"}
+}}

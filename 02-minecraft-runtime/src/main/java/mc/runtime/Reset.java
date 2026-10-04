@@ -15,7 +15,8 @@ public final class Reset {
         var stock=Stock.read(core,rules.data.getAsJsonArray("initial_stock"));
         SceneEdits.validate(core,rules.data.getAsJsonArray("scene_blocks"));
         var actors=args.has("actors")?args.getAsJsonArray("actors").deepCopy():args.has("scene")?null:core.initialActors;
-        if(actors!=null)ActorLayout.validate(actors);
+        if(actors!=null)ActorLayout.validate(actors,rules);
+        HumanTemplate.validate(core,rules);
         if(args.has("stop_spec"))StopRules.validate(args.getAsJsonObject("stop_spec"));
         InitialStop.validate(core,scene,rules,actors,args);
         var task=TaskConfig.prepare(core,args);

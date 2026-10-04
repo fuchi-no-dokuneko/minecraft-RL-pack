@@ -3,6 +3,7 @@ import time
 from mc_contracts.errors import DomainError
 from mc_contracts.wire import packet
 from .history import prune
+from .snapshot_update import update
 
 
 class Router:
@@ -37,8 +38,9 @@ class Router:
             received=time.monotonic();sent=w.dispatched.get(request.request_id,queued)
             result=dict(result,timings=dict(result.get('timings',{}),
                 platform_queue_ms=(sent-queued)*1000,worldlink_roundtrip_ms=(received-sent)*1000))
-            if "observation" in result:
-                w.info.update(result["observation"])
+            historical=operation=='Observe' and request.args.get('snapshot_id','current')!='current'
+            if "observation" in result and not historical:
+                update(self.registry,w,result['observation'],result)
             event = self.registry.event(w, "OPERATION_COMPLETED",
                 dict(request_id=request.request_id, operation=operation, code=result.get("code")))
             return dict(result, request_id=request.request_id,

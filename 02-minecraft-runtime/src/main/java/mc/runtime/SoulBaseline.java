@@ -13,7 +13,7 @@ public final class SoulBaseline {
             var row=value.getAsJsonObject();
             for(String key:new String[]{"x","y","z"})if(!row.get(key).isJsonPrimitive()||
                 !row.getAsJsonPrimitive(key).isNumber()||!Double.isFinite(row.get(key).getAsDouble()))bad();
-            var p=position(row);if(!Region.score().contains(p.x,p.y,p.z))bad();
+            var p=position(row);if(!Region.bounds(rules.getAsJsonObject("world_region")).contains(p.x,p.y,p.z))bad();
             EconomyRules.positiveInt(row.get("count"));total+=row.get("count").getAsLong();
             if(total>Integer.MAX_VALUE)bad();
         }

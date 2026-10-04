@@ -9,6 +9,8 @@ public final class PlayerVitals {
             "swimming",p.isSwimming(),"gliding",p.isFallFlying(),
             "horizontal_collision",p.horizontalCollision,"vertical_collision",p.verticalCollision);
         var abilities=p.getAbilities();
+        out.addProperty("using_item",p.isUsingItem());out.addProperty("active_hand",p.getActiveHand().name());
+        out.addProperty("blocking",p.isBlocking());
         out.addProperty("teleport_pending",p.isInTeleportationState());
         out.addProperty("portal_cooldown",p.getPortalCooldown());
         out.add("sleep",PlayerSleep.read(p));

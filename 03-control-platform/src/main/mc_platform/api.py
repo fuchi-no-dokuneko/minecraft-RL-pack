@@ -9,6 +9,7 @@ from .world_views import listing
 
 def application(registry, control, manager=None):
     app = FastAPI(title="Minecraft control")
+    registry.episodes.install(app)
 
     @app.exception_handler(DomainError)
     async def error(_, exc):

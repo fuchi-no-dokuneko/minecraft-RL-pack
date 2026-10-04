@@ -17,7 +17,7 @@ private volatile boolean closed;
 public Driver(Core core) { this.core = core; }
 public void start() {
     network.execute(this::connect);
-    network.scheduleAtFixedRate(()->core.server.execute(()->send("heartbeat","",new JsonObject(),"")),1,1,TimeUnit.SECONDS);
+    network.scheduleAtFixedRate(()->core.server.execute(()->DriverHeartbeat.tick(core)),1,1,TimeUnit.SECONDS);
 }
 private void connect() {
     if (closed) return;

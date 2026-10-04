@@ -37,5 +37,4 @@ class Sessions:
         for label, store in [("actor", self.actors), ("environment", self.environments)]:
             for key, lease in list(store.items()):
                 if lease["deadline"] <= now:
-                    del store[key]
                     yield label, key, lease

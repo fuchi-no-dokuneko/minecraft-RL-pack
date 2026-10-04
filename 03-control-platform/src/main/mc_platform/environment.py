@@ -2,6 +2,7 @@ from mc_contracts.errors import DomainError
 from mc_contracts.models import Step, Act
 from .tasks import TaskEvaluator
 from .task_reset import prepare
+from .observation_coverage import enforce
 
 
 async def environment(service, request, operation, world):
@@ -9,7 +10,7 @@ async def environment(service, request, operation, world):
     read=operation in {"Observe","GetEvents","GetDamageLedger","GetOccupancy","DistanceBetween","NearestSpeciesToPoint","GetStorage","GetRegionSnapshot","GetSpawnConfig","GetAdvancements","GetCapabilities","GetCameras","SetCamera"}
     rgb=request.args.get("observation",{}).get("rgb")
     if read and not rgb:
-        return await service.router.invoke(request,operation)
+        return enforce(await service.router.invoke(request,operation),request.args)
     if not read:
         service.sessions.environment(wid,request.env_session_id)
     if wid in service.busy:
@@ -29,7 +30,7 @@ async def environment(service, request, operation, world):
     try:
         task=service.evaluators.setdefault(wid,TaskEvaluator())
         if operation=="Step":task.synchronize(world.info)
-        result=await service.router.invoke(request,operation)
+        result=enforce(await service.router.invoke(request,operation),request.args)
         if result["code"]=="OK":
             if operation=="Reset":
                 task.reset(result["observation"])

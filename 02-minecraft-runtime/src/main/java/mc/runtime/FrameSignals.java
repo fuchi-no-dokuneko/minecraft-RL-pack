@@ -19,6 +19,8 @@ public final class FrameSignals {
     static void bad(){throw new IllegalArgumentException("CONFIG_INVALID");}
     public static void send(Core c,mc.contracts.WorldPacket request,JsonObject result) {
         var args=JsonParser.parseString(request.getBodyJson()).getAsJsonObject().getAsJsonObject("args");
+        ObservationContract.check(result,args);
+        if(!result.get("code").getAsString().equals("OK"))return;
         if(!args.has("observation"))return;
         var wanted=args.getAsJsonObject("observation");if(!wanted.has("rgb")||!wanted.get("rgb").getAsBoolean())return;
         var camera=c.cameras.resolve(wanted);

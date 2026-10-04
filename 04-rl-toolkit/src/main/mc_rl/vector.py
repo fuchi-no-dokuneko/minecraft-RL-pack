@@ -9,7 +9,7 @@ from .settings import timeouts
 class WorldFactory:
     world_uuid: str
     job_id: str
-    url: str = 'https://127.0.0.1:8443'
+    url: str | None = None
 
     def __call__(self):
         import torch

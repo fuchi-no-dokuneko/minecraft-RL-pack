@@ -13,7 +13,7 @@ public final class Metrics {
         core.occupancy.update();
         for(var a:core.actors.all.values()) if(a.entity.isAlive()&&Dimensions.overworld(a.entity)&&Species.MONSTERS.contains(a.species)) {
             var p=a.entity.getBlockPos();
-            if(p.getX()>=-16&&p.getX()<16&&p.getZ()>=-16&&p.getZ()<16&&p.getY()>=64&&p.getY()<96)
+            if(WorldSettings.region(core.rules,"score_region").contains(p.getX(),p.getY(),p.getZ()))
                 cells.add(p.getX()+","+p.getZ());
         }
     }
@@ -27,6 +27,6 @@ public final class Metrics {
     }
     public boolean success() {
         return core.actors.all.values().stream().anyMatch(a -> Dimensions.overworld(a.entity)&&CastleGoal.eligible(core.rules,a.species)&&a.entity.isAlive() &&
-            CastleGoal.contains(a.entity.getX(),a.entity.getY(),a.entity.getZ()));
+            CastleGoal.contains(core.rules,a.entity.getX(),a.entity.getY(),a.entity.getZ()));
     }
 }

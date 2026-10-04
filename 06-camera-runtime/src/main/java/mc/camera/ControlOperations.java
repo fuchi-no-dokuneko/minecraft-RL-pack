@@ -40,6 +40,8 @@ public final class ControlOperations {
             var args=new JsonObject();args.addProperty("potion_kind",new String[]{"COMMAND","REVIVE","SUMMON"}[potion]);args.add("launch_direction",v);
             result=ControlAim.operation("cast_potion",args);
         }else if(!witch&&(left||right))result=ControlAim.click(c,right);
+        if(right&&!witch&&result!=null&&GLFW.glfwGetKey(win,GLFW.GLFW_KEY_LEFT_ALT)==GLFW.GLFW_PRESS)
+            result.getAsJsonObject("args").addProperty("hand","OFF_HAND");
         return result;
     }
 }

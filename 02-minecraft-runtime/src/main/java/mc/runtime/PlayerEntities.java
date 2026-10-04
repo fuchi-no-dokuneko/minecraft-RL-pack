@@ -37,7 +37,8 @@ public final class PlayerEntities {
         if(op.equals("dismount")){p.stopRiding();return "SUCCESS";}
         var entity=target(p,args);
         if(op.equals("attack_entity")){p.attack(entity);return "SUCCESS";}
-        var result=entity.interactAt(p,hit(entity,args),Hand.MAIN_HAND);
-        return (result.isAccepted()?result:p.interact(entity,Hand.MAIN_HAND)).toString();
+        var hand=PlayerHand.read(args);
+        var result=entity.interactAt(p,hit(entity,args),hand);
+        return (result.isAccepted()?result:p.interact(entity,hand)).toString();
     }
 }

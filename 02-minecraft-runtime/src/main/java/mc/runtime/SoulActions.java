@@ -9,7 +9,7 @@ public final class SoulActions {
         if(a.skills.souls<n)throw new IllegalArgumentException("INSUFFICIENT_RESOURCE");
         if(type.equals("trade_souls")) {
             var b=c.actors.require(args.get("recipient_actor_uuid").getAsString());
-            if((long)b.skills.souls+(long)n>Integer.MAX_VALUE)throw new IllegalArgumentException("NO_CAPACITY");
+            c.souls.budget.reserve(a.id,b.id,b.skills.souls,(long)n);
         }
     }
     public static void run(Core c,ActorState a,String type,JsonObject args) {

@@ -11,9 +11,9 @@ public final class Ownership {
                 if(!java.util.Set.of("MANUAL","TRAINING").contains(mode))throw new IllegalArgumentException("CONFIG_INVALID");
                 mode=mode.equals("MANUAL")?core.clock.mode:"FROZEN";
             }
-            core.clock.mode=mode;
-            if(!core.clock.mode.equals("FROZEN")&&!core.clock.mode.equals("PLAY"))
+            if(!mode.equals("FROZEN")&&!mode.equals("PLAY"))
                 throw new IllegalArgumentException("CONFIG_INVALID");
+            core.clock.mode=mode;
             core.server.getTickManager().setFrozen(!core.clock.mode.equals("PLAY"));return;
         }
         if(!java.util.Set.of("AcquireActor","TransferActor","ReleaseActor").contains(operation))

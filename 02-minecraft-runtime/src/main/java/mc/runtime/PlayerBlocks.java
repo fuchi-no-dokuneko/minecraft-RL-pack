@@ -8,7 +8,8 @@ public final class PlayerBlocks {
     public static String run(HumanPlayer p,String op,JsonObject args) {
         var hit=InteractionTarget.hit(p,args);
         TerrainReset.capture(p.getServerWorld(),hit.getBlockPos());
-        if(op.equals("interact_block"))return p.interactionManager.interactBlock(p,p.getWorld(),p.getMainHandStack(),Hand.MAIN_HAND,hit).toString();
+        var hand=PlayerHand.read(args);
+        if(op.equals("interact_block"))return p.interactionManager.interactBlock(p,p.getWorld(),p.getStackInHand(hand),hand,hit).toString();
         var action=switch(op) {
             case "break_start" -> Action.START_DESTROY_BLOCK;
             case "break_stop" -> Action.STOP_DESTROY_BLOCK;

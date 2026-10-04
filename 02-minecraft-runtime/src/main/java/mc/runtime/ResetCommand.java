@@ -15,7 +15,7 @@ public final class ResetCommand {
             var provider=world.getChunkManager().getLightingProvider();
             var work=LightingWork.of(provider);work.flush(provider);lighting|=work.pending(provider);
         }
-        if(pending==null||lighting)return;
+        if(pending==null||lighting||!Readiness.complete(c))return;
         var packet=pending;pending=null;c.commands.reply(packet,c.commands.ok());
     }
 }

@@ -7,6 +7,7 @@ public final class Actions {
     public static void validate(Core core,JsonArray frames) {
         core.economy.begin();
         core.storage.begin();
+        core.souls.budget.clear();
         Set<String> seen=new HashSet<>();
         for(var item:frames) {
             var f=item.getAsJsonObject();String id=f.get("actor_uuid").getAsString();

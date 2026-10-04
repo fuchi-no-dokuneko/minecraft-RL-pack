@@ -10,6 +10,7 @@ public final class EconomyStations {
     public static final BlockPos BIRTH=new BlockPos(-5,64,-10),PURCHASE=new BlockPos(5,64,-10);
     public static JsonArray view(Core c) {
         var result=new JsonArray();if(!c.scene.equals("gameplay"))return result;
+        var BIRTH=WorldSettings.shifted(c,EconomyStations.BIRTH);var PURCHASE=WorldSettings.shifted(c,EconomyStations.PURCHASE);
         result.add(Events.fields("kind","birth","block_pos",new int[]{BIRTH.getX(),BIRTH.getY(),BIRTH.getZ()},
             "cost",c.rules.integer("birth_soul_cost"),"actor_kind",c.rules.data.get("birth_actor_kind")));
         result.add(Events.fields("kind","purchase","block_pos",new int[]{PURCHASE.getX(),PURCHASE.getY(),PURCHASE.getZ()},
@@ -19,8 +20,8 @@ public final class EconomyStations {
     public static void build(Core c) {
         if(!c.scene.equals("gameplay"))return;
         var world=c.server.getOverworld();
-        world.setBlockState(BIRTH,Blocks.EMERALD_BLOCK.getDefaultState(),3);
-        world.setBlockState(PURCHASE,Blocks.LAPIS_BLOCK.getDefaultState(),3);
+        world.setBlockState(WorldSettings.shifted(c,BIRTH),Blocks.EMERALD_BLOCK.getDefaultState(),3);
+        world.setBlockState(WorldSettings.shifted(c,PURCHASE),Blocks.LAPIS_BLOCK.getDefaultState(),3);
     }
     public static BlockPos check(Core c,ActorState a,JsonObject args,boolean birth) {
         if(!a.species.equals("human_r")||!(a.entity instanceof HumanPlayer player))
@@ -28,7 +29,7 @@ public final class EconomyStations {
         var p=args.getAsJsonArray("block_pos");if(p.size()!=3)throw new IllegalArgumentException("CONFIG_INVALID");
         for(var n:p)if(n.getAsDouble()%1!=0)throw new IllegalArgumentException("CONFIG_INVALID");
         var pos=new BlockPos(p.get(0).getAsInt(),p.get(1).getAsInt(),p.get(2).getAsInt());
-        var expected=birth?BIRTH:PURCHASE;
+        var expected=WorldSettings.shifted(c,birth?BIRTH:PURCHASE);
         if(!pos.equals(expected)||!c.scene.equals("gameplay")||
             !c.server.getOverworld().getBlockState(pos).isOf(birth?Blocks.EMERALD_BLOCK:Blocks.LAPIS_BLOCK))
             throw new IllegalArgumentException("CONFIG_INVALID");

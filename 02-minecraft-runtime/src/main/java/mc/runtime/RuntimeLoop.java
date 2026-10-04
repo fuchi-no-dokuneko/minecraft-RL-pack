@@ -9,7 +9,9 @@ public final class RuntimeLoop {
         if(!c.ready) {
             if(Readiness.complete(c)) {
                 if(!RuntimeCheckpoint.restore(c)) {
-                    c.actors.reset();c.metrics.reset();c.stops.reset(new JsonObject());
+                    c.actors.reset();c.metrics.reset();
+                    var baseline=new JsonObject();baseline.add("stop_spec",c.stops.baseline.deepCopy());
+                    c.stops.reset(baseline);
                 }
                 EntityEpisodes.ready(c);c.ready=true;c.driver.start();
             }

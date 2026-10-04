@@ -5,7 +5,10 @@ import httpx
 
 
 class MetricPublisher:
-    def __init__(self,directory,url='https://127.0.0.1:8443'):
+    def __init__(self,directory,url=None):
+        if url is None:
+            from mc_contracts.endpoint import control
+            url=control()['url']
         self.path=directory/'metric-delivery.jsonl';self.url=url
         self.queue=Queue(maxsize=1);self.stopped=Event()
         self.thread=Thread(target=self.run,name='training-metrics',daemon=True)

@@ -5,7 +5,7 @@ from .env import CastleEnv
 
 
 class RgbEnv(CastleEnv):
-    def __init__(self,world_uuid,url="https://127.0.0.1:8443",camera_id="train",resource_pack_id="vanilla",job_id="gym"):
+    def __init__(self,world_uuid,url=None,camera_id="train",resource_pack_id="vanilla",job_id="gym"):
         self.image=None
         self.observation_spec=dict(rgb=True,camera_id=camera_id,mode="first_person",resource_pack_id=resource_pack_id)
         super().__init__(world_uuid,url,job_id)

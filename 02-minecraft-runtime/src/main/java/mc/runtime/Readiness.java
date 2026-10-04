@@ -12,7 +12,7 @@ public final class Readiness {
     public static void begin(Core c) {
         c.spawns.reset();StoragePersistence.load(c.storage);
         if(RuntimeCheckpoint.load(c)) {
-            baseline(c.server.getOverworld());Scene.structure.clear();Scene.structure.addAll(CastleTemplate.blocks());
+            WorldSettings.applyClock(c);baseline(c.server.getOverworld());Scene.structure.clear();Scene.structure.addAll(TemplatePlacement.blocks(c.rules));
             RestoreChunks.prepare(c);
             StateJson.get(c.pendingRestore,"required_chunks").getAsJsonArray().forEach(v->{var p=v.getAsJsonArray();include(c.server.getOverworld(),new ChunkPos(p.get(0).getAsInt(),p.get(1).getAsInt()));});
         } else {
@@ -21,12 +21,13 @@ public final class Readiness {
     }
     public static void baseline(ServerWorld world) {
         RestoreChunks.release();
+        var desired=SceneChunks.required(RuntimeMod.active);
         // Persisted scene tickets can outlive the in-memory required set after reload.
         for(long packed:world.getForcedChunks().toLongArray()) {
             var p=new ChunkPos(packed);
-            if(p.x< -1||p.x>0||p.z< -1||p.z>0)world.setChunkForced(p.x,p.z,false);
+            if(!desired.contains(p))world.setChunkForced(p.x,p.z,false);
         }
-        required.clear();for(int x=-1;x<=0;x++)for(int z=-1;z<=0;z++)include(world,new ChunkPos(x,z));
+        required.clear();desired.forEach(p->include(world,p));
     }
     static void include(ServerWorld world,ChunkPos pos) {
         required.add(pos);world.setChunkForced(pos.x,pos.z,true);

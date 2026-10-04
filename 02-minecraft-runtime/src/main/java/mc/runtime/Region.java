@@ -3,7 +3,7 @@ package mc.runtime;
 import com.google.gson.*;
 
 public record Region(String dimension,int xmin,int ymin,int zmin,int xmax,int ymax,int zmax) {
-    public static Region score(){return new Region(Dimensions.OVERWORLD,-16,64,-16,16,96,16);}
+    public static Region score(){return WorldSettings.region(RuntimeMod.active.rules,"score_region");}
     public static Region read(Core c,JsonObject args) {
         var r=read(args);Dimensions.world(c,r.dimension());return r;
     }

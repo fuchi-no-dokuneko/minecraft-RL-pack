@@ -14,8 +14,9 @@ public final class TerrainReset {
     boolean restoring;
     public TerrainReset(Core core) {this.core=core;schedules=new TerrainSchedules(core);events=new TerrainEvents(core);}
     static boolean outside(ServerWorld world,BlockPos pos) {
-        return world.getRegistryKey()!=World.OVERWORLD||pos.getX()< -16||pos.getX()>=16
-            ||pos.getZ()< -16||pos.getZ()>=16||pos.getY()<58;
+        var r=WorldSettings.region(RuntimeMod.active.rules,"world_region");
+        return world.getRegistryKey()!=World.OVERWORLD||pos.getX()<r.xmin()||pos.getX()>=r.xmax()
+            ||pos.getZ()<r.zmin()||pos.getZ()>=r.zmax();
     }
     public static void container(net.minecraft.block.entity.BlockEntity entity) {
         if(!(entity.getWorld() instanceof ServerWorld world))return;

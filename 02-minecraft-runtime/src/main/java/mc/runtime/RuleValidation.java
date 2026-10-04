@@ -5,6 +5,7 @@ import java.util.*;
 
 public final class RuleValidation {
     public static void check(JsonObject j) {
+        SceneRules.check(j);
         if(!j.has("training_potions_enabled"))throw new IllegalArgumentException("CONFIG_MISSING");
         if(!j.getAsJsonPrimitive("training_potions_enabled").isBoolean())bad();
         EconomyRules.check(j);TntRules.check(j);SpawnRules.check(j);SummonWeights.validate(j);MonsterAttributes.validate(j);

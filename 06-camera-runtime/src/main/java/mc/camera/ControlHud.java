@@ -11,7 +11,7 @@ public final class ControlHud {
             if(a!=null) {
                 line=a.get("species").getAsString()+" | WASD + mouse | F6 release | F7: 1 / F9: 10 ticks";
                 if(a.get("species").getAsString().equals("witch_r"))line+=" | "+new String[]{"1 COMMAND","2 REVIVE","3 SUMMON"}[ControlOperations.potion]+" | R heal";
-                else line+=" | Space jump/glide | E inventory | G storage";
+                else line+=" | Space jump/glide | E inventory | G storage | Alt+RMB offhand";
                 int x=draw.getScaledWindowWidth()/2,y=draw.getScaledWindowHeight()/2;
                 draw.fill(x-4,y,x+5,y+1,0xffffffff);draw.fill(x,y-4,x+1,y+5,0xffffffff);
             }
