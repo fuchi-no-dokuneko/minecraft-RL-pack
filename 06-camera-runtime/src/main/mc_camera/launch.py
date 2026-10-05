@@ -26,12 +26,8 @@ if context!='uat':
     lines=[line for line in lines if not line.startswith('enableVsync:')]+['enableVsync:false']
 options.write_text("\n".join(lines)+f"\nfullscreen:{'true' if context=='uat' else 'false'}\ngamma:1.0\n")
 env = dict(os.environ)
-import psutil
-for process in psutil.process_iter(["name", "cmdline", "uids"]):
-    args = process.info["cmdline"] or []
-    if process.info["name"] == "Xwayland" and process.info["uids"].real == os.getuid() and "-auth" in args:
-        env.update(DISPLAY=args[1], XAUTHORITY=args[args.index("-auth")+1])
-        break
+from mc_contracts.desktop import x11_environment
+env.update(x11_environment())
 env.pop("WAYLAND_DISPLAY", None)
 stop,thread=start(data/"frames",control_url)
 native=None

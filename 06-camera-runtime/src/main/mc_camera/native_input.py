@@ -23,7 +23,8 @@ def run(folder,url,stop):
                     world=next(w for w in worlds if w['world_uuid']==view['world_uuid'] and w['connected'])
                     refresh(session,world)
                     session.world=world
-                    session.call('Observe');refreshed=now;publish(folder,session)
+                    if session.lease:session.call('Observe')
+                    refreshed=now;publish(folder,session)
                 if now-heartbeat>1:
                     session.heartbeat();heartbeat=now
                 for path in sorted(inbox.glob('*.json'))[:8]:

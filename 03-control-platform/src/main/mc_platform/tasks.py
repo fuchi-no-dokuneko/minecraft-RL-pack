@@ -9,6 +9,7 @@ class TaskEvaluator:
         self.success_paid = False
         self.initialized = False
         self.episode = None
+        self.total_reward, self.reward_steps, self.last_reward = 0.0, 0, None
 
     def reset(self, observation):
         if 'task_definition' in observation:
@@ -17,6 +18,8 @@ class TaskEvaluator:
         self.initialized = True
         self.visited = set(map(tuple, observation.get("visited_cells", [])))
         self.success_paid = False
+
+        self.total_reward, self.reward_steps, self.last_reward = 0.0, 0, None
 
     def synchronize(self,observation):
         key=tuple(observation.get(k) for k in ('world_uuid','incarnation','episode_id'))
@@ -31,5 +34,8 @@ class TaskEvaluator:
                      success=self.definition.success * int(success))
         self.visited |= visited
         self.success_paid |= success
+        self.total_reward += sum(terms.values())
+        self.reward_steps += 1
+        self.last_reward = dict(tick=obs.get('tick'), reward=sum(terms.values()), terms=terms)
         return dict(result, reward=sum(terms.values()), reward_terms=terms,
                     new_cells=new_cells)

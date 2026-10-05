@@ -35,6 +35,7 @@ public final class NativeRecorder {
                 var bytes=ByteBuffer.allocate(image.getWidth()*image.getHeight()*4).order(ByteOrder.LITTLE_ENDIAN);
                 bytes.asIntBuffer().put(image.copyPixelsRgba());
                 var meta=LiveView.shown.deepCopy();meta.remove("required_chunks");meta.addProperty("captured_ns",now);
+                DebugRecording.attach(meta,data);
                 sink.offer(bytes.array(),meta);
             }
         }catch(Exception failure){System.err.println("RECORDING_FAILED "+failure);if(sink!=null)sink.close();sink=null;config=null;}

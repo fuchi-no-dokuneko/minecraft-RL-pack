@@ -16,6 +16,7 @@ EN: Seven base installation units and an optional Jev adapter share one control 
 | 06-camera-runtime | Native rendering / 原生渲染 / 原生渲染 |
 | 07-webui | Monitoring / 監察 / 监控 |
 | 08-jev-adapter | Optional Jev decisions / 選配Jev決策 / 可选Jev决策 |
+| 09-camera-debug | Camera-only debug text / 攝影端除錯文字 / 摄像端调试文字 |
 
 EN: `todo.txt` records unfinished work. `doc/progress` covers all 47 requirements; 139/141 criteria pass; LAN and original larger capacity remain unverified. `text-coverage.txt` distinguishes real integration from test doubles. Local evidence is delivered through `fan-out`; logs and evidence are not committed.
 

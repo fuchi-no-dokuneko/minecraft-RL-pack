@@ -6,10 +6,8 @@ import psutil
 
 class Keys:
     def __init__(self):
-        for p in psutil.process_iter(['name','cmdline','uids']):
-            a=p.info['cmdline'] or []
-            if p.info['name']=='Xwayland' and p.info['uids'].real==os.getuid() and '-auth' in a:
-                os.environ.update(DISPLAY=a[1],XAUTHORITY=a[a.index('-auth')+1]);break
+        from mc_contracts.desktop import x11_environment
+        os.environ.update(x11_environment())
         self.x=C.CDLL('libX11.so.6');self.t=C.CDLL('libXtst.so.6')
         self.x.XOpenDisplay.restype=C.c_void_p
         self.d=self.x.XOpenDisplay(None)

@@ -63,4 +63,7 @@ def application(registry, control, manager=None):
     broadcasts(app,control)
     from .monitor_api import install as monitoring
     monitoring(app,registry,manager)
+    from importlib.metadata import entry_points
+    for extension in entry_points(group='mc.platform.extensions'):
+        extension.load()(app,registry,control)
     return app

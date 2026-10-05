@@ -19,6 +19,8 @@ public final class ActorState {
     public JsonObject json() {
         var j=new JsonObject(); j.addProperty("actor_uuid",id);j.addProperty("species",species);
         j.addProperty("entity_uuid",entity.getUuidAsString());j.addProperty("life_index",life);
+        j.addProperty("entity_type",net.minecraft.registry.Registries.ENTITY_TYPE.getId(entity.getType()).toString());
+        j.add("equipment",ActorEquipment.read(entity));
         j.addProperty("dimension_id",entity.getWorld().getRegistryKey().getValue().toString());
         j.addProperty("entity_id",entity.getId());j.addProperty("eye_height",entity.getStandingEyeHeight());
         j.addProperty("entity_age",entity.age);

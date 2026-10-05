@@ -32,7 +32,7 @@ public final class FrameSignals {
             "camera_id",camera.get("camera_id"),"resource_pack_id",camera.has("resource_pack_id")?camera.get("resource_pack_id").getAsString():"vanilla");
         fence.add("dimension_id",view.get("dimension_id"));result.add("frame_fence",fence.deepCopy());
         fence.add("camera",camera);fence.add("actors",CameraWorld.actors(c,world));
-        for(String key:List.of("render_state","vehicles","riders","soul_orbs","tnt_entities","camera_pose","required_chunks"))fence.add(key,view.get(key));
+        for(String key:List.of("render_state","vehicles","riders","soul_orbs","tnt_entities","camera_pose","required_chunks","equipment_actors"))fence.add(key,view.get(key));
         var audience=new ArrayList<net.minecraft.server.network.ServerPlayerEntity>();
         for(var player:c.server.getPlayerManager().getPlayerList())
             if(CameraAudience.accepts(player,camera)&&ServerPlayNetworking.canSend(player,FencePayload.ID)) {

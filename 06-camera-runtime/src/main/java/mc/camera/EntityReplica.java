@@ -9,6 +9,7 @@ public final class EntityReplica {
         RenderEnvironment.apply(c,fence);
         SpriteClock.apply(c,fence);
         HumanAppearance.bind(c,fence);
+        if(!EquipmentReplicaSet.apply(c,fence))return false;
         if(!VehicleReplica.apply(c,fence))return false;
         if(!SoulReplica.apply(c,fence))return false;
         if(!TntReplica.apply(c,fence))return false;
@@ -20,6 +21,7 @@ public final class EntityReplica {
             var e=c.world.getEntityById(a.get("entity_id").getAsInt());
             if(e==null||!e.getUuidAsString().equals(a.get("entity_uuid").getAsString()))return false;
             ReplicaPose.apply(e,a);
+            if(e instanceof LivingEntity living&&!ReplicaEquipment.apply(living,a))return false;
             if(e instanceof LivingEntity living){living.bodyYaw=living.prevBodyYaw=e.getYaw();living.headYaw=living.prevHeadYaw=e.getYaw();ReplicaAnimation.apply(living,a);}
             boolean selected=camera.has("actor_uuid")?a.get("actor_uuid").equals(camera.get("actor_uuid")):!focused;
             if(first&&selected){c.setCameraEntity(e);focused=true;}

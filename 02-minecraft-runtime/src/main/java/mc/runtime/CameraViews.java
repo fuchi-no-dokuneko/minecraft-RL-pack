@@ -30,6 +30,7 @@ public final class CameraViews {
                 "entity_id",a.entity.getId(),"entity_age",a.entity.age,"species",a.species,
                 "limb_animation",ActorAnimation.read(a.entity)));
         out.add("appearance_actors",appearance);
+        out.add("equipment_actors",CameraEquipment.read(c,world));
         out.add("render_state",RenderState.read(world));
         VehicleViews.attach(c,out);
         SoulViews.attach(c,out);
