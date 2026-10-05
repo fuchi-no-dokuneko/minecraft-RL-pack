@@ -20,6 +20,9 @@ public abstract class EntityEpisode implements EpisodeEntity {
     }
     @Inject(method="readNbt",at=@At("TAIL"))
     private void load(NbtCompound tag,CallbackInfo ci) {
-        mc$episode=tag.getString("mc_episode");mc$loaded=true;
+        // Item entity_data also calls readNbt; only a saved episode is provenance.
+        if(tag.contains("mc_episode",net.minecraft.nbt.NbtElement.STRING_TYPE)) {
+            mc$episode=tag.getString("mc_episode");mc$loaded=true;
+        }
     }
 }
