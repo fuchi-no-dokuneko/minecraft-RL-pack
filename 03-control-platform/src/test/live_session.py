@@ -10,6 +10,7 @@ class LiveWorld:
     def __init__(self, name, evidence):
         self.client, self.trace, self.leases = Client(), [], []
         self.path = Path(f"fan-out/{evidence}.json")
+        self.path.with_suffix('.jsonl').write_text('')
         instance = json.loads(Path(f"02-minecraft-runtime/data/{name}/instance.json").read_text())
         self.world = self.client.wait_world(instance["world_uuid"],instance["incarnation"],timeout=180)
         acquired = self.client.call(self.world, "AcquireEnvironment", {"job_id": evidence, "mode": "TRAINING"})
@@ -20,11 +21,13 @@ class LiveWorld:
     def call(self, op, args=None, code="OK", request_id=None):
         request_id = request_id or str(uuid4())
         result = self.client.call(self.world, op, args, self.env, request_id)
-        self.trace.append(dict(operation=op, args=args, request_id=request_id, result=result))
-        self.path.write_text(json.dumps(self.trace, indent=2))
+        if result['code']==code and 'observation' in result:
+            self.world.update(result['observation'])
+        self.trace.append(dict(operation=op, args=args, request_id=request_id, result=result,
+                               heartbeat_error=self.heartbeat.error))
+        with self.path.with_suffix('.jsonl').open('a') as stream:
+            stream.write(json.dumps(self.trace[-1])+'\n')
         assert result["code"] == code, result
-        if "observation" in result:
-            self.world.update(result["observation"])
         return result
 
     def actor(self, species="witch_r"):
@@ -55,4 +58,6 @@ class LiveWorld:
             for lease in self.leases:
                 self.call("ReleaseActor", dict(lease, next_mode="EXTERNAL_WAIT"))
             self.call("ReleaseEnvironment", {"mode": "FROZEN"})
-        finally:self.client.close()
+        finally:
+            self.client.close()
+            if self.trace:self.path.write_text(json.dumps(self.trace,indent=2))

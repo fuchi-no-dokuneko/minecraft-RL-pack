@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from gymnasium.utils.env_checker import check_env
+from semantic_checker import check_env
 from stable_baselines3.common.env_checker import check_env as sb3_check
 from actor_env_probe import Probe,task,moving
 

@@ -19,7 +19,7 @@ class Bridge:
     async def prepare(self,wid):
         env=(await self.call('acquire_environment',dict(world_uuid=wid,job_id='mcp-handoff')))['env_session_id']
         base=dict(world_uuid=wid,env_session_id=env)
-        world=(await self.call('reset_world',dict(base,seed=11)))['observation']
+        world=(await self.call('reset_world',dict(base,seed=11,scene='castle_smoke')))['observation']
         actor=world['actors'][0]['actor_uuid']
         old=(await self.call('acquire_actor',dict(base,actor_uuid=actor,controller_id='mcp')))['actor_session_id']
         moved=await self.step(world,env,actor,old,0);assert moved['tick_end']==10

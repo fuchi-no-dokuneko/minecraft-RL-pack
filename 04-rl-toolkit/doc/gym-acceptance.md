@@ -1,10 +1,10 @@
 # Gym acceptance / Gym驗收 / Gym验收
 
-EN: Requirement 42 passes native tests. Gymnasium and SB3 checkers pass without bypassing determinism. live_env.py records 1,000 valid observations inside the declared space. live_gym_outcomes.py checks real movement into the center, lethal lava and a seven-tick limit: SUCCESS and ACTOR_DEAD terminate; TIME_LIMIT truncates. Actual ticks stop at the event, and later Step returns EPISODE_FINISHED without a reusable transition.
+EN: Requirement 42 passes native tests. Historical checks predate episode IDs in step info; current checker scope is documented in [checker-identity.md](checker-identity.md). live_env.py records 1,000 valid observations inside the declared space. live_gym_outcomes.py checks real movement into the center, lethal lava and a seven-tick limit: SUCCESS and ACTOR_DEAD terminate; TIME_LIMIT truncates. Actual ticks stop at the event, and later Step returns EPISODE_FINISHED without a reusable transition.
 
-繁體：需求42原生測試通過；Gymnasium及SB3未略過確定性檢查，一千次觀測位於宣告空間。另測實際抵達中心、熔岩致死及七tick時限：成功與死亡terminated，時限truncated；於事件tick停止，後續Step拒絕且清除舊轉移。
+繁體：需求42原生測試通過；舊檢查早於step加入回合ID；本輪範圍見checker-identity.md，一千次觀測位於宣告空間。另測實際抵達中心、熔岩致死及七tick時限：成功與死亡terminated，時限truncated；於事件tick停止，後續Step拒絕且清除舊轉移。
 
-简体：需求42原生测试通过；Gymnasium及SB3未跳过确定性检查，一千次观察位于声明空间。另测实际抵达中心、熔岩致死及七tick时限：成功与死亡terminated，时限truncated；事件tick停止，后续Step拒绝且清除旧转移。
+简体：需求42原生测试通过；旧检查早于step加入回合ID；本轮范围见checker-identity.md，一千次观察位于声明空间。另测实际抵达中心、熔岩致死及七tick时限：成功与死亡terminated，时限truncated；事件tick停止，后续Step拒绝且清除旧转移。
 
 EN: Real HTTPS MCP → Gym → loaded policy → MCP continues one episode to tick40. RGB MCP → Gym → MCP continues to tick30 on the full-composition world with its independent training renderer. Visited cells, reward terms and event cursors continue. A rejected collector step adds zero replay entries, clears stale metadata and permits training after Reset. Six interrupted-handoff retries and two expiry cases are documented in handoff-recovery.md.
 

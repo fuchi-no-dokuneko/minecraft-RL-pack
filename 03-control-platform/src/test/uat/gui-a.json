@@ -1,0 +1,12 @@
+{"artifacts":["*.json","*.jsonl","process:native-*.png"],"commands":[
+["U07","06","native_input_fixture.py"],
+["U07","06","live_native_keys.py"],
+["U07","06","release_native.py"],
+["U14","06","native_human_fixture.py"],
+["U14","06","live_native_human.py"],
+["U14","06","native_inventory_fixture.py"],
+["U14","06","live_native_inventory.py"],
+["U08","06","native_self_fixture.py"],
+["U08","06","live_native_self.py"],
+["U17","06","native_storage_fixture.py"],
+["U17","06","live_native_storage.py"]]}

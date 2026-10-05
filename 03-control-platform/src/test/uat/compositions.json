@@ -1,0 +1,3 @@
+{"artifacts":["uat-compositions.json","capability-matrix-*.json","castle-third-*.json","castle-c-*.jsonl"],"commands":[
+["U02","03","live_uat_compositions.py"],
+["U03","03","live_castle_third.py"]]}

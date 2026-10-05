@@ -7,6 +7,9 @@ try:
     t.call('Observe');a=t.actor('human_r');out['before']=a
     assert a['dimension_id']=='minecraft:the_nether'
     frame=t.acquire('human_r');t.call('SetConfig',dict(mode='SPRINT'))
+    # Vanilla refreshes the portal cooldown while the player remains inside.
+    t.step(10,[dict(frame,move=dict(world_dx=0,world_dz=-1))]);t.step(20,[frame])
+    assert t.actor('human_r')['body']['portal_cooldown']==0
     entry=json.loads(Path('fan-out/portal-result.json').read_text())
     target=next(v for v in entry['after']['actors'] if v['species']=='human_r')['position']
     for _ in range(100):

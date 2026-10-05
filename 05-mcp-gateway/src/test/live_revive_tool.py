@@ -31,10 +31,14 @@ async def main():
                 result['action_events']=action_trace(ctx.world,before,trace,ctx.env)
                 print('MCP_MOVE_REVIVE_STEP_FOUR_SPECIES_IDENTITY_RETRY_PASS',flush=True)
             finally:
-                beat.close();await b.call('release_actor',dict(base,**f));await b.call('release_environment',base)
+                result['heartbeat_error']=beat.error;beat.close()
+                for op,args in [('release_actor',dict(base,**f)),('release_environment',base)]:
+                    try:await b.call(op,args)
+                    except AssertionError as error:result.setdefault('cleanup_errors',[]).append(str(error))
+                if result.get('status')=='PASS':assert not result.get('cleanup_errors'),result['cleanup_errors']
 
 try:asyncio.run(main())
-except Exception as error:result=dict(status='FAIL',error=repr(error));raise
+except Exception as error:result.update(status='FAIL',error=repr(error));raise
 finally:
     Path('fan-out/mcp-revive-tool-result.json').write_text(json.dumps(result,indent=2))
     Path('fan-out/mcp-revive-tool-trace.json').write_text(json.dumps(trace,indent=2))

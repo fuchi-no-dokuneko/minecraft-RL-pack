@@ -23,7 +23,7 @@ try:
             if mode=='rebuild':
                 t.heartbeat.close();t.client.close();manager=InstanceManager(Path.cwd())
                 previous=manager.status('a');manager.stop('a')
-                manager.start('a',25565,previous.get('composition','control'))
+                manager.start('a',25565,previous.get('composition','control'),settings=previous.get('settings'))
                 t=C4World('a',args.label+'-rebuild-'+str(i))
             t.call('Reset');actual=baseline(t)
             if expected!=actual:

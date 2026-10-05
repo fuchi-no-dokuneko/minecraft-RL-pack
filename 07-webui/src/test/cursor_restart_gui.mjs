@@ -27,7 +27,8 @@ try{
   const next=await page.locator('#event-status').getAttribute('data-snapshot-cursor');
   if(i)assert(Number(next)>Number(cursor),'Restart reused event IDs');
   for(const w of after){const old=before.find(v=>v.world_uuid===w.world_uuid);assert.equal(w.incarnation,old.incarnation);assert.equal(w.episode_id,old.episode_id);}
-  const b=after.find(w=>w.composition==='control');await select(page,b);
+  const id=JSON.parse(fs.readFileSync('02-minecraft-runtime/data/b/instance.json')).world_uuid;
+  const b=after.find(w=>w.world_uuid===id);await select(page,b);
   assert.equal(Number(await page.locator('#panels').getAttribute('data-tick')),b.tick);
   results.push({before,after,cursor,snapshot_cursor:next,seconds:(Date.now()-started)/1000,stop:stop.stdout,start:start.stdout});
   fs.writeFileSync('fan-out/sse-restart-native.json',JSON.stringify(results,null,2));

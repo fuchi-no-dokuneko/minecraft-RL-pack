@@ -11,8 +11,8 @@ def race(t,item):
     leases=[]
     for actor in t.world['actors']:
         result=t.call('AcquireActor',dict(actor_uuid=actor['actor_uuid'],controller_id='storage-kinds'))
-        leases.append(dict(actor_uuid=actor['actor_uuid'],actor_session_id=result['actor_session_id']))
-    t.leases.extend(leases)
+        lease=dict(actor_uuid=actor['actor_uuid'],actor_session_id=result['actor_session_id'])
+        leases.append(lease);t.leases.append(lease)
     def submit(lease):
         client=Client()
         try:return client.call(t.world,'Step',dict(expected_tick=0,n_ticks=1,actions=[frame(lease,item)]),t.env)

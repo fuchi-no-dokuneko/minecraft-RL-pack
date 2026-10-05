@@ -1,0 +1,2 @@
+{"timeout":21600,"artifacts":["uat20261006-c4-result.json","uat20261006-c4*.jsonl"],"commands":[
+["U26","03","live_c4_reset.py","--cycles","100","--rebuilds","100","--label","uat20261006-c4"]]}

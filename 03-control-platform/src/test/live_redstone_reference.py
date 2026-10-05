@@ -10,4 +10,6 @@ try:
     for index,mode in enumerate(('VANILLA','PLAY','SPRINT'),1):run(root,mode,world,index)
     compare(root)
 finally:
-    if previous.get('running'):print('B_RESTORED',manager.start('b',25566,'control'),flush=True)
+    if previous.get('running'):
+        print('B_RESTORED',manager.start('b',previous['port'],previous['composition'],
+              settings=previous.get('settings')),flush=True)

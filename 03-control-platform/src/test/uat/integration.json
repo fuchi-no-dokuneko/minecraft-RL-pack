@@ -1,0 +1,7 @@
+{"artifacts":["*.json","*.jsonl","automation-*/*.json*"],"commands":[
+["U20","03","live_tnt.py"],
+["U20","03","live_tnt_boundaries.py"],
+["U21","03","live_occupancy_matrix.py"],
+["U30","05","live_gym_handoff.py"],
+["U26","03","live_automation_reset.py","--reload"],
+["U26","03","live_automation_reset.py","--events"]]}

@@ -10,6 +10,7 @@ trace=[]
 async def main():
     t=LiveWorld('a','mcp-camera-native')
     try:
+        t.call('Reset',dict(scene='castle_smoke',seed=11))
         actor=t.actor('witch_r')['actor_uuid'];before=t.world['tick']
         def factory(**kw):return httpx.AsyncClient(**kw,verify=False,trust_env=False,follow_redirects=True)
         async with streamablehttp_client('https://127.0.0.1:8444/mcp',httpx_client_factory=factory) as streams:

@@ -8,7 +8,7 @@ from mc_contracts.process import stop
 
 parser=argparse.ArgumentParser();parser.add_argument('--output',default='fan-out/patrol-reference')
 args=parser.parse_args();root=Path.cwd();manager=InstanceManager(root)
-assert not manager.status('a').get('running'),'Stop world A before this native probe'
+prior=manager.status('a')
 folder=Path(args.output);folder.mkdir(parents=True,exist_ok=True);process=None
 app=root/'02-minecraft-runtime';run=prepare(root,'patrol-probe',25565)
 state=run/'probe-state.json';saved=json.loads(state.read_text()) if state.exists() else {}
@@ -20,6 +20,7 @@ command=[str(root/'.local-tool/jdk/bin/java'),'-Djava.net.preferIPv4Stack=true',
     '-Dmc.composition=control',f'-Dmc.ca={root}/03-control-platform/data/tls.crt',
     '-jar',str(app/'.local-tool-app/fabric-server.jar'),'nogui']
 try:
+    manager.stop('a')
     with (folder/'console.log').open('wb') as log:
         process=subprocess.Popen(command,cwd=run,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
     (folder/'launch.json').write_text(json.dumps(dict(command=command,pid=process.pid),indent=2))
@@ -35,3 +36,5 @@ finally:
         if process.poll() is None:stop(psutil.Process(process.pid))
         process.wait()
     if (run/name).exists():shutil.copy2(run/name,folder/name)
+    if prior.get('running'):
+        manager.start('a',prior['port'],prior['composition'],settings=prior.get('settings',{}))

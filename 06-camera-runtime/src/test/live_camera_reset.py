@@ -10,8 +10,7 @@ try:
     # Let native client particles enter their active queues before Reset.
     t.call('SetConfig',dict(mode='PLAY'));t.step(5)
     actor=t.world['actors'][-1];x,y,z=actor['position']
-    before=t.view(mode='fixed',actor_uuid=actor['actor_uuid'],
-        pose=dict(x=x,y=y+4,z=z+2.5,yaw=180,pitch=40,fov=60))
+    before=t.view(mode='tracking',actor_uuid=actor['actor_uuid'],offset=[0,4,2.5],fov=60)
     assert int(before['particle_count'])>0,before
     old=t.world['episode_id']
     t.call('Reset',dict(scene='gameplay',seed=11,actors=[dict(
