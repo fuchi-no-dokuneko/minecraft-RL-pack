@@ -1,4 +1,4 @@
-import json,sys
+import json,os,sys,time
 from pathlib import Path
 from mc_rl.env import CastleEnv
 from mc_rl.transitions import collect_step
@@ -28,7 +28,7 @@ for controller in ('gym-handoff','deployed-policy'):
             report['old_environment']=stale;action=2
         else:
             from mc_rl.models import SB3Adapter
-            model=SB3Adapter.load('fan-out/castle-policy',env)
+            model=SB3Adapter.load(os.environ.get('MC_UAT_MODEL','fan-out/castle-policy'),env)
             action=int(model.predict(obs))
         obs,reward,terminated,truncated,result=collect_step(env,action)
         after=set(map(tuple,env.world['visited_cells']))
@@ -38,6 +38,7 @@ for controller in ('gym-handoff','deployed-policy'):
         assert int(result['event_cursor'])>=int(current['event_cursor'])
         report['stages'].append(dict(controller=controller,action=action,observation=obs.tolist(),
             transition=env.last_transition,prior_tick=info['tick']))
+        time.sleep(float(os.environ.get('MC_UAT_PAUSE','0')))
         next_controller='deployed-policy' if controller=='gym-handoff' else 'mcp-return'
         visited=env.world['visited_cells'];current=env.handoff(next_controller)
         current['visited_cells']=visited

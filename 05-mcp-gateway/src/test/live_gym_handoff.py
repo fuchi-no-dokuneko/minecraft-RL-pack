@@ -1,4 +1,4 @@
-import asyncio,json,subprocess
+import asyncio,json,os,subprocess
 from pathlib import Path
 import httpx
 from mcp import ClientSession
@@ -10,7 +10,7 @@ async def main():
     def factory(**kw):return httpx.AsyncClient(**kw,verify=False,trust_env=False,follow_redirects=True)
     async with streamablehttp_client('https://127.0.0.1:8444/mcp',httpx_client_factory=factory) as streams:
         async with ClientSession(streams[0],streams[1]) as session:
-            await session.initialize();bridge=Bridge(session,trace)
+            await session.initialize();bridge=Bridge(session,trace,look=json.loads(os.environ.get('MC_UAT_LOOK','null')))
             wid=json.loads(Path('02-minecraft-runtime/data/b/instance.json').read_text())['world_uuid']
             ticket=await bridge.prepare(wid)
             source=Path('fan-out/gym-handoff-ticket.json');source.write_text(json.dumps(ticket))

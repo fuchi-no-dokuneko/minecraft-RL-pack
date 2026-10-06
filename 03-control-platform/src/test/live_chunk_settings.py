@@ -10,7 +10,7 @@ try:
     for distance in (2,4):
         boot=restart('a',distance,other);sample=measure('a',distance)
         out['profiles'].append(dict(distance=distance,boot=boot,measurement=sample))
-        spec=dict(name='a',port=25565,composition='control',view_distance=distance,simulation_distance=distance)
+        spec=dict(name='a',port=25565,composition=boot['start']['composition'],view_distance=distance,simulation_distance=distance)
         response=other.client.http.post('/api/instances',json=spec);response.raise_for_status()
         assert response.json()['pid']==boot['start']['pid']
         response=other.client.http.post('/api/instances',json=dict(spec,view_distance=distance+1))

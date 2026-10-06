@@ -13,7 +13,7 @@ try{
  await page.goto('https://127.0.0.1:8443/');
  await page.waitForFunction(()=>Number(document.querySelector('#cpu-chart').dataset.count)>=2);
  const list=(await worlds()).filter(w=>w.connected),jobs=(await api('/api/training')).jobs;
- const job=jobs.find(j=>j.job_id.startsWith('telemetry-uat'));
+ const job=jobs.find(j=>process.env.UAT_TRAINING_JOB?j.job_id===process.env.UAT_TRAINING_JOB:j.job_id.startsWith('telemetry-uat'));
  assert(job&&job.latest.status==='COMPLETED'&&job.latest.loss!==null);
  for(const world of list){
   await select(page,world);const panel=page.locator('#resource-panel');
