@@ -30,11 +30,14 @@ public final class TerrainReset {
         }
     }
     public static void capture(ServerWorld world,BlockPos pos) {
+        capture(world,pos,null);
+    }
+    static void capture(ServerWorld world,BlockPos pos,net.minecraft.world.chunk.WorldChunk loaded) {
         var c=RuntimeMod.active;
         if(c==null||!c.ready||c.terrain.restoring||world.getServer()!=c.server||!c.server.isOnThread())return;
         if(!outside(world,pos))return;
         String key=world.getRegistryKey().getValue()+":"+pos.asLong();
-        c.terrain.cells.computeIfAbsent(key,k->TerrainCell.capture(world,pos));
+        c.terrain.cells.computeIfAbsent(key,k->loaded==null?TerrainCell.capture(world,pos):TerrainCell.loaded(world,pos,loaded));
     }
     void restore() {
         for(var cell:cells.values())cell.restore(core);

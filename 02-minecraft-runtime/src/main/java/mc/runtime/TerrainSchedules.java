@@ -11,7 +11,7 @@ import java.util.*;
 final class TerrainSchedules {
     static void install() {
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents.CHUNK_LOAD.register((w,chunk)->{
-            var c=RuntimeMod.active;if(c!=null)c.terrain.schedules.capture(w,chunk.getPos().toLong());
+            var c=RuntimeMod.active;if(c!=null)c.terrain.schedules.capture(w,chunk.getPos().toLong(),chunk);
         });
     }
     final Core core;final Map<String,NbtCompound> chunks=new LinkedHashMap<>();
@@ -21,13 +21,16 @@ final class TerrainSchedules {
             for(long key:((ScheduledAccess<?>)world.getBlockTickScheduler()).schedulers().keySet().toLongArray())capture(world,key);
     }
     void capture(ServerWorld world,long chunk) {
+        capture(world,chunk,null);
+    }
+    void capture(ServerWorld world,long chunk,net.minecraft.world.chunk.WorldChunk loaded) {
         String dimension=world.getRegistryKey().getValue().toString(),key=dimension+":"+chunk;
         if(!core.ready||core.terrain.restoring||chunks.containsKey(key)
             ||!((ScheduledAccess<?>)world.getBlockTickScheduler()).schedulers().containsKey(chunk))return;
         var n=new NbtCompound();n.putString("dimension",dimension);n.putLong("chunk",chunk);
         n.putBoolean("schedule_changed",false);
-        n.put("blocks",TerrainTicks.capture(world,world.getBlockTickScheduler(),chunk,Registries.BLOCK));
-        n.put("fluids",TerrainTicks.capture(world,world.getFluidTickScheduler(),chunk,Registries.FLUID));chunks.put(key,n);
+        n.put("blocks",TerrainTicks.capture(world,world.getBlockTickScheduler(),chunk,Registries.BLOCK,loaded));
+        n.put("fluids",TerrainTicks.capture(world,world.getFluidTickScheduler(),chunk,Registries.FLUID,loaded));chunks.put(key,n);
     }
     void restore() {
         for(var n:chunks.values()) {

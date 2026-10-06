@@ -7,6 +7,11 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.*;
 
 record TerrainCell(String dimension,BlockPos position,BlockState state,NbtCompound entity) {
+    static TerrainCell loaded(ServerWorld world,BlockPos pos,net.minecraft.world.chunk.WorldChunk chunk) {
+        var nbt=chunk.getPackedBlockEntityNbt(pos,world.getRegistryManager());
+        return new TerrainCell(world.getRegistryKey().getValue().toString(),pos.toImmutable(),
+            chunk.getBlockState(pos),nbt==null?null:nbt.copy());
+    }
     static TerrainCell capture(ServerWorld world,BlockPos pos) {
         var blockEntity=world.getBlockEntity(pos);
         return new TerrainCell(world.getRegistryKey().getValue().toString(),pos.toImmutable(),

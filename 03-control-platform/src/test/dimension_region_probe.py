@@ -10,9 +10,16 @@ def bounds(actor):
 def pages(t,region):
     fields=['blocks','living_entities','scheduled_updates','light','terrain']
     args=dict(region=region,fields=fields,page_size=17)
-    deadline=time.monotonic()+15;pending=[]
+    deadline=time.monotonic()+15;pending=[];tick=t.world['tick']
     while True:
-        first=t.call('GetRegionSnapshot',args)
+        try:first=t.call('GetRegionSnapshot',args)
+        except AssertionError as error:
+            value=error.args[0]
+            if not isinstance(value,dict) or value.get('code')!='OBSERVATION_UNAVAILABLE':raise
+            assert value['actual_ticks']==0
+            pending.append(value);assert time.monotonic()<deadline,value
+            time.sleep(.1);continue
+        assert first['tick']==tick
         if all(first['coverage'][key]=='COMPLETE' for key in fields):break
         pending.append(t.call('GetRegionSnapshot',dict(snapshot_id=first['snapshot_id'],
             required_fields=fields),code='OBSERVATION_UNAVAILABLE'))

@@ -38,7 +38,7 @@ public final class ScheduleResetProbe implements ModInitializer {
                 }
                 var result=Events.fields("baseline",baseline,"world_uuid",c.worldId,"episode_id",c.episode,"tick",c.clock.tick);
                 if(resumed!=null)result.add("resumed_queues",resumed);
-                if(Boolean.getBoolean("mc.probe.reset_schedules.save"))write("reset_schedules-dirty.json",result);
+                if(Boolean.getBoolean("mc.probe.reset_schedules.save")){ScheduleResetChecks.save(c);write("reset_schedules-dirty.json",result);}
                 else {result.add("checks",ScheduleResetFixture.verify(c,baseline));result.addProperty("status","PASS");write("reset_schedules-result.json",result);}
                 phase=2;
             } catch(Exception e) {
