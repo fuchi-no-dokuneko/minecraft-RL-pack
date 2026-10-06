@@ -1,1 +1,1 @@
-{"artifacts":["uat20261006-run/debug/*.json","process:debug-uat-20261006/debug-*.png"],"commands":[["U23 DEBUG","09","live_debug.py","b"],["U23 DEBUG","09","live_debug_controls.py"],["U14 DEBUG","09","live_debug_screen.py"]]}
+{"artifacts":["uat20261006-run/debug/*.json","process:debug-uat-20261006/debug-*.png"],"commands":[["U23 DEBUG","09","live_debug.py","b"],["U23 DEBUG","09","live_debug_controls.py"],["U14 DEBUG","09","live_debug_screen.py"],["U23 DEBUG","09","live_debug_stale_camera.py"]]}

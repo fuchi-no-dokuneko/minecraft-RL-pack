@@ -39,7 +39,8 @@ public final class CameraService {
         for(var config:cameras.values()) {
             if(!force&&lastTick%config.get("sample_interval_ticks").getAsInt()!=0)continue;
             var view=CameraViews.build(core,config);view.addProperty("view_seq",++sequence);
-            boolean ready=view.get("code").getAsString().equals("OK");pending|=!ready;
+            String code=view.get("code").getAsString();boolean ready=code.equals("OK");
+            pending|=code.equals("OBSERVATION_UNAVAILABLE");
             for(var player:players)if(CameraAudience.accepts(player,config)) {
                 if(ready)CameraAudience.move(player,CameraWorld.resolve(core,config),view.getAsJsonObject("camera_pose"));
                 ServerPlayNetworking.send(player,new ViewPayload(view.toString()));
