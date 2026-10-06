@@ -1,4 +1,10 @@
 def selection(t):
+    t.call('Reset',dict(scene='gameplay',seed=11,actors=[
+        dict(key='distance-'+str(n),species='zombie_r',x=.5+n,z=-12.5)
+        for n in (3,5,7)]))
+    triple=t.call('NearestSpeciesToPoint',dict(snapshot_id=t.world['snapshot_id'],
+        species='zombie_r',point=[.5,64,-12.5]))
+    assert triple['distance']==3 and triple['actor_uuid']==t.world['actors'][0]['actor_uuid']
     positions=[('left',-2.5),('right',3.5),('far',7.5),('dead',.5)]
     actors=[dict(key=key,species='zombie_r',x=x,z=-12.5,dead=key=='dead') for key,x in positions]
     t.call('Reset',dict(scene='gameplay',seed=11,actors=actors))
@@ -23,4 +29,4 @@ def selection(t):
         result=t.call(operation,args,code=code)
         assert result['distance'] is None and result['snapshot_id']==snapshot
         errors.append(result)
-    return dict(nearest=nearest,vertical=raised,scoped=scoped,errors=errors)
+    return dict(three_five_seven=triple,nearest=nearest,vertical=raised,scoped=scoped,errors=errors)
