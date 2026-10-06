@@ -24,7 +24,8 @@ public final class ScheduledRecords {
     @SuppressWarnings("unchecked")
     static <T> void read(Core c,Region r,JsonArray rows,WorldTickScheduler<T> scheduler,String source,Function<T,String> name) {
         var pending=new ArrayList<OrderedTick<T>>();
-        ((ScheduledAccess<T>)scheduler).schedulers().values().forEach(chunk->chunk.getQueueAsStream().forEach(t->{
+        var world=Dimensions.world(c,r.dimension());
+        ((ScheduledAccess<T>)scheduler).schedulers().keySet().forEach((long chunk)->ScheduledQueues.stream(world,scheduler,chunk).forEach(t->{
             var p=t.pos();if(r.contains(p.getX(),p.getY(),p.getZ()))pending.add(t);
         }));
         pending.sort(Comparator.comparingLong((OrderedTick<T> t)->t.triggerTick()).thenComparingInt(t->t.priority().getIndex()).thenComparingLong(OrderedTick::subTickOrder));

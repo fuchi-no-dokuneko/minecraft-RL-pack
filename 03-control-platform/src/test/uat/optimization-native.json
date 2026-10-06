@@ -1,0 +1,1 @@
+{"artifacts":["*.json","*.jsonl","reset-schedules-native/*","redstone-*/*","system-replay/*","automation-*/*"],"commands":[["U26","03","live_reset_schedules_native.py"],["U04","03","live_redstone_reference.py"],["U04","03","live_system_replay.py"],["U26","03","live_automation_reset.py","--reload"],["U26","03","live_automation_reset.py","--events"]]}

@@ -30,7 +30,6 @@ record TerrainCell(String dimension,BlockPos position,BlockState state,NbtCompou
             blockEntity.read(entity.copy(),world.getRegistryManager());blockEntity.markDirty();
         }
         var box=new BlockBox(position);
-        world.getBlockTickScheduler().clearNextTicks(box);
-        world.getFluidTickScheduler().clearNextTicks(box);world.clearUpdatesInArea(box);
+        ScheduledQueues.clear(world,box);world.clearUpdatesInArea(box);
     }
 }

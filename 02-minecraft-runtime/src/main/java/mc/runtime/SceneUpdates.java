@@ -8,8 +8,7 @@ public final class SceneUpdates {
         java.util.Arrays.fill(((mc.runtime.mixin.PathCacheReset)world.getPathNodeTypeCache()).entries(),null);
         var r=WorldSettings.region(RuntimeMod.active.rules,"world_region");
         var box=new BlockBox(r.xmin(),world.getBottomY(),r.zmin(),r.xmax()-1,world.getTopY()-1,r.zmax()-1);
-        world.getBlockTickScheduler().clearNextTicks(box);
-        world.getFluidTickScheduler().clearNextTicks(box);
+        ScheduledQueues.clear(world,box);
         world.clearUpdatesInArea(box);
     }
 }

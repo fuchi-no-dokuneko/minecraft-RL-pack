@@ -11,9 +11,11 @@ public final class ProbeMod implements ModInitializer {
         if(!FabricLoader.getInstance().isModLoaded("mc_runtime"))return;
         for(String name:List.of("SystemProbe","HungerProbe","StorageItems","PatrolProbe",
             "AutomationProbe","PotionDimensionsProbe","DimensionReloadProbe","PotionSwitchProbe",
-            "MonsterProbe","PlayerProbe","PlayerItemsProbe","PlayerNativeProbe","PlayerTimedProbe","TntObjectProbe")) {
+            "MonsterProbe","PlayerProbe","PlayerItemsProbe","PlayerNativeProbe","PlayerTimedProbe","TntObjectProbe",
+            "mc.runtime.ScheduleResetProbe")) {
             try {
-                var probe=(ModInitializer)Class.forName("mc.probe."+name).getDeclaredConstructor().newInstance();
+                var probe=(ModInitializer)Class.forName(name.contains(".")?name:"mc.probe."+name)
+                    .getDeclaredConstructor().newInstance();
                 probe.onInitialize();
             }catch(ReflectiveOperationException e){throw new IllegalStateException("Probe initialization: "+name,e);}
         }

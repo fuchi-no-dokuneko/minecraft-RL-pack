@@ -1,6 +1,5 @@
 package mc.runtime;
 
-import mc.runtime.mixin.ScheduledAccess;
 import net.minecraft.nbt.*;
 import net.minecraft.registry.Registry;
 import net.minecraft.server.world.ServerWorld;
@@ -12,9 +11,8 @@ import java.util.Comparator;
 final class TerrainTicks {
     @SuppressWarnings("unchecked")
     static <T> NbtList capture(ServerWorld world,WorldTickScheduler<T> scheduler,long chunk,Registry<T> registry) {
-        var out=new NbtList();var ticks=((ScheduledAccess<T>)scheduler).schedulers().get(chunk);
-        if(ticks==null)return out;
-        ticks.getQueueAsStream().filter(t->TerrainReset.outside(world,t.pos())).sorted(
+        var out=new NbtList();
+        ScheduledQueues.stream(world,scheduler,chunk).filter(t->TerrainReset.outside(world,t.pos())).sorted(
             Comparator.comparingLong((OrderedTick<T> t)->t.triggerTick()).thenComparingInt(t->t.priority().getIndex())
                 .thenComparingLong(OrderedTick::subTickOrder)).forEach(t->{
                     TerrainReset.capture(world,t.pos());var n=new NbtCompound();

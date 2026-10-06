@@ -25,16 +25,18 @@ final class TerrainSchedules {
         if(!core.ready||core.terrain.restoring||chunks.containsKey(key)
             ||!((ScheduledAccess<?>)world.getBlockTickScheduler()).schedulers().containsKey(chunk))return;
         var n=new NbtCompound();n.putString("dimension",dimension);n.putLong("chunk",chunk);
+        n.putBoolean("schedule_changed",false);
         n.put("blocks",TerrainTicks.capture(world,world.getBlockTickScheduler(),chunk,Registries.BLOCK));
         n.put("fluids",TerrainTicks.capture(world,world.getFluidTickScheduler(),chunk,Registries.FLUID));chunks.put(key,n);
     }
     void restore() {
         for(var n:chunks.values()) {
+            if(!TerrainScheduleChanges.needsRestore(n))continue;
             var w=Dimensions.world(core,n.getString("dimension"));var pos=new ChunkPos(n.getLong("chunk"));
             w.getChunk(pos.x,pos.z);
             int top=w.getRegistryKey()==World.OVERWORLD&&pos.x>=-1&&pos.x<=0&&pos.z>=-1&&pos.z<=0?57:w.getTopY()-1;
             var box=new BlockBox(pos.getStartX(),w.getBottomY(),pos.getStartZ(),pos.getEndX(),top,pos.getEndZ());
-            w.getBlockTickScheduler().clearNextTicks(box);w.getFluidTickScheduler().clearNextTicks(box);
+            ScheduledQueues.clear(w,box);
             TerrainTicks.restore(w,w.getBlockTickScheduler(),n.getList("blocks",NbtElement.COMPOUND_TYPE),Registries.BLOCK);
             TerrainTicks.restore(w,w.getFluidTickScheduler(),n.getList("fluids",NbtElement.COMPOUND_TYPE),Registries.FLUID);
         }
