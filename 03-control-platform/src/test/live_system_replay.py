@@ -46,4 +46,5 @@ finally:
         process.wait()
         for name in names:
             if (run/name).exists():shutil.copy2(run/name,folder/name)
-    if previous.get('running'):print('B_RESTORED',manager.start('b',25566,previous.get('composition','control')),flush=True)
+    if previous.get('running'):print('B_RESTORED',manager.start('b',25566,
+        previous.get('composition','control'),settings=previous.get('settings')),flush=True)

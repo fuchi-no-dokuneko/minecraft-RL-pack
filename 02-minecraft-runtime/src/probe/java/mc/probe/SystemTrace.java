@@ -22,6 +22,7 @@ public final class SystemTrace {
             var row=Events.fields("type",net.minecraft.registry.Registries.ENTITY_TYPE.getId(e.getType()).toString(),
                 "position",new double[]{p.x,p.y,p.z},"velocity",new double[]{v.x,v.y,v.z});
             if(e instanceof SoulOrb soul)row.addProperty("souls",soul.count);
+            else if(e instanceof net.minecraft.entity.ExperienceOrbEntity xp)row.add("xp",SystemXp.read(xp));
             if(e instanceof net.minecraft.entity.ItemEntity item)row.add("item",ItemData.encode(c,item.getStack()));
             if(e instanceof TntShot shot)row.add("tnt",shot.json());
             entities.add(row);
