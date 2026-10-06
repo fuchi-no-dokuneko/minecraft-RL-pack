@@ -2,9 +2,11 @@
 import json,os,subprocess,time
 from pathlib import Path
 from closure_assets import inventory,sha
+from closure_minecraft import write as minecraft_assets
 
 root=Path.cwd();out=root/'fan-out/uat20261006-run/closure';out.mkdir(exist_ok=True)
 result=dict(recorded_unix=time.time(),**inventory(root),tools={})
+result['official_assets_lock']=minecraft_assets(root,out)
 result['source_commit']=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
 commands={'java':[root/'.local-tool/jdk/bin/java','-version'],
     'python':['python3','--version'],'uv':[root/'.local-tool/bin/uv','--version'],

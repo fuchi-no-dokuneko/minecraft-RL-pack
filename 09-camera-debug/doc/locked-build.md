@@ -27,3 +27,8 @@ The failed attempt and comparison stay in the evidence directory.
 
 简体：51个本机生成JAR仅封装不同；精确限定转换群组，另外强制比对
 内部内容哈希。上游SHA256验证保留，失败及比较记录也保留。
+
+EN: `closure_minecraft.py` verifies downloaded client/server distributions and
+all indexed asset objects against Mojang's manifest, then records SHA256 hashes.
+繁體：原生遊戲分發檔與全部索引資產先核對Mojang清單，再保存SHA256。
+简体：原生游戏分发文件及全部索引资产核对Mojang清单后，保存SHA256。
