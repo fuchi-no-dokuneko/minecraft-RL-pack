@@ -11,7 +11,7 @@ final class DebugHud {
         var c=MinecraftClient.getInstance();if(c.world==null)return;
         DebugState.refresh();
         if(!DebugState.enabled){DebugEvidence.write(List.of(),0,0);return;}
-        int w=Math.min(340,draw.getScaledWindowWidth()/2-12),h=draw.getScaledWindowHeight();
+        int w=Math.min(c.currentScreen==null?340:240,draw.getScaledWindowWidth()/2-12),h=draw.getScaledWindowHeight();
         if(w<120||h<100)return;
         if(previous!=DebugState.world||actor!=DebugState.actorIndex||width!=w||height!=h) {
             pages=DebugPages.build(c.textRenderer,w-20,Math.max(2,(h-110)/11));

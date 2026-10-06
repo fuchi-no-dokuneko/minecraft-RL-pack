@@ -19,7 +19,8 @@ for index,row in enumerate(manifest['commands']):
     if args.end is not None and index>=args.end:break
     uat,module,script,*options=row;folder=out/f'{index:03d}-{Path(script).stem}'
     folder.mkdir();app=apps[module]
-    cmd=[str(app/'.local-tool-app/venv/bin/python'),str(app/'src/test'/script),*options]
+    python=apps[{'07':'03','09':'06'}.get(module,module)]/'.local-tool-app/venv/bin/python'
+    cmd=[str(python),str(app/'src/test'/script),*options]
     result=dict(uat=uat,argv=cmd,status='RUNNING',scope='Assertions in named script',versions=versions())
     started=time.time_ns();print('START',index,uat,script,flush=True)
     recording=None

@@ -1,8 +1,8 @@
-import json,time
+import json,time,sys
 from live_session import LiveWorld
 from debug_probe import DATA,config,wait,screenshot,save
 
-t=LiveWorld('a','uat20261006-debug-trace');result={}
+t=LiveWorld(sys.argv[1] if len(sys.argv)>1 else 'a','uat20261006-debug-trace');result={}
 try:
     template=dict(game_mode='survival',max_health=24,attack_damage=2,armor=2,food=16,saturation=6,
         inventory=[dict(slot=0,stack=dict(item_id='mc:tnt_cannon',count=1)),
