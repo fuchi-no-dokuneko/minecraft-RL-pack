@@ -3,6 +3,7 @@ from pathlib import Path
 from resource_fixture import ResourceWorld
 
 parser=argparse.ArgumentParser();parser.add_argument('worlds',nargs='+',choices=('a','b'))
+parser.add_argument('--uat',action='store_true')
 args=parser.parse_args();out={}
 for name in args.worlds:
     t=ResourceWorld(name,'capacity-view-'+name)
@@ -11,7 +12,7 @@ for name in args.worlds:
         actor=t.actor()['actor_uuid'];context='train-'+name
         config=dict(offset=[-3,4,0],fov=50,mode='tracking',actor_uuid=actor)
         view=t.view(context,'vanilla',**config)
-        if name=='b':t.view('uat','vanilla',**config)
+        if args.uat and name=='b':t.view('uat','vanilla',**config)
         assert view['camera_pose']['fov']==50
         assert view['camera_pose']['x']==t.actor()['position'][0]-3
         pixels,frame=t.image(context,'capacity-'+name)
