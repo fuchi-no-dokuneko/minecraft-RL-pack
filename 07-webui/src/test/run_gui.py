@@ -2,6 +2,7 @@ import os
 import subprocess
 import sys
 import psutil
+from pathlib import Path
 
 env=dict(os.environ)
 for process in psutil.process_iter(['name','cmdline','uids']):
@@ -12,4 +13,6 @@ for process in psutil.process_iter(['name','cmdline','uids']):
 else:
     raise SystemExit('Desktop Xwayland display unavailable')
 env.pop('WAYLAND_DISPLAY',None)
-raise SystemExit(subprocess.call(['node',*sys.argv[1:]],env=env))
+preload=[] if env.get('UAT_ALLOW_RESOURCE_SAMPLING')=='1' else [
+    '--import',str(Path(__file__).with_name('browser_scope.mjs').resolve())]
+raise SystemExit(subprocess.call(['node',*preload,*sys.argv[1:]],env=env))

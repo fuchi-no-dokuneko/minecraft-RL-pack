@@ -22,6 +22,8 @@ for index,row in enumerate(manifest['commands']):
     python=apps[{'07':'03','09':'06'}.get(module,module)]/'.local-tool-app/venv/bin/python'
     cmd=[str(python),str(app/'src/test'/script),*options]
     result=dict(uat=uat,argv=cmd,status='RUNNING',scope='Assertions in named script',versions=versions())
+    result['test_options']={k:env[k] for k in ('UAT_ALLOW_RESOURCE_SAMPLING','UAT_TRAINING_JOB',
+        'MC_UAT_MODEL','MC_UAT_PAUSE') if k in env}
     started=time.time_ns();print('START',index,uat,script,flush=True)
     recording=None
     try:
