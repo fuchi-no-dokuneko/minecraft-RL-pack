@@ -9,7 +9,7 @@ try:
         config=dict(day_minutes=1,night_minutes=[40],refill_minutes=1,
             initial_potions=0,potion_cap=2,revive_cd_ticks=20,pickup_species=[])))
     t.acquire();t.call('SetConfig',dict(mode='SPRINT'))
-    t.view((-1.2,71,-15.5),(-1.2,64,-11.5),fov=75)
+    t.view((-4.5,73,-15.5),(-4.5,64,-11.5),fov=75)
     base=t.actor()['max_health'];t.begin()
     t.advance(1199)
     assert t.world['day_cycle']['phase']=='DAY'
