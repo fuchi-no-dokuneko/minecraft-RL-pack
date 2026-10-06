@@ -14,6 +14,8 @@ def setup():
             config=dict(day_minutes=600,pickup_species=[],initial_stock=[],purchase_buckets=[
                 dict(bucket_id='iron',min_souls=10,items=[dict(value=SWORD,weight=1)]),
                 dict(bucket_id='diamond',min_souls=20,items=[dict(value=ARMOR,weight=1)])])))
+        t.call('SetCamera',dict(camera_id='uat',mode='first_person',
+            actor_uuid=t.actor('human_r')['actor_uuid'],fov=70))
         return t.world.copy()
     finally:t.close()
 

@@ -1,6 +1,7 @@
+import sys
 from live_session import LiveWorld
 
-t=LiveWorld('a','native-self-fixture')
+t=LiveWorld(sys.argv[1] if len(sys.argv)>1 else 'a','native-self-fixture')
 try:
     t.call('Reset',dict(scene='gameplay',actors=[dict(key='w',species='witch_r',x=.5,z=-12.5),
         dict(key='h',species='human_r',x=2.5,z=-12.5)],config=dict(day_minutes=600)))

@@ -11,10 +11,10 @@ final class DebugHud {
         var c=MinecraftClient.getInstance();if(c.world==null)return;
         DebugState.refresh();
         if(!DebugState.enabled){DebugEvidence.write(List.of(),0,0);return;}
-        int w=Math.min(c.currentScreen==null?340:240,draw.getScaledWindowWidth()/2-12),h=draw.getScaledWindowHeight();
+        int w=Math.min(c.currentScreen==null?340:220,draw.getScaledWindowWidth()/2-12),h=draw.getScaledWindowHeight();
         if(w<120||h<100)return;
         if(previous!=DebugState.world||actor!=DebugState.actorIndex||width!=w||height!=h) {
-            pages=DebugPages.build(c.textRenderer,w-20,Math.max(2,(h-110)/11));
+            pages=DebugPages.build(c.textRenderer,w-20,Math.max(2,(h-144)/11));
             previous=DebugState.world;actor=DebugState.actorIndex;width=w;height=h;
         }
         int page=Math.floorMod(DebugState.page,Math.max(1,pages.size()));
@@ -26,7 +26,8 @@ final class DebugHud {
         draw.drawTextWithShadow(c.textRenderer,DebugState.status,x+10,y+21,DebugState.world==null?0xffbb33:0x44eebb);
         int line=y+36;
         for(String row:rows){draw.drawTextWithShadow(c.textRenderer,row,x+10,line,0xe5efff);line+=11;}
-        draw.drawTextWithShadow(c.textRenderer,"F10 toggle | F12 page | Shift+F12 actor",x+10,h-51,0xffdd77);
+        draw.drawTextWithShadow(c.textRenderer,"F10 toggle | F12 page",x+10,h-63,0xffdd77);
+        draw.drawTextWithShadow(c.textRenderer,"Shift+F12 actor",x+10,h-51,0xffdd77);
         DebugEvidence.write(rows,page,pages.size());
     }
 }

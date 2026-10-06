@@ -24,7 +24,7 @@ public final class LiveView {
         ViewEpoch.apply(c,latest);
         if(!latest.get("code").getAsString().equals("OK")){ViewStatus.unavailable(latest);return;}
         if(!ClientDimension.matches(c,latest)){written=-1;ViewStatus.unavailable(latest,"Loading target world");return;}
-        if(c.currentScreen!=null||c.getOverlay()!=null)return;
+        if(c.getOverlay()!=null)return;
         if(!ResourcePacks.ready(c,latest.getAsJsonObject("camera").get("resource_pack_id").getAsString()))return;
         for(var item:latest.getAsJsonArray("required_chunks")) {
             var p=item.getAsJsonArray();if(!c.world.getChunkManager().isChunkLoaded(p.get(0).getAsInt(),p.get(1).getAsInt()))return;

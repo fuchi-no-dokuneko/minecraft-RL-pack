@@ -1,6 +1,7 @@
+import sys
 from live_session import LiveWorld
 
-t=LiveWorld('a','native-human-fixture')
+t=LiveWorld(sys.argv[1] if len(sys.argv)>1 else 'a','native-human-fixture')
 gun=dict(item_id='mc:tnt_cannon',count=1)
 try:
     t.call('Reset',dict(scene='gameplay',actors=[

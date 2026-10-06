@@ -13,6 +13,10 @@ try:
     actor=state['lease']['actor_uuid'];config(actor_uuid=actor)
     wait(state,actor=actor);before=p.read()
     p.keys.tap('e');out['inventory']=p.inventory()
+    stepped=p.step();assert stepped['tick']==before['tick']+1
+    wait_view(world_uuid=world['world_uuid'],episode_id=world['episode_id'],tick=stepped['tick'])
+    out['debug_after_step']=wait(stepped,actor=actor)
+    assert p.inventory()['open'];before=p.read()
     recording='debug-inventory-'+str(time.time_ns());start(recording)
     out['debug']=wait(actor=actor);time.sleep(3)
     out['image']=screenshot('debug-inventory')

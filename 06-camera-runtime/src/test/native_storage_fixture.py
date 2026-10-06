@@ -1,6 +1,7 @@
+import sys
 from live_session import LiveWorld
 
-t=LiveWorld('a','native-storage-fixture')
+t=LiveWorld(sys.argv[1] if len(sys.argv)>1 else 'a','native-storage-fixture')
 stock=[dict(item_id='minecraft:iron_sword',count=1,components={'minecraft:damage':7,
     'minecraft:enchantments':{'levels':{'minecraft:sharpness':2}}}),
     dict(item_id='minecraft:oak_planks',count=130),dict(item_id='minecraft:apple',count=16)]

@@ -14,6 +14,7 @@ class LiveWorld:
         instance = json.loads(Path(f"02-minecraft-runtime/data/{name}/instance.json").read_text())
         self.world = self.client.wait_world(instance["world_uuid"],instance["incarnation"],timeout=180)
         acquired = self.client.call(self.world, "AcquireEnvironment", {"job_id": evidence, "mode": "TRAINING"})
+        assert acquired['code']=='OK',acquired
         self.env = acquired["env_session_id"]
         self.world.update(acquired["observation"])
         self.heartbeat = Heartbeat(self.world, self.env, self.leases)
