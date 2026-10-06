@@ -1,4 +1,7 @@
-export function pixels(canvas,{layer,label,palette}){
+export function pixels(canvas,{layer,label,palette,size}){
+ canvas.width=size;canvas.height=size;
+ const selector=document.querySelector('#layer');selector.value=layer;
+ selector.dispatchEvent(new Event('change'));
  const c=canvas.getContext('2d'),w=canvas.width,m=w*.05,u=(w-3*m)/32;
  const checks=[];
  function at(x,z,color,part=.5){
@@ -15,5 +18,7 @@ export function pixels(canvas,{layer,label,palette}){
  for(const x of xs)at(x,-13,palette.witch_r);
  if(layer!=='visited'||label==='initial')at(-4,-13,'#e3e3dc');
  if(label==='dead'&&layer!=='visited')at(-2,-13,'#727b83');
- return {checks,width:w,height:canvas.height,tick:Number(canvas.dataset.tick),snapshot_id:canvas.dataset.snapshotId};
+ return {checks,width:w,height:canvas.height,tick:Number(canvas.dataset.tick),
+  snapshot_id:canvas.dataset.snapshotId,score_text:document.querySelector('#scores').textContent,
+  png:canvas.toDataURL('image/png')};
 }

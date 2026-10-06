@@ -22,13 +22,11 @@ export async function check(page,api,label,tick){
  assert.ok(text.includes(`witch_r: 當前 ${current.length}/1024 (${(current.length/1024).toFixed(4)}) · 歷史 ${visited.length}/1024`));
  const frames=[];
  for(const size of [2048,1024]){
-  await page.locator('#map').evaluate((c,s)=>{c.width=s;c.height=s;},size);
   for(const layer of ['positions','current','visited']){
-   await page.selectOption('#layer',layer);
-   assert.equal(await page.locator('#scores').textContent(),text);
-   const frame=await page.locator('#map').evaluate(pixels,{layer,label,palette});
-   assert.equal(frame.tick,tick);assert.equal(frame.snapshot_id,id);assert.equal(frame.height,size);
-   const uri=await page.locator('#map').evaluate(c=>c.toDataURL('image/png'));
+   const {png:uri,...frame}=await page.locator('#map').evaluate(pixels,{layer,label,palette,size});
+   assert.equal(frame.tick,tick);assert.equal(frame.height,size);assert.equal(frame.score_text,text);
+   const shown=await api.call('GetOccupancy',{snapshot_id:frame.snapshot_id});
+   assert.equal(shown.tick,tick);assert.deepEqual(shown.species,score.species);
    fs.writeFileSync(`fan-out/map-dynamic-${label}-${layer}-${size}.png`,Buffer.from(uri.split(',')[1],'base64'));
    frames.push({layer,...frame});
   }
