@@ -9,7 +9,7 @@ assert all(Path(p).is_relative_to(root) for p in modules.values()),modules
 manager=mc_platform.instances.InstanceManager(root);env=None
 report=dict(modules=modules,platform='Attached existing HTTPS control platform',episodes=[])
 try:
-    state=manager.start('fresh-uat',25565,'full',settings=dict(view_distance=4,simulation_distance=4))
+    state=manager.start('fresh-uat',int(os.environ.get('MC_FRESH_GAME_PORT','25565')),'full',settings=dict(view_distance=4,simulation_distance=4))
     report['instance']=state
     jar=root/'02-minecraft-runtime/data/fresh-uat/mods/runtime.jar'
     report['jar_sha256']=hashlib.sha256(jar.read_bytes()).hexdigest()

@@ -3,7 +3,7 @@ import json,os,subprocess,time
 from pathlib import Path
 from fresh_python import python_build
 
-root=Path.cwd();out=root/'fan-out/uat20261006-run/fresh'
+root=Path.cwd();out=root/os.environ.get('MC_FRESH_EVIDENCE','fan-out/uat20261006-run/fresh')
 report=json.loads((out/'result.json').read_text());target=Path(report['commands'][0]['cwd'])
 assert all(any(c['label']==m and c['exit_code']==0 for c in report['commands'])
     for m in ['02-minecraft-runtime','06-camera-runtime','09-camera-debug'])

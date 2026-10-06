@@ -4,11 +4,12 @@ from pathlib import Path
 from mc_platform.instances import InstanceManager
 from mc_contracts.client import Client
 
-root=Path.cwd();out=root/'fan-out/uat20261006-run/fresh'
-report=json.loads((out/'resume-result.json').read_text())
+root=Path.cwd();out=root/os.environ.get('MC_FRESH_EVIDENCE','fan-out/uat20261006-run/fresh')
+report=json.loads((out/('resume-result.json' if (out/'resume-result.json').exists() else 'result.json')).read_text())
 assert report['status']=='PASS'
 fresh=Path(report['commands'][0]['cwd']);manager=InstanceManager(root)
-prior=manager.status('a');result=dict(fresh_root=str(fresh))
+instance=os.environ.get('MC_FRESH_INSTANCE','a')
+prior=manager.status(instance);result=dict(fresh_root=str(fresh),replaced_instance=instance)
 tools=fresh/'02-minecraft-runtime/.local-tool-app';tools.mkdir(exist_ok=True)
 for name in ['fabric-server.jar','fabric-api.jar','launcher-cache']:
     link=tools/name
@@ -21,8 +22,9 @@ try:
     subprocess.run([root/'.local-tool/bin/uv','pip','install','--offline','--python',python,
         '--no-deps','-e',fresh/'03-control-platform'],check=True,
         env=dict(os.environ,UV_CACHE_DIR=str(root/'.local-tool/uv-cache')))
-    manager.stop('a')
+    manager.stop(instance)
     env=dict(os.environ,MC_FRESH_ROOT=str(fresh),MC_FRESH_EVIDENCE=str(out),
+        MC_FRESH_GAME_PORT=str(prior['port']),
         PYTHONPATH=str(fresh/'01-contracts-sdk/.local-tool-app/generated'))
     with (out/'live-console.log').open('w') as log:
         run=subprocess.run([python,Path(__file__).with_name('fresh_route.py')],cwd=fresh,
@@ -33,8 +35,8 @@ try:
 except Exception as error:result.update(status='FAIL',error=repr(error));raise
 finally:
     InstanceManager(fresh).stop('fresh-uat')
-    result['restored_a']=manager.start('a',prior['port'],prior['composition'],settings=prior.get('settings'))
-    client=Client();state=result['restored_a']
+    result['restored_instance']=manager.start(instance,prior['port'],prior['composition'],settings=prior.get('settings'))
+    client=Client();state=result['restored_instance']
     try:client.wait_world(state['world_uuid'],state['incarnation'],timeout=180)
     finally:client.close()
     (out/'live-result.json').write_text(json.dumps(result,indent=2))

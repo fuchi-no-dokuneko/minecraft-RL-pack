@@ -1,6 +1,5 @@
-import json,os
-from pathlib import Path
-import subprocess
+"""Install independent environments directly from the closing uv.lock files."""
+import hashlib,json,os,shutil,subprocess
 
 
 def python_build(root,target,out,run):
@@ -9,17 +8,22 @@ def python_build(root,target,out,run):
         '04-rl-toolkit':'mc_rl','05-mcp-gateway':'mc_mcp','06-camera-runtime':'mc_camera',
         '08-jev-adapter':'mc_jev','09-camera-debug':'mc_debug'}
     probe="import importlib.metadata as m,json;print(json.dumps(sorted((d.metadata['Name'],d.version) for d in m.distributions())))"
+    norm=lambda rows:sorted((n.lower().replace('_','-'),v) for n,v in rows if not n.lower().startswith('mc-'))
     for app,module in apps.items():
-        prior=root/app/'.local-tool-app/venv/bin/python'
-        if not prior.exists():prior=root/'03-control-platform/.local-tool-app/venv/bin/python'
-        packages=json.loads(subprocess.check_output([prior,'-c',probe],text=True))
-        packages=[(n,v) for n,v in packages if not n.lower().startswith('mc-')]
-        pins=out/(app+'-requirements.txt');pins.write_text(''.join(n+'=='+v+'\n' for n,v in packages))
+        prior=root/'fan-out/uat20261006-run/closure/python'/app
+        locked=target/'closing-locks'/app;locked.mkdir(parents=True,exist_ok=True)
+        for name in ['pyproject.toml','uv.lock','installed.json']:shutil.copy2(prior/name,locked/name)
+        before=(locked/'uv.lock').read_bytes()
         venv=target/app/'.local-tool-app/venv';python=venv/'bin/python'
-        run(app+'-venv',[uv,'venv','--allow-existing','--python','python3',venv])
-        indexes=['--extra-index-url','https://download.pytorch.org/whl/cpu','--index-strategy','unsafe-best-match'] if app=='04-rl-toolkit' else []
         offline=[] if os.environ.get('MC_FRESH_NETWORK')=='1' else ['--offline']
-        run(app+'-dependencies',[uv,'pip','install',*offline,'--python',python,'-r',pins,*indexes])
+        run(app+'-dependencies',[uv,'sync','--frozen',*offline,'--project',locked,
+            '--no-install-project','--no-default-groups','--python','python3'],
+            extra=dict(UV_PROJECT_ENVIRONMENT=str(venv)))
+        actual=json.loads(subprocess.check_output([python,'-c',probe],text=True))
+        assert norm(actual)==norm(json.loads((prior/'installed.json').read_text())),app
+        assert (locked/'uv.lock').read_bytes()==before
+        (out/(app+'-lock.json')).write_text(json.dumps(dict(status='PASS',
+            lock_sha256=hashlib.sha256(before).hexdigest(),installed=actual),indent=2))
         projects=[target/'01-contracts-sdk'] if app=='01-contracts-sdk' else [target/'01-contracts-sdk',target/app]
         if app=='03-control-platform':projects.append(target/'09-camera-debug')
         local=[part for project in projects for part in ('-e',project)]

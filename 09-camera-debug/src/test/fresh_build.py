@@ -2,9 +2,10 @@
 import hashlib,json,os,shutil,subprocess,time
 from pathlib import Path
 from fresh_python import python_build
+from fresh_locks import gradle_locks,verify_loom
 
 root=Path.cwd();target=Path('/mnt/agnet/AI-agent-media/process-cache/minecraft/debug-uat-20261006')/('fresh-build-'+str(int(time.time())))
-target.mkdir(exist_ok=False);out=root/'fan-out/uat20261006-run/fresh';out.mkdir(exist_ok=True)
+target.mkdir(exist_ok=False);out=root/os.environ.get('MC_FRESH_EVIDENCE','fan-out/uat20261006-run/fresh');out.mkdir(exist_ok=True)
 report=dict(source_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),sources={},commands=[])
 names=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z']).decode().split('\0')
 for name in sorted(set(filter(None,names))):
@@ -16,6 +17,7 @@ for name in sorted(set(filter(None,names))):
     report['sources'][name]=hashlib.sha256(source.read_bytes()).hexdigest()
 (target/'.local-tool').symlink_to(root/'.local-tool',target_is_directory=True)
 lock=target/'dependency-lock.gradle';lock.write_text('allprojects { dependencyLocking { lockAllConfigurations() } }\n')
+report['locks']=gradle_locks(root,target)
 env=dict(os.environ,UV_CACHE_DIR=str(root/'.local-tool/uv-cache'))
 
 def run(label,args,cwd=target,extra=None):
@@ -28,7 +30,8 @@ def run(label,args,cwd=target,extra=None):
 
 try:
     for app in ['02-minecraft-runtime','06-camera-runtime','09-camera-debug']:
-        run(app,[target/app/'build.sh','build','--offline','--init-script',lock,'--write-locks','--write-verification-metadata','sha256'])
+        run(app,[target/app/'build.sh','build','--offline','--init-script',lock,'--dependency-verification','strict'])
+        verify_loom(target,app,out)
     python_build(root,target,out,run)
     for app in ['01-contracts-sdk','07-webui']:
         run(app+'-npm',['npm','ci','--offline','--cache',root/'.local-tool/npm-cache','--no-audit','--no-fund'],target/app)
