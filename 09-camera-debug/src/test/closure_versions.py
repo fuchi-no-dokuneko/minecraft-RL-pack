@@ -11,7 +11,8 @@ result['source_commit']=subprocess.check_output(['git','rev-parse','HEAD'],text=
 commands={'java':[root/'.local-tool/jdk/bin/java','-version'],
     'python':['python3','--version'],'uv':[root/'.local-tool/bin/uv','--version'],
     'node':['node','--version'],'npm':['npm','--version'],'git':['git','--version'],
-    'kernel':['uname','-srmo'],'packages':['dpkg-query','-W','-f=${Package}\t${Version}\n']}
+    'kernel':['uname','-srmo'],'gpu_pci':['lspci','-nnk'],
+    'packages':['dpkg-query','-W','-f=${Package}\t${Version}\n']}
 for name,cmd in commands.items():
     run=subprocess.run(list(map(str,cmd)),capture_output=True,text=True)
     path=out/(name+'.txt');path.write_text(run.stdout+run.stderr)

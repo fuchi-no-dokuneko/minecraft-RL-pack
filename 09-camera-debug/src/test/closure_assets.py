@@ -12,7 +12,8 @@ def inventory(root):
     sources={};assets={}
     for name in sorted(set(filter(None,names))):
         parts=Path(name).parts
-        if parts[0] in {'example-mvp','dev-log','fan-in','fan-out'} or 'data' in parts:continue
+        if parts[0] in {'example-mvp','dev-log','fan-in','fan-out'}:continue
+        if len(parts)>1 and parts[1]=='data':continue
         path=root/name
         if not path.is_file():continue
         sources[name]=sha(path)
