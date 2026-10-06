@@ -22,6 +22,9 @@ try:
     p.call('SetCamera',dict(camera_id='uat',mode='fixed',actor_uuid=actor(state)['actor_uuid'],
         pose=dict(x=point[0],y=point[1]+.3,z=point[2]+1,yaw=180,pitch=16.7,fov=45,width=1920,height=1080)))
     view=p.view(lambda v:v['episode_id']==state['episode_id'] and v['tick']==state['tick'] and v['camera_pose']['fov']==45)
+    assert view['camera']['mode']=='fixed' and 'actor_uuid' not in view['camera']
+    assert {a['actor_uuid'] for a in view['actors']}=={a['actor_uuid'] for a in state['actors']}
+    assert len(view['fishing_applied'])==1,view
     rendered=view['fishing_applied'][0]
     assert rendered['entity_uuid']==fish(state)['entity_uuid'] and rendered['position']==point
     assert rendered['owner_entity_uuid']==actor(state)['entity_uuid']
