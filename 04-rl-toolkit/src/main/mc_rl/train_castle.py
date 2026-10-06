@@ -14,6 +14,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--world", default="b")
     parser.add_argument("--output", required=True)
+    parser.add_argument("--job-id")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[4]
     output = Path(args.output).resolve()
@@ -25,7 +26,8 @@ def main():
     total = config.pop("total_timesteps")
     instance = json.loads((root/f"02-minecraft-runtime/data/{args.world}/instance.json").read_text())
     torch.set_num_threads(1)
-    env = CastleEnv(instance["world_uuid"], job_id=output.name)
+    job_id=args.job_id or output.name
+    env = CastleEnv(instance["world_uuid"], job_id=job_id)
     try:
         env._call("SetConfig", {"mode":"SPRINT"})
         model = DQN("MlpPolicy", env, replay_buffer_class=TaggedReplayBuffer, **config)
@@ -33,7 +35,7 @@ def main():
         before = evaluate(env, predict, output/"before.json")
         random = evaluate(env, None, output/"random.json")
         initial = torch.cat([p.detach().flatten().clone() for p in model.policy.parameters()])
-        progress=TrainingProgress(output,output.name)
+        progress=TrainingProgress(output,job_id)
         try:model.learn(total,callback=progress)
         except BaseException:
             progress.finish('ABORTED');raise
@@ -49,6 +51,9 @@ def main():
                       transitions=model.num_timesteps, policy_pass=success>=16 and success>max(before,random))
         (output/"result.json").write_text(json.dumps(result, indent=2))
         print(result, flush=True)
+    except BaseException:
+        from .training_failure import record
+        record(env,output);raise
     finally:
         env.close()
 

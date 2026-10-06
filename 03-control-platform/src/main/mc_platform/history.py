@@ -2,6 +2,7 @@ import json
 import sqlite3
 import zlib
 from .history_retention import retain
+from .history_indexes import ensure
 
 
 class History:
@@ -14,6 +15,7 @@ class History:
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("CREATE TABLE IF NOT EXISTS operations (world TEXT, incarnation INTEGER, request TEXT, result BLOB, PRIMARY KEY(world, incarnation, request))")
         self.db.execute("CREATE INDEX IF NOT EXISTS operations_world_order ON operations(world)")
+        ensure(self.db)
 
     def get(self, key):
         row = self.db.execute("SELECT result FROM operations WHERE world=? AND incarnation=? AND request=?", key).fetchone()

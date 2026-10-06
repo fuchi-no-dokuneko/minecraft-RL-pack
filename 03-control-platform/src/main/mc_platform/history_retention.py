@@ -12,9 +12,11 @@ def retain(db, world, incarnation, limit, batch=128):
     cutoff = row[0]
     with db:
         retired = db.execute("""DELETE FROM operations WHERE rowid IN (
-            SELECT rowid FROM operations WHERE world=? AND rowid<? AND result IS NOT NULL
+            SELECT rowid FROM operations INDEXED BY operations_completed_incarnation
+            WHERE world=? AND rowid<? AND result IS NOT NULL
             AND incarnation<? LIMIT ?)""", (world, cutoff, incarnation, batch)).rowcount
         expired = db.execute("""UPDATE operations SET result=x'' WHERE rowid IN (
-            SELECT rowid FROM operations WHERE world=? AND rowid<? AND length(result)>0 LIMIT ?)""",
+            SELECT rowid FROM operations INDEXED BY operations_full_results
+            WHERE world=? AND rowid<? AND length(result)>0 LIMIT ?)""",
             (world, cutoff, batch)).rowcount
     return {"retired": retired, "expired": expired}
