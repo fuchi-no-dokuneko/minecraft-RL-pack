@@ -18,7 +18,9 @@ class Episodes:
         if not episode:return
         item=dict(world_uuid=world.world_uuid,incarnation=world.incarnation,episode_id=episode,
             status=status,reason=reason,tick=world.info.get('tick',0))
-        if status=='RUNNING' and self.key(item) in self.items:return
+        if status=='RUNNING' and self.key(item) in self.items:
+            world.info['episode_status']=self.items[self.key(item)]['status'];return
+        world.info['episode_status']=status
         self.items[self.key(item)]=item
         while len(self.items)>4096:self.items.popitem(last=False)
         if self.path:

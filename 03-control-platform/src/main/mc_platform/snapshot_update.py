@@ -4,7 +4,8 @@ def update(registry,world,observation,result=None):
     if not changed and observation.get('tick',0)<world.info.get('tick',0):return
     if changed:registry.episodes.abort(registry,world,'RESET')
     world.info.update(observation)
-    if changed:registry.episodes.set(world)
+    registry.episodes.set(world)
     if result.get('terminated') or result.get('truncated'):
         status='TERMINATED' if result.get('terminated') else 'TRUNCATED'
         registry.episodes.set(world,status,result.get('end_reason',''))
+    observation['episode_status']=world.info['episode_status']
