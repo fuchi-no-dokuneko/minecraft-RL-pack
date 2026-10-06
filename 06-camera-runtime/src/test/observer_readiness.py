@@ -3,15 +3,18 @@ from pathlib import Path
 
 
 def ready(t,actor,contexts):
+    expected={}
     for context in contexts:
-        t.call('SetCamera',dict(camera_id=context,mode='top_down',actor_uuid=actor))
+        expected[context]=t.call('SetCamera',dict(camera_id=context,mode='top_down',
+            actor_uuid=actor,resource_pack_id='vanilla'))['view']['camera']
     deadline=time.monotonic()+180
     for context in contexts:
         path=Path(f'06-camera-runtime/data/{context}/view.json')
         while time.monotonic()<deadline:
             try:
                 v=json.loads(path.read_text())
-                if all(v.get(k)==t.world[k] for k in ('world_uuid','incarnation','episode_id','tick')) and v.get('available') and v.get('rendered_ns'):break
+                if (all(v.get(k)==t.world[k] for k in ('world_uuid','incarnation','episode_id','tick'))
+                    and v.get('camera')==expected[context] and v.get('available') and v.get('rendered_ns')):break
             except (OSError,ValueError):pass
             time.sleep(.1)
         else:raise AssertionError(('OBSERVER_NOT_READY',context))

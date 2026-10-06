@@ -8,7 +8,12 @@ t=CameraWorld('b','camera-reset-trace');p=FreeProbe();closed=False;result={}
 path=Path('fan-out/camera-reset-result.json')
 try:
     # Let native client particles enter their active queues before Reset.
-    t.call('SetConfig',dict(mode='PLAY'));t.step(5)
+    start=t.world['tick'];deadline=time.monotonic()+10
+    t.call('SetConfig',dict(mode='PLAY'))
+    while t.world['tick']<start+5:
+        assert time.monotonic()<deadline,'PLAY_WARMUP_TIMEOUT'
+        time.sleep(.1);t.call('Observe')
+    t.call('SetConfig',dict(mode='FROZEN'))
     actor=t.world['actors'][-1];x,y,z=actor['position']
     before=t.view(mode='tracking',actor_uuid=actor['actor_uuid'],offset=[0,4,2.5],fov=60)
     assert int(before['particle_count'])>0,before

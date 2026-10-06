@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from live_session import LiveWorld
+from observer_readiness import ready
 
 t=LiveWorld(sys.argv[1] if len(sys.argv)>1 else 'a',"live-rgb")
 camera=sys.argv[2] if len(sys.argv)>2 else 'train'
@@ -13,6 +14,7 @@ try:
     t.call("Reset",dict(scene="gameplay",actors=[dict(key="witch_r",species="witch_r",x=.5,z=-10.5)]))
     t.call("SetConfig",{"mode":"SPRINT"})
     actor=t.acquire()
+    ready(t,actor['actor_uuid'],[camera])
     for mode in ["tracking","third_person","first_person","top_down","fixed","free"]:
         observation=dict(rgb=True,camera_id=camera,mode=mode,actor_uuid=actor["actor_uuid"],resource_pack_id="vanilla")
         if mode in {"fixed","free"}:

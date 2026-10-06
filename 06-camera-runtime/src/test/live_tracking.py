@@ -7,7 +7,9 @@ views=[]
 for species in ['witch_r','human_r','human_s']:
     t=CameraWorld(sys.argv[1] if len(sys.argv)>1 else 'a',f'camera-{species}-native')
     try:
-        t.call('Reset',dict(scene='gameplay',actors=[dict(key=species,species=species,x=.5,z=-12.5,yaw=0)],config=dict(day_minutes=600)))
+        t.call('Reset',dict(scene='gameplay',actors=[
+            dict(key='background',species='zombie_r',x=-12.5,z=-12.5,yaw=0),
+            dict(key=species,species=species,x=.5,z=-12.5,yaw=0)],config=dict(day_minutes=600)))
         t.call('SetConfig',dict(mode='SPRINT'))
         actor=t.actor(species);frame=t.acquire(species) if species!='human_s' else None
         t.step(1)
@@ -27,7 +29,8 @@ for species in ['witch_r','human_r','human_s']:
             for _ in range(5):
                 t.step(8,[dict(frame,move=dict(world_dx=1,world_dz=0))])
                 views.append(t.rendered())
-            assert views[-1]['actors'][0]['position'][0]>views[-5]['actors'][0]['position'][0]+1
+            def position(view):return next(a['position'][0] for a in view['actors'] if a['actor_uuid']==actor['actor_uuid'])
+            assert position(views[-1])>position(views[-5])+1
             before=t.world['tick']
             public=t.client.call(t.world,'SetCamera',dict(camera_id='uat',mode='tracking',actor_uuid=actor['actor_uuid'],offset=[0,4.5,-4]))
             assert public['code']=='OK' and public['applied_tick']==before

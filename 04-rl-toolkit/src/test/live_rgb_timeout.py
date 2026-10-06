@@ -46,3 +46,4 @@ finally:
     env.close()
     subprocess.run(['06-camera-runtime/start.sh','--context','train'],check=True,timeout=10,
         env=dict(os.environ,MC_SERVER_ADDRESS=f"127.0.0.1:{instance['port']}"))
+    subprocess.run([sys.executable,'06-camera-runtime/src/test/wait_render_worker.py',name,'train'],check=True,timeout=200)
