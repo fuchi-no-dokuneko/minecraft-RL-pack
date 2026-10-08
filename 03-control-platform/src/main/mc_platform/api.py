@@ -5,6 +5,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from mc_contracts.models import Request
 from mc_contracts.errors import DomainError
 from .world_views import listing
+from .history_io import history_io
 
 
 def application(registry, control, manager=None):
@@ -47,7 +48,7 @@ def application(registry, control, manager=None):
             if task.cancelled() or task.exception():
                 return {"status": "OUTCOME_UNKNOWN"}
             return {"status": "COMPLETED", "result": task.result()}
-        return control.history.lookup(world_uuid, request_id)
+        return await history_io(control.history,'lookup',world_uuid,request_id)
 
     @app.get("/api/events")
     async def events(request: HttpRequest, cursor: int = 0):
