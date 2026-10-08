@@ -1,5 +1,5 @@
 """Atomic episode metadata, with independent asynchronous writers per world."""
-import asyncio,hashlib,json,os
+import asyncio,hashlib,json,os,logging
 from concurrent.futures import ThreadPoolExecutor
 
 
@@ -31,17 +31,25 @@ class EpisodeStore:
         try:loop=asyncio.get_running_loop()
         except RuntimeError:self.write(world,rows);return
         self.latest[world]=rows
+        self.start(world)
+
+    def start(self,world):
         old=self.tasks.get(world)
-        if old is None or old.done():self.tasks[world]=loop.create_task(self.drain(world))
+        if old is not None and not old.done():return
+        if old is not None and not old.cancelled() and old.exception():
+            logging.getLogger(__name__).warning('Retrying episode persistence for %s: %s',world,old.exception())
+        if world in self.latest:self.tasks[world]=asyncio.create_task(self.drain(world))
 
     async def drain(self,world):
         pool=self.pools.get(world)
         if pool is None:pool=self.pools[world]=ThreadPoolExecutor(max_workers=1,thread_name_prefix='episodes')
         while world in self.latest:
-            rows=self.latest.pop(world)
+            rows=self.latest[world]
             await asyncio.get_running_loop().run_in_executor(pool,self.write,world,rows)
+            if self.latest.get(world) is rows:self.latest.pop(world)
 
     async def flush(self,world):
+        self.start(world)
         task=self.tasks.get(world)
         if task:await asyncio.shield(task)
 

@@ -31,7 +31,9 @@ class Control:
             if operation.startswith(("Acquire", "Release", "Transfer")):
                 if w.world_uuid in self.busy:
                     raise DomainError("BUSY",actual_ticks=0)
-                result = await ownership(self, request, operation)
+                self.busy.add(w.world_uuid)
+                try:result = await ownership(self, request, operation)
+                finally:self.busy.discard(w.world_uuid)
             elif operation == "Heartbeat":
                 actors=request.args.get("actors", [])
                 if not request.env_session_id and not actors:raise DomainError('CONTROL_CONFLICT')
