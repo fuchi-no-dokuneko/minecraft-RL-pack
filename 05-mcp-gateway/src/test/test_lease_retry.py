@@ -18,7 +18,7 @@ def test_duplicate_acquire_and_old_release_preserve_active_renewal():
     async def scenario():
         leases=Leases(None);world=dict(world_uuid='w',incarnation=1)
         leases.acquire(None,world,'env');task=leases.tasks['w']
-        leases.actor('w','a','new');leases.acquire(None,world,'env')
+        leases.actor(None,world,'a','new');leases.acquire(None,world,'env')
         assert leases.tasks['w'] is task and leases.actors['w']=={'a':'new'}
         leases.released('w','ReleaseActor',dict(actor_uuid='a',actor_session_id='old'),'env')
         leases.released('w','ReleaseEnvironment',{},'old-env')

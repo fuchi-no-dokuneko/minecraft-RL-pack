@@ -23,5 +23,5 @@ def register(mcp,client):
         result=await asyncio.to_thread(client.call,world,'AcquireActor',
             dict(actor_uuid=actor_uuid,controller_id=controller_id),env_session_id,request_id)
         if result['code']=='OK' and owned(mcp).order.accept(result,actor_uuid):
-            owned(mcp).actor(world_uuid,actor_uuid,result['actor_session_id'])
+            owned(mcp).actor(mcp.get_context().session,world,actor_uuid,result['actor_session_id'])
         return result

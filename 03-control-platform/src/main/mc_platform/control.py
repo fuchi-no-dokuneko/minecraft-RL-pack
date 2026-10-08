@@ -33,8 +33,10 @@ class Control:
                     raise DomainError("BUSY",actual_ticks=0)
                 result = await ownership(self, request, operation)
             elif operation == "Heartbeat":
-                self.sessions.environment(w.world_uuid, request.env_session_id)
-                for a in request.args.get("actors", []):
+                actors=request.args.get("actors", [])
+                if not request.env_session_id and not actors:raise DomainError('CONTROL_CONFLICT')
+                if request.env_session_id:self.sessions.environment(w.world_uuid, request.env_session_id)
+                for a in actors:
                     self.sessions.actor(w.world_uuid, a["actor_uuid"], a["actor_session_id"])
                 result = {"code": "OK"}
             else:
