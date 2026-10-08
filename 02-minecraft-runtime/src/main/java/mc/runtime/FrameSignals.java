@@ -38,7 +38,7 @@ public final class FrameSignals {
             if(CameraAudience.accepts(player,camera)&&ServerPlayNetworking.canSend(player,FencePayload.ID)) {
                 CameraAudience.move(player,world,view.getAsJsonObject("camera_pose"));audience.add(player);
             }
-        FrameChunks.flush(c,world,view.getAsJsonArray("required_chunks"),audience);
+        fence.add("chunk_updates",FrameChunks.flush(c,world,view.getAsJsonArray("required_chunks"),audience));
         for(var player:audience)ServerPlayNetworking.send(player,new FencePayload(fence.toString()));
     }
 }

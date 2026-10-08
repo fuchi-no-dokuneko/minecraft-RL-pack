@@ -9,6 +9,7 @@ public final class Clock {
     public boolean accelerated;
     private long startedNanos;
     public WorldPacket pending;
+    public final com.google.gson.JsonArray actionResults=new com.google.gson.JsonArray();
     public Clock(Core core) {
         this.core = core;
         core.server.getTickManager().setFrozen(true);
@@ -18,6 +19,7 @@ public final class Clock {
         if (pending != null) throw new IllegalArgumentException("BUSY");
         if(!core.stops.completed.isEmpty())throw new IllegalArgumentException("EPISODE_FINISHED");
         startedNanos=System.nanoTime();
+        actionResults.asList().clear();
         core.occupancy.beginStep();
         start = tick; target = tick + count; pending = packet; mode = "STEPPING";
         if(accelerated)core.server.getTickManager().startSprint(count);
@@ -37,6 +39,7 @@ public final class Clock {
         var result = core.commands.ok();
         result.addProperty("tick_start", start); result.addProperty("tick_end", tick);
         result.addProperty("actual_ticks", tick - start);
+        result.add("action_results",actionResults.deepCopy());
         result.addProperty("simulation_ms",(System.nanoTime()-startedNanos)/1e6);
         result.addProperty("end_reason", reason);
         result.addProperty("terminated", reason.equals("SUCCESS")||reason.equals("ACTOR_DEAD"));

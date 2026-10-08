@@ -7,8 +7,9 @@ public final class RuntimeCheckpoint {
         var manager=c.server.getOverworld().getPersistentStateManager();
         c.savedState=manager.getOrCreate(RuntimeState.type(),"mc_runtime_state");
         boolean restore=c.savedState.clean&&!c.savedState.data.isEmpty();
-        if(!c.savedState.data.isEmpty()) {
-            var data=c.savedState.data.copy();CheckpointConfig.read(c,data);
+        var data=c.recovery.load(restore,c.savedState.data);
+        if(!data.isEmpty()) {
+            CheckpointConfig.read(c,data);
             if(restore){c.pendingRestore=data;c.loadKind="CLEAN_RELOAD";}
             else {
                 c.loadKind="UNCLEAN_RESET";c.rules=c.resetRules;c.clock.tick=0;c.episode=java.util.UUID.randomUUID().toString();

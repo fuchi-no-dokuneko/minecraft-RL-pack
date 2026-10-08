@@ -11,7 +11,9 @@ public final class Simulation {
         core.clock.tick++;core.cycle.tick();ReviveSchedule.tick(core);core.potions.refill();
         ActionTrace.step(core);
         core.storage.apply();
-        for(var actor:List.copyOf(core.actors.all.values()))Operations.run(core,actor);
+        for(var actor:List.copyOf(core.actors.all.values()))
+            if(actor.skills.operation!=null&&actor.skills.operation.get("action_type").getAsString().equals("storage"))ActionCommit.run(core,actor);
+        for(var actor:List.copyOf(core.actors.all.values()))ActionCommit.run(core,actor);
         PlayActions.applied(core);
         core.spawns.tick();
         Hunger.apply(core);core.actors.inputs();PatrolSystem.tick(core);core.actors.simulateHumans();

@@ -13,7 +13,7 @@ public final class RuntimeLoop {
                     var baseline=new JsonObject();baseline.add("stop_spec",c.stops.baseline.deepCopy());
                     c.stops.reset(baseline);
                 }
-                EntityEpisodes.ready(c);c.ready=true;c.driver.start();
+                EntityEpisodes.ready(c);c.recovery.baseline();c.ready=true;c.driver.start();
             }
             return;
         }

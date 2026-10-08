@@ -37,6 +37,7 @@ public final class Core {
     public final SnapshotCache snapshots=new SnapshotCache();
     public final RegionSnapshots regions=new RegionSnapshots();
     public final TerrainReset terrain=new TerrainReset(this);
+    public final RecoveryJournal recovery=new RecoveryJournal(this);
     public final SpawnManager spawns=new SpawnManager(this);
     public final Economy economy=new Economy(this);
     public final SharedStorage storage=new SharedStorage(this);
@@ -55,12 +56,8 @@ public final class Core {
         stops=new StopRules(this);
         boundary=new Boundary(this);
     }
-    public void start() {
-        Readiness.begin(this);
-    }
-    public void before() {
-        RuntimeLoop.before(this);
-    }
+    public void start() {Readiness.begin(this);}
+    public void before() {RuntimeLoop.before(this);}
     public void after() {
         if(!ready)return;
         if (server.getTickManager().shouldTick()) Simulation.finish(this);

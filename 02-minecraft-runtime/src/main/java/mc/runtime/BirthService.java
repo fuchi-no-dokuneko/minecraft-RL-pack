@@ -21,7 +21,9 @@ public final class BirthService {
     }
     public static JsonObject execute(Core c,ActorState actor,JsonObject plan) {
         var pos=plan.getAsJsonArray("position");
-        var child=ActorFactory.create(c,plan.get("actor_uuid").getAsString(),plan.get("species").getAsString(),pos.get(0).getAsDouble(),pos.get(2).getAsDouble());
+        var position=new Vec3d(pos.get(0).getAsDouble(),pos.get(1).getAsDouble(),pos.get(2).getAsDouble());
+        if(!Locations.legal(c,position))throw new IllegalArgumentException("BLOCKED_POSITION");
+        var child=ActorFactory.createAt(c,plan.get("actor_uuid").getAsString(),plan.get("species").getAsString(),position,net.minecraft.entity.SpawnReason.COMMAND);
         var attributes=plan.getAsJsonObject("attributes");
         child.entity.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH).setBaseValue(attributes.get("max_health").getAsDouble());
         child.entity.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_DAMAGE).setBaseValue(attributes.get("attack_damage").getAsDouble());

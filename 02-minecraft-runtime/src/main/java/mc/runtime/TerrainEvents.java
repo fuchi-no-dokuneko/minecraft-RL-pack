@@ -11,7 +11,7 @@ final class TerrainEvents {
     final Core core;NbtList baseline=new NbtList();boolean captured;
     TerrainEvents(Core c){core=c;}
     void capture() {
-        if(captured)return;captured=true;baseline=collect(true);
+        if(captured)return;captured=true;baseline=collect(true);core.recovery.changed();
         for(int i=0;i<baseline.size();i++) {
             var n=baseline.getCompound(i);
             TerrainReset.capture(Dimensions.world(core,n.getString("dimension")),BlockPos.fromLong(n.getLong("position")));

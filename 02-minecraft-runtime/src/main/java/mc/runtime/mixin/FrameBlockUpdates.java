@@ -10,7 +10,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ServerWorld.class)
 public abstract class FrameBlockUpdates {
-    @Inject(method="updateListeners",at=@At("TAIL"))
+    // Vanilla returns early when collision shapes match (e.g. material swaps).
+    @Inject(method="updateListeners",at=@At("HEAD"))
     private void changed(BlockPos pos,BlockState before,BlockState after,int flags,CallbackInfo ci) {
         FrameChunks.changed((ServerWorld)(Object)this,pos);
     }

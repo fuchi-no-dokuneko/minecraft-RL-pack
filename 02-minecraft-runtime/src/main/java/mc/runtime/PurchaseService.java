@@ -20,8 +20,9 @@ public final class PurchaseService {
     }
     public static JsonObject execute(Core c,ActorState actor,JsonObject plan) {
         var stack=ItemData.decode(c,plan.getAsJsonObject("item"));
-        ((HumanPlayer)actor.entity).getInventory().insertStack(stack);
-        if(!stack.isEmpty())throw new IllegalStateException("PREPARED_INVENTORY_CHANGED");
+        var player=(HumanPlayer)actor.entity;var inventory=InventoryTransfer.copy(player);
+        InventoryTransfer.add(inventory,stack,stack.getCount());
+        InventoryTransfer.apply(player,inventory);
         int amount=plan.get("cost").getAsInt();actor.skills.souls-=amount;
         return Events.fields("resource_delta",-amount,"item_delta",plan.get("item"),"bucket_id",plan.get("bucket_id"));
     }

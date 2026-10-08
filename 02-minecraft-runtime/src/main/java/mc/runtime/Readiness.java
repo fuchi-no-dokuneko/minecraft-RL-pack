@@ -16,6 +16,7 @@ public final class Readiness {
             RestoreChunks.prepare(c);
             StateJson.get(c.pendingRestore,"required_chunks").getAsJsonArray().forEach(v->{var p=v.getAsJsonArray();include(c.server.getOverworld(),new ChunkPos(p.get(0).getAsInt(),p.get(1).getAsInt()));});
         } else {
+            c.recovery.restore();
             c.spawns.reset();Scene.build(c.server.getOverworld());SceneEdits.apply(c);EconomyStations.build(c);c.cycle.reset();
         }
     }

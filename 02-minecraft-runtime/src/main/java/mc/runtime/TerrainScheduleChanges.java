@@ -12,7 +12,7 @@ public final class TerrainScheduleChanges {
             long chunk=ChunkPos.toLong(pos.getX()>>4,pos.getZ()>>4);
             c.terrain.schedules.capture(w,chunk);
             var n=c.terrain.schedules.chunks.get(w.getRegistryKey().getValue()+":"+chunk);
-            if(n!=null)n.putBoolean("schedule_changed",true);
+            if(n!=null){n.putBoolean("schedule_changed",true);c.recovery.changed();}
             return;
         }
     }

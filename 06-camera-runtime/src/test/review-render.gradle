@@ -1,0 +1,13 @@
+gradle.projectsEvaluated {
+    allprojects {
+        tasks.matching { it.name == 'runClient' }.configureEach {
+            doFirst {
+                def folder = new File(project.property('reviewRenderDir'))
+                workingDir folder
+                jvmArgs = jvmArgs.findAll { !it.startsWith('-Dcamera.data=') }
+                jvmArgs "-Dcamera.data=${folder}/data"
+                args '--gameDir', folder.absolutePath
+            }
+        }
+    }
+}

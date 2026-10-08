@@ -37,7 +37,8 @@ public final class TerrainReset {
         if(c==null||!c.ready||c.terrain.restoring||world.getServer()!=c.server||!c.server.isOnThread())return;
         if(!outside(world,pos))return;
         String key=world.getRegistryKey().getValue()+":"+pos.asLong();
-        c.terrain.cells.computeIfAbsent(key,k->loaded==null?TerrainCell.capture(world,pos):TerrainCell.loaded(world,pos,loaded));
+        c.terrain.cells.computeIfAbsent(key,k->{c.recovery.changed();
+            return loaded==null?TerrainCell.capture(world,pos):TerrainCell.loaded(world,pos,loaded);});
     }
     void restore() {
         for(var cell:cells.values())cell.restore(core);

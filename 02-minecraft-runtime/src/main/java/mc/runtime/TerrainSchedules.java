@@ -31,14 +31,14 @@ final class TerrainSchedules {
         n.putBoolean("schedule_changed",false);
         n.put("blocks",TerrainTicks.capture(world,world.getBlockTickScheduler(),chunk,Registries.BLOCK,loaded));
         n.put("fluids",TerrainTicks.capture(world,world.getFluidTickScheduler(),chunk,Registries.FLUID,loaded));chunks.put(key,n);
+        core.recovery.changed();
     }
     void restore() {
         for(var n:chunks.values()) {
             if(!TerrainScheduleChanges.needsRestore(n))continue;
             var w=Dimensions.world(core,n.getString("dimension"));var pos=new ChunkPos(n.getLong("chunk"));
             w.getChunk(pos.x,pos.z);
-            int top=w.getRegistryKey()==World.OVERWORLD&&pos.x>=-1&&pos.x<=0&&pos.z>=-1&&pos.z<=0?57:w.getTopY()-1;
-            var box=new BlockBox(pos.getStartX(),w.getBottomY(),pos.getStartZ(),pos.getEndX(),top,pos.getEndZ());
+            var box=new BlockBox(pos.getStartX(),w.getBottomY(),pos.getStartZ(),pos.getEndX(),w.getTopY()-1,pos.getEndZ());
             ScheduledQueues.clear(w,box);
             TerrainTicks.restore(w,w.getBlockTickScheduler(),n.getList("blocks",NbtElement.COMPOUND_TYPE),Registries.BLOCK);
             TerrainTicks.restore(w,w.getFluidTickScheduler(),n.getList("fluids",NbtElement.COMPOUND_TYPE),Registries.FLUID);

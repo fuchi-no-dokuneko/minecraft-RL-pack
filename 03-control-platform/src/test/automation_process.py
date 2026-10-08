@@ -7,9 +7,9 @@ from mc_contracts.process import stop
 
 
 class AutomationProcess:
-    def __init__(self,folder,probe='automation',properties=()):
+    def __init__(self,folder,probe='automation',properties=(),run_name=None):
         self.root=Path.cwd();self.app=self.root/'02-minecraft-runtime';self.folder=folder
-        self.probe=probe;self.properties=list(properties);self.run=prepare(self.root,probe+'-probe',25566);self.process=None
+        self.probe=probe;self.properties=list(properties);self.run=prepare(self.root,run_name or probe+'-probe',25566);self.process=None
         shutil.copy2(self.app/'build/libs/minecraft-runtime-dev-probe.jar',self.run/'mods/probe.jar')
 
     def start(self,phase):

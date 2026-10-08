@@ -18,8 +18,7 @@ public final class Operations {
             default -> throw new IllegalArgumentException("ACTION_UNSUPPORTED");
         }
     }
-    public static void run(Core c,ActorState a) {
-        var op=a.skills.operation;if(op==null)return;a.skills.operation=null;
+    public static void execute(Core c,ActorState a,JsonObject op) {
         var args=op.getAsJsonObject("args");
         switch(op.get("action_type").getAsString()) {
             case "use_self_ability" -> WitchSelf.start(c,a,args);
