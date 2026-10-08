@@ -16,6 +16,7 @@ public abstract class EventWriteFailure {
             ||!type.equals(System.getProperty("mc.probe.event_failure.kind")))return;
         try {
             Files.delete(Path.of("event-failure-arm"));
+            NativeFaultFixture.mutate(RuntimeMod.active);
             Files.writeString(Path.of("event-failure-mutated.json"),RuntimeMod.active.snapshot().toString());
             var log=Path.of("domain-events.jsonl");
             if(Files.exists(log))Files.move(log,Path.of("domain-events.before-fault.jsonl"),StandardCopyOption.REPLACE_EXISTING);

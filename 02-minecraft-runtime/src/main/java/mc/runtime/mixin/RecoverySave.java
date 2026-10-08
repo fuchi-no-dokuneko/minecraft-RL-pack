@@ -12,6 +12,6 @@ public abstract class RecoverySave {
     @Inject(method="save(Lnet/minecraft/world/chunk/Chunk;)Z",at=@At("HEAD"))
     private void beforeChunkSave(Chunk chunk,CallbackInfoReturnable<Boolean> ci) {
         var c=RuntimeMod.active;
-        if(c!=null&&c.ready&&chunk.needsSaving())c.recovery.sync();
+        if(c!=null&&(c.ready||c.boundary.failed)&&chunk.needsSaving())c.recovery.sync();
     }
 }

@@ -24,7 +24,8 @@ public final class RuntimeCheckpoint {
         System.out.println("CHECKPOINT_RESTORED "+c.worldId+" "+c.episode+" "+c.clock.tick);return true;
     }
     public static void save(Core c) {
-        if(!c.ready||c.savedState==null||c.boundary.failed)return;
+        if(c.boundary.failed){c.recovery.sync();return;}
+        if(!c.ready||c.savedState==null)return;
         c.actors.all.values().forEach(a->{if(a.entity instanceof HumanPlayer p)p.closeHandledScreen();});
         StoragePersistence.changed(c.storage);
         var data=CheckpointData.write(c);
