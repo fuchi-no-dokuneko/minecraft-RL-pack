@@ -6,6 +6,8 @@ from .history_io import history_io
 
 
 async def recorded(control, request, operation):
+    # Lease liveness must not queue behind persistence or cached read results.
+    if operation=='Heartbeat':return await control.execute(request,operation)
     key = request.world_uuid, request.incarnation, request.request_id
     if key in control.requests:
         return await asyncio.shield(control.requests[key])

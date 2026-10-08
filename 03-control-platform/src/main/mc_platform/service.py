@@ -15,7 +15,7 @@ from .link import Link
 from .api import application
 from .instances import InstanceManager
 from .expiry import sweep
-from .history import History
+from .world_history import WorldHistory
 
 
 async def main():
@@ -24,7 +24,7 @@ async def main():
     registry = Registry(data / "event-cursor.txt")
     router = Router(registry)
     config=yaml.safe_load((app / "config/config.yaml").read_text())
-    history=History(data / "operations.sqlite3",config.get("operation_result_retention",256))
+    history=WorldHistory(data / "operations.sqlite3",config.get("operation_result_retention",256))
     control = Control(registry, router, Sessions(), history)
     expiry = asyncio.create_task(sweep(control))
     manager = InstanceManager(app.parent)
@@ -44,6 +44,7 @@ async def main():
         proxy.terminate()
         await asyncio.to_thread(proxy.wait, 5)
         await rpc.stop(2)
+        await asyncio.to_thread(history.close)
 
 
 if __name__ == "__main__":
