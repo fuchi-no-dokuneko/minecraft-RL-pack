@@ -1,6 +1,7 @@
 import asyncio
 from typing import Literal
 from mc_contracts.task import TaskDefinition
+from .leases import owned
 
 
 def register(mcp, client):
@@ -9,7 +10,9 @@ def register(mcp, client):
     async def invoke(world_uuid, operation, args, env_session_id):
         worlds = await asyncio.to_thread(client.worlds)
         world = next(w for w in worlds if w["world_uuid"] == world_uuid)
-        return await asyncio.to_thread(client.call, world, operation, args, env_session_id)
+        result=await asyncio.to_thread(client.call, world, operation, args, env_session_id)
+        if result['code']=='OK':owned(mcp).released(world_uuid,operation,args)
+        return result
 
     @mcp.tool()
     async def reset_world(world_uuid: str, env_session_id: str, seed: int = 11,
