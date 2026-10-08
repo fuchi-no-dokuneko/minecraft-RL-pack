@@ -21,6 +21,11 @@ reserved durably at startup and prefetched off the event loop. If reserved IDs
 are exhausted before refill completes, publication fails closed; no unreserved
 ID is exposed. This does not promise availability during a total disk failure.
 
+EN: Failed range reservations retry after a short backoff. Recovery rereads the
+durable high-water mark; IDs from an uncertain reservation are never reused.
+繁體：預留失敗會退避重試；恢復時重讀持久化上界，不重用不確定編號。
+简体：预留失败会退避重试；恢复时重读持久化上界，不重用不确定编号。
+
 繁體：各世界獨立寫入紀錄及回合狀態，完成回覆等待該世界持久化。
 事件編號預先保留並於背景補充；耗盡時拒絕發布未保留編號。
 简体：各世界独立写入记录及回合状态，完成回复等待该世界持久化。
