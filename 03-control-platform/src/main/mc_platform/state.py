@@ -15,6 +15,8 @@ class Registry:
         self.episodes=Episodes(cursor_path.with_name('episodes.json') if cursor_path else None)
 
     def register(self, identity, info):
+        from .episode_recovery import validate,supersede
+        validate(self.episodes,identity)
         old = self.worlds.get(identity.world_uuid)
         if old and (old.incarnation>identity.incarnation or old.incarnation==identity.incarnation and old.connected):
             raise DomainError("CONTROL_CONFLICT", reason="incarnation already linked")
@@ -29,6 +31,7 @@ class Registry:
         w = World(identity.world_uuid, identity.incarnation, info)
         w.sequence = info.get("command_seq", 0)
         self.worlds[w.world_uuid] = w
+        supersede(self,w)
         self.episodes.set(w)
         self.event(w, "WORLD_REGISTERED", info)
         return w

@@ -7,9 +7,13 @@ class Episodes:
     def __init__(self,path=None):
         self.path=path
         self.items=OrderedDict()
+        self.generations={}
         self.store=EpisodeStore(path) if path else None
         if self.store:
-            for item in self.store.read():self.items[self.key(item)]=item
+            for item in self.store.read():
+                self.items[self.key(item)]=item
+                wid=item['world_uuid']
+                self.generations[wid]=max(self.generations.get(wid,0),item['incarnation'])
         while len(self.items)>4096:self.items.popitem(last=False)
 
     @staticmethod
@@ -19,6 +23,7 @@ class Episodes:
     def set(self,world,status='RUNNING',reason=''):
         episode=world.info.get('episode_id')
         if not episode:return
+        self.generations[world.world_uuid]=max(self.generations.get(world.world_uuid,0),world.incarnation)
         item=dict(world_uuid=world.world_uuid,incarnation=world.incarnation,episode_id=episode,
             status=status,reason=reason,tick=world.info.get('tick',0))
         if status=='RUNNING' and self.key(item) in self.items:
