@@ -5,6 +5,8 @@ def update(registry,world,observation,result=None):
     if changed:registry.episodes.abort(registry,world,'RESET')
     world.info.update(observation)
     registry.episodes.set(world)
+    if observation.get('state_valid') is False:
+        registry.episodes.abort(registry,world,observation.get('fault','WORLD_FAULT'))
     if result.get('terminated') or result.get('truncated'):
         status='TERMINATED' if result.get('terminated') else 'TRUNCATED'
         registry.episodes.set(world,status,result.get('end_reason',''))

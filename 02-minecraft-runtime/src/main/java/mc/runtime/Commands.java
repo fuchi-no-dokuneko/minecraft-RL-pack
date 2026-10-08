@@ -21,6 +21,7 @@ public final class Commands {
         var id=p.getIdentity().getRequestId();
         core.boundary.timing.accepted(id);
         if(results.containsKey(id)){reply(p,results.get(id));return;}
+        if(core.boundary.failed){reply(p,ResetFault.result(core,"WORLD_UNAVAILABLE"));return;}
         try {
             if(ResetCommand.busy())throw new IllegalArgumentException("BUSY");
             if(p.getIdentity().getCommandSeq()<=sequence)throw new IllegalArgumentException("STALE_REQUEST");
@@ -41,6 +42,7 @@ public final class Commands {
                 default -> { Ownership.apply(core,p.getOperation(),args);reply(p,ok()); }
             }
         } catch(Exception error) {
+            if(core.boundary.failed){reply(p,ResetFault.result(core,"OUTCOME_UNKNOWN"));return;}
             var j=Events.fields("code",error instanceof IllegalArgumentException?
                 error.getMessage():"CONFIG_INVALID","actual_ticks",0);reply(p,j);
         }

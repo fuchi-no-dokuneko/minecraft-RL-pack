@@ -5,6 +5,7 @@ import mc.contracts.WorldPacket;
 
 public final class RuntimeLoop {
     public static void before(Core c) {
+        if(c.boundary.failed)return;
         ResetCommand.tick(c);
         if(!c.ready) {
             if(Readiness.complete(c)) {

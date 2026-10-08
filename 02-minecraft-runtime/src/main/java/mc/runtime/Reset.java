@@ -20,8 +20,8 @@ public final class Reset {
         if(args.has("stop_spec"))StopRules.validate(args.getAsJsonObject("stop_spec"));
         InitialStop.validate(core,scene,rules,actors,args);
         var task=TaskConfig.prepare(core,args);
-        core.recovery.beforeReset();core.terrain.restoring=true;
         try {
+        core.recovery.beforeReset();core.terrain.restoring=true;
         ActorRemoval.recordReset(core);
         PlayActions.clear();core.clock.mode="FROZEN";
         core.server.getTickManager().setFrozen(true);core.server.getTickManager().step();
@@ -41,6 +41,7 @@ public final class Reset {
         EconomyStations.build(core);core.actors.reset();core.metrics.reset();
         core.stops.reset(args);
         core.recovery.baseline();
-        } finally {core.terrain.restoring=false;}
+        } catch(RuntimeException error){ResetFault.quarantine(core,error);throw error;}
+        finally {core.terrain.restoring=false;}
     }
 }

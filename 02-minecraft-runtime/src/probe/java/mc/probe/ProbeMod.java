@@ -12,7 +12,7 @@ public final class ProbeMod implements ModInitializer {
         for(String name:List.of("SystemProbe","HungerProbe","StorageItems","PatrolProbe",
             "AutomationProbe","PotionDimensionsProbe","DimensionReloadProbe","PotionSwitchProbe",
             "MonsterProbe","PlayerProbe","PlayerItemsProbe","PlayerNativeProbe","PlayerTimedProbe","TntObjectProbe",
-            "mc.runtime.ScheduleResetProbe","mc.runtime.CrashUndoProbe")) {
+            "mc.runtime.ScheduleResetProbe","mc.runtime.CrashUndoProbe","mc.runtime.ResetFailureProbe","mc.runtime.SceneUndoProbe")) {
             try {
                 var probe=(ModInitializer)Class.forName(name.contains(".")?name:"mc.probe."+name)
                     .getDeclaredConstructor().newInstance();
