@@ -54,5 +54,9 @@ class EpisodeStore:
         if task:await asyncio.shield(task)
 
     async def close(self):
-        await asyncio.gather(*self.tasks.values(),return_exceptions=True)
-        for pool in self.pools.values():await asyncio.to_thread(pool.shutdown,wait=True)
+        try:
+            results=await asyncio.gather(*(self.flush(w) for w in self.tasks),return_exceptions=True)
+        finally:
+            for pool in self.pools.values():await asyncio.to_thread(pool.shutdown,wait=True)
+        for result in results:
+            if isinstance(result,BaseException):raise result
