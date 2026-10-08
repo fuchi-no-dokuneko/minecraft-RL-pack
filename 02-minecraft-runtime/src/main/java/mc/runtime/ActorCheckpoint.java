@@ -14,6 +14,7 @@ public final class ActorCheckpoint {
             n.putString("dimension",a.entity.getWorld().getRegistryKey().getValue().toString());
             n.putLong("updates",a.entity instanceof HumanPlayer p?p.simulationUpdates:0);
             ActorTransient.write(a.entity,n);
+            MobAiCheckpoint.write(a.entity,n);
             var entity=new NbtCompound();a.entity.writeNbt(entity);
             entity.putString("id",EntityType.getId(a.entity.getType()).toString());n.put("entity",entity);
             StateJson.put(n,"skills",a.skills);StateJson.put(n,"achievements",a.achievements);
@@ -32,5 +33,8 @@ public final class ActorCheckpoint {
             a.achievements=StateJson.read(n,"achievements",AchievementJournal.class);c.actors.all.put(id,a);
         }
         for(int i=0;i<list.size();i++)PatrolCheckpoint.read(c,list.getCompound(i));
+        for(int i=0;i<list.size();i++) {
+            var n=list.getCompound(i);MobAiCheckpoint.read(c,c.actors.require(n.getString("actor")).entity,n);
+        }
     }
 }

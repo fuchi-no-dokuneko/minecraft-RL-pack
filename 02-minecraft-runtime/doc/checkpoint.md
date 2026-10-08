@@ -1,5 +1,7 @@
 # World reload / 世界重載 / 世界重载
 
+EN / 繁 / 简: [Native AI continuation evidence / 原生AI續跑 / 原生AI续跑](checkpoint-continuation.md).
+
 EN: Normal shutdown flushes the native world and stores gameplay state in `world/data/mc_runtime_state.dat`. A clean reload preserves the episode and tick, restores actor NBT, identities, inventories, skills, patrols, ledgers and gameplay RNG streams, and starts FROZEN with cleared control leases. The process incarnation increases; native numeric entity IDs can change. Reset still restores opening configuration, stock, actors and castle materials.
 
 繁體：正常停止會保存原生世界與玩法紀錄。乾淨重載保留回合及 tick，恢復身份、背包、技能、巡邏、帳本與玩法亂數；控制租約清除，世界保持凍結。程序世代增加，原生數字實體ID可變；Reset 仍回到開局配置、庫存、角色及城堡材料。

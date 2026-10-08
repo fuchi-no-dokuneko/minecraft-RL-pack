@@ -6,6 +6,8 @@ import net.minecraft.nbt.NbtCompound;
 
 public final class ActorTransient {
     public static void write(LivingEntity e,NbtCompound n) {
+        EntityRandomState.write(e,n);
+        CreeperTransient.write(e,n);
         var access=(LivingCheckpoint)e;
         n.putInt("attack_ticks",access.attackTicks());n.putFloat("damage_taken",access.damageTaken());
         n.putInt("regen_ticks",e.timeUntilRegen);n.putFloat("body_yaw",e.bodyYaw);n.putFloat("head_yaw",e.headYaw);
@@ -14,6 +16,8 @@ public final class ActorTransient {
         if(e instanceof HumanPlayer)n.putInt("join_ticks",((PlayerCheckpoint)e).joinTicks());
     }
     public static void read(LivingEntity e,NbtCompound n) {
+        EntityRandomState.read(e,n);
+        CreeperTransient.read(e,n);
         var access=(LivingCheckpoint)e;access.refreshEquipment();
         access.attackTicks(n.getInt("attack_ticks"));access.damageTaken(n.getFloat("damage_taken"));
         e.timeUntilRegen=n.getInt("regen_ticks");e.bodyYaw=e.prevBodyYaw=n.getFloat("body_yaw");
