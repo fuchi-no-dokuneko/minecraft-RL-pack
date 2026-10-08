@@ -2,7 +2,7 @@ import asyncio
 from mc_contracts.mcp_tags import TaggedMCP
 from mc_contracts.client import Client
 from mc_contracts.models import ActionFrame
-from .leases import lifecycle,owned
+from .leases import lifecycle
 
 
 def create():
@@ -21,25 +21,6 @@ def create():
         return await asyncio.to_thread(client.call, world, "Observe")
 
     @mcp.tool()
-    async def acquire_environment(world_uuid: str, job_id: str) -> dict:
-        """Acquire the world's simulation clock and freeze it."""
-        world = next(w for w in await asyncio.to_thread(client.worlds) if w["world_uuid"] == world_uuid)
-        result=await asyncio.to_thread(client.call, world, "AcquireEnvironment",
-                                      {"job_id": job_id, "mode": "TRAINING"})
-        if result['code']=='OK':owned(mcp).acquire(mcp.get_context().session,world,result['env_session_id'])
-        return result
-
-    @mcp.tool()
-    async def acquire_actor(world_uuid: str, actor_uuid: str, controller_id: str,
-                            env_session_id: str) -> dict:
-        """Acquire an eligible witch or human through the shared ActionService."""
-        world = next(w for w in await asyncio.to_thread(client.worlds) if w["world_uuid"] == world_uuid)
-        result=await asyncio.to_thread(client.call, world, "AcquireActor",
-            dict(actor_uuid=actor_uuid, controller_id=controller_id), env_session_id)
-        if result['code']=='OK':owned(mcp).actor(world_uuid,actor_uuid,result['actor_session_id'])
-        return result
-
-    @mcp.tool()
     async def step_world(world_uuid: str, episode_id: str, incarnation: int,
                          env_session_id: str, expected_tick: int, n_ticks: int,
                          actions: list[ActionFrame], request_id: str) -> dict:
@@ -50,6 +31,8 @@ def create():
         return await asyncio.to_thread(client.call, world, "Step", args, env_session_id, request_id)
     from .operations import register
     register(mcp, client)
+    from .control_tools import register as controls
+    controls(mcp,client)
     from .capabilities import register as capabilities
     capabilities(mcp,client)
     from .actor_query import register as actors

@@ -1,3 +1,4 @@
+from mcp_request import request_args
 import asyncio
 import json
 from pathlib import Path
@@ -21,6 +22,7 @@ async def exercise(instance):
         async with ClientSession(streams[0],streams[1]) as session:
             await session.initialize()
             async def call(name,args):
+                args=await request_args(session,name,args)
                 result=await session.call_tool(name,args);assert not result.isError
                 value=result.structuredContent
                 if value is None:value=json.loads(result.content[0].text)

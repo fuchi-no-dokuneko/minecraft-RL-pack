@@ -1,3 +1,4 @@
+from mcp_request import request_args
 import asyncio,json
 from pathlib import Path
 from uuid import uuid4
@@ -22,6 +23,7 @@ async def main():
                 assert all(set(tool.inputSchema['properties']['game_type']['enum'])==enums for tool in tools)
                 async def call(name,tag,**args):
                     args['game_type']=tag
+                    args=await request_args(session,name,args)
                     result=await session.call_tool(name,args)
                     assert not result.isError,result
                     assert result.meta['game_type']==tag and result.meta['tool_name']==name

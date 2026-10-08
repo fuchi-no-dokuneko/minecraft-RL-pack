@@ -1,3 +1,4 @@
+from mcp_request import request_args
 import asyncio
 import json
 from pathlib import Path
@@ -17,6 +18,7 @@ async def main():
             await session.initialize()
 
             async def call(name, args, code="OK"):
+                args=await request_args(session,name,args)
                 result = await session.call_tool(name, args)
                 assert not result.isError, result
                 value = json.loads(result.content[0].text)

@@ -1,3 +1,4 @@
+from mcp_request import request_args
 """Use only MCP tools; protocol pings must cover model think time."""
 import asyncio,json
 from pathlib import Path
@@ -15,6 +16,7 @@ async def main():
             async with ClientSession(streams[0],streams[1]) as session:
                 await session.initialize()
                 async def call(name,**args):
+                    args=await request_args(session,name,args)
                     raw=await session.call_tool(name,args)
                     assert not raw.isError,raw
                     value=json.loads(raw.content[0].text)

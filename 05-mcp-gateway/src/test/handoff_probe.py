@@ -1,3 +1,4 @@
+from mcp_request import request_args
 import json
 from uuid import uuid4
 
@@ -5,6 +6,7 @@ from uuid import uuid4
 class Bridge:
     def __init__(self,session,trace,look=None):self.session,self.trace,self.look=session,trace,look
     async def call(self,name,args,code='OK'):
+        args=await request_args(self.session,name,args)
         reply=await self.session.call_tool(name,args);assert not reply.isError
         result=json.loads(reply.content[0].text)
         self.trace.append(dict(tool=name,args=args,result=result))
