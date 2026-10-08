@@ -13,7 +13,7 @@ public final class CheckpointScene {
         for(int i=0;i<list.size();i++) {
             var n=list.getCompound(i).copy();
             if(!n.contains("dimension"))n.putString("dimension",Dimensions.OVERWORLD);
-            var cell=TerrainCell.read(c,n);SceneEdits.previous.put(cell.position(),cell);
+            var cell=SceneCell.read(c,n);SceneEdits.previous.put(cell.cell().position(),cell);
         }
     }
 }

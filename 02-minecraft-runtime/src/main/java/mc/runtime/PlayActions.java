@@ -19,6 +19,7 @@ public final class PlayActions {
         Actions.validate(c,frames);
         String id=frame.get("actor_uuid").getAsString();
         long first=c.clock.tick+1,last=c.clock.tick+duration;
+        c.boundary.committed=true;
         queued=Events.fields("request_id",p.getIdentity().getRequestId(),"frame",frame,
             "applied_tick",first,"input_end_tick",last);
         queued.add("env_session_id",JsonParser.parseString(p.getBodyJson()).getAsJsonObject().get("env_session_id"));

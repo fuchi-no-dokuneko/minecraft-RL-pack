@@ -13,6 +13,7 @@ async def reconcile(control,world,previous):
             incarnation=world.incarnation,episode_id=world.info['episode_id'],args=args or {})
         return await control.router.invoke(request,operation)
     try:
+        await control.registry.flush(world.world_uuid)
         while world.connected and control.registry.worlds.get(world.world_uuid) is world:
             result=await invoke('Observe')
             if result['code']=='OK' and world.info.get('mode')!='STEPPING':

@@ -17,10 +17,10 @@ public final class RuntimeMod implements ModInitializer {
             active.start();
         });
         ServerTickEvents.START_SERVER_TICK.register(server -> {
-            if (active != null) active.before();
+            if (active != null) RuntimeSafety.tick(active,true);
         });
         ServerTickEvents.END_SERVER_TICK.register(server -> {
-            if (active != null) active.after();
+            if (active != null) RuntimeSafety.tick(active,false);
         });
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             if (active != null) { active.close(); active = null; }

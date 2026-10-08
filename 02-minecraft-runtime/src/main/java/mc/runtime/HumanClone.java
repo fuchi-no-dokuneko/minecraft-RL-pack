@@ -14,6 +14,7 @@ public final class HumanClone {
         if(!Double.isFinite(x)||!Double.isFinite(y)||!Double.isFinite(z))throw new IllegalArgumentException("CONFIG_INVALID");
         var position=new Vec3d(x,y,z);
         if(!Locations.legal(c,position))throw new IllegalArgumentException("BLOCKED_POSITION");
+        c.boundary.committed=true;
         var random=c.randoms.get("clone");String id=new UUID(random.nextLong(),random.nextLong()).toString();
         var actor=ActorFactory.createAt(c,id,source.species,position,SpawnReason.COMMAND);
         c.actors.all.put(id,actor);

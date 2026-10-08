@@ -1,24 +1,9 @@
-import asyncio
 from copy import deepcopy
-from dataclasses import dataclass, field
 from mc_contracts.errors import DomainError
 from collections import deque
 from .event_counter import EventCounter
 from .episodes import Episodes
-
-
-@dataclass
-class World:
-    world_uuid: str
-    incarnation: int
-    info: dict
-    queue: asyncio.Queue = field(default_factory=asyncio.Queue)
-    pending: dict = field(default_factory=dict)
-    dispatched: dict = field(default_factory=dict)
-    operations: dict = field(default_factory=dict)
-    sequence: int = 0
-    connected: bool = True
-    reconciled: bool = True
+from .world_state import World
 
 
 class Registry:
@@ -64,5 +49,12 @@ class Registry:
 
     def listing(self):
         return [dict(w.info, world_uuid=w.world_uuid, incarnation=w.incarnation,
-                     connected=w.connected,ready=bool(w.info.get('ready')) and w.reconciled)
+                     connected=w.connected,ready=w.connected and bool(w.info.get('ready')) and w.reconciled)
                 for w in self.worlds.values()]
+
+    async def flush(self,world):
+        if self.episodes.store:await self.episodes.store.flush(world)
+
+    async def close(self):
+        if self.episodes.store:await self.episodes.store.close()
+        if hasattr(self.counter,'close'):await self.counter.close()

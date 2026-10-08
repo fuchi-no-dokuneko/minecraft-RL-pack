@@ -8,7 +8,7 @@ import net.minecraft.util.math.BlockPos;
 import java.util.*;
 
 public final class SceneEdits {
-    static final Map<BlockPos,TerrainCell> previous=new LinkedHashMap<>();
+    static final Map<BlockPos,SceneCell> previous=new LinkedHashMap<>();
     public static void validate(Core c,JsonArray blocks) {
         if(blocks.size()>4096)throw new IllegalArgumentException("CONFIG_INVALID");
         var positions=new HashSet<BlockPos>();
@@ -32,7 +32,7 @@ public final class SceneEdits {
         for(var item:c.rules.data.getAsJsonArray("scene_blocks")) {
             var b=item.getAsJsonObject();var p=new BlockPos(b.get("x").getAsInt(),b.get("y").getAsInt(),b.get("z").getAsInt());
             Readiness.include(w,new net.minecraft.util.math.ChunkPos(p));
-            previous.computeIfAbsent(p,key->TerrainCell.capture(w,key));
+            previous.computeIfAbsent(p,key->SceneCell.capture(c,w,key));
             w.setBlockState(p,SceneBlockState.read(b),3);
         }
         c.rules.data.getAsJsonArray("scene_blocks").forEach(b->SceneContainers.apply(c,b.getAsJsonObject()));

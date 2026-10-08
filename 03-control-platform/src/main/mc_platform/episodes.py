@@ -1,13 +1,16 @@
 import json
 from collections import OrderedDict
+from .episode_store import EpisodeStore
 
 
 class Episodes:
     def __init__(self,path=None):
         self.path=path
         self.items=OrderedDict()
-        if path and path.exists():
-            for item in json.loads(path.read_text()):self.items[self.key(item)]=item
+        self.store=EpisodeStore(path) if path else None
+        if self.store:
+            for item in self.store.read():self.items[self.key(item)]=item
+        while len(self.items)>4096:self.items.popitem(last=False)
 
     @staticmethod
     def key(item):
@@ -23,11 +26,7 @@ class Episodes:
         world.info['episode_status']=status
         self.items[self.key(item)]=item
         while len(self.items)>4096:self.items.popitem(last=False)
-        if self.path:
-            self.path.parent.mkdir(parents=True,exist_ok=True)
-            temporary=self.path.with_suffix('.tmp')
-            temporary.write_text(json.dumps(list(self.items.values())))
-            temporary.replace(self.path)
+        if self.store:self.store.submit(world.world_uuid,[v for v in self.items.values() if v['world_uuid']==world.world_uuid])
 
     def abort(self,registry,world,reason):
         key=(world.world_uuid,world.incarnation,world.info.get('episode_id'))

@@ -27,7 +27,7 @@ public final class MaterialReplace {
             }
             changes.put(p,next);counts.merge(id,1,Integer::sum);
         }
-        changes.forEach((p,state)->w.setBlockState(p,state,3));
+        c.boundary.committed=true;changes.forEach((p,state)->w.setBlockState(p,state,3));
         var result=c.commands.ok();result.add("replaced",new Gson().toJsonTree(counts));
         result.addProperty("structure_total",Scene.structure.size());result.addProperty("applied_tick",c.clock.tick);
         c.events.emit("MATERIAL_REPLACED",Events.fields("mapping",mapping,"counts",counts));return result;

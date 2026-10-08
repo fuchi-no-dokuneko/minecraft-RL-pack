@@ -38,7 +38,8 @@ class Client:
             response = self.http.post(f'/api/worlds/{world["world_uuid"]}/{operation}', json=request)
             response.raise_for_status()
             result = response.json()
-        except httpx.TransportError:
+        except (httpx.TransportError,httpx.HTTPStatusError) as error:
+            if isinstance(error,httpx.HTTPStatusError) and not error.response.is_server_error:raise
             result = {'code':'RUNNING'}
         if result.get('code')=='RUNNING':
             from .recovery import operation as recover

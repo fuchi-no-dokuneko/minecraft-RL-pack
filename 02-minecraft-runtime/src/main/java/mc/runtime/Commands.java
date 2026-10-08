@@ -18,6 +18,7 @@ public final class Commands {
         core.driver.send("result",p.getOperation(),result,p.getIdentity().getRequestId());
     }
     public void accept(WorldPacket p) {
+        core.boundary.committed=false;
         var id=p.getIdentity().getRequestId();
         core.boundary.timing.accepted(id);
         if(results.containsKey(id)){reply(p,results.get(id));return;}
@@ -41,10 +42,6 @@ public final class Commands {
                 case "Reset" -> ResetCommand.run(core,p,args);
                 default -> { Ownership.apply(core,p.getOperation(),args);reply(p,ok()); }
             }
-        } catch(Exception error) {
-            if(core.boundary.failed){reply(p,ResetFault.result(core,"OUTCOME_UNKNOWN"));return;}
-            var j=Events.fields("code",error instanceof IllegalArgumentException?
-                error.getMessage():"CONFIG_INVALID","actual_ticks",0);reply(p,j);
-        }
+        } catch(Exception error) {CommandFailure.reply(core,p,error);}
     }
 }

@@ -14,7 +14,7 @@ public final class ModeConfig {
             changes.add(e.getKey(),e.getValue());
         }
         var next=core.rules.with(changes);core.spawns.effects.validateRules(next);
-        core.rules=next;core.spawns.reload();Hunger.apply(core);
+        core.boundary.committed=true;core.rules=next;core.spawns.reload();Hunger.apply(core);
         if(mode!=null){core.clock.accelerated=mode.equals("SPRINT");
             core.clock.mode=mode.equals("SPRINT")?"FROZEN":mode;
             core.server.getTickManager().setFrozen(!mode.equals("PLAY"));}

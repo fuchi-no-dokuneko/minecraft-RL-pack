@@ -11,6 +11,7 @@ public final class Events {
     public Events(Core core){this.core=core;}
     public void reset(){sequence=0;entries.clear();}
     public JsonObject emit(String type,JsonObject payload) {
+        core.boundary.committed=true;
         var e=new JsonObject();e.addProperty("world_uuid",core.worldId);
         e.addProperty("incarnation",core.incarnation);e.addProperty("episode_id",core.episode);
         e.addProperty("tick",core.clock.tick);e.addProperty("event_seq",++sequence);

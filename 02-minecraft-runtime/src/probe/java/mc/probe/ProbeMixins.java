@@ -11,7 +11,7 @@ public final class ProbeMixins implements IMixinConfigPlugin {
     public String getRefMapperConfig(){return null;}
     public boolean shouldApplyMixin(String target,String mixin) {
         String name=mixin.substring(mixin.lastIndexOf('.')+1);
-        return !Set.of("ReferenceProjectileRandom","HumanProbeInput","PlayerReferenceDecision","ResetWriteFailure").contains(name)
+        return !Set.of("ReferenceProjectileRandom","HumanProbeInput","PlayerReferenceDecision","ResetWriteFailure","EventWriteFailure").contains(name)
             ||FabricLoader.getInstance().isModLoaded("mc_runtime");
     }
     public void acceptTargets(Set<String> mine,Set<String> others) {}

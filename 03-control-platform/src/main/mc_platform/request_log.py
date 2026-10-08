@@ -3,6 +3,7 @@ import json,time
 from .history import prune
 from .history_retention import READ_ONLY
 from .history_io import history_io
+from .history_result import persist,unavailable,IO_ERRORS
 
 
 async def recorded(control, request, operation):
@@ -17,18 +18,17 @@ async def recorded(control, request, operation):
     gate=control.history_gates.setdefault(request.world_uuid,asyncio.Lock())
 
     async def execute():
-        async with gate:
-            result=await history_io(control.history,'get',key)
-            if result is not None:return result
-            if durable:await history_io(control.history,'begin',key)
+        try:
+            async with gate:
+                result=await history_io(control.history,'get',key)
+                if result is not None:return result
+                if durable:await history_io(control.history,'begin',key)
+        except IO_ERRORS:return unavailable(key)
         begun=time.perf_counter()
-        value = await control.execute(request, operation)
+        try:value=await control.execute(request,operation)
+        except IO_ERRORS:value=dict(unavailable(key,{}),reason='OPERATION_METADATA_UNAVAILABLE')
         completed=time.perf_counter()
-        if durable:
-            await history_io(control.history,'finish',key,value)
-            world=control.registry.worlds.get(request.world_uuid)
-            if world:
-                await history_io(control.history,'maintain',world)
+        if durable:value=await persist(control,key,value)
         if operation in ('Step','Reset'):
             print('OPERATION_TIMING '+json.dumps(dict(request_id=request.request_id,
                 world_uuid=request.world_uuid,operation=operation,begin_ms=(begun-started)*1000,

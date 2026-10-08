@@ -44,6 +44,7 @@ async def main():
         proxy.terminate()
         await asyncio.to_thread(proxy.wait, 5)
         await rpc.stop(2)
+        await registry.close()
         await asyncio.to_thread(history.close)
 
 

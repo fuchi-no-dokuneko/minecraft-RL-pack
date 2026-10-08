@@ -4,11 +4,13 @@ import grpc
 from mc_contracts.wire import body, packet
 from mc_contracts.errors import DomainError
 from mcwire.world_pb2_grpc import WorldLinkServicer
+from .link_deadline import watched,expired,acknowledge
 
 
 class Link(WorldLinkServicer):
     def __init__(self, registry,control=None):
         self.registry,self.control = registry,control
+        self.timeout=5
 
     async def Connect(self, messages, context):
         first = await anext(messages)
@@ -46,13 +48,13 @@ class Link(WorldLinkServicer):
 
     async def consume(self, w, messages):
         try:
-            async for item in messages:
+            async for item in watched(messages,self.timeout):
                 if (item.identity.world_uuid != w.world_uuid or
                         item.identity.incarnation != w.incarnation):
                     continue
                 payload = body(item)
                 if item.kind == "heartbeat":
-                    await w.queue.put(packet("heartbeat","",{},world_uuid=w.world_uuid,incarnation=w.incarnation))
+                    await acknowledge(w)
                 elif item.kind == "result":
                     future = w.pending.get(item.identity.request_id)
                     if future and not future.done():
@@ -63,5 +65,6 @@ class Link(WorldLinkServicer):
                     self.registry.event(w,'WORLD_SNAPSHOT',dict(tick=w.info.get('tick',0)))
                 elif item.kind == "event":
                     self.registry.event(w, item.operation, payload)
+        except TimeoutError:expired(self.registry,w)
         finally:
             await w.queue.put(None)
