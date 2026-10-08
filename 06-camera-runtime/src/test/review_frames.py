@@ -5,6 +5,7 @@ from PIL import Image,ImageChops,ImageStat
 from live_session import LiveWorld
 from mc_camera.relay import start
 from review_renderers import AREA
+from review_frame_warmup import warm
 
 camera=dict(rgb=True,mode='fixed',resource_pack_id='vanilla',
     pose=dict(x=.5,y=70,z=-15.5,yaw=0,pitch=35,fov=60))
@@ -31,6 +32,7 @@ try:
     actors=[dict(key=k,species='witch_r',x=x,z=-10.5) for k,x in [('near',.5),('far',40.5)]]
     t.call('Reset',dict(scene='gameplay',actors=actors,config=dict(world_region=region,initial_potions=0)))
     for name in ('fixa','fixb'):t.call('SetCamera',dict(camera,camera_id=name))
+    warm(t,camera,('fixa','fixb'))
     previous={name:capture(name,'far-baseline')[0] for name in ('fixa','fixb')}
     source='minecraft:stone_bricks'
     for index,target in enumerate(('minecraft:gold_block','minecraft:blue_wool','minecraft:stone_bricks')):
