@@ -3,6 +3,7 @@ from types import SimpleNamespace as NS
 import pytest
 from mc_contracts.errors import DomainError
 from mc_contracts.wire import packet
+from mc_contracts.protocol import identity
 from mc_platform.link import Link
 from mc_platform.state import Registry
 
@@ -11,7 +12,7 @@ def test_stalled_open_link_expires_without_blocking_healthy_world():
     async def run():
         registry=Registry();link=Link(registry);link.timeout=.12
         async def source(wid,healthy):
-            yield packet('register','',dict(ready=True,episode_id='e'),world_uuid=wid,incarnation=1)
+            yield packet('register','',dict(ready=True,episode_id='e',contract=identity()),world_uuid=wid,incarnation=1)
             while True:
                 yield packet('heartbeat','',{},world_uuid=wid,incarnation=1)
                 await asyncio.sleep(.02 if healthy else 60)

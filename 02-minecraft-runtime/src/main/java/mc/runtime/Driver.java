@@ -38,7 +38,7 @@ private void connect() {
         core.server.execute(() -> {
             synchronized(Driver.this) {
                 if(closed||channel!=link||link.isShutdown())return;
-                sink.onNext(DriverWire.packet(core,"register","",core.snapshot(),""));
+                sink.onNext(DriverWire.packet(core,"register","",DriverProtocol.registration(core),""));
                 outbound=sink;
             }
         });

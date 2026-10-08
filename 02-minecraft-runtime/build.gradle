@@ -61,3 +61,4 @@ jar {
 }
 test { useJUnitPlatform() }
 apply from: 'gradle/redstone-probe.gradle'
+apply from: 'gradle/protocol.gradle'

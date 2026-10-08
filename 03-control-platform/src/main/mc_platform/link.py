@@ -1,8 +1,8 @@
 import asyncio
 import time
-import grpc
 from mc_contracts.wire import body, packet
 from mc_contracts.errors import DomainError
+from .world_registration import register
 from mcwire.world_pb2_grpc import WorldLinkServicer
 from .link_deadline import watched,expired,acknowledge
 
@@ -14,13 +14,7 @@ class Link(WorldLinkServicer):
 
     async def Connect(self, messages, context):
         first = await anext(messages)
-        if first.kind != "register":
-            await context.abort(grpc.StatusCode.INVALID_ARGUMENT, "register first")
-        try:
-            previous=self.registry.worlds.get(first.identity.world_uuid)
-            w = self.registry.register(first.identity, body(first))
-        except DomainError as error:
-            await context.abort(grpc.StatusCode.ALREADY_EXISTS, error.code)
+        previous,w=await register(self.registry,first,context)
         reader = asyncio.create_task(self.consume(w, messages))
         recovery=None
         if self.control:

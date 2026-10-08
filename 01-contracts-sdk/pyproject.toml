@@ -10,3 +10,6 @@ dependencies = ["grpcio==1.68.1", "protobuf==5.29.5", "pydantic==2.11.7", "PyYAM
 
 [tool.setuptools.packages.find]
 where = ["src/main"]
+
+[tool.setuptools.package-data]
+mc_contracts = ["protocol.json"]

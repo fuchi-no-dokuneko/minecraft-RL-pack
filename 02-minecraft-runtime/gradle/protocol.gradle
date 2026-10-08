@@ -1,0 +1,23 @@
+def sdk=file('../01-contracts-sdk')
+def manifest=new File(sdk,'src/main/mc_contracts/protocol.json')
+def schemas=files(fileTree(new File(sdk,'config/content-config')) { include '**/*.json' },
+ fileTree(new File(sdk,'src/main/proto')) { include '**/*.proto' })
+tasks.register('verifyProtocolManifest') {
+ inputs.files schemas
+ inputs.file manifest
+ doLast {
+  def hash=java.security.MessageDigest.getInstance('SHA-256')
+  def relative={ f -> sdk.toPath().relativize(f.toPath()).toString().replace('\\','/') }
+  schemas.files.sort { relative(it) }.each { f ->
+   hash.update((relative(f)+'\u0000').getBytes('UTF-8'))
+   hash.update(f.bytes);hash.update((byte)0)
+  }
+  def value=new groovy.json.JsonSlurper().parse(manifest)
+  if(value.schema_sha256!=hash.digest().encodeHex().toString())
+   throw new GradleException('Stale contract identity: run 01-contracts-sdk/protocol_manifest.py')
+ }
+}
+tasks.named('processResources') {
+ dependsOn verifyProtocolManifest
+ from(manifest) { rename { 'mc-protocol.json' } }
+}
